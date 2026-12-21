@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Cadastro / CSV (Professor)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img, .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+    .btn-ok:hover { background: #d5f0de; }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-vip {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f5d061;
+    }
+
+    /* Auth */
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 26px;
+    }
+
+    /* Shell */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    /* Tabs */
+    .pill-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 17px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Stats & Cards */
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.18rem; color: var(--primary); margin-bottom: 4px; }
+    .card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 10px; }
+    .card-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 1.32rem; font-weight: 800; color: var(--primary); }
+    .stat-val.ok { color: var(--ok-text); }
+    .stat-val.warn { color: var(--warn-text); }
+
+    /* Toolbar & Tables */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table.data th {
+      text-align: left;
+      padding: 9px 10px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #edf0f5;
+      vertical-align: middle;
+    }
+    table.data tr:last-child td { border-bottom: none; }
+    .row-actions { display: inline-flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .muted-sm { color: var(--muted); font-size: 0.79rem; }
+
+    /* Forms */
+    .field { margin-bottom: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    label.fl { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    .input, select.input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .input:disabled { background: var(--surface-alt); color: var(--muted); }
+    .check-group { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .auth-box {
+      background: var(--info-bg);
+      border: 1px solid #cbd8f3;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Availability grid */
+    .avail-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table.avail-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+      font-size: 0.82rem;
+    }
+    table.avail-table th, table.avail-table td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 6px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.avail-table th:last-child, table.avail-table td:last-child { border-right: none; }
+    table.avail-table tr:last-child td { border-bottom: none; }
+    table.avail-table thead th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 8px 5px;
+    }
+    table.avail-table td.hour-col {
+      background: #f9fafc;
+      font-weight: 700;
+      color: var(--muted);
+      width: 68px;
+    }
+    table.avail-table input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed #b9c8e4;
+      border-radius: 16px;
+      background: #f7faff;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      margin-bottom: 16px;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      background: #eef4ff;
+      border-color: var(--primary);
+    }
+    .dropzone-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .opt-box {
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Alerts & Toast */
+    .alert {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      z-index: 120;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 45, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 820px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
+      .brand { gap: 8px; font-size: 0.94rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+      .toolbar-group { max-width: 100%; }
+      .toolbar-group .input { max-width: 100%; }
+      .grid-stats { grid-template-columns: repeat(2, 1fr); }
+      .field-row, .field-row-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Cadastro / CSV — Professor</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="auth-card" style="text-align:center;"><p>Verificando acesso do professor...</p></div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="auth-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); text-align:center; margin-bottom:6px;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:16px;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="alunosTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">🗂️ Cadastro / CSV</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="alunosTeacherNav" class="sidebar-nav">
+      <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+      <div class="nav-divider"></div>
+      <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+      <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
+      <button class="nav-btn active" type="button">🗂️ Cadastro / CSV</button>
+      <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+      <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+      <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      </div>
+    </aside>
+
+    <section>
+      <div class="grid-stats">
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Total de fichas</div>
+          <div id="stTotal" class="stat-val">0</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Ativos</div>
+          <div id="stActive" class="stat-val ok">0</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Pendentes / Placement</div>
+          <div id="stPending" class="stat-val warn">0</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Pausados / Suspensos</div>
+          <div id="stClosed" class="stat-val">0</div>
+        </div>
+      </div>
+
+      <div class="pill-tabs">
+        <button class="pill-tab active" data-tab="tabList" type="button">Lista & Edição</button>
+        <button class="pill-tab" data-tab="tabCreate" type="button">Cadastrar Aluno</button>
+        <button class="pill-tab" data-tab="tabImport" type="button">Importar Excel / CSV</button>
+      </div>
+
+      <!-- TAB 1: LISTA & EDIÇÃO -->
+      <div id="tabList">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Base de Cadastros</h2>
+              <p class="card-sub" style="margin-bottom:0;">Edite dados completos, envie link de criação/redefinição de senha ou exporte sua base em CSV/Excel.</p>
+            </div>
+            <div class="toolbar-group">
+              <button id="btnOpenNew" class="btn btn-primary btn-sm" type="button">+ Novo aluno</button>
+              <button id="btnExportXlsx" class="btn btn-sm" type="button">Exportar Excel</button>
+              <button id="btnExportCsv" class="btn btn-sm" type="button">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input id="tblSearch" class="input" type="search" placeholder="Buscar nome, e-mail ou telefone..." style="width:270px;" />
+              <select id="tblFilter" class="input" style="width:215px;">
+                <option value="all">Todos os status</option>
+                <option value="active">Ativos</option>
+                <option value="pending">Aguardando aprovação</option>
+                <option value="placement">Placement liberado</option>
+                <option value="paused">Congelados / Pausados</option>
+                <option value="inactive">Suspensos / Desistentes</option>
+                <option value="vip">Somente ★VIP</option>
+                <option value="pre">Somente sem login vinculado</option>
+              </select>
+            </div>
+            <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Aluno(a)</th>
+                  <th>Telefone / Cidade</th>
+                  <th>Plano & Freq.</th>
+                  <th>Status / Termo</th>
+                  <th style="text-align:right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tblBody">
+                <tr><td colspan="5" class="muted-sm">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CADASTRAR ALUNO MANUAL -->
+      <div id="tabCreate" class="hidden">
+        <div class="card">
+          <h2>Cadastrar Novo Aluno</h2>
+          <p class="card-sub">Preencha os dados pelo painel. A criação do login usa uma instância secundária do Firebase, então você permanece logado como professor.</p>
+          <div id="crError" class="alert alert-bad hidden"></div>
+          <form id="createForm">
+            <div class="auth-box">
+              <label class="fl" style="color:var(--primary); margin-bottom:8px;">Acesso do aluno (Firebase Authentication)</label>
+              <div class="check-group" style="margin-bottom:10px;">
+                <label class="check-item"><input type="radio" name="crAuthMode" value="auto_reset" checked /> Criar login automático (senha aleatória)</label>
+                <label class="check-item"><input type="radio" name="crAuthMode" value="temp_password" /> Definir senha inicial agora</label>
+                <label class="check-item"><input type="radio" name="crAuthMode" value="existing_uid" /> Vincular a UID já existente</label>
+              </div>
+              <div id="crSendResetWrap">
+                <label class="check-item">
+                  <input id="crSendReset" type="checkbox" />
+                  <span class="muted-sm">Enviar já o e-mail do Firebase para o aluno criar a própria senha</span>
+                </label>
+              </div>
+              <div id="crTempPwWrap" class="hidden" style="max-width:340px;">
+                <label class="fl" for="crTempPw">Senha inicial temporária (mín. 6 caracteres) *</label>
+                <input id="crTempPw" class="input" type="text" minlength="6" autocomplete="off" placeholder="Ex.: Lk#2027Temp" />
+                <div class="muted-sm" style="margin-top:4px;">Não é salva no Firestore — anote para informar ao aluno e peça para trocar depois.</div>
+              </div>
+              <div id="crExistingUidWrap" class="hidden" style="max-width:440px;">
+                <label class="fl" for="crExistingUid">User UID (copiado do Firebase Authentication → Users) *</label>
+                <input id="crExistingUid" class="input" type="text" placeholder="Ex.: AbCdEfGhIj1234567890..." />
+                <div class="muted-sm" style="margin-top:4px;">Use para alunos que já criaram conta pelo <code>index.html</code> mas ainda não têm ficha em <code>profiles</code>.</div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="crFirstName">Nome *</label>
+                <input id="crFirstName" class="input" type="text" required />
+              </div>
+              <div class="field">
+                <label class="fl" for="crLastName">Sobrenome *</label>
+                <input id="crLastName" class="input" type="text" required />
+              </div>
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="crEmail">E-mail de login *</label>
+                <input id="crEmail" class="input" type="email" required placeholder="aluno@exemplo.com" />
+              </div>
+              <div class="field">
+                <label class="fl" for="crPhone">Telefone / WhatsApp</label>
+                <input id="crPhone" class="input" type="tel" placeholder="(21) 99999-0000" />
+              </div>
+              <div class="field">
+                <label class="fl" for="crBirthDate">Data de Nascimento</label>
+                <input id="crBirthDate" class="input" type="date" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="fl">Interesse</label>
+                <div class="check-group" style="padding-top:6px;">
+                  <label class="check-item"><input type="checkbox" name="crInterest" value="Profissional" /> Profissional</label>
+                  <label class="check-item"><input type="checkbox" name="crInterest" value="Cultural" /> Cultural</label>
+                  <label class="check-item"><input type="checkbox" name="crInterest" value="Acadêmico" /> Acadêmico</label>
+                </div>
+              </div>
+              <div class="field">
+                <label class="fl">Já perdeu oportunidade por falta do inglês?</label>
+                <div class="check-group" style="padding-top:6px;">
+                  <label class="check-item"><input type="radio" name="crMissed" value="sim" /> Sim</label>
+                  <label class="check-item"><input type="radio" name="crMissed" value="nao" /> Não</label>
+                  <label class="check-item"><input type="radio" name="crMissed" value="" checked /> Não informado</label>
+                </div>
+              </div>
+            </div>
+
+            <h3 style="margin-top:10px;">Endereço <span class="muted-sm" style="font-weight:400;">(opcional)</span></h3>
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="crStreet">Endereço</label>
+                <input id="crStreet" class="input" type="text" placeholder="Rua, número" />
+              </div>
+              <div class="field">
+                <label class="fl" for="crComplement">Apto / Sala Comercial</label>
+                <input id="crComplement" class="input" type="text" />
+              </div>
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="crCity">Cidade</label>
+                <input id="crCity" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="crState">Estado (UF)</label>
+                <input id="crState" class="input" type="text" placeholder="RJ" />
+              </div>
+              <div class="field">
+                <label class="fl" for="crZip">CEP</label>
+                <input id="crZip" class="input" type="text" placeholder="00000-000" />
+              </div>
+            </div>
+
+            <h3 style="margin-top:10px;">Plano, Status e Horários</h3>
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="crClassesPerWeek">Aulas por semana</label>
+                <select id="crClassesPerWeek" class="input"></select>
+              </div>
+              <div class="field">
+                <label class="fl">Plano de pagamento</label>
+                <div class="check-group" style="padding-top:8px;">
+                  <label class="check-item"><input type="radio" name="crPlan" value="6 meses" /> 6 meses</label>
+                  <label class="check-item"><input type="radio" name="crPlan" value="12 meses" checked /> 12 meses</label>
+                </div>
+              </div>
+              <div class="field">
+                <label class="fl" for="crStatus">Status inicial</label>
+                <select id="crStatus" class="input">
+                  <option value="active">Ativo</option>
+                  <option value="placement">Placement Test liberado</option>
+                  <option value="pending">Aguardando aprovação</option>
+                  <option value="paused">Congelado / Pausado</option>
+                  <option value="inactive">Suspenso / Desistente</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="crReturnDate">Previsão de retorno (se pausado)</label>
+                <input id="crReturnDate" class="input" type="date" />
+              </div>
+              <div class="field">
+                <label class="fl" for="crStatusNote">Observação / motivo</label>
+                <input id="crStatusNote" class="input" type="text" placeholder="Ex.: Aluno antigo importado para a plataforma" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="fl">Disponibilidade / horários fixos (Seg a Sáb, 07:00 às 21:00)</label>
+              <div id="crAvailContainer" class="avail-scroll"></div>
+            </div>
+            <div class="field">
+              <label class="check-item">
+                <input id="crTermsAccepted" type="checkbox" />
+                <span class="muted-sm">O aluno já aceitou as condições das aulas anteriormente (registrar como aceito externamente)</span>
+              </label>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <button id="btnCreateSubmit" class="btn btn-primary" type="submit">Salvar cadastro</button>
+              <button id="btnCreateReset" class="btn" type="button">Limpar formulário</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: IMPORTAR EXCEL / CSV -->
+      <div id="tabImport" class="hidden">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Importar Alunos por Excel ou CSV</h2>
+              <p class="card-sub" style="margin-bottom:0;">Envie um arquivo <code>.xlsx</code>, <code>.xls</code> ou <code>.csv</code> (UTF-8 com <code>;</code> ou <code>,</code>). Nada é gravado antes de você conferir a prévia.</p>
+            </div>
+            <div class="toolbar-group">
+              <button id="btnDlTplXlsx" class="btn btn-sm" type="button">Modelo Excel (.xlsx)</button>
+              <button id="btnDlTplCsv" class="btn btn-sm" type="button">Modelo CSV (.csv)</button>
+            </div>
+          </div>
+
+          <div class="alert alert-info">
+            <strong>Colunas reconhecidas automaticamente:</strong> <code>Nome</code> (ou <code>Nome Completo</code>), <code>Sobrenome</code>, <code>E-mail</code> (obrigatório), <code>Telefone</code>/<code>WhatsApp</code>, <code>Data Nascimento</code> (DD/MM/AAAA), <code>Interesses</code>, <code>Perdeu Oportunidade</code>, <code>Endereco</code>, <code>Complemento</code>, <code>Cidade</code>, <code>Estado</code>, <code>CEP</code>, <code>Aulas/Semana</code>, <code>Plano</code> (6 meses / 12 meses), <code>Disponibilidade</code> (ex.: <code>Seg: 09:00 | Qua: 19:00</code>), <code>Status</code>, <code>Previsao Retorno</code> e <code>Observacao</code>.
+          </div>
+
+          <div id="impDropZone" class="dropzone" role="button" tabindex="0">
+            <div class="dropzone-icon">📂</div>
+            <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">Clique para escolher ou arraste sua planilha aqui</div>
+            <div class="muted-sm">Aceita Excel (.xlsx, .xls) ou CSV (.csv)</div>
+            <input id="impFileInput" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden" />
+          </div>
+          <div id="impFileInfo" class="alert alert-ok hidden"></div>
+
+          <div class="opt-box">
+            <div class="field-row-3">
+              <div class="field" style="margin-bottom:0;">
+                <label class="fl" for="impDefaultStatus">Status padrão (se vazio na planilha)</label>
+                <select id="impDefaultStatus" class="input">
+                  <option value="active">Ativo</option>
+                  <option value="placement">Placement liberado</option>
+                  <option value="pending">Aguardando aprovação</option>
+                  <option value="paused">Pausado</option>
+                  <option value="inactive">Suspenso</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label class="fl" for="impOnDuplicate">Se o e-mail já existir no portal</label>
+                <select id="impOnDuplicate" class="input">
+                  <option value="update">Atualizar campos preenchidos</option>
+                  <option value="skip">Ignorar linha</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label class="fl" for="impCreateAuth">Para alunos novos</label>
+                <label class="check-item" style="padding-top:8px;">
+                  <input id="impCreateAuth" type="checkbox" checked />
+                  <span>Criar login no Firebase Auth</span>
+                </label>
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:14px;">
+              <label class="check-item">
+                <input id="impSendReset" type="checkbox" />
+                <span class="muted-sm">Disparar e-mail de "Definir senha" para cada aluno novo importado (deixe desmarcado se estiver apenas testando)</span>
+              </label>
+            </div>
+            <div class="muted-sm" style="margin-top:6px;">Se desmarcar <em>Criar login no Firebase Auth</em>, a linha será salva apenas como ficha de referência (ID provisório <code>pre_...</code>) — o aluno não enxergará essa ficha ao logar até que o login seja vinculado.</div>
+          </div>
+
+          <div id="impPreviewWrap" class="hidden">
+            <div id="impStatsAlert" class="alert alert-info"></div>
+            <div class="table-wrap" style="max-height:360px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; margin-bottom:14px;">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Linha</th>
+                    <th>Ação</th>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Contato / Plano</th>
+                    <th>Status</th>
+                    <th>Detalhes</th>
+                  </tr>
+                </thead>
+                <tbody id="impPreviewBody"></tbody>
+              </table>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button id="btnRunImport" class="btn btn-primary" type="button">Importar linhas válidas</button>
+              <button id="btnClearImport" class="btn btn-sm" type="button">Limpar prévia</button>
+              <span id="impProgress" class="muted-sm"></span>
+            </div>
+          </div>
+
+          <div id="impResultBox" class="hidden" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: EDITAR ALUNO -->
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="edTitle" style="color:var(--primary);">Editar Aluno</h2>
+          <p id="edSub" class="muted-sm"></p>
+        </div>
+        <button id="btnCloseEdit" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <div id="edError" class="alert alert-bad hidden"></div>
+      <form id="editForm">
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="edFirstName">Nome *</label>
+            <input id="edFirstName" class="input" type="text" required />
+          </div>
+          <div class="field">
+            <label class="fl" for="edLastName">Sobrenome *</label>
+            <input id="edLastName" class="input" type="text" required />
+          </div>
+        </div>
+        <div class="field-row-3">
+          <div class="field">
+            <label class="fl" for="edEmail">E-mail (login)</label>
+            <input id="edEmail" class="input" type="email" disabled />
+          </div>
+          <div class="field">
+            <label class="fl" for="edPhone">Telefone / WhatsApp</label>
+            <input id="edPhone" class="input" type="tel" />
+          </div>
+          <div class="field">
+            <label class="fl" for="edBirthDate">Data de Nascimento</label>
+            <input id="edBirthDate" class="input" type="date" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl">Interesse</label>
+            <div class="check-group" style="padding-top:6px;">
+              <label class="check-item"><input type="checkbox" name="edInterest" value="Profissional" /> Profissional</label>
+              <label class="check-item"><input type="checkbox" name="edInterest" value="Cultural" /> Cultural</label>
+              <label class="check-item"><input type="checkbox" name="edInterest" value="Acadêmico" /> Acadêmico</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="fl">Perdeu oportunidade por inglês?</label>
+            <div class="check-group" style="padding-top:6px;">
+              <label class="check-item"><input type="radio" name="edMissed" value="sim" /> Sim</label>
+              <label class="check-item"><input type="radio" name="edMissed" value="nao" /> Não</label>
+              <label class="check-item"><input type="radio" name="edMissed" value="" /> Não informado</label>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="edStreet">Endereço</label>
+            <input id="edStreet" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label class="fl" for="edComplement">Apto / Sala Comercial</label>
+            <input id="edComplement" class="input" type="text" />
+          </div>
+        </div>
+        <div class="field-row-3">
+          <div class="field">
+            <label class="fl" for="edCity">Cidade</label>
+            <input id="edCity" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label class="fl" for="edState">Estado (UF)</label>
+            <input id="edState" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label class="fl" for="edZip">CEP</label>
+            <input id="edZip" class="input" type="text" />
+          </div>
+        </div>
+        <div class="field-row-3">
+          <div class="field">
+            <label class="fl" for="edClassesPerWeek">Aulas por semana</label>
+            <select id="edClassesPerWeek" class="input"></select>
+          </div>
+          <div class="field">
+            <label class="fl">Plano de pagamento</label>
+            <div class="check-group" style="padding-top:8px;">
+              <label class="check-item"><input type="radio" name="edPlan" value="6 meses" /> 6 meses</label>
+              <label class="check-item"><input type="radio" name="edPlan" value="12 meses" /> 12 meses</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="fl" for="edStatus">Status</label>
+            <select id="edStatus" class="input">
+              <option value="pending">Aguardando aprovação</option>
+              <option value="placement">Placement Test liberado</option>
+              <option value="active">Ativo</option>
+              <option value="paused">Congelado / Pausado</option>
+              <option value="inactive">Suspenso / Desistente</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="edReturnDate">Previsão de retorno</label>
+            <input id="edReturnDate" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label class="fl" for="edStatusNote">Observação / motivo</label>
+            <input id="edStatusNote" class="input" type="text" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="fl">Disponibilidade (Seg a Sáb, 07:00 às 21:00)</label>
+          <div id="edAvailContainer" class="avail-scroll"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px;">
+          <button id="edSendResetBtn" class="btn btn-sm btn-ok" type="button">Enviar link p/ definir senha</button>
+          <div style="display:flex; gap:8px;">
+            <button id="btnCancelEdit" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnSaveEdit" class="btn btn-primary btn-sm" type="submit">Salvar alterações</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const TERMS_VERSION = "v1-2026";
+    const DAYS = [
+      { key: "seg", short: "Seg" },
+      { key: "ter", short: "Ter" },
+      { key: "qua", short: "Qua" },
+      { key: "qui", short: "Qui" },
+      { key: "sex", short: "Sex" },
+      { key: "sab", short: "Sáb" }
+    ];
+    const HOURS = Array.from({ length: 15 }, (_, i) => `${String(i + 7).padStart(2, "0")}:00`);
+    const EXPORT_HEADERS = [
+      "Nome", "Sobrenome", "E-mail", "Telefone", "Data Nascimento",
+      "Interesses", "Perdeu Oportunidade", "Endereco", "Complemento",
+      "Cidade", "Estado", "CEP", "Aulas/Semana", "Plano",
+      "Disponibilidade", "Status", "Previsao Retorno", "Observacao",
+      "Termo Versao", "Termo Aceito Em"
+    ];
+
+    const HEADER_ALIASES = {
+      firstName: ["nome", "first name", "firstname", "aluno", "alunoa", "nome completo", "nome do aluno", "estudante"],
+      lastName: ["sobrenome", "last name", "lastname", "apelido"],
+      email: ["email", "e-mail", "mail", "login", "email do aluno", "e-mail do aluno"],
+      phone: ["telefone", "celular", "whatsapp", "fone", "contato", "tel", "phone", "telefone celular whatsapp", "telefone whatsapp"],
+      birthDate: ["data nascimento", "data de nascimento", "nascimento", "aniversario", "birth date", "birthdate", "dt nasc"],
+      interests: ["interesses", "interesse", "objetivo", "objetivos", "interests"],
+      missedOpportunity: ["perdeu oportunidade", "oportunidade", "ja perdeu oportunidade", "missedopportunity"],
+      street: ["endereco", "rua", "logradouro", "street", "address"],
+      complement: ["complemento", "apto", "sala", "sala comercial", "complement"],
+      city: ["cidade", "municipio", "city"],
+      state: ["estado", "uf", "state"],
+      zip: ["cep", "codigo postal", "zip"],
+      classesPerWeek: ["aulas semana", "aulas por semana", "frequencia", "freq", "classesperweek", "classes per week"],
+      paymentPlan: ["plano", "plano de pagamento", "plano desejado", "fidelidade", "plan", "paymentplan"],
+      availability: ["disponibilidade", "horarios", "dias e horarios", "agenda", "availability"],
+      accountStatus: ["status", "situacao", "estado da conta", "accountstatus"],
+      returnDate: ["previsao retorno", "previsao de retorno", "retorno", "returndate"],
+      statusNote: ["observacao", "observacoes", "obs", "nota", "notas", "motivo", "statusnote"]
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let secondaryAuth = null;
+    function getSecondaryAuth() {
+      if (!secondaryAuth) {
+        const secondaryApp = initializeApp(firebaseConfig, "lkProvisionerApp");
+        secondaryAuth = getAuth(secondaryApp);
+      }
+      return secondaryAuth;
+    }
+
+    let allStudents = [];
+    let billingMap = {};
+    let editingUid = null;
+    let parsedMatrix = [];
+    let previewRows = [];
+    let lastFileName = "";
+    let isImporting = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      ["tabList", "tabCreate", "tabImport"].forEach((id) => $(id).classList.toggle("hidden", id !== target));
+    }
+
+    function normPlain(s) {
+      return String(s ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function normHeader(s) {
+      return normPlain(s).replace(/[/_\-\(\)\.]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+    }
+
+    function generateTempPassword() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$";
+      const arr = new Uint8Array(16);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (b) => chars[b % chars.length]).join("");
+    }
+
+    function sleep(ms) {
+      return new Promise((r) => setTimeout(r, ms));
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatTimestampBR(ts) {
+      if (!ts) return "";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString("pt-BR");
+    }
+
+    function statusMeta(st) {
+      if (st === "pending") return { label: "Aguardando aprovação", cls: "badge-warn" };
+      if (st === "placement") return { label: "Placement liberado", cls: "badge-info" };
+      if (st === "paused") return { label: "Congelado / Pausado", cls: "badge-warn" };
+      if (st === "inactive") return { label: "Suspenso / Desistente", cls: "badge-bad" };
+      return { label: "Ativo", cls: "badge-ok" };
+    }
+
+    function formatAvailPlain(map) {
+      if (!map || typeof map !== "object") return "";
+      return DAYS.filter((d) => Array.isArray(map[d.key]) && map[d.key].length > 0)
+        .map((d) => `${d.short}: ${[...map[d.key]].sort().join(", ")}`)
+        .join(" | ");
+    }
+
+    function isPreProfile(s) {
+      return Boolean(s?.isPreProfile) || String(s?.uid || "").startsWith("pre_");
+    }
+
+    function csvCell(v) {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function waDigits(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      return d.length === 10 || d.length === 11 ? `55${d}` : d;
+    }
+
+    function populateClassesSelect(id) {
+      $(id).innerHTML = `<option value="">Não definido</option>` +
+        [1, 2, 3, 4, 5].map((n) => `<option value="${n}">${n} ${n === 1 ? "aula" : "aulas"}/sem.</option>`).join("");
+    }
+
+    function renderAvailGrid(containerId, prefix, selectedMap = {}) {
+      const head = DAYS.map((d) => `<th>${d.short}</th>`).join("");
+      const rows = HOURS.map((h) => {
+        const tds = DAYS.map((d) => {
+          const chk = Array.isArray(selectedMap?.[d.key]) && selectedMap[d.key].includes(h) ? "checked" : "";
+          return `<td><input type="checkbox" data-avail="${prefix}" data-day="${d.key}" data-hour="${h}" ${chk} aria-label="${d.short} ${h}" /></td>`;
+        }).join("");
+        return `<tr><td class="hour-col">${h}</td>${tds}</tr>`;
+      }).join("");
+      $(containerId).innerHTML = `<table class="avail-table"><thead><tr><th>Hora</th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function collectAvail(prefix) {
+      const map = {};
+      document.querySelectorAll(`input[data-avail="${prefix}"]:checked`).forEach((cb) => {
+        const dk = cb.dataset.day;
+        if (!map[dk]) map[dk] = [];
+        map[dk].push(cb.dataset.hour);
+      });
+      Object.keys(map).forEach((k) => map[k].sort());
+      return map;
+    }
+
+    function collectChecks(name) {
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);
+    }
+
+    function setChecks(name, values = []) {
+      document.querySelectorAll(`input[name="${name}"]`).forEach((el) => { el.checked = values.includes(el.value); });
+    }
+
+    function getRadio(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : "";
+    }
+
+    function setRadio(name, val) {
+      document.querySelectorAll(`input[name="${name}"]`).forEach((el) => { el.checked = el.value === String(val ?? ""); });
+    }
+
+    // Init static UI
+    populateClassesSelect("crClassesPerWeek");
+    populateClassesSelect("edClassesPerWeek");
+    renderAvailGrid("crAvailContainer", "cr", {});
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    $("btnOpenNew").addEventListener("click", () => switchTab("tabCreate"));
+
+    function syncCreateAuthMode() {
+      const mode = getRadio("crAuthMode");
+      $("crSendResetWrap").classList.toggle("hidden", mode !== "auto_reset");
+      $("crTempPwWrap").classList.toggle("hidden", mode !== "temp_password");
+      $("crExistingUidWrap").classList.toggle("hidden", mode !== "existing_uid");
+      $("crTempPw").required = mode === "temp_password";
+      $("crExistingUid").required = mode === "existing_uid";
+    }
+    document.querySelectorAll('input[name="crAuthMode"]').forEach((r) => r.addEventListener("change", syncCreateAuthMode));
+    syncCreateAuthMode();
+
+    // Load data
+    async function loadAll() {
+      try {
+        const [profSnap, bpSnap] = await Promise.all([
+          getDocs(collection(db, "profiles")),
+          getDocs(collection(db, "billingProfiles")).catch(() => null)
+        ]);
+        billingMap = {};
+        if (bpSnap) bpSnap.forEach((d) => { billingMap[d.id] = d.data(); });
+
+        const rank = { pending: 0, placement: 1, active: 2, paused: 3, inactive: 4 };
+        allStudents = profSnap.docs
+          .map((d) => ({ uid: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const ra = rank[a.accountStatus || "active"] ?? 2;
+            const rb = rank[b.accountStatus || "active"] ?? 2;
+            if (ra !== rb) return ra - rb;
+            return `${a.firstName || ""} ${a.lastName || ""}`.localeCompare(`${b.firstName || ""} ${b.lastName || ""}`, "pt-BR");
+          });
+
+        renderStats();
+        renderTable();
+        if (parsedMatrix.length) buildImportPreview();
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao carregar alunos: ${err?.code || ""} ${err?.message || err}`.trim());
+      }
+    }
+
+    function renderStats() {
+      let active = 0, pend = 0, closed = 0;
+      allStudents.forEach((s) => {
+        const st = s.accountStatus || "active";
+        if (st === "active") active++;
+        else if (st === "pending" || st === "placement") pend++;
+        else closed++;
+      });
+      $("stTotal").textContent = allStudents.length;
+      $("stActive").textContent = active;
+      $("stPending").textContent = pend;
+      $("stClosed").textContent = closed;
+    }
+
+    function renderTable() {
+      const q = normPlain($("tblSearch").value);
+      const filter = $("tblFilter").value;
+      const rows = allStudents.filter((s) => {
+        const st = s.accountStatus || "active";
+        if (filter === "vip") {
+          if (!billingMap[s.uid]?.isVip) return false;
+        } else if (filter === "pre") {
+          if (!isPreProfile(s)) return false;
+        } else if (filter !== "all" && st !== filter) {
+          return false;
+        }
+        if (!q) return true;
+        return normPlain(`${s.firstName || ""} ${s.lastName || ""} ${s.email || ""} ${s.phone || ""} ${s.address?.city || ""}`).includes(q);
+      });
+
+      if (!rows.length) {
+        $("tblBody").innerHTML = `<tr><td colspan="5" class="muted-sm">Nenhum aluno encontrado.</td></tr>`;
+        return;
+      }
+
+      $("tblBody").innerHTML = rows.map((s) => {
+        const meta = statusMeta(s.accountStatus || "active");
+        const vipBadge = billingMap[s.uid]?.isVip ? ` <span class="badge badge-vip" style="margin-left:4px;">★VIP</span>` : "";
+        const pre = isPreProfile(s);
+        const preBadge = pre ? ` <span class="badge badge-neutral" title="Ficha de referência sem login vinculado">Sem login</span>` : "";
+        const termsTxt = s.termsAccepted?.accepted ? "Termo aceito" : "Termo pendente";
+        const phoneDigits = waDigits(s.phone);
+        const phoneHtml = phoneDigits
+          ? `<a href="https://wa.me/${phoneDigits}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:none;font-weight:600;">${esc(s.phone)}</a>`
+          : `<span class="muted-sm">—</span>`;
+        const resetBtn = (!pre && s.email)
+          ? `<button class="btn btn-sm" data-reset-pw="${esc(s.email)}" type="button" title="Enviar e-mail de criação/redefinição de senha">Link senha</button>`
+          : "";
+        return `
+          <tr>
+            <td><strong>${esc(s.firstName)} ${esc(s.lastName)}</strong>${vipBadge}${preBadge}<br><span class="muted-sm">${esc(s.email || "")}</span></td>
+            <td>${phoneHtml}${s.address?.city ? `<br><span class="muted-sm">${esc(s.address.city)}${s.address?.state ? `/${esc(s.address.state)}` : ""}</span>` : ""}</td>
+            <td>${esc(s.paymentPlan || "—")}<br><span class="muted-sm">${s.classesPerWeek ? `${s.classesPerWeek}x/sem.` : "—"}</span></td>
+            <td><span class="badge ${meta.cls}">${meta.label}</span><br><span class="muted-sm">${termsTxt}</span></td>
+            <td style="text-align:right;">
+              <div class="row-actions">
+                ${resetBtn}
+                <button class="btn btn-sm btn-primary" data-edit-uid="${esc(s.uid)}" type="button">Editar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    $("tblSearch").addEventListener("input", renderTable);
+    $("tblFilter").addEventListener("change", renderTable);
+    $("btnRefresh").addEventListener("click", loadAll);
+
+    $("tblBody").addEventListener("click", async (e) => {
+      const edBtn = e.target.closest("[data-edit-uid]");
+      if (edBtn) { openEditModal(edBtn.dataset.editUid); return; }
+      const rpBtn = e.target.closest("[data-reset-pw]");
+      if (rpBtn) {
+        const email = rpBtn.dataset.resetPw;
+        if (!confirm(`Enviar e-mail do Firebase para ${email} criar/redefinir a senha?`)) return;
+        rpBtn.disabled = true;
+        try {
+          await sendPasswordResetEmail(auth, email);
+          showToast(`E-mail de senha enviado para ${email}!`);
+        } catch (err) {
+          console.error(err);
+          alert(`Não foi possível enviar o e-mail: ${err?.code || err?.message || err}`);
+        } finally {
+          rpBtn.disabled = false;
+        }
+      }
+    });
+
+    // CREATE MANUAL
+    $("btnCreateReset").addEventListener("click", () => {
+      $("createForm").reset();
+      $("crError").classList.add("hidden");
+      renderAvailGrid("crAvailContainer", "cr", {});
+      syncCreateAuthMode();
+    });
+
+    $("createForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("crError").classList.add("hidden");
+      const firstName = $("crFirstName").value.trim();
+      const lastName = $("crLastName").value.trim();
+      const email = $("crEmail").value.trim().toLowerCase();
+      const mode = getRadio("crAuthMode");
+
+      if (!isValidEmail(email)) {
+        $("crError").textContent = "Informe um e-mail válido.";
+        $("crError").classList.remove("hidden");
+        return;
+      }
+
+      const dup = allStudents.find((s) => String(s.email || "").toLowerCase() === email);
+      if (dup && mode !== "existing_uid") {
+        $("crError").textContent = `Já existe uma ficha para ${email} (${dup.firstName} ${dup.lastName}). Edite-a na aba Lista & Edição.`;
+        $("crError").classList.remove("hidden");
+        return;
+      }
+
+      $("btnCreateSubmit").disabled = true;
+      let targetUid = "";
+      let createdNewAuth = false;
+
+      try {
+        if (mode === "existing_uid") {
+          targetUid = $("crExistingUid").value.trim();
+          if (!targetUid || targetUid.length < 10) {
+            throw new Error("Informe um User UID válido copiado do Firebase Authentication.");
+          }
+        } else {
+          const password = mode === "temp_password" ? $("crTempPw").value : generateTempPassword();
+          if (password.length < 6) throw new Error("A senha precisa ter pelo menos 6 caracteres.");
+          const sAuth = getSecondaryAuth();
+          try {
+            const cred = await createUserWithEmailAndPassword(sAuth, email, password);
+            targetUid = cred.user.uid;
+            createdNewAuth = true;
+          } finally {
+            try { await signOut(sAuth); } catch {}
+          }
+        }
+
+        const missedVal = getRadio("crMissed");
+        const cpwRaw = $("crClassesPerWeek").value;
+        const termsAccepted = $("crTermsAccepted").checked
+          ? { accepted: true, version: TERMS_VERSION, acceptedAt: serverTimestamp(), source: "teacher_manual" }
+          : { accepted: false, version: TERMS_VERSION, acceptedAt: null, source: "teacher_manual" };
+
+        const payload = {
+          firstName,
+          lastName,
+          email,
+          phone: $("crPhone").value.trim(),
+          birthDate: $("crBirthDate").value || "",
+          interests: collectChecks("crInterest"),
+          missedOpportunity: missedVal === "sim" ? true : missedVal === "nao" ? false : null,
+          address: {
+            street: $("crStreet").value.trim(),
+            complement: $("crComplement").value.trim(),
+            city: $("crCity").value.trim(),
+            state: $("crState").value.trim(),
+            zip: $("crZip").value.trim()
+          },
+          classesPerWeek: cpwRaw ? Number(cpwRaw) : null,
+          paymentPlan: getRadio("crPlan") || "12 meses",
+          availability: collectAvail("cr"),
+          accountStatus: $("crStatus").value,
+          statusNote: $("crStatusNote").value.trim(),
+          returnDate: $("crReturnDate").value || "",
+          termsAccepted,
+          isPreProfile: false,
+          createdByTeacher: true,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "profiles", targetUid), payload, { merge: true });
+
+        let resetMsg = "";
+        if (createdNewAuth && mode === "auto_reset" && $("crSendReset").checked) {
+          try {
+            await sendPasswordResetEmail(auth, email);
+            resetMsg = " Link de senha enviado por e-mail!";
+          } catch (mailErr) {
+            console.warn(mailErr);
+            resetMsg = " (Ficha criada, mas não foi possível enviar o e-mail de senha agora.)";
+          }
+        }
+
+        $("createForm").reset();
+        renderAvailGrid("crAvailContainer", "cr", {});
+        syncCreateAuthMode();
+        await loadAll();
+        switchTab("tabList");
+        showToast(`Aluno(a) ${firstName} cadastrado(a)!${resetMsg}`);
+      } catch (err) {
+        console.error(err);
+        let msg = err?.message || "Erro ao cadastrar aluno.";
+        if (err?.code === "auth/email-already-in-use") {
+          msg = "Este e-mail já tem login no Firebase Authentication. Copie o UID em Authentication → Users e use a opção 'Vincular a UID já existente'.";
+        } else if (err?.code === "auth/invalid-email") {
+          msg = "E-mail inválido.";
+        } else if (err?.code === "auth/weak-password") {
+          msg = "A senha precisa ter pelo menos 6 caracteres.";
+        }
+        $("crError").textContent = msg;
+        $("crError").classList.remove("hidden");
+      } finally {
+        $("btnCreateSubmit").disabled = false;
+      }
+    });
+
+    // EDIT MODAL
+    function openEditModal(uid) {
+      const s = allStudents.find((x) => x.uid === uid);
+      if (!s) return;
+      editingUid = uid;
+      $("edError").classList.add("hidden");
+      $("edTitle").textContent = `${s.firstName || ""} ${s.lastName || ""}`.trim() || "Editar Aluno";
+      $("edSub").textContent = isPreProfile(s)
+        ? `ID provisório: ${uid} (sem login vinculado)`
+        : `UID: ${uid}`;
+      $("edFirstName").value = s.firstName || "";
+      $("edLastName").value = s.lastName || "";
+      $("edEmail").value = s.email || "";
+      $("edPhone").value = s.phone || "";
+      $("edBirthDate").value = s.birthDate || "";
+      setChecks("edInterest", Array.isArray(s.interests) ? s.interests : []);
+      setRadio("edMissed", s.missedOpportunity === true ? "sim" : s.missedOpportunity === false ? "nao" : "");
+      $("edStreet").value = s.address?.street || "";
+      $("edComplement").value = s.address?.complement || "";
+      $("edCity").value = s.address?.city || "";
+      $("edState").value = s.address?.state || "";
+      $("edZip").value = s.address?.zip || "";
+      $("edClassesPerWeek").value = s.classesPerWeek || "";
+      setRadio("edPlan", s.paymentPlan || "");
+      $("edStatus").value = s.accountStatus || "active";
+      $("edReturnDate").value = s.returnDate || "";
+      $("edStatusNote").value = s.statusNote || "";
+      renderAvailGrid("edAvailContainer", "ed", s.availability || {});
+      $("edSendResetBtn").classList.toggle("hidden", isPreProfile(s) || !s.email);
+      $("editModal").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      $("editModal").classList.add("hidden");
+      editingUid = null;
+    }
+    $("btnCloseEdit").addEventListener("click", closeEditModal);
+    $("btnCancelEdit").addEventListener("click", closeEditModal);
+    $("editModal").addEventListener("click", (e) => { if (e.target === $("editModal")) closeEditModal(); });
+
+    $("edSendResetBtn").addEventListener("click", async () => {
+      const email = $("edEmail").value.trim();
+      if (!email || !confirm(`Enviar e-mail do Firebase para ${email} criar/redefinir a senha?`)) return;
+      $("edSendResetBtn").disabled = true;
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast(`Link de senha enviado para ${email}!`);
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao enviar e-mail: ${err?.code || err?.message || err}`);
+      } finally {
+        $("edSendResetBtn").disabled = false;
+      }
+    });
+
+    $("editForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingUid) return;
+      $("edError").classList.add("hidden");
+      $("btnSaveEdit").disabled = true;
+      const missedVal = getRadio("edMissed");
+      const cpwRaw = $("edClassesPerWeek").value;
+      const updates = {
+        firstName: $("edFirstName").value.trim(),
+        lastName: $("edLastName").value.trim(),
+        phone: $("edPhone").value.trim(),
+        birthDate: $("edBirthDate").value || "",
+        interests: collectChecks("edInterest"),
+        missedOpportunity: missedVal === "sim" ? true : missedVal === "nao" ? false : null,
+        address: {
+          street: $("edStreet").value.trim(),
+          complement: $("edComplement").value.trim(),
+          city: $("edCity").value.trim(),
+          state: $("edState").value.trim(),
+          zip: $("edZip").value.trim()
+        },
+        classesPerWeek: cpwRaw ? Number(cpwRaw) : null,
+        paymentPlan: getRadio("edPlan") || "",
+        availability: collectAvail("ed"),
+        accountStatus: $("edStatus").value,
+        returnDate: $("edReturnDate").value || "",
+        statusNote: $("edStatusNote").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await updateDoc(doc(db, "profiles", editingUid), updates);
+        const idx = allStudents.findIndex((s) => s.uid === editingUid);
+        if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...updates };
+        renderStats();
+        renderTable();
+        closeEditModal();
+        showToast("Cadastro atualizado!");
+      } catch (err) {
+        console.error(err);
+        $("edError").textContent = `Erro ao salvar alterações: ${err?.code || ""} ${err?.message || err}`.trim();
+        $("edError").classList.remove("hidden");
+      } finally {
+        $("btnSaveEdit").disabled = false;
+      }
+    });
+
+    // EXPORT CSV & EXCEL
+    function buildExportRows() {
+      return allStudents.map((s) => [
+        s.firstName || "",
+        s.lastName || "",
+        s.email || "",
+        s.phone || "",
+        formatDateBR(s.birthDate),
+        Array.isArray(s.interests) ? s.interests.join(", ") : "",
+        s.missedOpportunity === true ? "Sim" : s.missedOpportunity === false ? "Não" : "",
+        s.address?.street || "",
+        s.address?.complement || "",
+        s.address?.city || "",
+        s.address?.state || "",
+        s.address?.zip || "",
+        s.classesPerWeek ?? "",
+        s.paymentPlan || "",
+        formatAvailPlain(s.availability),
+        statusMeta(s.accountStatus || "active").label,
+        formatDateBR(s.returnDate),
+        s.statusNote || "",
+        s.termsAccepted?.version || "",
+        formatTimestampBR(s.termsAccepted?.acceptedAt)
+      ]);
+    }
+
+    function downloadCsvFile(filename, headers, rows) {
+      const csv = "\uFEFF" + [
+        headers.map(csvCell).join(";"),
+        ...rows.map((r) => r.map(csvCell).join(";"))
+      ].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadXlsxFile(filename, headers, rows) {
+      if (!window.XLSX) {
+        downloadCsvFile(filename.replace(/\.xlsx$/i, ".csv"), headers, rows);
+        showToast("Biblioteca Excel indisponível; baixando em CSV.");
+        return;
+      }
+      const ws = window.XLSX.utils.aoa_to_sheet([headers, ...rows]);
+      ws["!cols"] = headers.map((h) => ({ wch: Math.max(14, Math.min(28, h.length + 5)) }));
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, "Alunos");
+      window.XLSX.writeFile(wb, filename);
+    }
+
+    $("btnExportCsv").addEventListener("click", () => {
+      downloadCsvFile(`alunos-lk-english-${new Date().toISOString().slice(0, 10)}.csv`, EXPORT_HEADERS, buildExportRows());
+    });
+    $("btnExportXlsx").addEventListener("click", () => {
+      downloadXlsxFile(`alunos-lk-english-${new Date().toISOString().slice(0, 10)}.xlsx`, EXPORT_HEADERS, buildExportRows());
+    });
+
+    // TEMPLATES
+    const SAMPLE_ROW = [
+      "Maria", "Souza", "maria.souza@exemplo.com", "(21) 99999-1234", "15/08/1995",
+      "Profissional, Cultural", "Não", "Rua Exemplo, 100", "Apto 201",
+      "Rio de Janeiro", "RJ", "22000-000", "2", "12 meses",
+      "Seg: 19:00 | Qua: 19:00", "Ativo", "", "Aluna atual",
+      "", ""
+    ];
+    $("btnDlTplCsv").addEventListener("click", () => downloadCsvFile("modelo-alunos-lk.csv", EXPORT_HEADERS, [SAMPLE_ROW]));
+    $("btnDlTplXlsx").addEventListener("click", () => downloadXlsxFile("modelo-alunos-lk.xlsx", EXPORT_HEADERS, [SAMPLE_ROW]));
+
+    // CSV PARSER
+    function detectCsvDelimiter(text) {
+      let inQuotes = false;
+      let semi = 0, comma = 0, tab = 0;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '"') {
+          if (inQuotes && text[i + 1] === '"') { i++; continue; }
+          inQuotes = !inQuotes;
+        } else if (!inQuotes) {
+          if (ch === "\n" || ch === "\r") {
+            if (semi || comma || tab) break;
+            continue;
+          }
+          if (ch === ";") semi++;
+          else if (ch === ",") comma++;
+          else if (ch === "\t") tab++;
+        }
+      }
+      if (semi >= comma && semi > 0 && semi >= tab) return ";";
+      if (tab > comma && tab > semi) return "\t";
+      return ",";
+    }
+
+    function parseCsv(rawText) {
+      const text = String(rawText || "").replace(/^\uFEFF/, "");
+      const delim = detectCsvDelimiter(text);
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (text[i + 1] === '"') { cell += '"'; i++; }
+            else inQuotes = false;
+          } else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === delim) { row.push(cell); cell = ""; }
+          else if (ch === "\r") {
+            if (text[i + 1] === "\n") i++;
+            row.push(cell); rows.push(row); row = []; cell = "";
+          } else if (ch === "\n") {
+            row.push(cell); rows.push(row); row = []; cell = "";
+          } else cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows.filter((r) => r.some((v) => String(v ?? "").trim() !== ""));
+    }
+
+    // FIELD NORMALIZERS FOR IMPORT
+    function cleanCell(v) {
+      if (v === null || v === undefined) return "";
+      let s = String(v).trim();
+      if (s === "—" || s === "-") return "";
+      return s;
+    }
+
+    function parseDateToISO(val) {
+      if (val === null || val === undefined || val === "") return "";
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        return `${val.getFullYear()}-${String(val.getMonth() + 1).padStart(2, "0")}-${String(val.getDate()).padStart(2, "0")}`;
+      }
+      if (typeof val === "number" && val > 1000 && val < 90000 && window.XLSX?.SSF?.parse_date_code) {
+        const dc = window.XLSX.SSF.parse_date_code(val);
+        if (dc && dc.y && dc.m && dc.d) {
+          return `${dc.y}-${String(dc.m).padStart(2, "0")}-${String(dc.d).padStart(2, "0")}`;
+        }
+      }
+      const s = cleanCell(val);
+      if (!s) return "";
+      const isoM = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (isoM) return `${isoM[1]}-${isoM[2].padStart(2, "0")}-${isoM[3].padStart(2, "0")}`;
+      const brM = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (brM) {
+        let y = parseInt(brM[3], 10);
+        if (y < 100) y += y >= 30 ? 1900 : 2000;
+        const m = parseInt(brM[2], 10);
+        const d = parseInt(brM[1], 10);
+        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        }
+      }
+      return "";
+    }
+
+    function parseInterests(val) {
+      const s = normPlain(val);
+      if (!s) return [];
+      const out = [];
+      if (s.includes("prof")) out.push("Profissional");
+      if (s.includes("cult")) out.push("Cultural");
+      if (s.includes("acad")) out.push("Acadêmico");
+      return out;
+    }
+
+    function parseMissed(val) {
+      const s = normPlain(val);
+      if (!s) return null;
+      if (s === "sim" || s === "s" || s === "yes" || s === "true" || s === "1") return true;
+      if (s === "nao" || s === "n" || s === "no" || s === "false" || s === "0") return false;
+      return null;
+    }
+
+    function parsePlan(val) {
+      const s = normPlain(val);
+      if (!s) return "";
+      if (s.includes("6")) return "6 meses";
+      if (s.includes("12") || s.includes("anual")) return "12 meses";
+      return cleanCell(val);
+    }
+
+    function parseClassesPerWeek(val) {
+      const m = cleanCell(val).match(/(\d+)/);
+      if (!m) return null;
+      const n = parseInt(m[1], 10);
+      return n >= 1 && n <= 7 ? n : null;
+    }
+
+    function parseStatus(val) {
+      const s = normPlain(val);
+      if (!s) return "";
+      if (s.includes("pend") || s.includes("aguard")) return "pending";
+      if (s.includes("plac") || s.includes("nivel")) return "placement";
+      if (s.includes("paus") || s.includes("cong")) return "paused";
+      if (s.includes("susp") || s.includes("desist") || s.includes("inativ") || s.includes("cancel")) return "inactive";
+      if (s.includes("ativ") || s === "active") return "active";
+      return "";
+    }
+
+    function parseAvailabilityString(raw) {
+      const map = {};
+      const str = cleanCell(raw);
+      if (!str) return map;
+      const dayAliases = {
+        seg: "seg", segunda: "seg", "segunda-feira": "seg", mon: "seg", monday: "seg",
+        ter: "ter", terca: "ter", "terca-feira": "ter", tue: "ter", tuesday: "ter",
+        qua: "qua", quarta: "qua", "quarta-feira": "qua", wed: "qua", wednesday: "qua",
+        qui: "qui", quinta: "qui", "quinta-feira": "qui", thu: "qui", thursday: "qui",
+        sex: "sex", sexta: "sex", "sexta-feira": "sex", fri: "sex", friday: "sex",
+        sab: "sab", sabado: "sab", sat: "sab", saturday: "sab"
+      };
+      str.split(/[|;\n]+/).forEach((seg) => {
+        const clean = seg.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+        if (!clean) return;
+        const m = clean.match(/^([a-z]+(?:-feira)?)\s*[:\-]?\s*(.+)$/);
+        if (!m) return;
+        const dk = dayAliases[m[1]];
+        if (!dk) return;
+        const times = m[2].match(/\b([01]?\d|2[0-3]):[0-5]\d\b|\b([01]?\d|2[0-3])\s*h\b/gi) || [];
+        times.forEach((t) => {
+          const hh = parseInt(t, 10);
+          if (hh >= 7 && hh <= 21) {
+            const fmt = `${String(hh).padStart(2, "0")}:00`;
+            if (!map[dk]) map[dk] = [];
+            if (!map[dk].includes(fmt)) map[dk].push(fmt);
+          }
+        });
+        if (map[dk]) map[dk].sort();
+      });
+      return map;
+    }
+
+    function mapHeaderColumns(headerRow) {
+      const colMap = {};
+      const normAliases = {};
+      Object.entries(HEADER_ALIASES).forEach(([field, list]) => {
+        normAliases[field] = list.map(normHeader);
+      });
+      headerRow.forEach((rawH, idx) => {
+        const h = normHeader(rawH);
+        if (!h) return;
+        for (const [field, aliases] of Object.entries(normAliases)) {
+          if (colMap[field] === undefined && aliases.includes(h)) {
+            colMap[field] = idx;
+            break;
+          }
+        }
+      });
+      return colMap;
+    }
+
+    // DROPZONE & FILE INPUT
+    const dz = $("impDropZone");
+    dz.addEventListener("click", () => $("impFileInput").click());
+    dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("impFileInput").click(); } });
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleImportFile(file);
+    });
+    $("impFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (file) handleImportFile(file);
+    });
+
+    async function handleImportFile(file) {
+      $("impResultBox").classList.add("hidden");
+      lastFileName = file.name;
+      const ext = file.name.split(".").pop().toLowerCase();
+      try {
+        if (ext === "csv" || ext === "txt") {
+          const text = await file.text();
+          parsedMatrix = parseCsv(text);
+        } else if (ext === "xlsx" || ext === "xls") {
+          if (!window.XLSX) {
+            alert("O leitor de Excel (.xlsx/.xls) não carregou neste navegador. Salve a planilha como CSV (.csv) e importe novamente.");
+            return;
+          }
+          const buf = await file.arrayBuffer();
+          const wb = window.XLSX.read(buf, { type: "array", raw: true });
+          const sheetName = wb.SheetNames[0];
+          const ws = wb.Sheets[sheetName];
+          parsedMatrix = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" })
+            .filter((r) => Array.isArray(r) && r.some((v) => String(v ?? "").trim() !== ""));
+        } else {
+          alert("Formato não suportado. Envie um arquivo .xlsx, .xls ou .csv.");
+          return;
+        }
+
+        if (parsedMatrix.length < 2) {
+          alert("A planilha precisa ter pelo menos 1 linha de cabeçalho e 1 linha de aluno.");
+          parsedMatrix = [];
+          return;
+        }
+
+        $("impFileInfo").textContent = `Arquivo carregado: ${file.name} (${parsedMatrix.length - 1} linha(s) de dados detectada(s)).`;
+        $("impFileInfo").classList.remove("hidden");
+        buildImportPreview();
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao ler o arquivo: ${err?.message || err}`);
+      }
+    }
+
+    function buildImportPreview() {
+      if (parsedMatrix.length < 2) {
+        $("impPreviewWrap").classList.add("hidden");
+        return;
+      }
+      const headers = parsedMatrix[0];
+      const colMap = mapHeaderColumns(headers);
+      if (colMap.email === undefined) {
+        $("impPreviewWrap").classList.remove("hidden");
+        $("impStatsAlert").className = "alert alert-bad";
+        $("impStatsAlert").innerHTML = `Coluna <strong>E-mail</strong> não encontrada no cabeçalho. Baixe o modelo ou renomeie a coluna de e-mail para <code>E-mail</code>.`;
+        $("impPreviewBody").innerHTML = "";
+        $("btnRunImport").disabled = true;
+        previewRows = [];
+        return;
+      }
+
+      const existingByEmail = {};
+      allStudents.forEach((s) => {
+        if (s.email) existingByEmail[String(s.email).toLowerCase()] = s;
+      });
+      const seenEmails = new Set();
+      const defaultStatus = $("impDefaultStatus").value;
+      const onDup = $("impOnDuplicate").value;
+
+      previewRows = [];
+      for (let r = 1; r < parsedMatrix.length; r++) {
+        const line = parsedMatrix[r];
+        const get = (f) => (colMap[f] !== undefined ? line[colMap[f]] : "");
+        const email = cleanCell(get("email")).toLowerCase();
+        let firstName = cleanCell(get("firstName"));
+        let lastName = cleanCell(get("lastName"));
+        if (firstName && !lastName && /\s+/.test(firstName)) {
+          const parts = firstName.split(/\s+/);
+          firstName = parts.shift();
+          lastName = parts.join(" ");
+        }
+
+        const phoneRaw = get("phone");
+        const phone = (typeof phoneRaw === "number") ? String(Math.trunc(phoneRaw)) : cleanCell(phoneRaw);
+        const zipRaw = get("zip");
+        const zip = (typeof zipRaw === "number") ? String(Math.trunc(zipRaw)) : cleanCell(zipRaw);
+
+        const rowData = {
+          firstName,
+          lastName,
+          email,
+          phone,
+          birthDate: parseDateToISO(get("birthDate")),
+          interests: parseInterests(get("interests")),
+          missedOpportunity: parseMissed(get("missedOpportunity")),
+          address: {
+            street: cleanCell(get("street")),
+            complement: cleanCell(get("complement")),
+            city: cleanCell(get("city")),
+            state: cleanCell(get("state")),
+            zip
+          },
+          classesPerWeek: parseClassesPerWeek(get("classesPerWeek")),
+          paymentPlan: parsePlan(get("paymentPlan")),
+          availability: parseAvailabilityString(get("availability")),
+          accountStatus: parseStatus(get("accountStatus")),
+          returnDate: parseDateToISO(get("returnDate")),
+          statusNote: cleanCell(get("statusNote"))
+        };
+
+        let action = "create";
+        let note = "";
+        let existingUid = "";
+
+        if (!email || !isValidEmail(email)) {
+          action = "error";
+          note = "E-mail ausente ou inválido";
+        } else if (seenEmails.has(email)) {
+          action = "error";
+          note = "E-mail duplicado dentro da planilha";
+        } else {
+          seenEmails.add(email);
+          if (existingByEmail[email]) {
+            existingUid = existingByEmail[email].uid;
+            if (onDup === "skip") {
+              action = "skip";
+              note = "Já existe no portal (ignorado)";
+            } else {
+              action = "update";
+              note = "Atualizará ficha existente";
+            }
+          } else if (!firstName) {
+            action = "error";
+            note = "Nome ausente";
+          } else {
+            note = "Novo cadastro";
+          }
+        }
+
+        previewRows.push({
+          rowNum: r + 1,
+          action,
+          note,
+          existingUid,
+          resolvedStatus: rowData.accountStatus || defaultStatus,
+          data: rowData
+        });
+      }
+
+      const cntCreate = previewRows.filter((x) => x.action === "create").length;
+      const cntUpdate = previewRows.filter((x) => x.action === "update").length;
+      const cntSkip = previewRows.filter((x) => x.action === "skip").length;
+      const cntErr = previewRows.filter((x) => x.action === "error").length;
+
+      $("impStatsAlert").className = cntErr ? "alert alert-warn" : "alert alert-info";
+      $("impStatsAlert").innerHTML = `Prévia de <strong>${esc(lastFileName)}</strong>: <strong>${cntCreate}</strong> novo(s) • <strong>${cntUpdate}</strong> atualização(ões) • <strong>${cntSkip}</strong> ignorado(s) • <strong>${cntErr}</strong> erro(s).`;
+
+      $("impPreviewBody").innerHTML = previewRows.map((it) => {
+        const actBadge = it.action === "create"
+          ? `<span class="badge badge-ok">Novo</span>`
+          : it.action === "update"
+            ? `<span class="badge badge-info">Atualizar</span>`
+            : it.action === "skip"
+              ? `<span class="badge badge-neutral">Ignorar</span>`
+              : `<span class="badge badge-bad">Erro</span>`;
+        const stMeta = statusMeta(it.resolvedStatus);
+        const planTxt = [it.data.paymentPlan, it.data.classesPerWeek ? `${it.data.classesPerWeek}x/sem.` : ""].filter(Boolean).join(" • ");
+        return `
+          <tr>
+            <td class="muted-sm">${it.rowNum}</td>
+            <td>${actBadge}</td>
+            <td><strong>${esc(`${it.data.firstName} ${it.data.lastName}`.trim() || "—")}</strong></td>
+            <td>${esc(it.data.email || "—")}</td>
+            <td class="muted-sm">${esc(it.data.phone || "—")}${planTxt ? `<br>${esc(planTxt)}` : ""}</td>
+            <td><span class="badge ${stMeta.cls}">${stMeta.label}</span></td>
+            <td class="muted-sm">${esc(it.note)}</td>
+          </tr>`;
+      }).join("");
+
+      $("btnRunImport").disabled = (cntCreate + cntUpdate) === 0;
+      $("impPreviewWrap").classList.remove("hidden");
+    }
+
+    $("impDefaultStatus").addEventListener("change", buildImportPreview);
+    $("impOnDuplicate").addEventListener("change", buildImportPreview);
+
+    $("btnClearImport").addEventListener("click", () => {
+      parsedMatrix = [];
+      previewRows = [];
+      $("impFileInput").value = "";
+      $("impFileInfo").classList.add("hidden");
+      $("impPreviewWrap").classList.add("hidden");
+      $("impResultBox").classList.add("hidden");
+      $("impProgress").textContent = "";
+    });
+
+    $("btnRunImport").addEventListener("click", async () => {
+      if (isImporting) return;
+      const toProcess = previewRows.filter((x) => x.action === "create" || x.action === "update");
+      if (!toProcess.length) return;
+
+      const createAuth = $("impCreateAuth").checked;
+      const sendReset = $("impSendReset").checked;
+      const msgConfirm = `Confirmar importação de ${toProcess.length} aluno(s)?` +
+        (createAuth && sendReset ? "\n(Atenção: e-mails para definir senha serão disparados aos novos alunos.)" : "");
+      if (!confirm(msgConfirm)) return;
+
+      isImporting = true;
+      $("btnRunImport").disabled = true;
+      $("btnClearImport").disabled = true;
+
+      let created = 0, updated = 0;
+      const errors = [];
+
+      for (let i = 0; i < toProcess.length; i++) {
+        const it = toProcess[i];
+        const d = it.data;
+        $("impProgress").textContent = `Processando ${i + 1} / ${toProcess.length}: ${d.email}...`;
+
+        try {
+          if (it.action === "update") {
+            const existing = allStudents.find((s) => s.uid === it.existingUid) || {};
+            const mergedAddress = {
+              street: d.address.street || existing.address?.street || "",
+              complement: d.address.complement || existing.address?.complement || "",
+              city: d.address.city || existing.address?.city || "",
+              state: d.address.state || existing.address?.state || "",
+              zip: d.address.zip || existing.address?.zip || ""
+            };
+            const updates = {
+              firstName: d.firstName || existing.firstName || "",
+              lastName: d.lastName || existing.lastName || "",
+              phone: d.phone || existing.phone || "",
+              birthDate: d.birthDate || existing.birthDate || "",
+              interests: d.interests.length ? d.interests : (Array.isArray(existing.interests) ? existing.interests : []),
+              missedOpportunity: d.missedOpportunity !== null ? d.missedOpportunity : (existing.missedOpportunity ?? null),
+              address: mergedAddress,
+              classesPerWeek: d.classesPerWeek ?? existing.classesPerWeek ?? null,
+              paymentPlan: d.paymentPlan || existing.paymentPlan || "",
+              availability: Object.keys(d.availability).length ? d.availability : (existing.availability || {}),
+              accountStatus: d.accountStatus || existing.accountStatus || "active",
+              returnDate: d.returnDate || existing.returnDate || "",
+              statusNote: d.statusNote || existing.statusNote || "",
+              updatedAt: serverTimestamp()
+            };
+            await updateDoc(doc(db, "profiles", it.existingUid), updates);
+            updated++;
+          } else {
+            let docUid = "";
+            let preFlag = false;
+            if (createAuth) {
+              const sAuth = getSecondaryAuth();
+              try {
+                const cred = await createUserWithEmailAndPassword(sAuth, d.email, generateTempPassword());
+                docUid = cred.user.uid;
+              } finally {
+                try { await signOut(sAuth); } catch {}
+              }
+            } else {
+              const slug = d.email.replace(/[^a-z0-9]/g, "_").slice(0, 28);
+              docUid = `pre_${slug}_${Date.now().toString(36)}`;
+              preFlag = true;
+            }
+
+            const payload = {
+              firstName: d.firstName,
+              lastName: d.lastName,
+              email: d.email,
+              phone: d.phone,
+              birthDate: d.birthDate,
+              interests: d.interests,
+              missedOpportunity: d.missedOpportunity,
+              address: d.address,
+              classesPerWeek: d.classesPerWeek,
+              paymentPlan: d.paymentPlan || "12 meses",
+              availability: d.availability,
+              accountStatus: it.resolvedStatus,
+              returnDate: d.returnDate,
+              statusNote: d.statusNote,
+              termsAccepted: { accepted: false, version: TERMS_VERSION, acceptedAt: null, source: "teacher_import" },
+              isPreProfile: preFlag,
+              importedByTeacher: true,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            };
+            await setDoc(doc(db, "profiles", docUid), payload);
+            created++;
+
+            if (createAuth && sendReset) {
+              try { await sendPasswordResetEmail(auth, d.email); } catch (mailErr) {
+                errors.push(`Linha ${it.rowNum} (${d.email}): criado, mas falha ao enviar e-mail (${mailErr?.code || mailErr}).`);
+              }
+            }
+            if (createAuth) await sleep(300);
+          }
+        } catch (err) {
+          console.error(err);
+          const msg = err?.code === "auth/email-already-in-use"
+            ? "e-mail já possui login no Firebase Auth (vincule o UID na aba Cadastrar Aluno)"
+            : (err?.code || err?.message || String(err));
+          errors.push(`Linha ${it.rowNum} (${d.email}): ${msg}`);
+        }
+      }
+
+      isImporting = false;
+      $("btnClearImport").disabled = false;
+      $("impProgress").textContent = "";
+
+      const box = $("impResultBox");
+      box.className = errors.length ? "alert alert-warn" : "alert alert-ok";
+      box.innerHTML = `<strong>Importação concluída:</strong> ${created} novo(s), ${updated} atualizado(s), ${errors.length} aviso(s)/erro(s).` +
+        (errors.length ? `<ul style="margin-top:8px; padding-left:18px; font-size:0.83rem;">${errors.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : "");
+      box.classList.remove("hidden");
+
+      parsedMatrix = [];
+      previewRows = [];
+      $("impPreviewWrap").classList.add("hidden");
+      await loadAll();
+      showToast("Importação finalizada!");
+    });
+
+    // AUTH
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "Credenciais inválidas.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./portal.html";
+        return;
+      }
+      setOnlyView("viewApp");
+      await loadAll();
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

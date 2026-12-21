@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Agenda (Professor)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img, .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+    .btn-ok:hover { background: #d5f0de; }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; }
+    .btn-danger { color: var(--bad-text); border-color: #f3c2c2; background: #fffafa; }
+    .btn-danger:hover { background: var(--bad-bg); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-vip {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f5d061;
+    }
+
+    /* Auth */
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 26px;
+    }
+
+    /* Shell */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    /* Tabs */
+    .pill-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 17px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    /* Cards & Stats */
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.18rem; color: var(--primary); margin-bottom: 4px; }
+    .card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 10px; }
+    .card-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .stat-val.ok { color: var(--ok-text); }
+    .stat-val.warn { color: var(--warn-text); }
+
+    /* Toolbar & Tables */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table.data th {
+      text-align: left;
+      padding: 9px 10px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #edf0f5;
+      vertical-align: middle;
+    }
+    table.data tr:last-child td { border-bottom: none; }
+    .muted-sm { color: var(--muted); font-size: 0.79rem; }
+
+    /* Weekly Grid */
+    .week-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    table.week-grid {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.8rem;
+    }
+    table.week-grid th, table.week-grid td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 6px;
+      text-align: left;
+      vertical-align: top;
+      min-width: 120px;
+      max-width: 180px;
+    }
+    table.week-grid th:last-child, table.week-grid td:last-child { border-right: none; }
+    table.week-grid tr:last-child td { border-bottom: none; }
+    table.week-grid thead th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+      padding: 9px 6px;
+    }
+    table.week-grid td.hour-col {
+      background: #f9fafc;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      width: 68px;
+      min-width: 68px;
+      vertical-align: middle;
+    }
+    table.week-grid td.cell-busy { background: #eef2fa; }
+    table.week-grid td.cell-blocked { background: #f2f3f6; color: var(--muted); }
+    table.week-grid td.cell-free { background: #fff; }
+    .mini-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      margin: 2px 2px 0 0;
+      line-height: 1.3;
+      max-width: 100%;
+      word-break: break-word;
+    }
+    .chip-busy { background: #d5e1f7; color: #142c5c; }
+    .chip-stu { background: #e7f6ec; color: #136c38; }
+    .chip-stu-warn { background: #fff6dc; color: #8a5a00; }
+    .chip-block { background: #e1e4ea; color: #5d6a7e; }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Next 14 days cards */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .day-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fcfdff;
+    }
+    .day-card.hol {
+      border-color: #eed073;
+      background: #fffdf3;
+    }
+    .day-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .slot-chip {
+      display: inline-block;
+      background: #edf1f9;
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin: 2px 3px 2px 0;
+    }
+    .ev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ev-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef2fa;
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+    }
+    .ev-row.allday {
+      background: #f0f1f5;
+      border-left-color: #7c8799;
+    }
+    .ev-time {
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 0.75rem;
+    }
+    .ev-title {
+      color: var(--text);
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .meet-btn {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #142c5c;
+      color: #fff;
+      text-decoration: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .meet-btn:hover { background: #1c3d7d; }
+    .meet-mini {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #142c5c;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid #b8c9e8;
+      border-radius: 999px;
+      padding: 0 5px;
+      line-height: 1.35;
+    }
+    .meet-mini:hover { background: #edf2fb; }
+
+    /* Forms */
+    .field { margin-bottom: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    label.fl { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    .input, select.input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .check-group { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .pill-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-check input { accent-color: var(--primary); }
+
+    /* Alerts & Toast */
+    .alert {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      z-index: 120;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 45, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .kv-label { font-size: 0.76rem; color: var(--muted); }
+    .kv-val { font-weight: 700; word-break: break-word; }
+
+    @media (max-width: 960px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
+      .brand { gap: 8px; font-size: 0.94rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+      .toolbar-group { max-width: 100%; }
+      .toolbar-group .input { max-width: 100%; }
+      .grid-stats, .days-grid { grid-template-columns: repeat(2, 1fr); }
+      .field-row, .field-row-3, .kv-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-stats, .days-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Agenda — Professor</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener noreferrer">Google Agenda ↗</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="auth-card" style="text-align:center;"><p>Verificando acesso do professor...</p></div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="auth-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); text-align:center; margin-bottom:6px;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:16px;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="agendaProfTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📅 Agenda</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="agendaProfTeacherNav" class="sidebar-nav">
+      <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+      <div class="nav-divider"></div>
+      <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+      <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
+      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+      <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+      <button class="nav-btn active" type="button">📅 Agenda</button>
+      </div>
+    </aside>
+
+    <section>
+      <div id="rulesWarning" class="alert alert-warn hidden"></div>
+
+      <div class="grid-stats">
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Solicitações pendentes</div>
+          <div id="stPending" class="stat-val warn">0</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Trocas no mês atual</div>
+          <div id="stLogsMonth" class="stat-val">0</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Slots fixos ocupados</div>
+          <div id="stRecurringCount" class="stat-val">0</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-label">Última sincronização</div>
+          <div id="stLastSync" class="stat-val" style="font-size:1.02rem;">—</div>
+        </div>
+      </div>
+
+      <div class="pill-tabs">
+        <button class="pill-tab active" data-tab="tabOverview" type="button">Visão da Agenda</button>
+        <button class="pill-tab" data-tab="tabRequests" type="button">Solicitações <span id="tabReqBadge" class="badge badge-warn hidden" style="margin-left:5px;">0</span></button>
+        <button class="pill-tab" data-tab="tabLogs" type="button">Histórico de Trocas</button>
+        <button class="pill-tab" data-tab="tabSettings" type="button">Regras & Sincronização</button>
+      </div>
+
+      <!-- TAB 1: VISÃO DA AGENDA -->
+      <div id="tabOverview">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Grade Semanal de Ocupação</h2>
+              <p class="card-sub" style="margin-bottom:0;">Os nomes dos compromissos ficam em <code>calendarPrivate/snapshot</code> (visível só para você); os alunos continuam vendo apenas <em>Ocupado</em>.</p>
+            </div>
+            <div class="toolbar-group">
+              <button id="btnQuickSync" class="btn btn-primary btn-sm" type="button">Sincronizar Agenda</button>
+              <button id="btnRefreshAll" class="btn btn-sm" type="button">Atualizar</button>
+            </div>
+          </div>
+          <div id="privateHint" class="alert alert-info hidden"></div>
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#d5e1f7;"></span>Compromisso / aula fixa no Google Agenda</span>
+            <span><span class="legend-dot" style="background:#e7f6ec; border:1px solid #b4e2c6;"></span>Aluno(a) no portal (confirma slot ocupado)</span>
+            <span><span class="legend-dot" style="background:#fff6dc; border:1px solid #f0d788;"></span>Aluno(a) marcou, mas livre no Google Agenda</span>
+            <span><span class="legend-dot" style="background:#e1e4ea;"></span>Bloqueado nas suas regras</span>
+          </div>
+          <div id="weeklyGridWrap" class="week-scroll"></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Próximos 14 dias</h2>
+              <p class="card-sub" style="margin-bottom:0;">Compromissos reais por data (fixos e pontuais), alunos previstos pelos dias fixos (<code>billingProfiles</code>) e alertas de feriado.</p>
+            </div>
+            <div class="toolbar-group">
+              <label class="muted-sm" for="ovStartDate">A partir de:</label>
+              <input id="ovStartDate" class="input" type="date" style="width:158px;" />
+            </div>
+          </div>
+          <div id="nextDaysGrid" class="days-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SOLICITAÇÕES -->
+      <div id="tabRequests" class="hidden">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Solicitações de Alteração</h2>
+              <p class="card-sub" style="margin-bottom:0;">Pedidos de mudança de horário fixo, blocos extras de 30 min ou remarcações fora da regra de 12 horas.</p>
+            </div>
+            <div class="toolbar-group">
+              <select id="reqFilterStatus" class="input" style="width:185px;">
+                <option value="pending">Pendentes</option>
+                <option value="approved">Aprovadas</option>
+                <option value="rejected">Recusadas</option>
+                <option value="all">Todas</option>
+              </select>
+              <input id="reqSearch" class="input" type="search" placeholder="Buscar aluno..." style="width:210px;" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Aluno(a)</th>
+                  <th>Tipo</th>
+                  <th>Horário atual → Solicitado</th>
+                  <th>Enviada em</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="reqTableBody">
+                <tr><td colspan="6" class="muted-sm">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: HISTÓRICO DE TROCAS -->
+      <div id="tabLogs" class="hidden">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Histórico / Auditoria de Remarcações</h2>
+              <p class="card-sub" style="margin-bottom:0;">Registre trocas combinadas pelo WhatsApp ou acompanhe remarcações aprovadas pela plataforma.</p>
+            </div>
+            <div class="toolbar-group">
+              <input id="logMonth" class="input" type="month" style="width:162px;" />
+              <input id="logSearch" class="input" type="search" placeholder="Buscar aluno ou nota..." style="width:200px;" />
+              <button id="btnNewLog" class="btn btn-primary btn-sm" type="button">+ Registrar troca</button>
+              <button id="btnExportLogs" class="btn btn-sm" type="button">Exportar CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Aluno(a)</th>
+                  <th>Tipo</th>
+                  <th>De → Para</th>
+                  <th>Prazo 12h?</th>
+                  <th>Origem / Nota</th>
+                  <th style="text-align:right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="logTableBody">
+                <tr><td colspan="6" class="muted-sm">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: REGRAS & SINCRONIZAÇÃO -->
+      <div id="tabSettings" class="hidden">
+        <div class="card">
+          <h2>Regras da Agenda Interativa</h2>
+          <p class="card-sub">Salvo em <code>settings/schedule</code>. Essas regras guiarão a tela do aluno (<code>agenda.html</code>) e a validação do <code>Code.gs</code>.</p>
+          <form id="cfgForm">
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="cfgMinCancel">Antecedência p/ cancelar/remarcar (h)</label>
+                <input id="cfgMinCancel" class="input" type="number" min="0" max="72" value="12" required />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgMinBook">Antecedência p/ novo horário (h)</label>
+                <input id="cfgMinBook" class="input" type="number" min="0" max="72" value="4" required />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgWindow">Janela máxima p/ reagendar</label>
+                <select id="cfgWindow" class="input">
+                  <option value="30_days">Até 30 dias à frente</option>
+                  <option value="same_month">Apenas no mesmo mês</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="cfgMaxResched">Trocas automáticas por aula</label>
+                <input id="cfgMaxResched" class="input" type="number" min="0" max="5" value="1" required />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgHourStart">Início do expediente</label>
+                <select id="cfgHourStart" class="input"></select>
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgHourEnd">Último horário de início</label>
+                <select id="cfgHourEnd" class="input"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="fl">Dias atendidos</label>
+              <div id="cfgWorkDaysBox" class="check-group"></div>
+            </div>
+            <div class="field">
+              <label class="fl">Horários bloqueados fixos (ex.: almoço ou folga recorrente)</label>
+              <div id="cfgBlockedHoursBox" class="check-group"></div>
+            </div>
+            <div class="field" style="background:var(--info-bg); border:1px solid #cbd8f3; border-radius:12px; padding:12px 14px;">
+              <label class="check-item">
+                <input id="cfgAllowMinors" type="checkbox" />
+                <strong>Permitir que logins de alunos menores (com financeiro oculto) remarquem aulas sozinhos</strong>
+              </label>
+              <div class="muted-sm" style="margin-left:23px;">Se desmarcado, a agenda desses alunos ficará em modo somente-leitura (alterações via responsável/professor).</div>
+            </div>
+            <div class="field">
+              <label class="fl" for="cfgNotice">Aviso exibido ao aluno na tela de Agenda (opcional)</label>
+              <input id="cfgNotice" class="input" type="text" placeholder="Ex.: Em feriados a aula é mantida por padrão — avise se preferir reagendar." />
+            </div>
+            <button id="btnSaveCfg" class="btn btn-primary" type="submit">Salvar regras da agenda</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Ponte do Google Agenda (Apps Script)</h3>
+          <div class="alert alert-info">
+            Usa o mesmo endereço salvo no <code>financeiro-professor.html</code> (chave <code>lk_calendar_sync_url</code> neste navegador). A sincronização deste painel envia seu token de login do Firebase por <code>POST</code> para buscar os nomes com segurança.
+          </div>
+          <div class="field">
+            <label class="fl" for="cfgScriptUrl">URL do Web App (/exec)</label>
+            <input id="cfgScriptUrl" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btnSaveScriptUrl" class="btn btn-sm" type="button">Salvar URL neste navegador</button>
+            <button id="btnSyncFromTab" class="btn btn-primary btn-sm" type="button">Sincronizar Agenda Agora</button>
+          </div>
+          <div id="syncHint" class="alert hidden" style="margin-top:12px; margin-bottom:0;"></div>
+          <details id="manualJsonDetails" style="margin-top:14px; font-size:0.84rem; color:var(--muted);">
+            <summary style="cursor:pointer; font-weight:600; color:var(--primary);">Alternativa: colar JSON anonimizado manualmente</summary>
+            <textarea id="manualJsonInput" class="input" rows="3" placeholder="Cole aqui o JSON retornado pelo link /exec..." style="margin-top:8px;"></textarea>
+            <button id="btnImportManualJson" class="btn btn-sm" type="button" style="margin-top:8px;">Importar JSON</button>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ANALISAR SOLICITAÇÃO -->
+  <div id="reqModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="rmTitle" style="color:var(--primary);">Solicitação</h2>
+          <p id="rmSub" class="muted-sm"></p>
+        </div>
+        <button id="btnCloseReqModal" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <div id="rmDetails" class="kv-grid"></div>
+      <div id="rmStudentNote" class="alert alert-info hidden"></div>
+      <form id="rmForm">
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="rmStatus">Decisão</label>
+            <select id="rmStatus" class="input">
+              <option value="pending">Pendente</option>
+              <option value="approved">Aprovada</option>
+              <option value="rejected">Recusada</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end; padding-bottom:8px;">
+            <label class="check-item">
+              <input id="rmCreateLog" type="checkbox" />
+              <span>Registrar também no Histórico</span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="fl" for="rmTeacherNote">Resposta / Observação (visível ao aluno)</label>
+          <textarea id="rmTeacherNote" class="input" rows="2" placeholder="Ex.: Combinado! Já atualizei o convite na Google Agenda."></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="rmWaLink" class="btn btn-sm btn-ok hidden" href="#" target="_blank" rel="noopener noreferrer">Responder no WhatsApp</a>
+            <button id="btnDeleteReq" class="btn btn-sm btn-danger" type="button">Excluir</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="btnCancelReq" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnSaveReq" class="btn btn-primary btn-sm" type="submit">Salvar decisão</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRAR TROCA MANUAL -->
+  <div id="logModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="lmTitle" style="color:var(--primary);">Registrar Troca de Aula</h2>
+          <p class="muted-sm">Controle interno de remarcações, blocos de 30 min e mudanças de horário fixo.</p>
+        </div>
+        <button id="btnCloseLogModal" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <form id="lmForm">
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="lmStudent">Aluno(a) *</label>
+            <select id="lmStudent" class="input" required></select>
+          </div>
+          <div class="field">
+            <label class="fl" for="lmType">Tipo *</label>
+            <select id="lmType" class="input">
+              <option value="reschedule_once">Remarcação pontual</option>
+              <option value="extra_30">Blocos extras de 30 min</option>
+              <option value="fixed_change">Mudança de horário fixo</option>
+              <option value="holiday_move">Reagendamento de feriado</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="lmFromDate">Data original</label>
+            <input id="lmFromDate" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label class="fl" for="lmFromTime">Hora original</label>
+            <input id="lmFromTime" class="input" type="time" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="lmToDate">Nova data</label>
+            <input id="lmToDate" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label class="fl" for="lmToTime">Nova hora</label>
+            <input id="lmToTime" class="input" type="time" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="lmRequestedBy">Solicitado por</label>
+            <select id="lmRequestedBy" class="input">
+              <option value="student">Aluno(a)</option>
+              <option value="guardian">Responsável</option>
+              <option value="teacher">Professor</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end; padding-bottom:8px;">
+            <label class="check-item">
+              <input id="lmWithin12h" type="checkbox" checked />
+              <span>Aviso prévio ≥ 12 horas</span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="fl" for="lmNote">Observação</label>
+          <input id="lmNote" class="input" type="text" placeholder="Ex.: Pedido via WhatsApp — feriado de 20/01" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button id="btnCancelLog" class="btn btn-sm" type="button">Cancelar</button>
+          <button id="btnSaveLog" class="btn btn-primary btn-sm" type="submit">Salvar registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const LS_SCRIPT_KEY = "lk_calendar_sync_url";
+
+    const WEEKDAYS = [
+      { key: "seg", label: "Seg", full: "Segunda" },
+      { key: "ter", label: "Ter", full: "Terça" },
+      { key: "qua", label: "Qua", full: "Quarta" },
+      { key: "qui", label: "Qui", full: "Quinta" },
+      { key: "sex", label: "Sex", full: "Sexta" },
+      { key: "sab", label: "Sáb", full: "Sábado" }
+    ];
+    const DAY_KEYS_ALL = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+    const DAY_NAMES_ALL = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const ALL_HOURS = Array.from({ length: 15 }, (_, i) => `${String(i + 7).padStart(2, "0")}:00`);
+
+    const TYPE_LABELS = {
+      reschedule_once: "Remarcação pontual",
+      extra_30: "Blocos de 30 min",
+      fixed_change: "Horário fixo",
+      holiday_move: "Feriado",
+      other: "Outro ajuste"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let profiles = [];
+    let profilesMap = {};
+    let billingMap = {};
+    let calendarSnap = { updatedAt: "", busyByDate: {}, recurringBusy: {}, holidays: [] };
+    let calendarPrivate = { updatedAt: "", eventsByDate: {}, recurringEvents: {} };
+    let scheduleCfg = {
+      minCancelHours: 12,
+      minBookAheadHours: 4,
+      bookingWindowMode: "30_days",
+      maxAutoReschedulesPerClass: 1,
+      workDays: ["seg", "ter", "qua", "qui", "sex", "sab"],
+      hourStart: 7,
+      hourEnd: 21,
+      blockedHours: [],
+      allowMinorsReschedule: false,
+      studentNotice: "Em feriados a aula é mantida por padrão — avise se preferir reagendar."
+    };
+    let requests = [];
+    let logs = [];
+    let missingAgendaRules = false;
+    let missingPrivateRules = false;
+    let activeReqId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function toISO(y, m, d) {
+      return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return toISO(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    }
+
+    function currentMonthStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = String(iso || "").split("-").map(Number);
+      return { y, m, d };
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return "—";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (isNaN(d.getTime())) return String(ts);
+      return d.toLocaleString("pt-BR");
+    }
+
+    function formatShortTs(ts) {
+      if (!ts) return "—";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (isNaN(d.getTime())) return "—";
+      return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatDuration(min) {
+      const m = Number(min) || 60;
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      if (h && r) return `${h}h${String(r).padStart(2, "0")}`;
+      if (h) return `${h}h`;
+      return `${r}min`;
+    }
+
+    function waDigits(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      return d.length === 10 || d.length === 11 ? `55${d}` : d;
+    }
+
+    function waUrl(rawPhone, text) {
+      const d = waDigits(rawPhone);
+      if (!d) return "";
+      return `https://wa.me/${d}?text=${encodeURIComponent(text)}`;
+    }
+
+    function csvCell(v) {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function studentName(uid, fallback = "") {
+      const p = profilesMap[uid];
+      if (!p) return fallback || "Aluno(a)";
+      return `${p.firstName || ""} ${p.lastName || ""}`.trim() || p.email || fallback || "Aluno(a)";
+    }
+
+    function defaultIsRealHoliday(name) {
+      const n = String(name || "").toLowerCase();
+      if (/mães|maes|pais|namorados|professor|servidor|véspera|vespera|cinzas|sexta-feira de carnaval|sábado de carnaval|sabado de carnaval|domingo de carnaval|domingo de páscoa|domingo de pascoa|após às|apos as|até \d+ horas|ate \d+ horas/.test(n)) {
+        return false;
+      }
+      return true;
+    }
+
+    function activeHolidayMap() {
+      const map = {};
+      (calendarSnap.holidays || []).forEach((h) => {
+        if (h && h.date && h.isHoliday !== false) map[h.date] = h.name || "Feriado";
+      });
+      return map;
+    }
+
+    function reqStatusBadge(st) {
+      if (st === "approved") return `<span class="badge badge-ok">Aprovada</span>`;
+      if (st === "rejected") return `<span class="badge badge-bad">Recusada</span>`;
+      return `<span class="badge badge-warn">Pendente</span>`;
+    }
+
+    function nextHourStr(hourStr) {
+      const h = parseInt(hourStr, 10);
+      return `${String(h + 1).padStart(2, "0")}:00`;
+    }
+
+    function safeMeetUrl(url) {
+      const s = String(url || "").trim();
+      return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+    }
+    function isVipUid(uid) {
+      return Boolean(billingMap[uid]?.isVip);
+    }
+
+    function vipBadgeHtml(small = false) {
+      const style = small
+        ? `padding:0 5px; font-size:0.65rem; margin-left:3px; vertical-align:middle;`
+        : `margin-left:4px;`;
+      return `<span class="badge badge-vip" style="${style}">★VIP</span>`;
+    }
+
+    function normTxt(s) {
+      return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function eventMatchesVip(title) {
+      const t = normTxt(title);
+      if (!t) return false;
+      const hasWord = (w) => {
+        if (!w || w.length < 3) return false;
+        const safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return new RegExp(`(^|[^a-z0-9])${safe}([^a-z0-9]|$)`).test(t);
+      };
+      return profiles.some((p) => {
+        if (!isVipUid(p.uid)) return false;
+        const fn = normTxt(p.firstName);
+        const full = normTxt(`${p.firstName || ""} ${p.lastName || ""}`);
+        const em = normTxt(p.email);
+        if (em && t.includes(em)) return true;
+        if (full && full.includes(" ") && hasWord(full)) return true;
+        if (fn && hasWord(fn)) {
+          return profiles.filter((x) => normTxt(x.firstName) === fn).length === 1;
+        }
+        return false;
+      });
+    }
+
+    // Init static UI
+    $("ovStartDate").value = todayISO();
+    $("logMonth").value = currentMonthStr();
+    $("cfgScriptUrl").value = localStorage.getItem(LS_SCRIPT_KEY) || "";
+    $("cfgHourStart").innerHTML = ALL_HOURS.map((h) => `<option value="${parseInt(h, 10)}">${h}</option>`).join("");
+    $("cfgHourEnd").innerHTML = ALL_HOURS.map((h) => `<option value="${parseInt(h, 10)}">${h}</option>`).join("");
+    $("cfgWorkDaysBox").innerHTML = WEEKDAYS.map(
+      (w) => `<label class="pill-check"><input type="checkbox" name="cfgWorkDay" value="${w.key}" /> ${w.full}</label>`
+    ).join("");
+    $("cfgBlockedHoursBox").innerHTML = ALL_HOURS.map(
+      (h) => `<label class="pill-check"><input type="checkbox" name="cfgBlockedHour" value="${h}" /> ${h}</label>`
+    ).join("");
+
+    // Tabs
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        ["tabOverview", "tabRequests", "tabLogs", "tabSettings"].forEach((id) => {
+          $(id).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    // Load data
+    async function loadAll() {
+      missingAgendaRules = false;
+      missingPrivateRules = false;
+      try {
+        const [profSnap, bpSnap, calSnap, cfgSnap] = await Promise.all([
+          getDocs(collection(db, "profiles")),
+          getDocs(collection(db, "billingProfiles")),
+          getDoc(doc(db, "calendarPublic", "snapshot")),
+          getDoc(doc(db, "settings", "schedule"))
+        ]);
+
+        profilesMap = {};
+        profiles = profSnap.docs
+          .map((d) => ({ uid: d.id, ...d.data() }))
+          .sort((a, b) => `${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`, "pt-BR"));
+        profiles.forEach((p) => { profilesMap[p.uid] = p; });
+
+        billingMap = {};
+        bpSnap.forEach((d) => { billingMap[d.id] = d.data(); });
+
+        if (calSnap.exists()) {
+          calendarSnap = { updatedAt: "", busyByDate: {}, recurringBusy: {}, holidays: [], ...calSnap.data() };
+        }
+        if (cfgSnap.exists()) {
+          scheduleCfg = { ...scheduleCfg, ...cfgSnap.data() };
+        }
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao carregar dados base no Firestore: ${err?.code || ""} ${err?.message || err}`.trim());
+        return;
+      }
+
+      try {
+        const privSnap = await getDoc(doc(db, "calendarPrivate", "snapshot"));
+        calendarPrivate = privSnap.exists()
+          ? { updatedAt: "", eventsByDate: {}, recurringEvents: {}, ...privSnap.data() }
+          : { updatedAt: "", eventsByDate: {}, recurringEvents: {} };
+      } catch (err) {
+        console.warn("Regra de calendarPrivate pendente:", err);
+        missingPrivateRules = true;
+        calendarPrivate = { updatedAt: "", eventsByDate: {}, recurringEvents: {} };
+      }
+
+      try {
+        const [reqSnap, logSnap] = await Promise.all([
+          getDocs(collection(db, "scheduleRequests")),
+          getDocs(collection(db, "rescheduleLogs"))
+        ]);
+        requests = reqSnap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+            return tb - ta;
+          });
+        logs = logSnap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+            return tb - ta;
+          });
+      } catch (err) {
+        console.warn("Coleções da agenda ainda sem regra publicada:", err);
+        missingAgendaRules = true;
+        requests = [];
+        logs = [];
+      }
+
+      const msgs = [];
+      if (missingPrivateRules) msgs.push("Publique a regra <code>calendarPrivate</code> no Firebase Console para salvar e ver os nomes dos compromissos.");
+      if (missingAgendaRules) msgs.push("Publique as regras <code>scheduleRequests</code> e <code>rescheduleLogs</code> para ativar as abas <em>Solicitações</em> e <em>Histórico de Trocas</em>.");
+      const warnEl = $("rulesWarning");
+      if (msgs.length) {
+        warnEl.innerHTML = `<strong>Atenção:</strong> ${msgs.join(" ")}`;
+        warnEl.classList.remove("hidden");
+      } else {
+        warnEl.classList.add("hidden");
+      }
+
+      renderStats();
+      renderWeeklyGrid();
+      renderNextDays();
+      renderRequests();
+      renderLogs();
+      renderSettings();
+    }
+
+    function renderStats() {
+      const pendCount = requests.filter((r) => (r.status || "pending") === "pending").length;
+      $("stPending").textContent = pendCount;
+      const badge = $("tabReqBadge");
+      badge.textContent = pendCount;
+      badge.classList.toggle("hidden", pendCount === 0);
+
+      const curMonth = currentMonthStr();
+      const monthLogs = logs.filter((l) => (l.competence || String(l.fromDate || l.toDate || "").slice(0, 7)) === curMonth).length;
+      $("stLogsMonth").textContent = monthLogs;
+
+      const recCount = WEEKDAYS.reduce((acc, w) => acc + ((calendarSnap.recurringBusy?.[w.key] || []).length), 0);
+      $("stRecurringCount").textContent = recCount;
+      $("stLastSync").textContent = calendarSnap.updatedAt ? formatShortTs(calendarSnap.updatedAt) : "Pendente";
+
+      const pHint = $("privateHint");
+      const hasPrivate = Object.keys(calendarPrivate.eventsByDate || {}).length > 0 || Object.keys(calendarPrivate.recurringEvents || {}).length > 0;
+      if (!missingPrivateRules && !hasPrivate) {
+        pHint.textContent = "Para ver os nomes dos alunos e compromissos (em vez de apenas Ocupado), atualize o Code.gs e clique em Sincronizar Agenda.";
+        pHint.classList.remove("hidden");
+      } else {
+        pHint.classList.add("hidden");
+      }
+    }
+
+    // Weekly grid
+    function renderWeeklyGrid() {
+      const hStart = Number(scheduleCfg.hourStart ?? 7);
+      const hEnd = Number(scheduleCfg.hourEnd ?? 21);
+      const blockedSet = new Set(Array.isArray(scheduleCfg.blockedHours) ? scheduleCfg.blockedHours : []);
+      const workDaysSet = new Set(Array.isArray(scheduleCfg.workDays) && scheduleCfg.workDays.length ? scheduleCfg.workDays : WEEKDAYS.map((w) => w.key));
+
+      const availLookup = {};
+      profiles.forEach((p) => {
+        const st = p.accountStatus || "active";
+        if (st === "pending" || st === "inactive") return;
+        const av = p.availability || {};
+        WEEKDAYS.forEach((w) => {
+          (av[w.key] || []).forEach((h) => {
+            const k = `${w.key}_${h}`;
+            if (!availLookup[k]) availLookup[k] = [];
+            const dur = billingMap[p.uid]?.durationMinutes || 60;
+            availLookup[k].push({
+              name: p.firstName || p.email || "Aluno",
+              full: `${p.firstName || ""} ${p.lastName || ""}`.trim(),
+              dur,
+              status: st,
+              isVip: isVipUid(p.uid)
+            });
+          });
+        });
+      });
+
+      const headerCols = WEEKDAYS.map((w) => `<th>${w.full}${workDaysSet.has(w.key) ? "" : `<br><span style="font-size:0.68rem;font-weight:500;color:var(--muted);">(off)</span>`}</th>`).join("");
+      const rows = ALL_HOURS.map((h) => {
+        const hNum = parseInt(h, 10);
+        const outOfHours = hNum < hStart || hNum > hEnd;
+        const nextH = nextHourStr(h);
+        const cells = WEEKDAYS.map((w) => {
+          const isBusy = (calendarSnap.recurringBusy?.[w.key] || []).includes(h);
+          const privList = calendarPrivate.recurringEvents?.[w.key]?.[h] || [];
+          const isBlocked = outOfHours || blockedSet.has(h) || !workDaysSet.has(w.key);
+          const stus = availLookup[`${w.key}_${h}`] || [];
+
+          const chips = [];
+          if (privList.length) {
+            privList.forEach((ev) => {
+              const range = ev.start === "Dia inteiro" ? "Dia inteiro" : (ev.end ? `${ev.start}–${ev.end}` : ev.start);
+              const showTime = ev.start === "Dia inteiro" || ev.start !== h || (ev.end && ev.end !== nextH);
+              const label = showTime ? `${ev.title} (${range})` : ev.title;
+              const meetHref = safeMeetUrl(ev.meetLink);
+              const meetTag = meetHref
+                ? `<a class="meet-mini" href="${esc(meetHref)}" target="_blank" rel="noopener noreferrer" title="Abrir sala do Meet">Meet ↗</a>`
+                : "";
+              const vipTag = eventMatchesVip(ev.title) ? vipBadgeHtml(true) : "";
+              chips.push(`<span class="mini-chip chip-busy" title="${esc(`${ev.title} — ${range}`)}">${esc(label)}${vipTag}${meetTag}</span>`);
+            });
+          } else if (isBusy) {
+            chips.push(`<span class="mini-chip chip-busy">Ocupado</span>`);
+          }
+          if (isBlocked && !isBusy && !privList.length) {
+            chips.push(`<span class="mini-chip chip-block">Bloqueado</span>`);
+          }
+          stus.forEach((s) => {
+            const cls = (isBusy || privList.length) ? "chip-stu" : "chip-stu-warn";
+            const durTxt = s.dur !== 60 ? ` (${formatDuration(s.dur)})` : "";
+            const title = `${s.full}${durTxt} — ${s.status === "paused" ? "pausado" : "ativo"}`;
+            chips.push(`<span class="mini-chip ${cls}" title="${esc(title)}">${esc(s.name)}${s.isVip ? vipBadgeHtml(true) : ""}</span>`);
+          });
+
+          const tdCls = (isBusy || privList.length) ? "cell-busy" : (isBlocked ? "cell-blocked" : "cell-free");
+          return `<td class="${tdCls}">${chips.join("") || `<span class="muted-sm" style="opacity:0.4;">—</span>`}</td>`;
+        }).join("");
+        return `<tr><td class="hour-col">${h}</td>${cells}</tr>`;
+      }).join("");
+
+      $("weeklyGridWrap").innerHTML = `<table class="week-grid"><thead><tr><th>Hora</th>${headerCols}</tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // Next 14 days
+    function renderNextDays() {
+      const startIso = $("ovStartDate").value || todayISO();
+      const { y, m, d } = parseISO(startIso);
+      const base = new Date(y, m - 1, d);
+      const holMap = activeHolidayMap();
+
+      const cards = [];
+      for (let i = 0; i < 14; i++) {
+        const cur = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+        const iso = toISO(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+        const dow = cur.getDay();
+        const dk = DAY_KEYS_ALL[dow];
+        const holName = holMap[iso] || "";
+        const privEvents = calendarPrivate.eventsByDate?.[iso] || [];
+        const busyHours = calendarSnap.busyByDate?.[iso] || [];
+        const gcalUrl = `https://calendar.google.com/calendar/r/day/${cur.getFullYear()}/${cur.getMonth() + 1}/${cur.getDate()}`;
+
+        let bodyHtml = "";
+        if (privEvents.length) {
+          bodyHtml = `<div class="ev-list">${privEvents.map((ev) => {
+            const timeTxt = ev.allDay ? "Dia inteiro" : (ev.end ? `${ev.start}–${ev.end}` : ev.start);
+            const meetHref = safeMeetUrl(ev.meetLink);
+            const meetBtn = meetHref
+              ? `<a class="meet-btn" href="${esc(meetHref)}" target="_blank" rel="noopener noreferrer">Meet ↗</a>`
+              : "";
+            const vipTag = eventMatchesVip(ev.title) ? vipBadgeHtml(true) : "";
+            return `<div class="ev-row ${ev.allDay ? "allday" : ""}"><span class="ev-time">${esc(timeTxt)}</span><span class="ev-title">${esc(ev.title)}${vipTag}</span>${meetBtn}</div>`;
+          }).join("")}</div>`;
+        } else if (busyHours.length) {
+          bodyHtml = busyHours.map((h) => `<span class="slot-chip">${esc(h)}</span>`).join("");
+        } else {
+          bodyHtml = `<span class="muted-sm">Sem compromissos registrados</span>`;
+        }
+
+        const dayStudents = profiles
+          .filter((p) => (p.accountStatus || "active") === "active" && Array.isArray(billingMap[p.uid]?.weekdays) && billingMap[p.uid].weekdays.includes(dk))
+          .map((p) => {
+            const dur = billingMap[p.uid]?.durationMinutes || 60;
+            const label = `${p.firstName || "Aluno"}${dur !== 60 ? ` (${formatDuration(dur)})` : ""}`;
+            return `${esc(label)}${isVipUid(p.uid) ? vipBadgeHtml(true) : ""}`;
+          });
+
+        const stuHtml = dayStudents.length
+          ? `<div class="muted-sm" style="margin-top:7px;"><strong>Alunos fixos (${dk}):</strong> ${dayStudents.join(", ")}</div>`
+          : "";
+
+        cards.push(`
+          <div class="day-card ${holName ? "hol" : ""}">
+            <div class="day-card-head">
+              <div>
+                <strong>${DAY_NAMES_ALL[dow]} — ${formatDateBR(iso)}</strong>
+                ${holName ? `<br><span class="badge badge-warn" style="margin-top:4px;">⚠ ${esc(holName)}</span>` : ""}
+              </div>
+              <a class="btn btn-sm" href="${gcalUrl}" target="_blank" rel="noopener noreferrer" style="padding:4px 9px; font-size:0.75rem;">Abrir ↗</a>
+            </div>
+            ${bodyHtml}
+            ${stuHtml}
+          </div>`);
+      }
+      $("nextDaysGrid").innerHTML = cards.join("");
+    }
+
+    $("ovStartDate").addEventListener("change", renderNextDays);
+
+    // Requests table
+    function renderRequests() {
+      const filter = $("reqFilterStatus").value;
+      const q = $("reqSearch").value.trim().toLowerCase();
+
+      if (missingAgendaRules) {
+        $("reqTableBody").innerHTML = `<tr><td colspan="6" class="muted-sm">Publique as regras de <code>scheduleRequests</code> no Firestore para visualizar solicitações.</td></tr>`;
+        return;
+      }
+
+      const filtered = requests.filter((r) => {
+        const st = r.status || "pending";
+        if (filter !== "all" && st !== filter) return false;
+        if (!q) return true;
+        return `${studentName(r.uid, r.studentName)} ${r.studentEmail || ""} ${r.originalSlot || ""} ${r.requestedSlot || ""}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        $("reqTableBody").innerHTML = `<tr><td colspan="6" class="muted-sm">Nenhuma solicitação encontrada para este filtro.</td></tr>`;
+        return;
+      }
+
+      $("reqTableBody").innerHTML = filtered.map((r) => `
+        <tr>
+          <td><strong>${esc(studentName(r.uid, r.studentName))}</strong>${isVipUid(r.uid) ? vipBadgeHtml() : ""}<br><span class="muted-sm">${esc(r.studentEmail || profilesMap[r.uid]?.email || "")}</span></td>
+          <td><span class="badge badge-info">${esc(TYPE_LABELS[r.type] || r.type || "Ajuste")}</span></td>
+          <td>${esc(r.originalSlot || "—")} <span class="muted-sm">→</span> <strong>${esc(r.requestedSlot || "—")}</strong></td>
+          <td class="muted-sm">${formatShortTs(r.createdAt)}</td>
+          <td>${reqStatusBadge(r.status || "pending")}</td>
+          <td style="text-align:right;"><button class="btn btn-sm btn-primary" data-open-req="${esc(r.id)}" type="button">Analisar</button></td>
+        </tr>`).join("");
+    }
+
+    $("reqFilterStatus").addEventListener("change", renderRequests);
+    $("reqSearch").addEventListener("input", renderRequests);
+
+    $("reqTableBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-req]");
+      if (btn) openReqModal(btn.dataset.openReq);
+    });
+
+    function openReqModal(reqId) {
+      const r = requests.find((x) => x.id === reqId);
+      if (!r) return;
+      activeReqId = reqId;
+      $("rmTitle").innerHTML = `Solicitação — ${esc(studentName(r.uid, r.studentName))}${isVipUid(r.uid) ? vipBadgeHtml() : ""}`;
+      $("rmSub").textContent = `Enviada em ${formatTimestamp(r.createdAt)}`;
+      $("rmDetails").innerHTML = `
+        <div><div class="kv-label">Tipo</div><div class="kv-val">${esc(TYPE_LABELS[r.type] || r.type || "Ajuste")}</div></div>
+        <div><div class="kv-label">Status atual</div><div class="kv-val">${reqStatusBadge(r.status || "pending")}</div></div>
+        <div><div class="kv-label">Horário atual</div><div class="kv-val">${esc(r.originalSlot || "—")}</div></div>
+        <div><div class="kv-label">Horário solicitado</div><div class="kv-val">${esc(r.requestedSlot || "—")}</div></div>
+      `;
+      const noteEl = $("rmStudentNote");
+      if (r.studentNote) {
+        noteEl.textContent = `Mensagem do aluno: "${r.studentNote}"`;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+      $("rmStatus").value = r.status || "pending";
+      $("rmTeacherNote").value = r.teacherNote || "";
+      $("rmCreateLog").checked = (r.type === "reschedule_once" || r.type === "extra_30") && r.status !== "approved";
+
+      const phone = billingMap[r.uid]?.payerPhone || profilesMap[r.uid]?.phone || "";
+      const waLink = $("rmWaLink");
+      if (waDigits(phone)) {
+        const msg = `Olá! Sobre sua solicitação de agenda (${TYPE_LABELS[r.type] || "ajuste"}: ${r.originalSlot || ""} → ${r.requestedSlot || ""}): `;
+        waLink.href = waUrl(phone, msg);
+        waLink.classList.remove("hidden");
+      } else {
+        waLink.classList.add("hidden");
+      }
+      $("reqModal").classList.remove("hidden");
+    }
+
+    function closeReqModal() { $("reqModal").classList.add("hidden"); }
+    $("btnCloseReqModal").addEventListener("click", closeReqModal);
+    $("btnCancelReq").addEventListener("click", closeReqModal);
+    $("reqModal").addEventListener("click", (e) => { if (e.target === $("reqModal")) closeReqModal(); });
+
+    $("rmForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeReqId) return;
+      const r = requests.find((x) => x.id === activeReqId);
+      if (!r) return;
+      $("btnSaveReq").disabled = true;
+      const newStatus = $("rmStatus").value;
+      const teacherNote = $("rmTeacherNote").value.trim();
+      try {
+        await updateDoc(doc(db, "scheduleRequests", activeReqId), {
+          status: newStatus,
+          teacherNote,
+          updatedAt: serverTimestamp()
+        });
+        r.status = newStatus;
+        r.teacherNote = teacherNote;
+
+        if (newStatus === "approved" && $("rmCreateLog").checked) {
+          const logPayload = {
+            uid: r.uid,
+            studentName: studentName(r.uid, r.studentName),
+            studentEmail: r.studentEmail || profilesMap[r.uid]?.email || "",
+            type: r.type || "reschedule_once",
+            fromDate: "",
+            fromTime: r.originalSlot || "",
+            toDate: "",
+            toTime: r.requestedSlot || "",
+            requestedBy: "student",
+            within12hRule: true,
+            source: "request",
+            competence: currentMonthStr(),
+            note: teacherNote || `Solicitação aprovada (${r.originalSlot || ""} → ${r.requestedSlot || ""})`,
+            createdAt: serverTimestamp()
+          };
+          const ref = await addDoc(collection(db, "rescheduleLogs"), logPayload);
+          logs.unshift({ id: ref.id, ...logPayload, createdAt: new Date() });
+        }
+
+        renderStats();
+        renderRequests();
+        renderLogs();
+        closeReqModal();
+        showToast("Decisão salva!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao atualizar solicitação: ${err?.code || ""} ${err?.message || err}`.trim());
+      } finally {
+        $("btnSaveReq").disabled = false;
+      }
+    });
+
+    $("btnDeleteReq").addEventListener("click", async () => {
+      if (!activeReqId || !confirm("Excluir esta solicitação?")) return;
+      try {
+        await deleteDoc(doc(db, "scheduleRequests", activeReqId));
+        requests = requests.filter((x) => x.id !== activeReqId);
+        renderStats();
+        renderRequests();
+        closeReqModal();
+        showToast("Solicitação excluída.");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao excluir solicitação: ${err?.code || ""} ${err?.message || err}`.trim());
+      }
+    });
+
+    // Logs table
+    function renderLogs() {
+      const month = $("logMonth").value || currentMonthStr();
+      const q = $("logSearch").value.trim().toLowerCase();
+
+      if (missingAgendaRules) {
+        $("logTableBody").innerHTML = `<tr><td colspan="6" class="muted-sm">Publique as regras de <code>rescheduleLogs</code> no Firestore para registrar trocas.</td></tr>`;
+        return;
+      }
+
+      const filtered = logs.filter((l) => {
+        const comp = l.competence || String(l.fromDate || l.toDate || "").slice(0, 7);
+        if (month && comp && comp !== month) return false;
+        if (!q) return true;
+        return `${studentName(l.uid, l.studentName)} ${l.note || ""} ${l.fromDate || ""} ${l.toDate || ""}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        $("logTableBody").innerHTML = `<tr><td colspan="6" class="muted-sm">Nenhum registro de troca para este mês.</td></tr>`;
+        return;
+      }
+
+      $("logTableBody").innerHTML = filtered.map((l) => {
+        const fromTxt = [l.fromDate ? formatDateBR(l.fromDate) : "", l.fromTime || ""].filter(Boolean).join(" ") || "—";
+        const toTxt = [l.toDate ? formatDateBR(l.toDate) : "", l.toTime || ""].filter(Boolean).join(" ") || "—";
+        const ruleBadge = l.within12hRule !== false ? `<span class="badge badge-ok">≥ 12h</span>` : `<span class="badge badge-warn">Exceção</span>`;
+        const srcTxt = l.source === "auto" ? "Automática" : l.source === "request" ? "Solicitação" : "Manual";
+        return `
+          <tr>
+            <td><strong>${esc(studentName(l.uid, l.studentName))}</strong>${isVipUid(l.uid) ? vipBadgeHtml() : ""}<br><span class="muted-sm">${formatShortTs(l.createdAt)}</span></td>
+            <td><span class="badge badge-info">${esc(TYPE_LABELS[l.type] || l.type || "Troca")}</span></td>
+            <td>${esc(fromTxt)} <span class="muted-sm">→</span> <strong>${esc(toTxt)}</strong></td>
+            <td>${ruleBadge}</td>
+            <td><span class="muted-sm"><strong>${srcTxt}</strong>${l.note ? ` • ${esc(l.note)}` : ""}</span></td>
+            <td style="text-align:right;"><button class="btn btn-sm btn-danger" data-del-log="${esc(l.id)}" type="button">Excluir</button></td>
+          </tr>`;
+      }).join("");
+    }
+
+    $("logMonth").addEventListener("change", renderLogs);
+    $("logSearch").addEventListener("input", renderLogs);
+
+    $("logTableBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-del-log]");
+      if (!btn || !confirm("Excluir este registro do histórico?")) return;
+      try {
+        await deleteDoc(doc(db, "rescheduleLogs", btn.dataset.delLog));
+        logs = logs.filter((l) => l.id !== btn.dataset.delLog);
+        renderStats();
+        renderLogs();
+        showToast("Registro excluído.");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao excluir registro: ${err?.code || ""} ${err?.message || err}`.trim());
+      }
+    });
+
+    // New manual log modal
+    $("btnNewLog").addEventListener("click", () => {
+      if (missingAgendaRules) {
+        alert("Publique primeiro as regras de rescheduleLogs no Firebase Console.");
+        return;
+      }
+      $("lmForm").reset();
+      $("lmStudent").innerHTML = profiles.map((p) => `<option value="${esc(p.uid)}">${esc(studentName(p.uid))}${isVipUid(p.uid) ? " [★VIP]" : ""} (${esc(p.email)})</option>`).join("");
+      $("lmFromDate").value = todayISO();
+      $("lmWithin12h").checked = true;
+      $("logModal").classList.remove("hidden");
+    });
+
+    function closeLogModal() { $("logModal").classList.add("hidden"); }
+    $("btnCloseLogModal").addEventListener("click", closeLogModal);
+    $("btnCancelLog").addEventListener("click", closeLogModal);
+    $("logModal").addEventListener("click", (e) => { if (e.target === $("logModal")) closeLogModal(); });
+
+    $("lmForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("btnSaveLog").disabled = true;
+      const uid = $("lmStudent").value;
+      const fromDate = $("lmFromDate").value;
+      const toDate = $("lmToDate").value;
+      const comp = (fromDate || toDate || todayISO()).slice(0, 7);
+      const payload = {
+        uid,
+        studentName: studentName(uid),
+        studentEmail: profilesMap[uid]?.email || "",
+        type: $("lmType").value,
+        fromDate,
+        fromTime: $("lmFromTime").value,
+        toDate,
+        toTime: $("lmToTime").value,
+        requestedBy: $("lmRequestedBy").value,
+        within12hRule: $("lmWithin12h").checked,
+        source: "manual",
+        competence: comp,
+        note: $("lmNote").value.trim(),
+        createdAt: serverTimestamp()
+      };
+      try {
+        const ref = await addDoc(collection(db, "rescheduleLogs"), payload);
+        logs.unshift({ id: ref.id, ...payload, createdAt: new Date() });
+        $("logMonth").value = comp;
+        renderStats();
+        renderLogs();
+        closeLogModal();
+        showToast("Troca registrada no histórico!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar registro: ${err?.code || ""} ${err?.message || err}`.trim());
+      } finally {
+        $("btnSaveLog").disabled = false;
+      }
+    });
+
+    // Export CSV
+    $("btnExportLogs").addEventListener("click", () => {
+      const month = $("logMonth").value || currentMonthStr();
+      const rows = logs.filter((l) => (l.competence || String(l.fromDate || l.toDate || "").slice(0, 7)) === month);
+      const headers = ["Competência", "Aluno", "Tipo", "Data Original", "Hora Original", "Nova Data", "Nova Hora", "Regra 12h", "Origem", "Solicitado por", "Observação"];
+      const body = rows.map((l) => [
+        l.competence || month,
+        studentName(l.uid, l.studentName),
+        TYPE_LABELS[l.type] || l.type || "",
+        l.fromDate ? formatDateBR(l.fromDate) : "",
+        l.fromTime || "",
+        l.toDate ? formatDateBR(l.toDate) : "",
+        l.toTime || "",
+        l.within12hRule !== false ? "Sim (>=12h)" : "Exceção",
+        l.source || "manual",
+        l.requestedBy || "",
+        l.note || ""
+      ].map(csvCell).join(";"));
+      const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...body].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `historico-agenda-lk-${month}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Settings
+    function renderSettings() {
+      $("cfgMinCancel").value = scheduleCfg.minCancelHours ?? 12;
+      $("cfgMinBook").value = scheduleCfg.minBookAheadHours ?? 4;
+      $("cfgWindow").value = scheduleCfg.bookingWindowMode || "30_days";
+      $("cfgMaxResched").value = scheduleCfg.maxAutoReschedulesPerClass ?? 1;
+      $("cfgHourStart").value = scheduleCfg.hourStart ?? 7;
+      $("cfgHourEnd").value = scheduleCfg.hourEnd ?? 21;
+      $("cfgAllowMinors").checked = Boolean(scheduleCfg.allowMinorsReschedule);
+      $("cfgNotice").value = scheduleCfg.studentNotice || "";
+
+      const wd = new Set(Array.isArray(scheduleCfg.workDays) ? scheduleCfg.workDays : WEEKDAYS.map((w) => w.key));
+      document.querySelectorAll('input[name="cfgWorkDay"]').forEach((cb) => { cb.checked = wd.has(cb.value); });
+
+      const bh = new Set(Array.isArray(scheduleCfg.blockedHours) ? scheduleCfg.blockedHours : []);
+      document.querySelectorAll('input[name="cfgBlockedHour"]').forEach((cb) => { cb.checked = bh.has(cb.value); });
+    }
+
+    $("cfgForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hStart = parseInt($("cfgHourStart").value, 10);
+      const hEnd = parseInt($("cfgHourEnd").value, 10);
+      if (hStart > hEnd) {
+        alert("O início do expediente não pode ser maior que o último horário.");
+        return;
+      }
+      const workDays = [...document.querySelectorAll('input[name="cfgWorkDay"]:checked')].map((el) => el.value);
+      if (!workDays.length) {
+        alert("Selecione ao menos um dia atendido.");
+        return;
+      }
+      const blockedHours = [...document.querySelectorAll('input[name="cfgBlockedHour"]:checked')].map((el) => el.value);
+      $("btnSaveCfg").disabled = true;
+      const payload = {
+        minCancelHours: Math.max(0, parseInt($("cfgMinCancel").value, 10) || 0),
+        minBookAheadHours: Math.max(0, parseInt($("cfgMinBook").value, 10) || 0),
+        bookingWindowMode: $("cfgWindow").value,
+        maxAutoReschedulesPerClass: Math.max(0, parseInt($("cfgMaxResched").value, 10) || 0),
+        workDays,
+        hourStart: hStart,
+        hourEnd: hEnd,
+        blockedHours,
+        allowMinorsReschedule: $("cfgAllowMinors").checked,
+        studentNotice: $("cfgNotice").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "settings", "schedule"), payload, { merge: true });
+        scheduleCfg = { ...scheduleCfg, ...payload };
+        showToast("Regras da agenda salvas!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar regras da agenda: ${err?.code || ""} ${err?.message || err}`.trim());
+        return;
+      } finally {
+        $("btnSaveCfg").disabled = false;
+      }
+
+      try {
+        renderWeeklyGrid();
+      } catch (renderErr) {
+        console.error(renderErr);
+        alert(`Regras salvas, mas erro ao atualizar a grade: ${renderErr?.message || renderErr}`);
+      }
+    });
+
+    // Calendar sync
+    $("btnSaveScriptUrl").addEventListener("click", () => {
+      let url = $("cfgScriptUrl").value.trim();
+      if (url) {
+        url = url.replace(/\/macros\/u\/\d+\/s\//, "/macros/s/");
+        $("cfgScriptUrl").value = url;
+      }
+      localStorage.setItem(LS_SCRIPT_KEY, url);
+      showToast(url ? "URL salva neste navegador!" : "URL removida deste navegador.");
+    });
+
+    async function savePublicSnapshot(data) {
+      if (!data || typeof data !== "object" || !data.busyByDate) {
+        throw new Error("Formato JSON inválido.");
+      }
+      const prevMap = {};
+      (calendarSnap.holidays || []).forEach((h) => { prevMap[h.date] = h; });
+
+      const mergedMap = {};
+      (calendarSnap.holidays || []).filter((h) => h.manual).forEach((h) => { mergedMap[h.date] = h; });
+      (data.holidays || []).forEach((h) => {
+        if (!h?.date) return;
+        const prev = prevMap[h.date];
+        mergedMap[h.date] = {
+          date: h.date,
+          name: String(h.name || "Feriado"),
+          isHoliday: prev ? (prev.isHoliday !== false) : defaultIsRealHoliday(h.name),
+          manual: false
+        };
+      });
+
+      const nextSnap = {
+        updatedAt: data.updatedAt || new Date().toISOString(),
+        timezone: data.timezone || "America/Sao_Paulo",
+        busyByDate: data.busyByDate || {},
+        recurringBusy: data.recurringBusy || {},
+        holidays: Object.values(mergedMap).sort((a, b) => a.date.localeCompare(b.date))
+      };
+      await setDoc(doc(db, "calendarPublic", "snapshot"), nextSnap);
+      calendarSnap = nextSnap;
+    }
+
+    async function savePrivateSnapshot(priv) {
+      if (!priv || typeof priv !== "object") return false;
+      const nextPrivate = {
+        updatedAt: priv.updatedAt || new Date().toISOString(),
+        timezone: priv.timezone || "America/Sao_Paulo",
+        eventsByDate: priv.eventsByDate || {},
+        recurringEvents: priv.recurringEvents || {}
+      };
+      await setDoc(doc(db, "calendarPrivate", "snapshot"), nextPrivate);
+      calendarPrivate = nextPrivate;
+      missingPrivateRules = false;
+      return true;
+    }
+
+    async function runSync() {
+      const hint = $("syncHint");
+      hint.classList.add("hidden");
+      let url = ($("cfgScriptUrl").value || localStorage.getItem(LS_SCRIPT_KEY) || "").trim();
+      if (!url) {
+        document.querySelector('[data-tab="tabSettings"]').click();
+        hint.className = "alert alert-warn";
+        hint.textContent = "Cole a URL /exec do Apps Script acima e salve antes de sincronizar.";
+        hint.classList.remove("hidden");
+        return;
+      }
+      url = url.replace(/\/macros\/u\/\d+\/s\//, "/macros/s/");
+      if (!url.includes("/exec")) {
+        document.querySelector('[data-tab="tabSettings"]').click();
+        hint.className = "alert alert-warn";
+        hint.textContent = "Use o link original terminado em /exec (não o endereço echo?...).";
+        hint.classList.remove("hidden");
+        return;
+      }
+
+      $("btnQuickSync").disabled = true;
+      $("btnSyncFromTab").disabled = true;
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "teacherSync", idToken }),
+          redirect: "follow"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (!data || data.ok === false || !data.publicData) {
+          throw new Error(data?.error || "Resposta inesperada. Confirme se publicou uma Nova versão do Code.gs.");
+        }
+
+        await savePublicSnapshot(data.publicData);
+        let privOk = true;
+        try {
+          await savePrivateSnapshot(data.privateData);
+        } catch (privErr) {
+          console.error(privErr);
+          privOk = false;
+          missingPrivateRules = true;
+        }
+
+        renderStats();
+        renderWeeklyGrid();
+        renderNextDays();
+        if (privOk) {
+          showToast("Agenda sincronizada com nomes dos compromissos!");
+        } else {
+          hint.className = "alert alert-warn";
+          hint.textContent = "Horários públicos sincronizados, mas faltou publicar a regra calendarPrivate no Firestore para salvar os nomes.";
+          hint.classList.remove("hidden");
+          document.querySelector('[data-tab="tabSettings"]').click();
+        }
+      } catch (err) {
+        console.error(err);
+        document.querySelector('[data-tab="tabSettings"]').click();
+        hint.className = "alert alert-bad";
+        hint.textContent = `Não foi possível sincronizar os detalhes: ${err.message || err}. Confira se executou autorizarPermissoes e publicou uma Nova versão no Apps Script.`;
+        hint.classList.remove("hidden");
+        $("manualJsonDetails").open = true;
+      } finally {
+        $("btnQuickSync").disabled = false;
+        $("btnSyncFromTab").disabled = false;
+      }
+    }
+
+    $("btnQuickSync").addEventListener("click", runSync);
+    $("btnSyncFromTab").addEventListener("click", runSync);
+    $("btnRefreshAll").addEventListener("click", loadAll);
+
+    $("btnImportManualJson").addEventListener("click", async () => {
+      const raw = $("manualJsonInput").value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed.publicData) {
+          await savePublicSnapshot(parsed.publicData);
+          if (parsed.privateData) await savePrivateSnapshot(parsed.privateData);
+        } else {
+          await savePublicSnapshot(parsed);
+        }
+        renderStats();
+        renderWeeklyGrid();
+        renderNextDays();
+        $("manualJsonInput").value = "";
+        showToast("JSON da Agenda importado!");
+      } catch (err) {
+        console.error(err);
+        alert("JSON inválido. Copie o texto completo começando em { e terminando em }.");
+      }
+    });
+
+    // Auth
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "Credenciais inválidas.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./portal.html";
+        return;
+      }
+      setOnlyView("viewApp");
+      await loadAll();
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

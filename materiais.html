@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Biblioteca de Materiais</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+
+      --cefr-a1: #4ab3a3;
+      --cefr-a2: #1b9973;
+      --cefr-b1: #f5c00b;
+      --cefr-b2: #ee7812;
+      --cefr-c1: #c61d60;
+      --cefr-c2: #6a429a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 66px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 7px 14px; font-size: 0.83rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .alert {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .cefr-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .cefr-A1 { background: var(--cefr-a1); color: #ffffff; }
+    .cefr-A2 { background: var(--cefr-a2); color: #ffffff; }
+    .cefr-B1 { background: var(--cefr-b1); color: #473600; }
+    .cefr-B2 { background: var(--cefr-b2); color: #ffffff; }
+    .cefr-C1 { background: var(--cefr-c1); color: #ffffff; }
+    .cefr-C2 { background: var(--cefr-c2); color: #ffffff; }
+
+    .center-wrap {
+      min-height: calc(100vh - 66px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .box-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 26px;
+    }
+    .wrap { max-width: 1120px; margin: 24px auto 64px; padding: 0 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 3px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(20, 44, 92, 0.08);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .fl { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .mat-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .mat-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .mat-title { font-size: 1.02rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .mat-desc { font-size: 0.86rem; color: var(--muted); white-space: pre-wrap; }
+
+    .empty-state {
+      border: 1px dashed #c8d2e6;
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      background: #fafcff;
+    }
+
+    @media (max-width: 640px) {
+      .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
+      <a id="topAgendaLink" class="btn btn-sm" href="./agenda.html">Agenda</a>
+      <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p>Carregando sua biblioteca de materiais...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h1 style="font-size:1.35rem; color:var(--primary); margin-bottom:6px; text-align:center;">Biblioteca de Materiais</h1>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Entre com seu e-mail e senha para acessar livros, aulas de conversação e textos de leitura.</p>
+      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <form id="loginForm">
+        <label class="fl" for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
+        <label class="fl" for="loginPassword">Senha</label>
+        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewTeacherNotice" class="center-wrap hidden">
+    <div class="box-card">
+      <h1 style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Área do Professor</h1>
+      <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">Você está conectado como professor. Acesse o painel de gestão para cadastrar links do Google Drive e atribuir níveis A1–C2 aos alunos.</p>
+      <a class="btn btn-primary" style="width:100%;" href="./materiais-professor.html">Gerenciar Materiais</a>
+    </div>
+  </main>
+
+  <main id="viewBlocked" class="center-wrap hidden">
+    <div class="box-card">
+      <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+      <h1 id="blockedTitle" style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Materiais indisponíveis</h1>
+      <p id="blockedText" style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;"></p>
+      <div id="blockedActions" class="btn-stack"></div>
+    </div>
+  </main>
+
+  <main id="viewLibrary" class="wrap hidden">
+    <div id="pausedBanner" class="alert alert-warn hidden"></div>
+    <div class="card">
+      <div class="hero-head">
+        <div>
+          <h1 style="font-size:1.4rem; color:var(--primary); margin-bottom:3px;">Biblioteca de Materiais</h1>
+          <p style="color:var(--muted); font-size:0.9rem;">Seus materiais liberados abrem diretamente no Google Drive.</p>
+        </div>
+        <div id="myLevelBox"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="grammar" type="button">Livros de Gramática (<span id="cntGrammar">0</span>)</button>
+          <button class="tab-btn" data-tab="conversation" type="button">Aulas de Conversação (<span id="cntConv">0</span>)</button>
+          <button class="tab-btn" data-tab="reading" type="button">Textos e Leitura (<span id="cntReading">0</span>)</button>
+        </div>
+        <div style="min-width:230px; flex:1; max-width:340px;">
+          <input id="searchInput" class="input" type="search" placeholder="Buscar título ou tema..." />
+        </div>
+      </div>
+
+      <div id="materialsContainer"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      getDocs,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const CEFR_MAP = {
+      A1: "Beginner",
+      A2: "Elementary",
+      B1: "Intermediate",
+      B2: "Upper Intermediate",
+      C1: "Advanced",
+      C2: "Mastery"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let items = [];
+    let myLevel = "";
+    let activeTab = resolveInitialTab();
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function norm(str) {
+      return String(str ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return "";
+      const [y, m, d] = String(iso).split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function setLinkDisabled(el, disabled) {
+      if (!el) return;
+      el.style.pointerEvents = disabled ? "none" : "auto";
+      el.style.opacity = disabled ? "0.45" : "1";
+      el.setAttribute("aria-disabled", disabled ? "true" : "false");
+    }
+
+    function showBlocked(badgeHtml, title, text, actionsHtml = "") {
+      $("blockedBadgeWrap").innerHTML = badgeHtml;
+      $("blockedTitle").textContent = title;
+      $("blockedText").textContent = text;
+      $("blockedActions").innerHTML = actionsHtml || `<a class="btn btn-primary" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>`;
+      setOnlyView("viewBlocked");
+    }
+
+    function resolveInitialTab() {
+      const raw = norm(new URLSearchParams(window.location.search).get("aba"));
+      if (raw === "conversacao" || raw === "conversation") return "conversation";
+      if (raw === "leitura" || raw === "reading" || raw === "textos") return "reading";
+      return "grammar";
+    }
+
+    function tabToParam(tab) {
+      if (tab === "conversation") return "conversacao";
+      if (tab === "reading") return "leitura";
+      return "gramatica";
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewTeacherNotice", "viewBlocked", "viewLibrary"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    function cefrBadge(code, withName = false) {
+      if (!CEFR_MAP[code]) return "";
+      return `<span class="cefr-pill cefr-${esc(code)}">${esc(code)}${withName ? " — " + esc(CEFR_MAP[code]) : ""}</span>`;
+    }
+
+    function syncTabButtons() {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === activeTab);
+      });
+    }
+
+    function renderMaterials() {
+      $("cntGrammar").textContent = String(items.filter((m) => m.category === "grammar").length);
+      $("cntConv").textContent = String(items.filter((m) => m.category === "conversation").length);
+      $("cntReading").textContent = String(items.filter((m) => m.category === "reading").length);
+
+      const q = norm($("searchInput").value);
+      const list = items.filter((m) => {
+        if (m.category !== activeTab) return false;
+        if (!q) return true;
+        return norm([m.title, m.topic, m.description, m.format].join(" ")).includes(q);
+      });
+
+      if (!list.length) {
+        const msg = !items.length && !myLevel
+          ? "Seu nível CEFR ainda não foi atribuído pelo professor. Assim que ele definir seu nível ou liberar materiais, eles aparecerão aqui."
+          : (q ? "Nenhum material encontrado nesta aba para a busca digitada." : "Nenhum material disponível nesta seção no momento.");
+        $("materialsContainer").innerHTML = `<div class="empty-state">${esc(msg)}</div>`;
+        return;
+      }
+
+      $("materialsContainer").innerHTML = `<div class="mat-grid">${list.map((m) => {
+        const href = safeUrl(m.driveUrl);
+        const lvls = Array.isArray(m.allowedLevels) ? m.allowedLevels.filter((c) => CEFR_MAP[c]) : [];
+        const lvlBadges = m.accessScope === "all"
+          ? `<span class="badge badge-info">Todos os níveis</span>`
+          : (m.accessScope === "selected"
+            ? `<span class="badge badge-info">Liberado para você</span>`
+            : lvls.slice(0, 3).map((c) => cefrBadge(c, false)).join("") + (lvls.length > 3 ? ` <span class="badge badge-neutral">+${lvls.length - 3}</span>` : ""));
+
+        return `
+          <article class="mat-card">
+            <div>
+              <div class="mat-top">
+                ${lvlBadges}
+                <span class="badge badge-neutral">${esc(m.format || "PDF")}</span>
+                ${m.topic ? `<span class="badge badge-neutral">${esc(m.topic)}</span>` : ""}
+              </div>
+              <h2 class="mat-title">${esc(m.title)}</h2>
+              ${m.description ? `<p class="mat-desc">${esc(m.description)}</p>` : ""}
+            </div>
+            <div>
+              ${href
+                ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir no Google Drive ↗</a>`
+                : `<span class="badge badge-neutral">Link indisponível</span>`}
+            </div>
+          </article>`;
+      }).join("")}</div>`;
+    }
+
+    async function loadStudentMaterials(uid) {
+      myLevel = "";
+      try {
+        const accSnap = await getDoc(doc(db, "studentAccess", uid));
+        if (accSnap.exists()) {
+          const lvl = accSnap.data().cefrLevel || "";
+          if (CEFR_MAP[lvl]) myLevel = lvl;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      $("myLevelBox").innerHTML = myLevel
+        ? `<div style="text-align:right;"><span style="display:block;font-size:0.74rem;color:var(--muted);margin-bottom:3px;font-weight:700;">Seu nível atual</span>${cefrBadge(myLevel, true)}</div>`
+        : `<span class="badge badge-neutral">Nível a definir pelo professor</span>`;
+
+      const queries = [
+        query(collection(db, "materials"), where("viewerKeys", "array-contains", "all")),
+        query(collection(db, "materials"), where("viewerKeys", "array-contains", `uid:${uid}`))
+      ];
+      if (myLevel) {
+        queries.push(query(collection(db, "materials"), where("viewerKeys", "array-contains", `lvl:${myLevel}`)));
+      }
+
+      const results = await Promise.allSettled(queries.map((q) => getDocs(q)));
+      const map = new Map();
+      results.forEach((res) => {
+        if (res.status === "fulfilled") {
+          res.value.docs.forEach((d) => map.set(d.id, { id: d.id, ...d.data() }));
+        } else {
+          console.error(res.reason);
+        }
+      });
+
+      items = Array.from(map.values()).sort(
+        (a, b) => (Number(a.order ?? 999) - Number(b.order ?? 999)) || String(a.title || "").localeCompare(String(b.title || ""), "pt-BR")
+      );
+      syncTabButtons();
+      renderMaterials();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        syncTabButtons();
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("aba", tabToParam(activeTab));
+          window.history.replaceState({}, "", url.toString());
+        } catch {}
+        renderMaterials();
+      });
+    });
+
+    $("searchInput").addEventListener("input", renderMaterials);
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topExercisesLink"), false);
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
+        setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topExercisesLink"), false);
+        setOnlyView("viewTeacherNotice");
+        return;
+      }
+
+      $("pausedBanner").classList.add("hidden");
+      let profData = null;
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", user.uid));
+        if (!pSnap.exists()) {
+          setLinkDisabled($("topAgendaLink"), true);
+          setLinkDisabled($("topExercisesLink"), true);
+          showBlocked(
+            `<span class="badge badge-warn">Cadastro incompleto</span>`,
+            "Conclua seu cadastro primeiro",
+            "Para acessar os livros, aulas de conversação e textos de leitura, finalize o aceite das condições e seus dados no Meu Portal."
+          );
+          return;
+        }
+        profData = pSnap.data();
+      } catch (err) {
+        console.error(err);
+        setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topExercisesLink"), true);
+        showBlocked(
+          `<span class="badge badge-bad">Erro de leitura</span>`,
+          "Não foi possível verificar seu cadastro",
+          "Verifique sua conexão e tente recarregar a página. Se o problema persistir, avise o professor."
+        );
+        return;
+      }
+
+      const st = profData.accountStatus || "active";
+      if (st === "pending") {
+        setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topExercisesLink"), true);
+        showBlocked(
+          `<span class="badge badge-warn">Aguardando aprovação</span>`,
+          "Cadastro em análise",
+          "Seu cadastro ainda está sendo revisado pelo professor. A Biblioteca de Materiais será liberada após a aprovação e ativação da sua matrícula."
+        );
+        return;
+      }
+      if (st === "placement") {
+        setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topExercisesLink"), true);
+        showBlocked(
+          `<span class="badge badge-info">Placement Test liberado</span>`,
+          "Finalize seu nivelamento primeiro",
+          "Realize o Placement Test antes de acessar os livros e materiais. Assim que o professor liberar seu resultado e ativar sua matrícula, sua biblioteca ficará disponível.",
+          `<a class="btn btn-primary" style="width:100%;" href="./nivelamento.html">Fazer Placement Test</a>
+           <a class="btn" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>`
+        );
+        return;
+      }
+      if (st === "inactive") {
+        setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topExercisesLink"), true);
+        showBlocked(
+          `<span class="badge badge-bad">Acesso suspenso</span>`,
+          "Conta temporariamente inativa",
+          "Entre em contato com o professor para reativar suas aulas e voltar a acessar os materiais."
+        );
+        return;
+      }
+
+      setLinkDisabled($("topAgendaLink"), false);
+      setLinkDisabled($("topExercisesLink"), false);
+
+      if (st === "paused") {
+        let extra = "";
+        if (profData.statusNote) extra += ` Motivo: ${esc(profData.statusNote)}.`;
+        if (profData.returnDate) {
+          const retBR = formatDateBR(profData.returnDate);
+          if (retBR) extra += ` Previsão de retorno: ${retBR}.`;
+        }
+        $("pausedBanner").innerHTML = `<strong>Matrícula congelada / pausada.</strong>${extra} Seus materiais continuam disponíveis para consulta.`;
+        $("pausedBanner").classList.remove("hidden");
+      }
+
+      setOnlyView("viewLibrary");
+      await loadStudentMaterials(user.uid);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Emitir Recibo & NFS-e (Professor)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent-blue: #4a78c2;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img, .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+    .btn-ok:hover { background: #d5f0de; }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; }
+    .btn-xs { padding: 4px 10px; font-size: 0.76rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-vip { background: #fef3c7; color: #92400e; border: 1px solid #f5d061; }
+
+    /* Auth */
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 26px;
+    }
+
+    /* Shell */
+    .shell {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    /* Tabs */
+    .pill-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 17px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Cards & Alerts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.15rem; color: var(--primary); margin-bottom: 4px; }
+    .card h3 { font-size: 0.98rem; color: var(--primary); margin-bottom: 10px; }
+    .card-sub { color: var(--muted); font-size: 0.87rem; margin-bottom: 16px; }
+    .muted-sm { color: var(--muted); font-size: 0.79rem; }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+
+    /* Forms */
+    .field { margin-bottom: 13px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    label.fl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .input, select.input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.89rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .action-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Signature box */
+    .sig-box {
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* NFS-e helper grid */
+    .copy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .copy-item {
+      background: #f9fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .copy-item.span-2 { grid-column: span 2; }
+    .copy-meta { min-width: 0; }
+    .copy-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .copy-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       RECEIPT PREVIEW SHEET (A4 Landscape faithful to LK template)
+       ============================================================ */
+    .preview-stage {
+      width: 100%;
+      max-width: 100%;
+      background: #e9edf5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 18px;
+    }
+    .receipt-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 277mm;
+      min-height: 168mm;
+      margin: 0 auto;
+      border: 1.5px solid var(--accent-blue);
+      border-radius: 26px;
+      box-shadow: 0 8px 28px rgba(20, 44, 92, 0.09);
+      padding: 16mm 18mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #111827;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+    .rc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 11mm;
+    }
+    .rc-top-spacer {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .rc-brand-title {
+      flex: 0 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .rc-logo-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .rc-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      display: block;
+    }
+    .rc-title {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .rc-value-wrap {
+      flex: 1 1 0;
+      display: flex;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+    .rc-value-box {
+      border: 1.25px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 18px;
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+      background: #ffffff;
+    }
+    .rc-body {
+      font-size: 11.2pt;
+      line-height: 1.6;
+      color: #111827;
+      margin-bottom: 4mm;
+    }
+    .rc-body p {
+      margin-bottom: 4.5mm;
+      text-align: left;
+    }
+    .rc-body strong {
+      font-weight: 700;
+      color: #0b1220;
+    }
+    .rc-date {
+      text-align: right;
+      font-size: 11pt;
+      color: #111827;
+      margin: 2mm 0 5mm;
+    }
+    .rc-sig-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: auto;
+      width: 100%;
+    }
+    .rc-sig-img-slot {
+      height: 22mm;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: -1.5mm;
+    }
+    .rc-sig-img-slot img {
+      max-height: 23mm;
+      max-width: 112mm;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .rc-sig-line {
+      width: 108mm;
+      max-width: 80%;
+      border-top: 1.4px solid #1e293b;
+      margin-bottom: 3mm;
+    }
+    .rc-issuer {
+      font-size: 10.2pt;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #0f172a;
+      width: 100%;
+    }
+    .rc-nfse-foot {
+      margin-top: 4.5mm;
+      padding-top: 2.5mm;
+      border-top: 1px dashed #cbd5e1;
+      text-align: center;
+      font-size: 8.2pt;
+      color: #475569;
+      width: 100%;
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      z-index: 120;
+    }
+
+    @media (max-width: 980px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 0.94rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+      .field-row, .field-row-3, .copy-grid { grid-template-columns: 1fr; }
+      .copy-item.span-2 { grid-column: span 1; }
+      .rc-top { flex-direction: column; align-items: center; }
+      .rc-top-spacer { display: none; }
+      .rc-title { white-space: normal; text-align: center; }
+      .rc-value-wrap { justify-content: center; }
+    }
+
+    /* ============================================================
+       PRINT STYLES — A4 LANDSCAPE, SINGLE CLEAN PAGE
+       ============================================================ */
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .topbar, .sidebar, .mobile-menu-toggle, .no-print, .pill-tabs, .toast, #viewLoading, #viewLogin {
+        display: none !important;
+      }
+      .shell {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #tabPreviewWrap, #previewStage {
+        display: block !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      .receipt-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        height: 182mm !important;
+        border: 1.5px solid #4a78c2 !important;
+        border-radius: 24px !important;
+        box-shadow: none !important;
+        padding: 13mm 15mm 10mm !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+      }
+      .rc-top {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+      }
+      .rc-top-spacer { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Emitir Recibo & NFS-e — Professor</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./financeiro-professor.html">Financeiro</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="auth-card" style="text-align:center;"><p>Verificando acesso do professor...</p></div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="auth-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); text-align:center; margin-bottom:6px;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:16px;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="reciboTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">🧾 Emitir Recibo</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="reciboTeacherNav" class="sidebar-nav">
+      <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+      <div class="nav-divider"></div>
+      <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+      <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
+      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+      <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+      <button class="nav-btn active" type="button">🧾 Emitir Recibo</button>
+      <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      </div>
+    </aside>
+
+    <section>
+      <div class="action-bar no-print">
+        <div class="pill-tabs" style="margin-bottom:0;">
+          <button class="pill-tab active" data-tab="tabReceipt" type="button">Recibo & Prévia</button>
+          <button class="pill-tab" data-tab="tabNfse" type="button">Atalho NFS-e (nfse.gov.br)</button>
+          <button class="pill-tab" data-tab="tabSettings" type="button">Dados da LK (Padrão)</button>
+        </div>
+        <div class="action-group">
+          <button id="btnCopyWa" class="btn btn-sm" type="button">Copiar msg WhatsApp</button>
+          <a id="btnOpenWa" class="btn btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
+          <button id="btnPrintPdf" class="btn btn-primary btn-sm" type="button">🖨️ Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: RECEIPT EDITOR -->
+      <div id="tabReceipt" class="no-print">
+        <div class="card">
+          <h2>Emitir Recibo de Prestação de Serviço</h2>
+          <p class="card-sub">Selecione um aluno e uma cobrança (ou preencha manualmente). Ao clicar em <strong>Imprimir / Salvar PDF</strong>, o nome sugerido do arquivo já sai pronto no padrão <code>Recibo - Nome (mmm-AAAA)</code>.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="fl" for="selStudent">1. Aluno(a)</label>
+              <select id="selStudent" class="input">
+                <option value="">— Preenchimento manual / avulso —</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="fl" for="selPayment">2. Cobrança / Pagamento (opcional)</label>
+              <select id="selPayment" class="input" disabled>
+                <option value="">— Selecione um aluno ou preencha livremente —</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="payStatusHint" class="alert alert-info hidden"></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="fl" for="inpPayerName">Nome no recibo (aluno ou pagador) *</label>
+              <input id="inpPayerName" class="input" type="text" placeholder="Ex.: NOME COMPLETO DO ALUNO / RESPONSÁVEL" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpPayerCpf">
+                <span>CPF ou CNPJ do pagador</span>
+                <span id="cpfBadge" class="badge hidden"></span>
+              </label>
+              <input id="inpPayerCpf" class="input" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="18" />
+            </div>
+          </div>
+
+          <div class="field-row-3">
+            <div class="field">
+              <label class="fl" for="inpAmount">Valor (R$) *</label>
+              <input id="inpAmount" class="input" type="number" min="0" step="0.01" value="450.00" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpMonth">Competência (mês)</label>
+              <input id="inpMonth" class="input" type="month" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpIssueDate">Data de recebimento / emissão *</label>
+              <input id="inpIssueDate" class="input" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpExtenso">
+              <span>Valor por extenso (gerado automaticamente)</span>
+              <label class="check-item" style="font-weight:500; font-size:0.78rem;">
+                <input id="chkAutoExtenso" type="checkbox" checked /> Automático
+              </label>
+            </label>
+            <input id="inpExtenso" class="input" type="text" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="fl" for="inpServiceDesc">
+                <span>Referência após "referente a" *</span>
+                <button id="btnResetDesc" class="btn btn-xs" type="button">Usar padrão do mês</button>
+              </label>
+              <input id="inpServiceDesc" class="input" type="text" placeholder="aulas particulares de inglês - mês dez-2026" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpPayMethod">Forma de pagamento</label>
+              <select id="inpPayMethod" class="input">
+                <option value="pix">Pix (chave + banco)</option>
+                <option value="transfer">Transferência bancária / TED</option>
+                <option value="card">Cartão de crédito / débito</option>
+                <option value="cash">Dinheiro</option>
+                <option value="other">Outra</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="wrapPayCustom" class="field hidden">
+            <label class="fl" for="inpPayCustom">Texto personalizado do recebimento</label>
+            <input id="inpPayCustom" class="input" type="text" placeholder="Ex.: transferência bancária para a conta PICPAY PJ." />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="fl" for="inpPayerPhone">Telefone do aluno/tomador (p/ NFS-e e WhatsApp)</label>
+              <input id="inpPayerPhone" class="input" type="tel" placeholder="(21) 99999-9999" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpPayerEmail">E-mail do aluno/tomador (p/ NFS-e)</label>
+              <input id="inpPayerEmail" class="input" type="email" placeholder="aluno@exemplo.com" />
+            </div>
+          </div>
+
+          <div class="sig-box">
+            <div>
+              <strong style="font-size:0.86rem; color:var(--primary);">Assinatura do Professor</strong>
+              <div id="sigStatusText" class="muted-sm">Nenhuma assinatura carregada neste navegador.</div>
+            </div>
+            <div class="action-group">
+              <label class="check-item" style="margin-right:4px;">
+                <input id="chkShowSig" type="checkbox" checked /> Exibir no recibo
+              </label>
+              <button id="btnPickSig" class="btn btn-sm" type="button">Carregar PNG/JPG</button>
+              <button id="btnClearSig" class="btn btn-sm hidden" type="button">Remover</button>
+              <input id="inpSigFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            </div>
+          </div>
+
+          <div class="action-bar" style="margin-bottom:0;">
+            <label class="check-item">
+              <input id="chkUpperPayer" type="checkbox" checked />
+              <span class="muted-sm">Exibir nome do pagador em MAIÚSCULAS no recibo</span>
+            </label>
+            <div class="action-group">
+              <button id="btnSaveStudentBilling" class="btn btn-ok btn-sm" type="button" disabled>Salvar CPF/nome no cadastro do aluno</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: NFS-e SHORTCUT & TRACKING -->
+      <div id="tabNfse" class="hidden no-print">
+        <div class="card">
+          <div class="action-bar" style="margin-bottom:10px;">
+            <div>
+              <h2>Atalho para NFS-e Nacional (nfse.gov.br)</h2>
+              <p class="card-sub" style="margin-bottom:0;">O Portal Nacional exige login gov.br / certificado digital para assinar a nota — copie os dados em 1 clique e registre aqui a nota emitida.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://www.nfse.gov.br/EmissorNacional/" target="_blank" rel="noopener noreferrer">Abrir Emissor Nacional ↗</a>
+          </div>
+
+          <div class="alert alert-info">
+            Os códigos fiscais abaixo seguem o padrão já usado na sua DANFSe v2.0 MEI (<code>08.02.01</code> / NBS <code>1.2205.13.00</code>). Altere na aba <strong>Dados da LK (Padrão)</strong> se precisar ajustar.
+          </div>
+
+          <div id="nfseCopyGrid" class="copy-grid"></div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+          <h3>Registrar NFS-e emitida</h3>
+          <p class="card-sub" style="margin-bottom:12px;">Salve o número e a chave de acesso (50 dígitos) junto à cobrança para manter o histórico completo e incluir a referência no recibo.</p>
+
+          <div class="field-row-3">
+            <div class="field">
+              <label class="fl" for="inpNfseNumber">Nº da NFS-e</label>
+              <input id="inpNfseNumber" class="input" type="text" placeholder="Ex.: 37" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpNfsePdfUrl">Link do PDF (Google Drive, opcional)</label>
+              <input id="inpNfsePdfUrl" class="input" type="url" placeholder="https://drive.google.com/..." />
+            </div>
+            <div class="field" style="display:flex; align-items:flex-end; padding-bottom:6px;">
+              <label class="check-item">
+                <input id="chkShowNfseFoot" type="checkbox" checked />
+                <span>Exibir referência no rodapé do recibo</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpNfseKey">
+              <span>Chave de acesso da NFS-e (50 dígitos)</span>
+              <span id="nfseKeyBadge" class="badge hidden"></span>
+            </label>
+            <input id="inpNfseKey" class="input" type="text" inputmode="numeric" maxlength="60" placeholder="Cole aqui a chave numérica de 50 dígitos..." />
+          </div>
+
+          <div class="action-group">
+            <button id="btnSaveNfse" class="btn btn-primary btn-sm" type="button" disabled>Salvar NFS-e nesta cobrança</button>
+            <button id="btnCopyNfseKey" class="btn btn-sm" type="button">Copiar chave</button>
+            <a class="btn btn-sm" href="https://www.nfse.gov.br/" target="_blank" rel="noopener noreferrer">Portal nfse.gov.br ↗</a>
+          </div>
+          <div id="nfseNoPaymentNote" class="muted-sm" style="margin-top:8px;">Selecione um aluno e uma cobrança na aba <strong>Recibo & Prévia</strong> para habilitar o salvamento na base.</div>
+        </div>
+      </div>
+
+      <!-- TAB 3: COMPANY SETTINGS -->
+      <div id="tabSettings" class="hidden no-print">
+        <div class="card">
+          <h2>Dados da LK English Classes (Padrão do Recibo e NFS-e)</h2>
+          <p class="card-sub">Por segurança (como o GitHub Pages é público), nenhum CPF pessoal fica gravado no código HTML. Edite e salve aqui uma única vez — fica protegido no Firestore em <code>settings/receiptConfig</code>.</p>
+
+          <form id="settingsForm">
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="cfgBrandName">Nome fantasia (rodapé do recibo)</label>
+                <input id="cfgBrandName" class="input" type="text" required />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgCnpj">CNPJ</label>
+                <input id="cfgCnpj" class="input" type="text" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="fl" for="cfgReceiverLine">Recebedor (texto após "Pagamento recebido por")</label>
+              <input id="cfgReceiverLine" class="input" type="text" required placeholder="Ex.: 30.628.031 LEONARDO DA SILVA COSTA" />
+              <div class="muted-sm" style="margin-top:3px;">Padrão oficial MEI da sua DANFSe v2.0. Se quiser incluir também seu CPF do cadastro MEI antigo, basta digitar aqui e salvar no Firestore.</div>
+            </div>
+
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="cfgPixKey">Chave Pix</label>
+                <input id="cfgPixKey" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgPixBank">Banco / Instituição</label>
+                <input id="cfgPixBank" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgPhone">Telefone</label>
+                <input id="cfgPhone" class="input" type="text" />
+              </div>
+            </div>
+
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="cfgAddress1">Endereço (linha 1)</label>
+                <input id="cfgAddress1" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgAddress2">Cidade / UF / CEP (linha 2)</label>
+                <input id="cfgAddress2" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgCity">Cidade (data do recibo)</label>
+                <input id="cfgCity" class="input" type="text" />
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+            <h3>Padrões fiscais para o atalho da NFS-e</h3>
+
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="cfgNfseCtn">Código Tributação Nacional</label>
+                <input id="cfgNfseCtn" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgNfseNbs">Código NBS</label>
+                <input id="cfgNfseNbs" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgNfseLocal">Local da Prestação (NFS-e)</label>
+                <input id="cfgNfseLocal" class="input" type="text" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="cfgServicePrefix">Descrição base do serviço (recibo)</label>
+                <input id="cfgServicePrefix" class="input" type="text" />
+              </div>
+              <div class="field">
+                <label class="fl" for="cfgNfsePrefix">Descrição base do serviço (NFS-e)</label>
+                <input id="cfgNfsePrefix" class="input" type="text" />
+              </div>
+            </div>
+
+            <div class="action-group" style="margin-top:8px;">
+              <button id="btnSaveSettings" class="btn btn-primary btn-sm" type="submit">Salvar dados padrão da LK</button>
+              <span id="cfgSaveInfo" class="muted-sm"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- LIVE A4 LANDSCAPE RECEIPT PREVIEW (ALWAYS PRINTED) -->
+      <div id="tabPreviewWrap">
+        <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; margin:4px 4px 8px;">
+          <span style="font-size:0.84rem; font-weight:700; color:var(--primary);">Pré-visualização do recibo (A4 Paisagem — exatamente como sai no PDF)</span>
+          <span class="muted-sm">Na janela de impressão, escolha <strong>Salvar como PDF</strong> e desmarque <em>Cabeçalhos e rodapés</em>.</span>
+        </div>
+
+        <div id="previewStage" class="preview-stage">
+          <article id="receiptSheet" class="receipt-sheet">
+            <div>
+              <div class="rc-top">
+                <div class="rc-top-spacer"></div>
+                <div class="rc-brand-title">
+                  <span class="rc-logo-wrap"><img id="rcLogoImg" src="./logo-lk.jpg" alt="LK" /></span>
+                  <span class="rc-title">RECIBO DE PRESTAÇÃO DE SERVIÇO</span>
+                </div>
+                <div class="rc-value-wrap">
+                  <div id="rcAmountBox" class="rc-value-box">R$ 450,00</div>
+                </div>
+              </div>
+
+              <div class="rc-body">
+                <p id="rcP1"></p>
+                <p>Para maior clareza, firmamos o presente recibo, que comprova o recebimento integral do valor mencionado, concedendo <strong>quitação plena, geral e irrevogável</strong> pela quantia recebida.</p>
+                <p id="rcP3"></p>
+              </div>
+
+              <div id="rcDateLine" class="rc-date"></div>
+            </div>
+
+            <div class="rc-sig-wrap">
+              <div class="rc-sig-img-slot">
+                <img id="rcSigImg" alt="Assinatura" class="hidden" />
+              </div>
+              <div class="rc-sig-line"></div>
+              <div id="rcIssuerBlock" class="rc-issuer"></div>
+              <div id="rcNfseFoot" class="rc-nfse-foot hidden"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const SIG_STORAGE_KEY = "lk_receipt_sig_dataurl_v1";
+    const BASE_TITLE = document.title;
+
+    const DEFAULT_CFG = {
+      brandName: "LK English Classes e Traduções",
+      cnpj: "30.628.031/0001-52",
+      receiverLine: "30.628.031 LEONARDO DA SILVA COSTA",
+      pixKey: "30628031000152",
+      pixBank: "PICPAY PJ",
+      phone: "(21) 98817-7890",
+      address1: "Rua Riachuelo, 32, 201 – Centro",
+      address2: "Rio de Janeiro - RJ, 20230-014",
+      city: "Rio de Janeiro",
+      nfseCtn: "08.02.01",
+      nfseNbs: "1.2205.13.00",
+      nfseLocal: "Rio de Janeiro / RJ",
+      servicePrefix: "aulas particulares de inglês",
+      nfsePrefix: "Aulas particulares de inglês"
+    };
+
+    const MONTHS_FULL = [
+      "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+      "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+    ];
+    const MONTHS_SHORT = [
+      "jan", "fev", "mar", "abr", "mai", "jun",
+      "jul", "ago", "set", "out", "nov", "dez"
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let cfg = { ...DEFAULT_CFG };
+    let students = [];
+    let billingMap = {};
+    let payments = [];
+    let currentUid = "";
+    let currentPaymentId = "";
+    let sigSource = ""; // "local" | "file" | ""
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      ["tabReceipt", "tabNfse", "tabSettings"].forEach((id) => $(id).classList.toggle("hidden", id !== target));
+      if (target === "tabNfse") renderNfseCopyGrid();
+    }
+
+    // Formatters & Validators
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function currentMonthISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+    function formatBRL(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return "R$ 0,00";
+      return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+    function formatNumBR(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return "0,00";
+      return n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function formatDoc(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 14);
+      if (d.length <= 11) {
+        return d
+          .replace(/^(\d{3})(\d)/, "$1.$2")
+          .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+          .replace(/\.(\d{3})(\d)/, ".$1-$2");
+      }
+      return d
+        .replace(/^(\d{2})(\d)/, "$1.$2")
+        .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+        .replace(/\.(\d{3})(\d)/, ".$1/$2")
+        .replace(/(\d{4})(\d)/, "$1-$2");
+    }
+    function isValidCPF(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+      let sum = 0;
+      for (let i = 0; i < 9; i++) sum += Number(d[i]) * (10 - i);
+      let r = (sum * 10) % 11;
+      if (r === 10) r = 0;
+      if (r !== Number(d[9])) return false;
+      sum = 0;
+      for (let i = 0; i < 10; i++) sum += Number(d[i]) * (11 - i);
+      r = (sum * 10) % 11;
+      if (r === 10) r = 0;
+      return r === Number(d[10]);
+    }
+    function isValidCNPJ(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+      const w1 = [5,4,3,2,9,8,7,6,5,4,3,2];
+      const w2 = [6,5,4,3,2,9,8,7,6,5,4,3,2];
+      let s1 = 0; for (let i = 0; i < 12; i++) s1 += Number(d[i]) * w1[i];
+      let r1 = s1 % 11; if ((r1 < 2 ? 0 : 11 - r1) !== Number(d[12])) return false;
+      let s2 = 0; for (let i = 0; i < 13; i++) s2 += Number(d[i]) * w2[i];
+      let r2 = s2 % 11; return (r2 < 2 ? 0 : 11 - r2) === Number(d[13]);
+    }
+
+    // Portuguese number to words (BRL)
+    const UNID = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
+    const DEZ_A_DEZ = ["dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+    const DEZENAS = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+    const CENTENAS = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+
+    function trioExtenso(n) {
+      if (n === 0) return "";
+      if (n === 100) return "cem";
+      const c = Math.floor(n / 100);
+      const r = n % 100;
+      const parts = [];
+      if (c > 0) parts.push(CENTENAS[c]);
+      if (r >= 10 && r <= 19) {
+        parts.push(DEZ_A_DEZ[r - 10]);
+      } else {
+        const d = Math.floor(r / 10);
+        const u = r % 10;
+        if (d > 0) parts.push(DEZENAS[d]);
+        if (u > 0) parts.push(UNID[u]);
+      }
+      return parts.join(" e ");
+    }
+
+    function inteiroExtenso(n) {
+      if (n === 0) return "zero";
+      const sing = ["", "mil", "milhão", "bilhão"];
+      const plur = ["", "mil", "milhões", "bilhões"];
+      const grupos = [];
+      let tmp = Math.floor(n);
+      while (tmp > 0) {
+        grupos.push(tmp % 1000);
+        tmp = Math.floor(tmp / 1000);
+      }
+      const partes = [];
+      for (let i = grupos.length - 1; i >= 0; i--) {
+        const val = grupos[i];
+        if (val === 0) continue;
+        let txt = "";
+        if (i === 1 && val === 1) {
+          txt = "mil";
+        } else {
+          txt = trioExtenso(val);
+          if (i > 0) txt += " " + (val === 1 ? sing[i] : plur[i]);
+        }
+        partes.push({ i, val, txt });
+      }
+      if (!partes.length) return "zero";
+      let res = partes[0].txt;
+      for (let idx = 1; idx < partes.length; idx++) {
+        const { i, val, txt } = partes[idx];
+        if (idx === partes.length - 1 && i === 0 && (val < 100 || val % 100 === 0)) {
+          res += " e " + txt;
+        } else if (idx === partes.length - 1 && val < 100) {
+          res += " e " + txt;
+        } else {
+          res += (idx < partes.length - 1 ? ", " : " ") + txt;
+        }
+      }
+      return res;
+    }
+
+    function valorPorExtenso(valor) {
+      const n = Number(valor);
+      if (!Number.isFinite(n) || n <= 0) return "zero reais";
+      const totalCents = Math.round(Math.abs(n) * 100);
+      const reais = Math.floor(totalCents / 100);
+      const centavos = totalCents % 100;
+      const partes = [];
+      if (reais > 0) {
+        const txtR = inteiroExtenso(reais);
+        if (reais >= 1000000 && reais % 1000000 === 0) {
+          partes.push(`${txtR} de reais`);
+        } else {
+          partes.push(`${txtR} ${reais === 1 ? "real" : "reais"}`);
+        }
+      }
+      if (centavos > 0) {
+        const txtC = trioExtenso(centavos);
+        partes.push(`${txtC} ${centavos === 1 ? "centavo" : "centavos"}`);
+      }
+      return partes.length ? partes.join(" e ") : "zero reais";
+    }
+
+    function formatDateExtenso(iso, city) {
+      const c = (city || "Rio de Janeiro").trim();
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return `${c}.`;
+      const [y, m, d] = iso.split("-").map(Number);
+      if (m < 1 || m > 12) return `${c}.`;
+      return `${c}, ${d} de ${MONTHS_FULL[m - 1]} de ${y}.`;
+    }
+
+    function monthLabelShort(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "";
+      const [y, m] = ym.split("-").map(Number);
+      return `${MONTHS_SHORT[m - 1]}-${y}`;
+    }
+
+    function monthLabelSlash(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "";
+      const [y, m] = ym.split("-");
+      return `${m}/${y}`;
+    }
+
+    function defaultServiceDesc(ym) {
+      const base = (cfg.servicePrefix || "aulas particulares de inglês").trim();
+      const ml = monthLabelShort(ym);
+      return ml ? `${base} - mês ${ml}` : base;
+    }
+
+    function defaultNfseDesc(ym) {
+      const base = (cfg.nfsePrefix || "Aulas particulares de inglês").trim();
+      const ml = monthLabelSlash(ym);
+      return ml ? `${base} - mês ${ml}` : base;
+    }
+
+    function toDateISO(val) {
+      if (!val) return "";
+      if (typeof val === "string") {
+        const m = val.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (m) return m[1];
+      }
+      const d = typeof val.toDate === "function" ? val.toDate() : new Date(val);
+      if (Number.isNaN(d.getTime())) return "";
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function normalizePayment(docSnap) {
+      const p = docSnap.data() || {};
+      const statusRaw = String(p.status || "").toLowerCase();
+      let stLabel = "Em aberto";
+      if (statusRaw === "paid" || statusRaw === "pago") stLabel = "Pago";
+      else if (statusRaw === "exempt" || statusRaw === "canceled" || statusRaw === "cancelled" || statusRaw === "isento") stLabel = "Isento";
+      return {
+        id: docSnap.id,
+        raw: p,
+        uid: p.uid || p.studentUid || "",
+        amount: Number(p.amount ?? p.value ?? p.total ?? 0),
+        month: p.month || p.competence || p.competency || p.referenceMonth || "",
+        description: p.description || p.title || "",
+        status: statusRaw,
+        statusLabel: stLabel,
+        paidDate: toDateISO(p.paidAt || p.paymentDate || p.settledAt || ""),
+        dueDate: toDateISO(p.dueDate || ""),
+        nfseNumber: p.nfseNumber || "",
+        nfseAccessKey: p.nfseAccessKey || "",
+        nfsePdfUrl: p.nfsePdfUrl || ""
+      };
+    }
+
+    function waDigits(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      return d.length === 10 || d.length === 11 ? `55${d}` : d;
+    }
+
+    async function copyText(txt, label) {
+      try {
+        await navigator.clipboard.writeText(String(txt || ""));
+        showToast(`${label} copiado!`);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = String(txt || "");
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`${label} copiado!`);
+      }
+    }
+
+    // Logo error fallback
+    $("rcLogoImg").addEventListener("error", () => {
+      $("rcLogoImg").parentElement.style.display = "none";
+    });
+
+    // Signature loading (localStorage first -> optional ./assinatura-lk.png fallback)
+    function initSignature() {
+      const saved = localStorage.getItem(SIG_STORAGE_KEY);
+      if (saved) {
+        applySignature(saved, "local");
+        return;
+      }
+      const probe = new Image();
+      probe.onload = () => applySignature("./assinatura-lk.png", "file");
+      probe.onerror = () => applySignature("", "");
+      probe.src = "./assinatura-lk.png";
+    }
+
+    function applySignature(src, sourceType) {
+      sigSource = sourceType;
+      const img = $("rcSigImg");
+      if (src && $("chkShowSig").checked) {
+        img.src = src;
+        img.classList.remove("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+      }
+      if (sourceType === "local") {
+        $("sigStatusText").textContent = "Assinatura carregada localmente neste navegador (não enviada ao GitHub).";
+        $("btnClearSig").classList.remove("hidden");
+      } else if (sourceType === "file") {
+        $("sigStatusText").textContent = "Usando o arquivo ./assinatura-lk.png do repositório.";
+        $("btnClearSig").classList.add("hidden");
+      } else {
+        $("sigStatusText").textContent = "Nenhuma assinatura carregada. Selecione assinatura-lk.png do seu computador.";
+        $("btnClearSig").classList.add("hidden");
+      }
+    }
+
+    $("btnPickSig").addEventListener("click", () => $("inpSigFile").click());
+    $("inpSigFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024 * 2) {
+        alert("Escolha uma imagem de até 2 MB.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        try {
+          localStorage.setItem(SIG_STORAGE_KEY, dataUrl);
+        } catch {
+          alert("Não foi possível salvar no navegador (limite de espaço), mas ela será exibida nesta sessão.");
+        }
+        applySignature(dataUrl, "local");
+        showToast("Assinatura carregada!");
+      };
+      reader.readAsDataURL(file);
+    });
+    $("btnClearSig").addEventListener("click", () => {
+      localStorage.removeItem(SIG_STORAGE_KEY);
+      $("inpSigFile").value = "";
+      applySignature("", "");
+      showToast("Assinatura removida deste navegador.");
+    });
+    $("chkShowSig").addEventListener("change", () => {
+      const saved = localStorage.getItem(SIG_STORAGE_KEY);
+      if (saved) applySignature(saved, "local");
+      else if (sigSource === "file") applySignature("./assinatura-lk.png", "file");
+      else applySignature("", "");
+    });
+
+    // Settings Form Sync
+    function populateSettingsForm() {
+      $("cfgBrandName").value = cfg.brandName || "";
+      $("cfgCnpj").value = cfg.cnpj || "";
+      $("cfgReceiverLine").value = cfg.receiverLine || "";
+      $("cfgPixKey").value = cfg.pixKey || "";
+      $("cfgPixBank").value = cfg.pixBank || "";
+      $("cfgPhone").value = cfg.phone || "";
+      $("cfgAddress1").value = cfg.address1 || "";
+      $("cfgAddress2").value = cfg.address2 || "";
+      $("cfgCity").value = cfg.city || "";
+      $("cfgNfseCtn").value = cfg.nfseCtn || "";
+      $("cfgNfseNbs").value = cfg.nfseNbs || "";
+      $("cfgNfseLocal").value = cfg.nfseLocal || "";
+      $("cfgServicePrefix").value = cfg.servicePrefix || "";
+      $("cfgNfsePrefix").value = cfg.nfsePrefix || "";
+    }
+
+    $("settingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("btnSaveSettings").disabled = true;
+      const next = {
+        brandName: $("cfgBrandName").value.trim(),
+        cnpj: $("cfgCnpj").value.trim(),
+        receiverLine: $("cfgReceiverLine").value.trim(),
+        pixKey: $("cfgPixKey").value.trim(),
+        pixBank: $("cfgPixBank").value.trim(),
+        phone: $("cfgPhone").value.trim(),
+        address1: $("cfgAddress1").value.trim(),
+        address2: $("cfgAddress2").value.trim(),
+        city: $("cfgCity").value.trim(),
+        nfseCtn: $("cfgNfseCtn").value.trim(),
+        nfseNbs: $("cfgNfseNbs").value.trim(),
+        nfseLocal: $("cfgNfseLocal").value.trim(),
+        servicePrefix: $("cfgServicePrefix").value.trim(),
+        nfsePrefix: $("cfgNfsePrefix").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "settings", "receiptConfig"), next, { merge: true });
+        cfg = { ...cfg, ...next };
+        $("cfgSaveInfo").textContent = "Salvo em settings/receiptConfig!";
+        renderPreview();
+        renderNfseCopyGrid();
+        showToast("Dados padrão da LK salvos!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar configurações: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnSaveSettings").disabled = false;
+      }
+    });
+
+    // Live Receipt Preview Render
+    function renderCpfBadge() {
+      const d = $("inpPayerCpf").value.replace(/\D/g, "");
+      const b = $("cpfBadge");
+      if (!d) { b.className = "badge hidden"; return; }
+      if (d.length === 11) {
+        const ok = isValidCPF(d);
+        b.className = `badge ${ok ? "badge-ok" : "badge-warn"}`;
+        b.textContent = ok ? "CPF válido" : "Confira os dígitos";
+      } else if (d.length === 14) {
+        const ok = isValidCNPJ(d);
+        b.className = `badge ${ok ? "badge-ok" : "badge-warn"}`;
+        b.textContent = ok ? "CNPJ válido" : "Confira os dígitos";
+      } else {
+        b.className = "badge badge-warn";
+        b.textContent = `${d.length} dígitos`;
+      }
+    }
+
+    function renderNfseKeyBadge() {
+      const d = $("inpNfseKey").value.replace(/\D/g, "");
+      const b = $("nfseKeyBadge");
+      if (!d) { b.className = "badge hidden"; return; }
+      if (d.length === 50) {
+        b.className = "badge badge-ok";
+        b.textContent = "50 dígitos OK";
+      } else {
+        b.className = "badge badge-warn";
+        b.textContent = `${d.length}/50 dígitos`;
+      }
+    }
+
+    function renderPreview() {
+      renderCpfBadge();
+      renderNfseKeyBadge();
+
+      const amount = Number($("inpAmount").value || 0);
+      if ($("chkAutoExtenso").checked) {
+        $("inpExtenso").value = valorPorExtenso(amount);
+      }
+      $("inpExtenso").readOnly = $("chkAutoExtenso").checked;
+
+      const rawName = ($("inpPayerName").value || "").trim();
+      const dispName = rawName
+        ? ($("chkUpperPayer").checked ? rawName.toLocaleUpperCase("pt-BR") : rawName)
+        : "NOME DO ALUNO(A) / PAGADOR";
+
+      const docClean = ($("inpPayerCpf").value || "").replace(/\D/g, "");
+      const docLabel = docClean.length === 14 ? "CNPJ" : "CPF";
+      const docFmt = docClean ? formatDoc(docClean) : "";
+      const docClause = docFmt ? ` - ${docLabel} <strong>${esc(docFmt)}</strong>` : "";
+
+      const extenso = ($("inpExtenso").value || valorPorExtenso(amount)).trim();
+      let desc = ($("inpServiceDesc").value || defaultServiceDesc($("inpMonth").value)).trim();
+      desc = desc.replace(/\.+$/, "");
+
+      $("rcAmountBox").textContent = formatBRL(amount);
+      $("rcP1").innerHTML = `Recebemos de <strong>${esc(dispName)}</strong>${docClause}, a importância de <strong>${esc(extenso)}</strong>, referente a <strong>${esc(desc)}</strong>.`;
+
+      const method = $("inpPayMethod").value;
+      $("wrapPayCustom").classList.toggle("hidden", method !== "other");
+      const receiver = esc(cfg.receiverLine || DEFAULT_CFG.receiverLine);
+      if (method === "pix") {
+        const keyPart = cfg.pixKey ? ` através da chave Pix: <strong>${esc(cfg.pixKey)}</strong>` : "";
+        const bankPart = cfg.pixBank ? `, <strong>${esc(cfg.pixBank)}</strong>` : "";
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong>${keyPart}${bankPart}.`;
+      } else if (method === "transfer") {
+        const bankPart = cfg.pixBank ? ` (${esc(cfg.pixBank)})` : "";
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong> através de transferência bancária${bankPart}.`;
+      } else if (method === "card") {
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong> através de cartão.`;
+      } else if (method === "cash") {
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong> em dinheiro.`;
+      } else {
+        const custom = ($("inpPayCustom").value || "").trim().replace(/\.+$/, "");
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong>${custom ? ` ${esc(custom)}` : ""}.`;
+      }
+
+      $("rcDateLine").textContent = formatDateExtenso($("inpIssueDate").value, cfg.city);
+
+      const issuerLines = [
+        cfg.brandName,
+        cfg.cnpj ? `CNPJ: ${cfg.cnpj}` : "",
+        cfg.phone,
+        cfg.address1,
+        cfg.address2
+      ].filter(Boolean);
+      $("rcIssuerBlock").innerHTML = issuerLines.map(esc).join("<br>");
+
+      const nfseNum = ($("inpNfseNumber").value || "").trim();
+      const nfseKey = ($("inpNfseKey").value || "").replace(/\D/g, "");
+      if ($("chkShowNfseFoot").checked && (nfseNum || nfseKey)) {
+        const parts = [];
+        if (nfseNum) parts.push(`NFS-e nº ${esc(nfseNum)}`);
+        if (nfseKey) parts.push(`Chave de acesso: ${esc(nfseKey)}`);
+        $("rcNfseFoot").innerHTML = `Documento complementar à ${parts.join(" — ")}`;
+        $("rcNfseFoot").classList.remove("hidden");
+      } else {
+        $("rcNfseFoot").classList.add("hidden");
+      }
+
+      // WhatsApp button availability
+      const waNum = waDigits($("inpPayerPhone").value);
+      const waBtn = $("btnOpenWa");
+      if (waNum) {
+        const msg = buildWhatsAppMessage();
+        waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+        waBtn.classList.remove("hidden");
+      } else {
+        waBtn.classList.add("hidden");
+      }
+
+      // Enable save buttons according to selection
+      $("btnSaveStudentBilling").disabled = !currentUid;
+      $("btnSaveNfse").disabled = !currentPaymentId;
+      $("nfseNoPaymentNote").classList.toggle("hidden", Boolean(currentPaymentId));
+    }
+
+    function buildWhatsAppMessage() {
+      const fullName = ($("inpPayerName").value || "").trim();
+      const firstName = fullName ? fullName.split(/\s+/)[0] : "aluno(a)";
+      const niceFirst = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+      const amountTxt = formatBRL($("inpAmount").value || 0);
+      const desc = ($("inpServiceDesc").value || defaultServiceDesc($("inpMonth").value)).trim().replace(/\.+$/, "");
+      const nfseNum = ($("inpNfseNumber").value || "").trim();
+      const docs = nfseNum
+        ? `o Recibo de Prestação de Serviço e a NFS-e nº ${nfseNum}`
+        : `o Recibo de Prestação de Serviço`;
+      return `Olá, ${niceFirst}! Tudo bem? Seguem ${docs}, referentes a ${desc} (${amountTxt}). Qualquer dúvida, estou à disposição!`;
+    }
+
+    function renderNfseCopyGrid() {
+      const docFmt = formatDoc($("inpPayerCpf").value);
+      const docOnly = $("inpPayerCpf").value.replace(/\D/g, "");
+      const nameVal = ($("inpPayerName").value || "").trim().toLocaleUpperCase("pt-BR");
+      const phoneVal = ($("inpPayerPhone").value || "").trim();
+      const emailVal = ($("inpPayerEmail").value || "").trim();
+      const compSlash = monthLabelSlash($("inpMonth").value);
+      const amountVal = formatNumBR($("inpAmount").value || 0);
+      const nfseDesc = defaultNfseDesc($("inpMonth").value);
+
+      const items = [
+        { lbl: "CPF/CNPJ (formatado)", val: docFmt || "—", copy: docFmt },
+        { lbl: "CPF/CNPJ (só números)", val: docOnly || "—", copy: docOnly },
+        { lbl: "Nome do Tomador", val: nameVal || "—", copy: nameVal, span: true },
+        { lbl: "Telefone do Tomador", val: phoneVal || "—", copy: phoneVal },
+        { lbl: "E-mail do Tomador", val: emailVal || "—", copy: emailVal },
+        { lbl: "Competência", val: compSlash || "—", copy: compSlash },
+        { lbl: "Valor do Serviço (R$)", val: amountVal, copy: amountVal },
+        { lbl: "Código Tributação Nacional", val: cfg.nfseCtn || "08.02.01", copy: cfg.nfseCtn || "08.02.01" },
+        { lbl: "Código NBS", val: cfg.nfseNbs || "1.2205.13.00", copy: cfg.nfseNbs || "1.2205.13.00" },
+        { lbl: "Local da Prestação", val: cfg.nfseLocal || "Rio de Janeiro / RJ", copy: cfg.nfseLocal || "Rio de Janeiro / RJ", span: true },
+        { lbl: "Descrição do Serviço (NFS-e)", val: nfseDesc, copy: nfseDesc, span: true }
+      ];
+
+      $("nfseCopyGrid").innerHTML = items.map((it, idx) => `
+        <div class="copy-item ${it.span ? "span-2" : ""}">
+          <div class="copy-meta">
+            <div class="copy-lbl">${esc(it.lbl)}</div>
+            <div class="copy-val">${esc(it.val)}</div>
+          </div>
+          <button class="btn btn-xs" type="button" data-copy-idx="${idx}" ${it.copy ? "" : "disabled"}>Copiar</button>
+        </div>
+      `).join("");
+
+      $("nfseCopyGrid").querySelectorAll("[data-copy-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const it = items[Number(btn.dataset.copyIdx)];
+          if (it?.copy) copyText(it.copy, it.lbl);
+        });
+      });
+    }
+
+    // Bind live input listeners
+    [
+      "inpPayerName", "inpAmount", "inpMonth", "inpIssueDate", "inpExtenso",
+      "inpServiceDesc", "inpPayMethod", "inpPayCustom", "inpPayerPhone",
+      "inpPayerEmail", "inpNfseNumber", "inpNfsePdfUrl", "chkAutoExtenso",
+      "chkUpperPayer", "chkShowNfseFoot"
+    ].forEach((id) => {
+      $(id).addEventListener("input", renderPreview);
+      $(id).addEventListener("change", renderPreview);
+    });
+
+    $("inpPayerCpf").addEventListener("input", (e) => {
+      e.target.value = formatDoc(e.target.value);
+      renderPreview();
+    });
+    $("inpNfseKey").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 50);
+      renderPreview();
+    });
+    $("btnResetDesc").addEventListener("click", () => {
+      $("inpServiceDesc").value = defaultServiceDesc($("inpMonth").value);
+      renderPreview();
+    });
+    $("inpMonth").addEventListener("change", () => {
+      // If user hasn't customized beyond the month template, keep it synchronized
+      const cur = $("inpServiceDesc").value.trim();
+      if (!cur || cur.includes(" - mês ")) {
+        $("inpServiceDesc").value = defaultServiceDesc($("inpMonth").value);
+      }
+      renderPreview();
+    });
+
+    // Actions
+    $("btnCopyWa").addEventListener("click", () => copyText(buildWhatsAppMessage(), "Mensagem WhatsApp"));
+    $("btnCopyNfseKey").addEventListener("click", () => {
+      const k = $("inpNfseKey").value.replace(/\D/g, "");
+      if (!k) { showToast("Preencha a chave de acesso primeiro."); return; }
+      copyText(k, "Chave NFS-e");
+    });
+
+    $("btnPrintPdf").addEventListener("click", () => {
+      const nameClean = ($("inpPayerName").value || "Aluno").trim().replace(/[\\/:*?"<>|]+/g, " ");
+      const mShort = monthLabelShort($("inpMonth").value) || "recibo";
+      document.title = `Recibo - ${nameClean} (${mShort})`;
+      window.print();
+    });
+    window.addEventListener("afterprint", () => { document.title = BASE_TITLE; });
+
+    // Save payer CPF & name in billingProfiles/{uid}
+    $("btnSaveStudentBilling").addEventListener("click", async () => {
+      if (!currentUid) return;
+      const payerName = $("inpPayerName").value.trim();
+      const payerCpf = formatDoc($("inpPayerCpf").value);
+      $("btnSaveStudentBilling").disabled = true;
+      try {
+        await setDoc(doc(db, "billingProfiles", currentUid), {
+          payerName,
+          payerCpf,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        billingMap[currentUid] = { ...(billingMap[currentUid] || {}), payerName, payerCpf };
+        showToast("CPF e nome do pagador salvos na ficha financeira do aluno!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar na ficha: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnSaveStudentBilling").disabled = false;
+      }
+    });
+
+    // Save NFS-e metadata on payments/{paymentId}
+    $("btnSaveNfse").addEventListener("click", async () => {
+      if (!currentPaymentId) return;
+      const nfseNumber = $("inpNfseNumber").value.trim();
+      const nfseAccessKey = $("inpNfseKey").value.replace(/\D/g, "");
+      const nfsePdfUrl = $("inpNfsePdfUrl").value.trim();
+      if (nfseAccessKey && nfseAccessKey.length !== 50) {
+        if (!confirm(`A chave tem ${nfseAccessKey.length} dígitos (o padrão nacional é 50). Salvar mesmo assim?`)) return;
+      }
+      $("btnSaveNfse").disabled = true;
+      try {
+        await updateDoc(doc(db, "payments", currentPaymentId), {
+          nfseNumber,
+          nfseAccessKey,
+          nfsePdfUrl,
+          receiptIssuedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        const idx = payments.findIndex((p) => p.id === currentPaymentId);
+        if (idx >= 0) {
+          payments[idx].nfseNumber = nfseNumber;
+          payments[idx].nfseAccessKey = nfseAccessKey;
+          payments[idx].nfsePdfUrl = nfsePdfUrl;
+        }
+        showToast("Dados da NFS-e salvos na cobrança!");
+        renderPreview();
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar NFS-e: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnSaveNfse").disabled = false;
+      }
+    });
+
+    // Dropdowns logic
+    function populateStudentsSelect() {
+      const opts = students.map((s) => {
+        const bp = billingMap[s.uid] || {};
+        const vip = bp.isVip ? " ★VIP" : "";
+        const full = `${s.firstName || ""} ${s.lastName || ""}`.trim() || s.email || s.uid;
+        return `<option value="${esc(s.uid)}">${esc(full)}${vip} (${esc(s.email || "")})</option>`;
+      }).join("");
+      $("selStudent").innerHTML = `<option value="">— Preenchimento manual / avulso —</option>${opts}`;
+    }
+
+    function populatePaymentsForStudent(uid, preselectId = "") {
+      const sel = $("selPayment");
+      if (!uid) {
+        sel.innerHTML = `<option value="">— Selecione um aluno ou preencha livremente —</option>`;
+        sel.disabled = true;
+        currentPaymentId = "";
+        $("payStatusHint").classList.add("hidden");
+        return;
+      }
+      const list = payments
+        .filter((p) => p.uid === uid)
+        .sort((a, b) => String(b.month || b.dueDate || "").localeCompare(String(a.month || a.dueDate || "")));
+      if (!list.length) {
+        sel.innerHTML = `<option value="">— Sem cobranças lançadas (preenchimento avulso) —</option>`;
+        sel.disabled = false;
+        currentPaymentId = "";
+        $("payStatusHint").classList.add("hidden");
+        return;
+      }
+      const opts = list.map((p) => {
+        const mTxt = p.month ? monthLabelShort(p.month) : (p.dueDate || "sem mês");
+        const nfTag = p.nfseNumber ? ` • NFS-e ${p.nfseNumber}` : "";
+        return `<option value="${esc(p.id)}">${esc(mTxt)} • ${esc(formatBRL(p.amount))} • ${esc(p.statusLabel)}${esc(nfTag)}</option>`;
+      }).join("");
+      sel.innerHTML = `<option value="">— Não vincular a cobrança específica —</option>${opts}`;
+      sel.disabled = false;
+      if (preselectId && list.some((p) => p.id === preselectId)) {
+        sel.value = preselectId;
+        applyPayment(preselectId);
+      } else {
+        currentPaymentId = "";
+        $("payStatusHint").classList.add("hidden");
+      }
+    }
+
+    function applyStudent(uid) {
+      currentUid = uid || "";
+      if (!uid) {
+        populatePaymentsForStudent("");
+        renderPreview();
+        return;
+      }
+      const s = students.find((x) => x.uid === uid) || {};
+      const bp = billingMap[uid] || {};
+      const fullName = bp.payerName || `${s.firstName || ""} ${s.lastName || ""}`.trim();
+      $("inpPayerName").value = fullName;
+      $("inpPayerCpf").value = bp.payerCpf ? formatDoc(bp.payerCpf) : "";
+      $("inpPayerPhone").value = s.phone || "";
+      $("inpPayerEmail").value = s.email || "";
+      if (!$("inpMonth").value) $("inpMonth").value = currentMonthISO();
+      $("inpServiceDesc").value = defaultServiceDesc($("inpMonth").value);
+      populatePaymentsForStudent(uid);
+      renderPreview();
+    }
+
+    function applyPayment(payId) {
+      currentPaymentId = payId || "";
+      const hint = $("payStatusHint");
+      if (!payId) {
+        hint.classList.add("hidden");
+        renderPreview();
+        return;
+      }
+      const p = payments.find((x) => x.id === payId);
+      if (!p) return;
+      if (Number.isFinite(p.amount) && p.amount >= 0) {
+        $("inpAmount").value = p.amount.toFixed(2);
+      }
+      if (p.month && /^\d{4}-\d{2}$/.test(p.month)) {
+        $("inpMonth").value = p.month;
+        $("inpServiceDesc").value = defaultServiceDesc(p.month);
+      }
+      if (p.paidDate) {
+        $("inpIssueDate").value = p.paidDate;
+      }
+      $("inpNfseNumber").value = p.nfseNumber || "";
+      $("inpNfseKey").value = p.nfseAccessKey || "";
+      $("inpNfsePdfUrl").value = p.nfsePdfUrl || "";
+
+      if (p.statusLabel === "Pago") {
+        hint.className = "alert alert-ok";
+        hint.innerHTML = `Cobrança <strong>Paga</strong>${p.paidDate ? ` em ${esc(p.paidDate.split("-").reverse().join("/"))}` : ""}${p.nfseNumber ? ` • NFS-e nº <strong>${esc(p.nfseNumber)}</strong> registrada` : ""}.`;
+      } else if (p.statusLabel === "Isento") {
+        hint.className = "alert alert-info";
+        hint.innerHTML = `Cobrança marcada como <strong>Isenta / Cancelada</strong>.`;
+      } else {
+        hint.className = "alert alert-warn";
+        hint.innerHTML = `Atenção: esta cobrança ainda consta como <strong>Em aberto</strong> no Financeiro${p.dueDate ? ` (venc. ${esc(p.dueDate.split("-").reverse().join("/"))})` : ""}. Confirme o recebimento antes de emitir o recibo de quitação.`;
+      }
+      hint.classList.remove("hidden");
+      renderPreview();
+    }
+
+    $("selStudent").addEventListener("change", (e) => applyStudent(e.target.value));
+    $("selPayment").addEventListener("change", (e) => applyPayment(e.target.value));
+
+    // Tabs
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Load Firestore data
+    async function loadAll() {
+      try {
+        const [cfgSnap, profSnap, bpSnap, paySnap] = await Promise.all([
+          getDoc(doc(db, "settings", "receiptConfig")).catch(() => null),
+          getDocs(collection(db, "profiles")),
+          getDocs(collection(db, "billingProfiles")).catch(() => null),
+          getDocs(collection(db, "payments")).catch(() => null)
+        ]);
+        if (cfgSnap && cfgSnap.exists()) {
+          cfg = { ...DEFAULT_CFG, ...(cfgSnap.data() || {}) };
+        }
+        billingMap = {};
+        if (bpSnap) bpSnap.forEach((d) => { billingMap[d.id] = d.data() || {}; });
+
+        const rank = { active: 0, paused: 1, placement: 2, pending: 3, inactive: 4 };
+        students = profSnap.docs
+          .map((d) => ({ uid: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const ra = rank[a.accountStatus || "active"] ?? 2;
+            const rb = rank[b.accountStatus || "active"] ?? 2;
+            if (ra !== rb) return ra - rb;
+            return `${a.firstName || ""} ${a.lastName || ""}`.localeCompare(`${b.firstName || ""} ${b.lastName || ""}`, "pt-BR");
+          });
+
+        payments = paySnap ? paySnap.docs.map(normalizePayment) : [];
+
+        populateSettingsForm();
+        populateStudentsSelect();
+
+        // Check URL parameters (?paymentId=... or ?uid=...)
+        const params = new URLSearchParams(window.location.search);
+        const paramPayId = params.get("paymentId") || "";
+        const paramUid = params.get("uid") || "";
+        if (paramPayId) {
+          const foundPay = payments.find((p) => p.id === paramPayId);
+          if (foundPay && foundPay.uid) {
+            $("selStudent").value = foundPay.uid;
+            applyStudent(foundPay.uid);
+            $("selPayment").value = paramPayId;
+            applyPayment(paramPayId);
+          }
+        } else if (paramUid && students.some((s) => s.uid === paramUid)) {
+          $("selStudent").value = paramUid;
+          applyStudent(paramUid);
+        }
+
+        renderPreview();
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao carregar dados: ${err?.code || ""} ${err?.message || err}`.trim());
+      }
+    }
+
+    // Defaults before auth finishes
+    $("inpMonth").value = currentMonthISO();
+    $("inpIssueDate").value = todayISO();
+    $("inpServiceDesc").value = defaultServiceDesc($("inpMonth").value);
+    initSignature();
+
+    // Auth
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "Credenciais inválidas.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./portal.html";
+        return;
+      }
+      setOnlyView("viewApp");
+      await loadAll();
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

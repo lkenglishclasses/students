@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Placement Test</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 7px 14px; font-size: 0.83rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .cefr-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .cefr-A1 { background: #4ab3a3; color: #fff; }
+    .cefr-A2 { background: #1b9973; color: #fff; }
+    .cefr-B1 { background: #f5c00b; color: #473600; }
+    .cefr-B2 { background: #ee7812; color: #fff; }
+    .cefr-C1 { background: #c61d60; color: #fff; }
+    .cefr-C2 { background: #6a429a; color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .box-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 28px;
+    }
+    .box-card h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
+    .box-card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
+
+    .wrap {
+      max-width: 880px;
+      margin: 26px auto 70px;
+      padding: 0 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-dot {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .step-dot.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .sec-banner {
+      background: #fff9db;
+      border: 1px solid #f0dc7a;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .sec-sub {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 3px;
+    }
+
+    .q-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #eef1f6;
+    }
+    .q-item:last-child { border-bottom: none; }
+    .q-label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .q-label .q-code {
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fcfdff;
+      font-family: inherit;
+    }
+    .input:focus, .inline-blank:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .inline-sentence {
+      font-size: 0.95rem;
+      line-height: 2.1;
+      color: var(--text);
+    }
+    .inline-blank {
+      border: 1px solid #b9c3d4;
+      border-radius: 8px;
+      padding: 4px 9px;
+      margin: 0 3px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+      width: 128px;
+      max-width: 100%;
+    }
+    .inline-blank.wide { width: 225px; }
+    .brackets {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-style: italic;
+      margin-left: 4px;
+    }
+    .radio-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.89rem;
+      background: #fafbfd;
+      cursor: pointer;
+    }
+    .radio-pill input { accent-color: var(--primary); cursor: pointer; }
+    .radio-pill:has(input:checked) {
+      border-color: var(--primary);
+      background: #edf1f9;
+      font-weight: 600;
+    }
+
+    .alert {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: #edf2fb; border-color: #cbd8f3; color: #193b7a; }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .field { margin-bottom: 14px; }
+    .fl { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 45, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal h2 { color: var(--primary); font-size: 1.25rem; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    @media (max-width: 600px) {
+      .card { padding: 18px; }
+      .inline-blank { width: 112px; }
+      .inline-blank.wide { width: 100%; margin: 4px 0; }
+    }
+    .lk-timer {
+      position: fixed;
+      top: 78px;
+      right: 18px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(20, 44, 92, 0.94);
+      color: #ffffff;
+      border: 2px solid var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 18px rgba(20, 44, 92, 0.22);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+      user-select: none;
+    }
+    @media (max-width: 600px) {
+      .lk-timer {
+        top: 74px;
+        right: 12px;
+        padding: 5px 11px;
+        font-size: 0.8rem;
+      }
+    }
+    @media print {
+      .lk-timer { display: none !important; }
+    }
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .res-stat {
+      background: #f5f7fb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .res-stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .res-stat-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .res-bands {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .res-band {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fcfdff;
+      font-size: 0.84rem;
+    }
+    .res-band-bar {
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .res-band-bar > div { height: 100%; }
+    @media (max-width: 600px) {
+      .res-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p style="margin:0;">Verificando seu acesso ao Placement Test...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h1>Placement Test</h1>
+      <p>Entre com o mesmo e-mail e senha da plataforma para realizar o teste de nivelamento.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewTeacherNotice" class="center-wrap hidden">
+    <div class="box-card">
+      <h1>Painel de Correção</h1>
+      <p>Você está conectado como professor. Acesse o painel exclusivo de nivelamentos para corrigir envios, ver o cruzamento com as 145 unidades e gerar PDFs.</p>
+      <a class="btn btn-primary" style="width:100%;" href="./nivelamento-professor.html">Abrir Leveling Tests (Professor)</a>
+    </div>
+  </main>
+
+  <main id="viewBlocked" class="center-wrap hidden">
+    <div class="box-card">
+      <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+      <h1 id="blockedTitle">Nivelamento indisponível</h1>
+      <p id="blockedText"></p>
+      <a class="btn btn-primary" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>
+    </div>
+  </main>
+
+  <main id="viewSubmitted" class="center-wrap hidden">
+    <div class="box-card">
+      <h1>Teste enviado com sucesso ✓</h1>
+      <div class="alert alert-ok" style="margin-bottom:14px;">
+        <strong>Envio único registrado!</strong> Seu Placement Test foi recebido e está em revisão pelo professor.
+      </div>
+      <p>Assim que o professor concluir a correção manual e liberar o diagnóstico, seu resultado aparecerá diretamente nesta página.</p>
+      <p id="submittedMeta" style="font-size:0.84rem; margin-bottom:20px;"></p>
+      <a class="btn btn-primary" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>
+    </div>
+  </main>
+
+  <main id="viewResult" class="wrap hidden">
+    <div id="pausedBannerResult" class="alert alert-warn hidden"></div>
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
+        <span class="brand-badge" style="width:58px; height:58px;"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+        <div>
+          <h1 style="font-size:1.35rem; color:var(--primary); margin:0;">Resultado do Placement Test</h1>
+          <p id="resMeta" style="color:var(--muted); font-size:0.85rem; margin:2px 0 0;"></p>
+        </div>
+      </div>
+
+      <div id="resStatsGrid" class="res-grid">
+        <div class="res-stat">
+          <div class="res-stat-label">Início Recomendado</div>
+          <div id="resStartUnit" class="res-stat-val">—</div>
+          <div id="resCefrWrap"></div>
+        </div>
+        <div id="resScoreBox" class="res-stat">
+          <div class="res-stat-label">Aproveitamento</div>
+          <div id="resScoreVal" class="res-stat-val">—</div>
+        </div>
+      </div>
+
+      <div id="resReviewBox" class="alert alert-warn" style="margin-bottom:14px;">
+        <strong>Unidades para revisão prévia:</strong> <span id="resReviewUnits"></span>
+      </div>
+
+      <div id="resNotesBox" class="alert alert-info hidden" style="margin-bottom:16px;">
+        <strong>Observações do Professor:</strong>
+        <p id="resNotes" style="margin:6px 0 0; white-space:pre-wrap;"></p>
+      </div>
+
+      <div id="resBandsSection" class="hidden" style="margin-top:18px;">
+        <h2 style="font-size:1rem; color:var(--primary); margin-bottom:4px;">Desempenho por Bloco (<em>English Grammar in Use</em>)</h2>
+        <div id="resBandsGrid" class="res-bands"></div>
+      </div>
+
+      <p id="resNextStepsText" style="font-size:0.84rem; color:var(--muted); margin:20px 0 16px;">
+        Este teste é de envio único. O detalhamento questão por questão fica com o professor e pode ser revisado juntos em aula.
+      </p>
+      <div class="btn-row">
+        <a id="btnGoExercises" class="btn btn-primary hidden" href="./index.html">Ir para Exercícios →</a>
+        <a id="btnBackPortalRes" class="btn btn-primary" href="./portal.html">Voltar ao Meu Portal</a>
+      </div>
+    </div>
+  </main>
+  <main id="viewTest" class="wrap hidden">
+    <div id="pausedBannerTest" class="alert alert-warn hidden"></div>
+    <div class="card" style="padding:20px 24px;">
+      <div class="progress-head">
+        <span id="stepTitle">Etapa 1 de 7</span>
+        <span id="draftStatus" style="color:var(--muted); font-weight:500; font-size:0.82rem;">Rascunho salvo automaticamente</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:14%;"></div></div>
+      <div id="stepDots" class="step-dots"></div>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>Atenção:</strong> responda com calma e sem tradutor para que o diagnóstico seja real. Este teste pode ser enviado <strong>apenas uma vez</strong> — seu progresso fica salvo neste navegador até você clicar em <em>Finalizar e Enviar</em>.
+    </div>
+
+    <div id="stepContent"></div>
+
+    <div id="submitError" class="alert alert-bad hidden"></div>
+
+    <div class="nav-actions">
+      <button id="btnPrev" class="btn" type="button">← Anterior</button>
+      <span id="bottomCounter" style="font-size:0.86rem; color:var(--muted); font-weight:600;"></span>
+      <button id="btnNext" class="btn btn-primary" type="button">Próxima etapa →</button>
+      <button id="btnFinish" class="btn btn-primary hidden" type="button">Finalizar e Enviar</button>
+    </div>
+  </main>
+<div id="testTimer" class="lk-timer hidden" title="Tempo decorrido no Placement Test" aria-live="off">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </svg>
+    <span id="testTimerValue">00:00</span>
+  </div>
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Confirmar envio definitivo?</h2>
+      <p id="confirmText">Após enviar, você não poderá editar nem refazer o teste de nivelamento. Deseja finalizar agora?</p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button id="btnCancelSend" class="btn" type="button">Revisar respostas</button>
+        <button id="btnConfirmSend" class="btn btn-primary" type="button">Sim, enviar agora</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const TEST_VERSION = "v1-2026";
+    const CEFR_MAP = {
+      A1: "Beginner",
+      A2: "Elementary",
+      B1: "Intermediate",
+      B2: "Upper Intermediate",
+      C1: "Advanced",
+      C2: "Mastery"
+    };
+
+    // IMPORTANTE: nenhum gabarito ou pontuação fica neste arquivo.
+    const TEST_STEPS = [
+      {
+        label: "1–2",
+        title: "Seções 1 e 2 — Informações Pessoais e Plural",
+        sections: [
+          {
+            title: "1 – Answer the following questions completely:",
+            items: [
+              { id: "s1a", code: "a)", type: "text", prompt: "What is your full name?" },
+              { id: "s1b", code: "b)", type: "text", prompt: "How old are you?" },
+              { id: "s1c", code: "c)", type: "text", prompt: "Where are you from?" },
+              { id: "s1d", code: "d)", type: "text", prompt: "When is your birthday?" },
+              { id: "s1e", code: "e)", type: "text", prompt: "What's your marital status?" },
+              { id: "s1f", code: "f)", type: "text", prompt: "Do you have children?" },
+              { id: "s1g", code: "g)", type: "text", prompt: "Where were you born?" },
+              { id: "s1h", code: "h)", type: "text", prompt: "What do you do?" },
+              { id: "s1i", code: "i)", type: "text", prompt: "What does your mother do?" },
+              { id: "s1j", code: "j)", type: "text", prompt: "What time does your mother have lunch?" },
+              { id: "s1k", code: "k)", type: "text", prompt: "Have you ever been abroad? If so, where have you been to?" },
+              { id: "s1l", code: "l)", type: "text", prompt: "How often do you travel?" },
+              { id: "s1m", code: "m)", type: "text", prompt: "What do you like to do in your free time?" },
+              { id: "s1n", code: "n)", type: "text", prompt: "What time is it now?" }
+            ]
+          },
+          {
+            title: "2 – Change the following sentences into plural form:",
+            items: [
+              { id: "s2a", code: "a)", type: "text", prompt: "She is an intelligent secretary." },
+              { id: "s2b", code: "b)", type: "text", prompt: "I cut myself with a knife." },
+              { id: "s2c", code: "c)", type: "text", prompt: "There is a mouse in the box." },
+              { id: "s2d", code: "d)", type: "text", prompt: "Is he a nice child?" },
+              { id: "s2e", code: "e)", type: "text", prompt: "She bought new furniture." },
+              { id: "s2f", code: "f)", type: "text", prompt: "It is an important information." },
+              { id: "s2g", code: "g)", type: "text", prompt: "My pair of jeans is beautiful." },
+              { id: "s2h", code: "h)", type: "text", prompt: "He is from that big city." },
+              { id: "s2i", code: "i)", type: "text", prompt: "This is a golden watch." }
+            ]
+          }
+        ]
+      },
+      {
+        label: "3–5",
+        title: "Seções 3, 4 e 5 — Números, Genitivo e Preposições",
+        sections: [
+          {
+            title: "3 – Write the following numbers in full:",
+            items: [
+              { id: "s3a", code: "a)", type: "text", prompt: "1999 (year):" },
+              { id: "s3b", code: "b)", type: "text", prompt: "1500 (year):" },
+              { id: "s3c", code: "c)", type: "text", prompt: "4,789,233 (cardinal):" },
+              { id: "s3d", code: "d)", type: "text", prompt: "739 (ordinal):" },
+              { id: "s3e", code: "e)", type: "text", prompt: "6,355,121 (ordinal):" }
+            ]
+          },
+          {
+            title: "4 – Change the following sentences into genitive case:",
+            items: [
+              { id: "s4a", code: "a)", type: "text", prompt: "That is the house of Charles:" },
+              { id: "s4b", code: "b)", type: "text", prompt: "Those are the keys of the man:" },
+              { id: "s4c", code: "c)", type: "text", prompt: "They are the bananas of the monkey:" },
+              { id: "s4d", code: "d)", type: "text", prompt: "It is the computer of the girls:" },
+              { id: "s4e", code: "e)", type: "text", prompt: "The car of Jane and Paul:" }
+            ]
+          },
+          {
+            title: "5 – Fill in the blanks with the correct prepositions:",
+            items: [
+              { id: "s5a", code: "a)", type: "blanks", template: "My mother works ___ Bradesco. She always arrives home ___ night." },
+              { id: "s5b", code: "b)", type: "blanks", template: "There is a picture ___ the wall." },
+              { id: "s5c", code: "c)", type: "blanks", template: "I usually go ___ the beach ___ Sundays." },
+              { id: "s5d", code: "d)", type: "blanks", template: "___ pizza and lasagna, I prefer pizza." },
+              { id: "s5e", code: "e)", type: "blanks", template: "___ all kinds of films, my favorite one is comedy." },
+              { id: "s5f", code: "f)", type: "blanks", template: "\"Where is your father?\" \"I think he is ___ his office.\"" },
+              { id: "s5g", code: "g)", type: "blanks", template: "\"What's your sister doing?\" \"She's speaking ___ the phone right now.\"" },
+              { id: "s5h", code: "h)", type: "blanks", template: "I like to sit ___ the television while I'm having dinner." },
+              { id: "s5i", code: "i)", type: "blanks", template: "She usually goes to bed ___ 11 o'clock." },
+              { id: "s5j", code: "j)", type: "blanks", template: "We usually go ___ our house ___ work ___ car every day." },
+              { id: "s5k", code: "k)", type: "blanks", template: "\"Where do you live?\" \"I live ___ Rio de Janeiro.\"" },
+              { id: "s5l", code: "l)", type: "blanks", template: "Christmas is ___ December." },
+              { id: "s5m", code: "m)", type: "blanks", template: "I work ___ Rio Branco Av." },
+              { id: "s5n", code: "n)", type: "blanks", template: "I like to go shopping ___ Plaza." },
+              { id: "s5o", code: "o)", type: "blanks", template: "What do you like to do ___ your vacation?" },
+              { id: "s5p", code: "p)", type: "blanks", template: "The airplane is flying ___ the house." }
+            ]
+          }
+        ]
+      },
+      {
+        label: "6–7",
+        title: "Seções 6 e 7 — Família e Formação de Perguntas",
+        sections: [
+          {
+            title: "6 – Answer the following questions related to family members:",
+            items: [
+              { id: "s6a", code: "a)", type: "text", prompt: "What's the relation between you and your mother's daughter?" },
+              { id: "s6b", code: "b)", type: "text", prompt: "What's the relation between you and your wife's / husband's brother?" },
+              { id: "s6c", code: "c)", type: "text", prompt: "What's the relation between you and your father's sister?" },
+              { id: "s6d", code: "d)", type: "text", prompt: "What's the relation between you and your niece's brother?" },
+              { id: "s6e", code: "e)", type: "text", prompt: "What's the relation between you and your mother's grandmother?" }
+            ]
+          },
+          {
+            title: "7 – Make up questions for the following answers:",
+            items: [
+              { id: "s7a", code: "a)", type: "text", prompt: "Ann: \"My mother goes to work at 7:30.\" → Question:" },
+              { id: "s7b", code: "b)", type: "text", prompt: "\"I prefer Brazilian music.\" → Question:" },
+              { id: "s7c", code: "c)", type: "text", prompt: "\"I have lived here for 2 years.\" → Question:" },
+              { id: "s7d", code: "d)", type: "text", prompt: "\"I think I will travel to Recife next holiday.\" → Question:" },
+              { id: "s7e", code: "e)", type: "text", prompt: "\"No, I hadn't seen her before.\" → Question:" },
+              { id: "s7f", code: "f)", type: "text", prompt: "\"I was talking about my father.\" → Question:" },
+              { id: "s7g", code: "g)", type: "text", prompt: "\"She works hard because she needs money.\" → Question:" },
+              { id: "s7h", code: "h)", type: "text", prompt: "\"Yes, I have already been to England.\" → Question:" },
+              { id: "s7i", code: "i)", type: "text", prompt: "\"We usually eat out twice a month.\" → Question:" },
+              { id: "s7j", code: "j)", type: "text", prompt: "\"My favorite singer is Ana Carolina.\" → Question:" },
+              { id: "s7k", code: "k)", type: "text", prompt: "\"They were having lunch when she called.\" → Question:" },
+              { id: "s7l", code: "l)", type: "text", prompt: "\"My father is watching TV now.\" → Question:" }
+            ]
+          }
+        ]
+      },
+      {
+        label: "8–10",
+        title: "Seções 8, 9 e 10 — Pronomes e Tempos Verbais",
+        sections: [
+          {
+            title: "8 – Rewrite the sentences using the correct pronouns:",
+            items: [
+              { id: "s8a", code: "a)", type: "text", prompt: "This is Sarah's umbrella." },
+              { id: "s8b", code: "b)", type: "text", prompt: "Paul is talking about Mary." },
+              { id: "s8c", code: "c)", type: "text", prompt: "Does Jane live alone?" },
+              { id: "s8d", code: "d)", type: "text", prompt: "Does your friend live with his parents?" },
+              { id: "s8e", code: "e)", type: "text", prompt: "I don't like to go to the cinema alone." },
+              { id: "s8f", code: "f)", type: "text", prompt: "My cat is always playing with the dogs." },
+              { id: "s8g", code: "g)", type: "text", prompt: "Do you listen to Madonna?" }
+            ]
+          },
+          {
+            title: "9 – Complete the sentences with the correct pronouns and adjectives:",
+            items: [
+              { id: "s9a", code: "a)", type: "blanks", template: "Sarah and Josh love ___ friends because ___ are nice to ___ ." },
+              { id: "s9b", code: "b)", type: "blanks", template: "The little girl hurt ___ while she was playing." },
+              { id: "s9c", code: "c)", type: "blanks", template: "You shouldn't blame ___ for the accident. It wasn't ___ fault." },
+              { id: "s9d", code: "d)", type: "blanks", template: "\"Are those your pencils, George?\" \"No, they aren't ___ . They belong to Paul.\" \"Give ___ to ___ .\"" },
+              { id: "s9e", code: "e)", type: "blanks", template: "I think the children are enjoying ___ very much at the amusement park today." },
+              { id: "s9f", code: "f)", type: "blanks", template: "Do you live with ___ family? Because Paul and ___ sister don't live with ___ ." }
+            ]
+          },
+          {
+            title: "10 – Answer the following questions:",
+            items: [
+              { id: "s10a", code: "a)", type: "text", prompt: "What is your best friend doing now?" },
+              { id: "s10b", code: "b)", type: "text", prompt: "What are you doing after this test?" },
+              { id: "s10c", code: "c)", type: "text", prompt: "By what time will you have arrived home today?" },
+              { id: "s10d", code: "d)", type: "text", prompt: "Where will you be going tomorrow morning?" },
+              { id: "s10e", code: "e)", type: "text", prompt: "Have you ever spoken to a famous person?" },
+              { id: "s10f", code: "f)", type: "text", prompt: "Had you already studied English before?" },
+              { id: "s10g", code: "g)", type: "text", prompt: "Where were you yesterday night?" },
+              { id: "s10h", code: "h)", type: "text", prompt: "What did you eat at lunch yesterday?" },
+              { id: "s10i", code: "i)", type: "text", prompt: "What was the weather like yesterday?" },
+              { id: "s10j", code: "j)", type: "text", prompt: "How much bread do you eat in the morning?" }
+            ]
+          }
+        ]
+      },
+      {
+        label: "11–13",
+        title: "Seções 11, 12 e 13 — Múltipla Escolha, Reported Speech e Passiva",
+        sections: [
+          {
+            title: "11 – Choose the right option and fill in the blanks:",
+            items: [
+              { id: "s11a", code: "a)", type: "radio", prompt: "Reading a book is _____________ reading a newspaper.", options: ["better than", "the best", "more good than"] },
+              { id: "s11b", code: "b)", type: "radio", prompt: "She is _____________ woman I've ever seen!", options: ["the prettier", "the prettiest", "the most pretty"] },
+              { id: "s11c", code: "c)", type: "radio", prompt: "English is _____________ Japanese.", options: ["easier than", "the easiest", "more easy than"] },
+              { id: "s11d", code: "d)", type: "radio", prompt: "Flip flops are _____________ shoes ever!", options: ["the most comfortable", "the comfortablest", "more comfortable than"] },
+              { id: "s11e", code: "e)", type: "radio", prompt: "How _____________ water do you drink per day?", options: ["much", "many", "long"] },
+              { id: "s11f", code: "f)", type: "radio", prompt: "She looks sad because she has _____________ good friends to help her.", options: ["a little", "few", "little", "a few"] },
+              { id: "s11g", code: "g)", type: "radio", prompt: "I have _____________ work to do today.", options: ["a lot of", "a few", "much"] },
+              { id: "s11h", code: "h)", type: "radio", prompt: "She doesn't have _____________ time to have fun.", options: ["many", "much", "a few"] },
+              { id: "s11i", code: "i)", type: "radio", prompt: "Everybody needs _____________ time to relax.", options: ["many", "a few", "much", "a little"] },
+              { id: "s11j", code: "j)", type: "radio", prompt: "Would you like _____________ coffee?", options: ["some", "no", "any"] },
+              { id: "s11k", code: "k)", type: "radio", prompt: "Sally has never visited Japan.", options: ["Neither hasn't Tommy.", "Tommy hasn't either.", "Tommy has too."] },
+              { id: "s11l", code: "l)", type: "radio", prompt: "We will travel next holiday.", options: ["So will they.", "They will neither.", "They won't too."] },
+              { id: "s11m", code: "m)", type: "radio", prompt: "I am excited about our trip.", options: ["So he is.", "He is either.", "He is too."] },
+              { id: "s11n", code: "n)", type: "radio", prompt: "Everybody saw that film, _____________?", options: ["didn't he?", "didn't they?", "did they?", "did he?"] },
+              { id: "s11o", code: "o)", type: "radio", prompt: "Let's go out for some fresh air, _____________?", options: ["won't we?", "shall we?", "can we?", "will we?"] },
+              { id: "s11p", code: "p)", type: "radio", prompt: "I am a nice driver, _____________?", options: ["aren't I?", "am I?", "aren't you?"] }
+            ]
+          },
+          {
+            title: "12 – Change the following sentences into indirect / reported speech:",
+            items: [
+              { id: "s12a", code: "a)", type: "text", prompt: "Paula said to you: \"I can't swim well.\"" },
+              { id: "s12b", code: "b)", type: "text", prompt: "Tommy said: \"I'm going to buy a computer next week.\"" },
+              { id: "s12c", code: "c)", type: "text", prompt: "He asked her: \"Where were you last night?\"" },
+              { id: "s12d", code: "d)", type: "text", prompt: "They asked their teacher: \"Are you angry today?\"" },
+              { id: "s12e", code: "e)", type: "text", prompt: "The interviewer asked the candidate: \"What is your telephone number?\"" },
+              { id: "s12f", code: "f)", type: "text", prompt: "The waiter said to the customer: \"Don't smoke in here!\"" },
+              { id: "s12g", code: "g)", type: "text", prompt: "The wife said to her husband: \"Come here now!\"" },
+              { id: "s12h", code: "h)", type: "text", prompt: "The mother asked her daughter: \"Did you have lunch by yourself yesterday?\"" }
+            ]
+          },
+          {
+            title: "13 – Change the sentences below into the passive voice:",
+            items: [
+              { id: "s13a", code: "a)", type: "text", prompt: "Someone took my pen yesterday:" },
+              { id: "s13b", code: "b)", type: "text", prompt: "Gustave Eiffel built the Eiffel Tower." },
+              { id: "s13c", code: "c)", type: "text", prompt: "Do many people speak English?" },
+              { id: "s13d", code: "d)", type: "text", prompt: "Has she written the e-mails?" },
+              { id: "s13e", code: "e)", type: "text", prompt: "Bees make honey." },
+              { id: "s13f", code: "f)", type: "text", prompt: "The chef hasn't made dinner." },
+              { id: "s13g", code: "g)", type: "text", prompt: "Is the boss holding the conference now?" },
+              { id: "s13h", code: "h)", type: "text", prompt: "Alexander Graham Bell invented the telephone." }
+            ]
+          }
+        ]
+      },
+      {
+        label: "14–16",
+        title: "Seções 14, 15 e 16 — Pronomes Relativos, Ordem e Phrasal Verbs",
+        sections: [
+          {
+            title: "14 – Complete using a relative / interrogative pronoun (who, whom, whose, which, when, where):",
+            items: [
+              { id: "s14a", code: "a)", type: "blanks", template: "To ___ did you send that letter?" },
+              { id: "s14b", code: "b)", type: "blanks", template: "We may never know ___ was responsible for the accident." },
+              { id: "s14c", code: "c)", type: "blanks", template: "That is the boy ___ mother is my best friend." },
+              { id: "s14d", code: "d)", type: "blanks", template: "With ___ will she be going to the ball?" },
+              { id: "s14e", code: "e)", type: "blanks", template: "An airport is a place ___ planes take off and land." },
+              { id: "s14f", code: "f)", type: "blanks", template: "My mobile phone, ___ is brand new, is very important to me." },
+              { id: "s14g", code: "g)", type: "blanks", template: "This is the time of the year ___ many people catch a cold." }
+            ]
+          },
+          {
+            title: "15 – Complete with the adjectives and adverbs in brackets in the correct order:",
+            items: [
+              { id: "s15a", code: "a)", type: "blanks", template: "A: Are you looking for something? B: Yes, I've lost a ___ ___ ___ scarf. Have you seen it?", hint: "[silk, long, black]" },
+              { id: "s15b", code: "b)", type: "blanks", template: "A: I don't really like these pictures, do you? B: No, and I can't bear those ___ ___ picture frames.", hint: "[gold, awful]" },
+              { id: "s15c", code: "c)", type: "blanks", template: "A: I've just arrived on the flight from Athens, but my suitcase hasn't arrived. B: What is it like? A: It's a ___ ___ ___ case.", hint: "[black, leather, big]" },
+              { id: "s15d", code: "d)", type: "blanks", template: "May I help you, ma'am? B: Yes, I'm looking for a ___ ___ ___ purse. Have you seen it?", hint: "[leather, small, gray]" },
+              { id: "s15e", code: "e)", type: "blanks", wide: true, template: "I read my book ___ ___ ___ .", hint: "[last night, silently, in my bedroom]" },
+              { id: "s15f", code: "f)", type: "blanks", wide: true, template: "The girl ran ___ ___ ___ .", hint: "[to get away from the thief, into her house, desperately]" }
+            ]
+          },
+          {
+            title: "16 – Make up sentences using the following phrasal verbs:",
+            items: [
+              { id: "s16a", code: "a)", type: "text", prompt: "To look up:" },
+              { id: "s16b", code: "b)", type: "text", prompt: "To run out of:" },
+              { id: "s16c", code: "c)", type: "text", prompt: "To figure out:" },
+              { id: "s16d", code: "d)", type: "text", prompt: "To look forward to:" },
+              { id: "s16e", code: "e)", type: "text", prompt: "To pick up:" },
+              { id: "s16f", code: "f)", type: "text", prompt: "To give up:" }
+            ]
+          }
+        ]
+      },
+      {
+        label: "17–21",
+        title: "Seções 17 a 21 — Gerúndio/Infinitivo, Erros, Modais, Hábitos e Redação",
+        sections: [
+          {
+            title: "17 – Fill in the blanks using gerund or infinitive form:",
+            items: [
+              { id: "s17a", code: "a)", type: "blanks", template: "Women stop ___ when they reach sixty.", hint: "[to work]" },
+              { id: "s17b", code: "b)", type: "blanks", template: "I don't allow my students ___ in the classroom.", hint: "[to smoke]" },
+              { id: "s17c", code: "c)", type: "blanks", template: "My father still remembers ___ Brave Heart.", hint: "[to watch]" },
+              { id: "s17d", code: "d)", type: "blanks", template: "\"Tom, remember ___ a loaf of bread while you're at the shops, will you?\"", hint: "[to buy]" },
+              { id: "s17e", code: "e)", type: "blanks", template: "It will not be easy to do all the work today. We'll try ___ the work before tonight.", hint: "[to finish]" },
+              { id: "s17f", code: "f)", type: "blanks", template: "I don't regret ___ her what I thought about her, even if it made her cry.", hint: "[to tell]" },
+              { id: "s17g", code: "g)", type: "blanks", template: "Have you finished ___ your hair?", hint: "[to wash]" }
+            ]
+          },
+          {
+            title: "18 – Correct the mistakes in the following sentences:",
+            sub: "If you think a sentence is already correct, write it again as it is.",
+            items: [
+              { id: "s18a", code: "a)", type: "text", prompt: "I am probably going to eat out tonight." },
+              { id: "s18b", code: "b)", type: "text", prompt: "Where did you went last night?" },
+              { id: "s18c", code: "c)", type: "text", prompt: "I will be slept tonight." },
+              { id: "s18d", code: "d)", type: "text", prompt: "How many money do you have?" },
+              { id: "s18e", code: "e)", type: "text", prompt: "Can you to play chess?" },
+              { id: "s18f", code: "f)", type: "text", prompt: "I always try to say the truth." }
+            ]
+          },
+          {
+            title: "19 – Choose the right modal verb among the possibilities given:",
+            items: [
+              { id: "s19a", code: "a)", type: "radio", prompt: "Michael Jackson _____________ sing and dance very well.", options: ["can", "could", "may"] },
+              { id: "s19b", code: "b)", type: "radio", prompt: "I _____________ go out today but I'm not sure.", options: ["could", "may", "can"] },
+              { id: "s19c", code: "c)", type: "radio", prompt: "Drivers _____________ drink alcohol before driving.", options: ["shouldn't", "mustn't", "may not"] },
+              { id: "s19d", code: "d)", type: "radio", prompt: "_____________ I have the menu, please?", options: ["should", "may", "can"] },
+              { id: "s19e", code: "e)", type: "radio", prompt: "I think you _____________ put on a coat before leaving. It's a little cold.", options: ["must", "should", "have to"] },
+              { id: "s19f", code: "f)", type: "radio", prompt: "_____________ I stay or _____________ go now?", options: ["must", "have to", "should"] }
+            ]
+          },
+          {
+            title: "20 – Answer a few more questions about yourself and your habits:",
+            items: [
+              { id: "s20a", code: "a)", type: "text", prompt: "What did you use to play when you were a child?" },
+              { id: "s20b", code: "b)", type: "text", prompt: "Are you used to speaking in public?" },
+              { id: "s20c", code: "c)", type: "text", prompt: "Are you used to eating healthy food?" },
+              { id: "s20d", code: "d)", type: "text", prompt: "What are doctors supposed to do?" },
+              { id: "s20e", code: "e)", type: "text", prompt: "What were you supposed to do yesterday but you didn't?" }
+            ]
+          },
+          {
+            title: "21 – COMPOSITION",
+            sub: "Write a short text telling me why you want to study English, what is your opinion about the language and your expectations about it:",
+            items: [
+              { id: "s21a", code: "", type: "textarea", prompt: "" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const ALL_ITEMS = TEST_STEPS.flatMap((st) => st.sections.flatMap((sec) => sec.items));
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentProfile = null;
+    let currentStep = 0;
+    let answers = {};
+let timerInterval = null;
+    let testStartedAt = null;
+    let lastDurationSeconds = 0;
+
+    function timerKey(uid) { return `lk_placement_timer_${uid}`; }
+
+    function formatDuration(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+    }
+
+    function getElapsedSeconds() {
+      if (!testStartedAt) return lastDurationSeconds;
+      return Math.max(0, Math.floor((Date.now() - testStartedAt) / 1000));
+    }
+
+    function startTimer(uid) {
+      stopTimer();
+      try {
+        const saved = Number(localStorage.getItem(timerKey(uid)));
+        if (saved && !isNaN(saved) && saved <= Date.now()) {
+          testStartedAt = saved;
+        } else {
+          testStartedAt = Date.now();
+          localStorage.setItem(timerKey(uid), String(testStartedAt));
+        }
+      } catch {
+        testStartedAt = Date.now();
+      }
+      const tick = () => {
+        lastDurationSeconds = getElapsedSeconds();
+        $("testTimerValue").textContent = formatDuration(lastDurationSeconds);
+      };
+      tick();
+      $("testTimer").classList.remove("hidden");
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      $("testTimer").classList.add("hidden");
+    }
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function draftKey(uid) { return `lk_placement_draft_${uid}`; }
+
+    function loadDraft(uid) {
+      try {
+        const raw = localStorage.getItem(draftKey(uid));
+        answers = raw ? JSON.parse(raw) : {};
+      } catch {
+        answers = {};
+      }
+    }
+
+    function saveDraft() {
+      if (!currentUser) return;
+      try {
+        localStorage.setItem(draftKey(currentUser.uid), JSON.stringify(answers));
+        $("draftStatus").textContent = "Rascunho salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      } catch {}
+    }
+
+    function countAnswered() {
+      let c = 0;
+      ALL_ITEMS.forEach((item) => {
+        const val = answers[item.id];
+        if (item.type === "blanks") {
+          if (Array.isArray(val) && val.some((v) => String(v || "").trim() !== "")) c++;
+        } else {
+          if (String(val || "").trim() !== "") c++;
+        }
+      });
+      return c;
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return "";
+      const [y, m, d] = String(iso).split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function showBlocked(badgeHtml, title, text) {
+      $("blockedBadgeWrap").innerHTML = badgeHtml;
+      $("blockedTitle").textContent = title;
+      $("blockedText").textContent = text;
+      setOnlyView("viewBlocked");
+    }
+
+    function fillPausedBanner(el) {
+      if (!el) return;
+      if (currentProfile && currentProfile.accountStatus === "paused") {
+        let extra = "";
+        if (currentProfile.statusNote) extra += ` Motivo: ${esc(currentProfile.statusNote)}.`;
+        if (currentProfile.returnDate) {
+          const retBR = formatDateBR(currentProfile.returnDate);
+          if (retBR) extra += ` Previsão de retorno: ${retBR}.`;
+        }
+        el.innerHTML = `<strong>Matrícula congelada / pausada.</strong>${extra}`;
+        el.classList.remove("hidden");
+      } else {
+        el.classList.add("hidden");
+      }
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewTeacherNotice", "viewBlocked", "viewSubmitted", "viewResult", "viewTest"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+      if (id !== "viewTest") stopTimer();
+    }
+
+    function renderStepDots() {
+      $("stepDots").innerHTML = TEST_STEPS.map((st, idx) =>
+        `<button type="button" class="step-dot ${idx === currentStep ? "active" : ""}" data-step="${idx}">${esc(st.label)}</button>`
+      ).join("");
+      document.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentStep = Number(btn.dataset.step);
+          renderStep();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderStep() {
+      const step = TEST_STEPS[currentStep];
+      const total = TEST_STEPS.length;
+      $("stepTitle").textContent = `Etapa ${currentStep + 1} de ${total} — ${step.title}`;
+      $("progressFill").style.width = `${Math.round(((currentStep + 1) / total) * 100)}%`;
+      renderStepDots();
+
+      const html = step.sections.map((sec) => {
+        const itemsHtml = sec.items.map((item) => {
+          const codeHtml = item.code ? `<span class="q-code">${esc(item.code)}</span>` : "";
+          if (item.type === "text") {
+            const val = esc(answers[item.id] || "");
+            return `
+              <div class="q-item">
+                <label class="q-label" for="inp_${item.id}">${codeHtml}${esc(item.prompt)}</label>
+                <input id="inp_${item.id}" class="input" type="text" data-qid="${item.id}" value="${val}" placeholder="Digite sua resposta..." />
+              </div>`;
+          }
+          if (item.type === "textarea") {
+            const val = esc(answers[item.id] || "");
+            return `
+              <div class="q-item">
+                <textarea id="inp_${item.id}" class="input" rows="8" data-qid="${item.id}" placeholder="Write your text here...">${val}</textarea>
+              </div>`;
+          }
+          if (item.type === "radio") {
+            const cur = answers[item.id] || "";
+            const optsHtml = item.options.map((opt) => {
+              const checked = cur === opt ? "checked" : "";
+              return `<label class="radio-pill"><input type="radio" name="r_${item.id}" value="${esc(opt)}" data-qid="${item.id}" ${checked} /> ${esc(opt)}</label>`;
+            }).join("");
+            return `
+              <div class="q-item">
+                <div class="q-label">${codeHtml}${esc(item.prompt)}</div>
+                <div class="radio-grid">${optsHtml}</div>
+              </div>`;
+          }
+          if (item.type === "blanks") {
+            const parts = item.template.split("___");
+            const arr = Array.isArray(answers[item.id]) ? answers[item.id] : [];
+            let built = "";
+            parts.forEach((p, idx) => {
+              built += esc(p);
+              if (idx < parts.length - 1) {
+                built += `<input type="text" class="inline-blank ${item.wide ? "wide" : ""}" data-qid="${item.id}" data-bidx="${idx}" value="${esc(arr[idx] || "")}" aria-label="${esc(item.id)} campo ${idx + 1}" />`;
+              }
+            });
+            const hintHtml = item.hint ? `<span class="brackets">${esc(item.hint)}</span>` : "";
+            return `
+              <div class="q-item">
+                <div class="inline-sentence"><span class="q-code" style="color:var(--primary);font-weight:800;margin-right:4px;">${esc(item.code)}</span>${built}${hintHtml}</div>
+              </div>`;
+          }
+          return "";
+        }).join("");
+
+        return `
+          <section class="card">
+            <div class="sec-banner">${esc(sec.title)}${sec.sub ? `<span class="sec-sub">${esc(sec.sub)}</span>` : ""}</div>
+            ${itemsHtml}
+          </section>`;
+      }).join("");
+
+      $("stepContent").innerHTML = html;
+
+      // Bind inputs
+      $("stepContent").querySelectorAll("input[type='text'], textarea").forEach((el) => {
+        el.addEventListener("input", () => {
+          const qid = el.dataset.qid;
+          if (el.dataset.bidx !== undefined) {
+            if (!Array.isArray(answers[qid])) answers[qid] = [];
+            answers[qid][Number(el.dataset.bidx)] = el.value;
+          } else {
+            answers[qid] = el.value;
+          }
+          saveDraft();
+          updateCounter();
+        });
+      });
+
+      $("stepContent").querySelectorAll("input[type='radio']").forEach((el) => {
+        el.addEventListener("change", () => {
+          answers[el.dataset.qid] = el.value;
+          saveDraft();
+          updateCounter();
+        });
+      });
+
+      $("btnPrev").disabled = currentStep === 0;
+      const isLast = currentStep === total - 1;
+      $("btnNext").classList.toggle("hidden", isLast);
+      $("btnFinish").classList.toggle("hidden", !isLast);
+      updateCounter();
+    }
+
+    function updateCounter() {
+      $("bottomCounter").textContent = `${countAnswered()} de ${ALL_ITEMS.length} respondidas`;
+    }
+
+    $("btnPrev").addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    $("btnNext").addEventListener("click", () => {
+      if (currentStep < TEST_STEPS.length - 1) {
+        currentStep++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    $("btnFinish").addEventListener("click", () => {
+      const answered = countAnswered();
+      const missing = ALL_ITEMS.length - answered;
+      $("confirmText").textContent = missing > 0
+        ? `Você respondeu ${answered} de ${ALL_ITEMS.length} itens (${missing} ficaram em branco). Após enviar, não será possível editar nem refazer o teste. Deseja enviar mesmo assim?`
+        : `Todas as ${ALL_ITEMS.length} questões estão preenchidas! Após enviar, não será possível editar nem refazer o teste. Confirmar envio?`;
+      $("confirmModal").classList.remove("hidden");
+    });
+
+    $("btnCancelSend").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+
+    $("btnConfirmSend").addEventListener("click", async () => {
+      $("confirmModal").classList.add("hidden");
+      $("submitError").classList.add("hidden");
+      $("btnFinish").disabled = true;
+      $("btnConfirmSend").disabled = true;
+
+      let studentName = currentUser.email;
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", currentUser.uid));
+        if (pSnap.exists()) {
+          const p = pSnap.data();
+          studentName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || currentUser.email;
+        }
+      } catch {}
+
+     const durationSeconds = getElapsedSeconds();
+      const startedAtIso = testStartedAt ? new Date(testStartedAt).toISOString() : "";
+
+      try {
+        await setDoc(doc(db, "levelingSubmissions", currentUser.uid), {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          studentName,
+          testVersion: TEST_VERSION,
+          answers,
+          answeredCount: countAnswered(),
+          totalItems: ALL_ITEMS.length,
+          durationSeconds,
+          startedAtIso,
+          submittedAt: serverTimestamp()
+        });
+        try {
+          localStorage.removeItem(draftKey(currentUser.uid));
+          localStorage.removeItem(timerKey(currentUser.uid));
+        } catch {}
+        lastDurationSeconds = durationSeconds;
+        testStartedAt = null;
+        stopTimer();
+        $("submittedMeta").textContent = `Enviado por ${currentUser.email} • Tempo de realização: ${formatDuration(durationSeconds)}.`;
+        setOnlyView("viewSubmitted");
+      } catch (err) {
+        console.error(err);
+        $("submitError").textContent = "Não foi possível enviar (verifique sua conexão ou se o teste já foi enviado anteriormente).";
+        $("submitError").classList.remove("hidden");
+      } finally {
+        $("btnFinish").disabled = false;
+        $("btnConfirmSend").disabled = false;
+      }
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      $("btnLogin").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos.";
+        $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLogin").disabled = false;
+      }
+    });
+
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    function renderPublishedResult(pub, sub) {
+      const subTs = sub?.submittedAt;
+      const subDt = subTs && typeof subTs.toDate === "function" ? subTs.toDate().toLocaleString("pt-BR") : "";
+      const pubTs = pub?.publishedAt;
+      const pubDt = pubTs && typeof pubTs.toDate === "function" ? pubTs.toDate().toLocaleDateString("pt-BR") : "";
+      const dur = typeof sub?.durationSeconds === "number" ? formatDuration(sub.durationSeconds) : "";
+
+      const metaParts = [];
+      if (subDt) metaParts.push(`Enviado em ${subDt}`);
+      if (dur) metaParts.push(`Duração: ${dur}`);
+      if (pubDt) metaParts.push(`Liberado em ${pubDt}`);
+      $("resMeta").textContent = metaParts.join(" • ");
+
+      $("resStartUnit").textContent = pub.startUnit || "A definir com o professor";
+      const cefr = String(pub.cefrLevel || "").trim().toUpperCase();
+      $("resCefrWrap").innerHTML = CEFR_MAP[cefr]
+        ? `<span class="cefr-pill cefr-${esc(cefr)}">Nível ${esc(cefr)} — ${esc(CEFR_MAP[cefr])}</span>`
+        : "";
+      const isActive = (currentProfile?.accountStatus || "") === "active";
+      $("btnGoExercises").classList.toggle("hidden", !isActive);
+      $("btnBackPortalRes").className = isActive ? "btn" : "btn btn-primary";
+      $("resNextStepsText").textContent = isActive
+        ? "Sua matrícula já está ativa e sua unidade inicial foi liberada! Este teste é de envio único — o detalhamento questão por questão pode ser revisado juntos em aula."
+        : "Este teste é de envio único. O detalhamento questão por questão fica com o professor e pode ser revisado juntos em aula.";
+      fillPausedBanner($("pausedBannerResult"));
+
+      const showScore = pub.showScore !== false && Number(pub.gradedCount) > 0;
+      $("resScoreBox").classList.toggle("hidden", !showScore);
+      $("resStatsGrid").style.gridTemplateColumns = showScore ? "" : "1fr";
+      if (showScore) {
+        $("resScoreVal").textContent = `${pub.score}/${pub.gradedCount} (${pub.percent}%)`;
+      }
+
+      $("resReviewUnits").textContent = pub.reviewUnits || "Nenhuma revisão prévia necessária";
+
+      const notes = String(pub.notes || "").trim();
+      $("resNotesBox").classList.toggle("hidden", !notes);
+      $("resNotes").textContent = notes;
+
+      const bands = Array.isArray(pub.bandSummary) ? pub.bandSummary.filter((b) => b.graded > 0) : [];
+      $("resBandsSection").classList.toggle("hidden", !showScore || bands.length === 0);
+      if (showScore && bands.length > 0) {
+        $("resBandsGrid").innerHTML = bands.map((b) => {
+          const pct = Math.round(Number(b.pct) || 0);
+          const color = pct >= 80 ? "#198754" : pct >= 65 ? "#d99b00" : "#c62828";
+          return `
+            <div class="res-band">
+              <div style="display:flex; justify-content:space-between; gap:6px;">
+                <strong>${esc(b.label)}</strong>
+                <span style="font-weight:800; color:${color};">${pct}%</span>
+              </div>
+              <div style="color:var(--muted); font-size:0.78rem; margin-top:2px;">${esc(b.score)}/${esc(b.graded)} pts</div>
+              <div class="res-band-bar"><div style="width:${pct}%; background:${color};"></div></div>
+            </div>`;
+        }).join("");
+      } else {
+        $("resBandsGrid").innerHTML = "";
+      }
+
+      setOnlyView("viewResult");
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
+        setOnlyView("viewTeacherNotice");
+        return;
+      }
+      currentProfile = null;
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", user.uid));
+        if (!pSnap.exists()) {
+          showBlocked(
+            `<span class="badge badge-warn">Cadastro incompleto</span>`,
+            "Conclua seu cadastro primeiro",
+            "Para acessar o Placement Test, finalize o aceite das condições e seus dados no Meu Portal."
+          );
+          return;
+        }
+        currentProfile = pSnap.data();
+      } catch (err) {
+        console.error(err);
+        showBlocked(
+          `<span class="badge badge-bad">Erro de leitura</span>`,
+          "Não foi possível verificar seu cadastro",
+          "Verifique sua conexão e recarregue a página. Se o problema persistir, avise o professor."
+        );
+        return;
+      }
+
+      const st = currentProfile.accountStatus || "active";
+      if (st === "pending") {
+        showBlocked(
+          `<span class="badge badge-warn">Aguardando aprovação</span>`,
+          "Cadastro em análise",
+          "Seu cadastro ainda está sendo revisado pelo professor. O Placement Test será liberado assim que ele aprovar seu acesso."
+        );
+        return;
+      }
+      if (st === "inactive") {
+        showBlocked(
+          `<span class="badge badge-bad">Acesso suspenso</span>`,
+          "Conta temporariamente inativa",
+          "Entre em contato com o professor caso precise reativar suas aulas ou realizar o teste de nivelamento."
+        );
+        return;
+      }
+      try {
+        const subSnap = await getDoc(doc(db, "levelingSubmissions", user.uid));
+        if (subSnap.exists()) {
+          const subData = subSnap.data();
+          try {
+            const pubSnap = await getDoc(doc(db, "levelingPublished", user.uid));
+            if (pubSnap.exists()) {
+              renderPublishedResult(pubSnap.data(), subData);
+              return;
+            }
+          } catch (pubErr) {
+            console.error(pubErr);
+          }
+          const ts = subData.submittedAt;
+          const dt = ts && typeof ts.toDate === "function" ? ts.toDate().toLocaleString("pt-BR") : "registrado";
+          const dur = typeof subData.durationSeconds === "number" ? ` • Duração: ${formatDuration(subData.durationSeconds)}` : "";
+          $("submittedMeta").textContent = `Envio registrado em: ${dt}${dur}.`;
+          setOnlyView("viewSubmitted");
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+      fillPausedBanner($("pausedBannerTest"));
+      loadDraft(user.uid);
+      currentStep = 0;
+      renderStep();
+      setOnlyView("viewTest");
+      startTimer(user.uid);
+    });
+  </script>
+</body>
+</html>

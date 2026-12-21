@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Correção de Nivelamento</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+    .btn-danger { color: var(--bad-text); border-color: #f2bdbd; background: #fff9f9; }
+    .btn-danger:hover { background: var(--bad-bg); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-unit { background: #e8eefb; color: var(--primary); }
+    .badge-info { background: #edf2fb; color: #193b7a; }
+    .publish-box {
+      margin: 14px 0 12px;
+      background: #f3f7ff;
+      border: 1px solid #c7d6f3;
+      border-radius: 13px;
+      padding: 14px 16px;
+    }
+    .publish-box h4 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .publish-grid {
+      display: grid;
+      grid-template-columns: 110px 125px 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    .num-inp { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.9rem; font-family: inherit; }
+    .alert-inline {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #f0d788;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .box-card {
+      max-width: 430px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.data th {
+      text-align: left;
+      padding: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    table.data td { padding: 12px 10px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+    table.data tr:last-child td { border-bottom: none; }
+
+    .grid-diag {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+    .field-row { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; margin-bottom: 12px; }
+    .fl { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 5px; }
+    .input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .band-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      background: #fcfdff;
+    }
+    .band-bar {
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .band-bar > div { height: 100%; }
+
+    .sec-head {
+      background: #fff9db;
+      border: 1px solid #f0dc7a;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 18px 0 10px;
+      font-size: 0.95rem;
+    }
+    .item-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+    }
+    .item-row > div { min-width: 0; }
+    .item-ans {
+      background: #f5f7fb;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      margin: 6px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .item-ref { font-size: 0.82rem; color: var(--muted); }
+    .grade-btns { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+    .gbtn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gbtn.sel-1 { background: var(--ok-bg); color: var(--ok-text); border-color: #9ad8b2; }
+    .gbtn.sel-05 { background: var(--warn-bg); color: var(--warn-text); border-color: #ecd07b; }
+    .gbtn.sel-0 { background: var(--bad-bg); color: var(--bad-text); border-color: #ecabab; }
+    .gbtn.sel-skip { background: var(--surface-alt); color: var(--muted); border-color: #c7cfdd; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 99;
+    }
+
+    #pdfReport { display: none; }
+    @media (max-width: 960px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
+      .brand { gap: 8px; font-size: 0.94rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+    }
+    @media (max-width: 780px) {
+      .grid-diag, .field-row, .item-row, .publish-grid { grid-template-columns: 1fr; }
+      .grade-btns { justify-content: flex-start; }
+    }
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+      html, body {
+        background: #fff !important;
+        min-height: 0 !important;
+        height: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body > *:not(#pdfReport) {
+        display: none !important;
+      }
+      #pdfReport {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #182230;
+        font-size: 11px;
+        line-height: 1.38;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #pdfReport h3,
+      #pdfReport h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .pdf-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Correção de Nivelamento</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;"><p>Verificando permissão do professor...</p></div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); margin-bottom:6px;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <form id="loginForm">
+        <label class="fl" for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
+        <label class="fl" for="loginPassword">Senha</label>
+        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="nivelamentoProfTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📝 Leveling Tests</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="nivelamentoProfTeacherNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+        <button class="nav-btn active" type="button">📝 Leveling Tests</button>
+        <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+        <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+        <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+        <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      </div>
+    </aside>
+
+    <section>
+      <div id="viewList" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <div>
+          <h2 style="color:var(--primary);">Placement Tests Recebidos</h2>
+          <p style="color:var(--muted); font-size:0.9rem;">Clique em <strong>Avaliar</strong> para revisar, ajustar a unidade inicial nas 145 unidades do <em>English Grammar in Use</em> e gerar PDF.</p>
+        </div>
+        <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar lista</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Aluno(a)</th>
+              <th>Matrícula</th>
+              <th>Enviado em</th>
+              <th>Itens</th>
+              <th>Teste</th>
+              <th>Início sugerido</th>
+              <th style="text-align:right;">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="subTableBody">
+            <tr><td colspan="7" style="color:var(--muted);">Carregando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+      </div>
+
+      <div id="viewDetail" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <button id="btnBackList" class="btn btn-sm" type="button">← Voltar à lista</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <label style="font-size:0.84rem; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+          <input id="chkPdfDetail" type="checkbox" /> Incluir respostas detalhadas no PDF
+        </label>
+        <label style="font-size:0.84rem; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+          <input id="chkShowScoreStudent" type="checkbox" checked /> Mostrar nota (%) ao aluno
+        </label>
+        <button id="btnResetSub" class="btn btn-sm btn-danger" type="button">Liberar nova tentativa</button>
+        <button id="btnPrintPdf" class="btn btn-sm" type="button">Imprimir / Salvar PDF</button>
+        <button id="btnSaveResult" class="btn btn-sm" type="button">Salvar Rascunho</button>
+        <button id="btnPublishResult" class="btn btn-primary btn-sm" type="button">Liberar para o aluno</button>
+        <button id="btnUnpublishResult" class="btn btn-sm btn-danger hidden" type="button">Ocultar do aluno</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
+        <h2 id="dtStudentName" style="color:var(--primary); margin:0;">—</h2>
+        <span id="dtAccountBadge" class="badge badge-neutral">—</span>
+      </div>
+      <p id="dtStudentMeta" style="color:var(--muted); font-size:0.88rem; margin-bottom:16px;"></p>
+
+      <div class="grid-diag">
+        <div class="stat-box">
+          <div class="stat-label">Aproveitamento (itens avaliados)</div>
+          <div id="dtScore" class="stat-val">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Início sugerido (auto)</div>
+          <div id="dtAutoStart" class="stat-val" style="font-size:1.05rem;">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Revisões prévias (auto)</div>
+          <div id="dtAutoReview" class="stat-val" style="font-size:0.95rem;">—</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label class="fl" for="inpStartUnit">Unidade de início definida (PDF)</label>
+          <input id="inpStartUnit" class="input" type="text" placeholder="Ex.: Unit 15" />
+        </div>
+        <div>
+          <label class="fl" for="inpReviewUnits">Unidades para revisão prévia (PDF)</label>
+          <input id="inpReviewUnits" class="input" type="text" placeholder="Ex.: Unit 5, Unit 8, Unit 12" />
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="fl" for="inpNotes">Observações pedagógicas para o aluno (sai no PDF)</label>
+        <textarea id="inpNotes" class="input" rows="2" placeholder="Ex.: Excelente base de comunicação; vale revisar rapidamente preposições e plural irregular antes de avançarmos."></textarea>
+      </div>
+      <div class="publish-box">
+        <h4>Ativação automática ao clicar em "Liberar para o aluno"</h4>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <label class="check-item">
+            <input id="chkActivateStudent" type="checkbox" checked />
+            <span>Mudar matrícula para <strong>Ativo</strong> (<code>profiles.accountStatus → "active"</code>)</span>
+          </label>
+          <label class="check-item">
+            <input id="chkSyncAccess" type="checkbox" checked />
+            <span>Gravar unidade inicial e nível CEFR em <code>studentAccess</code> (<code>index.html</code> e <code>materiais.html</code>)</span>
+          </label>
+        </div>
+        <div id="dtPublishNoProfileWarn" class="alert-inline hidden">
+          Este login ainda não possui ficha em <code>profiles</code>. A ativação da matrícula ficará desabilitada — conclua o cadastro em <strong>Cadastro / CSV</strong>.
+        </div>
+        <div class="publish-grid">
+          <div>
+            <label class="fl" for="inpStartUnitNum">A partir da Unit</label>
+            <input id="inpStartUnitNum" class="num-inp" type="number" min="1" max="145" value="1" />
+          </div>
+          <div>
+            <label class="fl" for="inpMaxUnitNum">Liberado até Unit</label>
+            <input id="inpMaxUnitNum" class="num-inp" type="number" min="1" max="145" value="1" />
+          </div>
+          <div>
+            <label class="fl" for="inpCefrLevel">Nível CEFR p/ Materiais (opcional)</label>
+            <select id="inpCefrLevel" class="input" style="padding:8px 10px;">
+              <option value="">— Manter atual / definir depois —</option>
+              <option value="A1">A1 — Beginner</option>
+              <option value="A2">A2 — Elementary</option>
+              <option value="B1">B1 — Intermediate</option>
+              <option value="B2">B2 — Upper Intermediate</option>
+              <option value="C1">C1 — Advanced</option>
+              <option value="C2">C2 — Mastery</option>
+            </select>
+          </div>
+        </div>
+        <div id="dtAccessHint" style="font-size:0.79rem; color:var(--muted); margin-top:7px;"></div>
+      </div>
+
+      <button id="btnUseAuto" class="btn btn-sm" type="button">Preencher campos com sugestão automática</button>
+
+      <h3 style="color:var(--primary); font-size:0.96rem; margin-top:20px;">Mapa de Desempenho por Bloco (<em>English Grammar in Use</em>)</h3>
+      <div id="bandGrid" class="band-grid"></div>
+    </div>
+
+    <div id="itemsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pdfReport"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const CEFR_MAP = {
+      A1: "Beginner",
+      A2: "Elementary",
+      B1: "Intermediate",
+      B2: "Upper Intermediate",
+      C1: "Advanced",
+      C2: "Mastery"
+    };
+
+    // Ordem progressiva dos blocos alinhada ao English Grammar in Use (5ª ed., 145 unidades)
+    const BANDS = [
+      { id: "base", label: "Vocabulário Base (Pré-U1)", startUnit: 1, minUnit: 0, order: 0, ignoreForStart: true },
+      { id: "present", label: "Presente & Perguntas (Units 1–4, 49–50)", startUnit: 1, order: 1 },
+      { id: "past", label: "Passado Simples/Contínuo (Units 5–6)", startUnit: 5, order: 2 },
+      { id: "perfect", label: "Present & Past Perfect (Units 7–15)", startUnit: 7, order: 3 },
+      { id: "usedto", label: "Used to (Unit 18)", startUnit: 18, order: 4 },
+      { id: "future", label: "Futuro (Units 19–24)", startUnit: 19, order: 5 },
+      { id: "modals", label: "Modais (Units 26–37)", startUnit: 26, order: 6 },
+      { id: "passive", label: "Passiva & supposed to (Units 42–45)", startUnit: 42, order: 7 },
+      { id: "reported", label: "Reported Speech & say/tell (Units 47–48)", startUnit: 47, order: 8 },
+      { id: "aux", label: "So/Neither & Question Tags (Units 51–52)", startUnit: 51, order: 9 },
+      { id: "gerinf", label: "Gerúndio/Infinitivo & be used to (Units 53–61)", startUnit: 53, order: 10 },
+      { id: "nouns", label: "Plural, Genitivo & Pronomes (Units 69–83)", startUnit: 69, order: 11 },
+      { id: "quant", label: "Quantificadores (Units 85–87)", startUnit: 85, order: 12 },
+      { id: "rel", label: "Relative Clauses (Units 92–95)", startUnit: 92, order: 13 },
+      { id: "adj", label: "Comparativos & Ordem Adj/Adv (Units 99–110)", startUnit: 99, order: 14 },
+      { id: "prep", label: "Preposições (Units 121–128)", startUnit: 121, order: 15 },
+      { id: "phrasal", label: "Phrasal Verbs (Units 137–145)", startUnit: 137, order: 16 }
+    ];
+
+    // Banco completo com gabarito e mapeamento para as 145 unidades
+    const KEY_SECTIONS = [
+      {
+        title: "1 – Personal Questions",
+        items: [
+          { id: "s1a", code: "1a", prompt: "What is your full name?", unit: 49, band: "present", ref: "My full name is..." },
+          { id: "s1b", code: "1b", prompt: "How old are you?", unit: 49, band: "present", ref: "I am ... years old." },
+          { id: "s1c", code: "1c", prompt: "Where are you from?", unit: 49, band: "present", ref: "I am from ..." },
+          { id: "s1d", code: "1d", prompt: "When is your birthday?", unit: 121, band: "prep", ref: "My birthday is on/in ..." },
+          { id: "s1e", code: "1e", prompt: "What's your marital status?", unit: 49, band: "present", ref: "I am single / married ..." },
+          { id: "s1f", code: "1f", prompt: "Do you have children?", unit: 2, band: "present", ref: "Yes, I do. I have ... / No, I don't." },
+          { id: "s1g", code: "1g", prompt: "Where were you born?", unit: 5, band: "past", ref: "I was born in ..." },
+          { id: "s1h", code: "1h", prompt: "What do you do?", unit: 2, band: "present", ref: "I am a/an ... / I work as ..." },
+          { id: "s1i", code: "1i", prompt: "What does your mother do?", unit: 2, band: "present", ref: "She is a/an ... / She works as ..." },
+          { id: "s1j", code: "1j", prompt: "What time does your mother have lunch?", unit: 2, band: "present", ref: "She has lunch at ..." },
+          { id: "s1k", code: "1k", prompt: "Have you ever been abroad? If so, where have you been to?", unit: 8, band: "perfect", ref: "Yes, I have been to ... / No, I have never been abroad." },
+          { id: "s1l", code: "1l", prompt: "How often do you travel?", unit: 2, band: "present", ref: "I travel once/twice a year ..." },
+          { id: "s1m", code: "1m", prompt: "What do you like to do in your free time?", unit: 2, band: "present", ref: "I like to ... / I like ...-ing." },
+          { id: "s1n", code: "1n", prompt: "What time is it now?", unit: 49, band: "present", ref: "It is ..." }
+        ]
+      },
+      {
+        title: "2 – Plural Form",
+        items: [
+          { id: "s2a", code: "2a", prompt: "She is an intelligent secretary.", unit: 79, band: "nouns", accepted: ["they are intelligent secretaries", "they're intelligent secretaries"], ref: "They are intelligent secretaries." },
+          { id: "s2b", code: "2b", prompt: "I cut myself with a knife.", unit: 82, band: "nouns", accepted: ["we cut ourselves with knives"], ref: "We cut ourselves with knives." },
+          { id: "s2c", code: "2c", prompt: "There is a mouse in the box.", unit: 79, band: "nouns", accepted: ["there are mice in the boxes"], ref: "There are mice in the boxes." },
+          { id: "s2d", code: "2d", prompt: "Is he a nice child?", unit: 79, band: "nouns", accepted: ["are they nice children"], ref: "Are they nice children?" },
+          { id: "s2e", code: "2e", prompt: "She bought new furniture.", unit: 70, band: "nouns", accepted: ["they bought new furniture"], ref: "They bought new furniture. (incontável!)" },
+          { id: "s2f", code: "2f", prompt: "It is an important information.", unit: 70, band: "nouns", accepted: ["they are important information", "they are important pieces of information", "they're important information", "they're important pieces of information", "these are important pieces of information", "it is important information"], ref: "They are important (pieces of) information. (incontável!)" },
+          { id: "s2g", code: "2g", prompt: "My pair of jeans is beautiful.", unit: 79, band: "nouns", accepted: ["our pairs of jeans are beautiful", "my pairs of jeans are beautiful"], ref: "Our / My pairs of jeans are beautiful." },
+          { id: "s2h", code: "2h", prompt: "He is from that big city.", unit: 79, band: "nouns", accepted: ["they are from those big cities", "they're from those big cities"], ref: "They are from those big cities." },
+          { id: "s2i", code: "2i", prompt: "This is a golden watch.", unit: 79, band: "nouns", accepted: ["these are golden watches"], ref: "These are golden watches." }
+        ]
+      },
+      {
+        title: "3 – Numbers in Full",
+        items: [
+          { id: "s3a", code: "3a", prompt: "1999 (year)", unit: 0, band: "base", accepted: ["nineteen ninety nine", "one thousand nine hundred and ninety nine", "one thousand nine hundred ninety nine"], ref: "nineteen ninety-nine" },
+          { id: "s3b", code: "3b", prompt: "1500 (year)", unit: 0, band: "base", accepted: ["fifteen hundred", "one thousand five hundred"], ref: "fifteen hundred" },
+          { id: "s3c", code: "3c", prompt: "4,789,233 (cardinal)", unit: 0, band: "base", accepted: ["four million seven hundred eighty nine thousand two hundred thirty three", "four million seven hundred and eighty nine thousand two hundred and thirty three", "four million seven hundred eighty nine thousand two hundred and thirty three"], ref: "four million seven hundred (and) eighty-nine thousand two hundred (and) thirty-three" },
+          { id: "s3d", code: "3d", prompt: "739 (ordinal)", unit: 0, band: "base", accepted: ["seven hundred thirty ninth", "seven hundred and thirty ninth"], ref: "seven hundred (and) thirty-ninth" },
+          { id: "s3e", code: "3e", prompt: "6,355,121 (ordinal)", unit: 0, band: "base", accepted: ["six million three hundred fifty five thousand one hundred twenty first", "six million three hundred and fifty five thousand one hundred and twenty first", "six million three hundred fifty five thousand one hundred and twenty first"], ref: "six million three hundred (and) fifty-five thousand one hundred (and) twenty-first" }
+        ]
+      },
+      {
+        title: "4 – Genitive Case",
+        items: [
+          { id: "s4a", code: "4a", prompt: "That is the house of Charles", unit: 81, band: "nouns", accepted: ["that is charles's house", "that's charles's house", "that is charles' house", "that's charles' house"], ref: "That is Charles's (ou Charles') house." },
+          { id: "s4b", code: "4b", prompt: "Those are the keys of the man", unit: 81, band: "nouns", accepted: ["those are the man's keys"], ref: "Those are the man's keys." },
+          { id: "s4c", code: "4c", prompt: "They are the bananas of the monkey", unit: 81, band: "nouns", accepted: ["they are the monkey's bananas", "they're the monkey's bananas"], ref: "They are the monkey's bananas." },
+          { id: "s4d", code: "4d", prompt: "It is the computer of the girls", unit: 81, band: "nouns", accepted: ["it is the girls' computer", "it's the girls' computer"], ref: "It is the girls' computer." },
+          { id: "s4e", code: "4e", prompt: "The car of Jane and Paul", unit: 81, band: "nouns", accepted: ["jane and paul's car"], ref: "Jane and Paul's car." }
+        ]
+      },
+      {
+        title: "5 – Prepositions",
+        items: [
+          { id: "s5a", code: "5a", prompt: "My mother works ___ Bradesco. She always arrives home ___ night.", unit: 121, band: "prep", blanksAccepted: [["at", "for"], ["at"]], ref: "at / at" },
+          { id: "s5b", code: "5b", prompt: "There is a picture ___ the wall.", unit: 123, band: "prep", blanksAccepted: [["on"]], ref: "on" },
+          { id: "s5c", code: "5c", prompt: "I usually go ___ the beach ___ Sundays.", unit: 121, band: "prep", blanksAccepted: [["to"], ["on"]], ref: "to / on" },
+          { id: "s5d", code: "5d", prompt: "___ pizza and lasagna, I prefer pizza.", unit: 127, band: "prep", blanksAccepted: [["between"]], ref: "Between" },
+          { id: "s5e", code: "5e", prompt: "___ all kinds of films, my favorite one is comedy.", unit: 127, band: "prep", blanksAccepted: [["of", "among", "out of"]], ref: "Of / Among" },
+          { id: "s5f", code: "5f", prompt: "I think he is ___ his office.", unit: 123, band: "prep", blanksAccepted: [["in"]], ref: "in" },
+          { id: "s5g", code: "5g", prompt: "She's speaking ___ the phone right now.", unit: 127, band: "prep", blanksAccepted: [["on"]], ref: "on" },
+          { id: "s5h", code: "5h", prompt: "I like to sit ___ the television while I'm having dinner.", unit: 123, band: "prep", blanksAccepted: [["in front of", "near", "by", "beside", "next to"]], ref: "in front of (ou near / by)" },
+          { id: "s5i", code: "5i", prompt: "She usually goes to bed ___ 11 o'clock.", unit: 121, band: "prep", blanksAccepted: [["at"]], ref: "at" },
+          { id: "s5j", code: "5j", prompt: "We usually go ___ our house ___ work ___ car every day.", unit: 128, band: "prep", blanksAccepted: [["from"], ["to"], ["by"]], ref: "from / to / by" },
+          { id: "s5k", code: "5k", prompt: "I live ___ Rio de Janeiro.", unit: 125, band: "prep", blanksAccepted: [["in"]], ref: "in" },
+          { id: "s5l", code: "5l", prompt: "Christmas is ___ December.", unit: 121, band: "prep", blanksAccepted: [["in"]], ref: "in" },
+          { id: "s5m", code: "5m", prompt: "I work ___ Rio Branco Av.", unit: 124, band: "prep", blanksAccepted: [["on", "in"]], ref: "on (BrE: in)" },
+          { id: "s5n", code: "5n", prompt: "I like to go shopping ___ Plaza.", unit: 125, band: "prep", blanksAccepted: [["at", "to", "in"]], ref: "at (ou to)" },
+          { id: "s5o", code: "5o", prompt: "What do you like to do ___ your vacation?", unit: 127, band: "prep", blanksAccepted: [["on", "during", "in"]], ref: "on (ou during)" },
+          { id: "s5p", code: "5p", prompt: "The airplane is flying ___ the house.", unit: 123, band: "prep", blanksAccepted: [["over", "above"]], ref: "over / above" }
+        ]
+      },
+      {
+        title: "6 – Family Members",
+        items: [
+          { id: "s6a", code: "6a", prompt: "Your mother's daughter", unit: 0, band: "base", accepted: ["sister", "my sister", "me", "myself"], ref: "sister (ou myself)" },
+          { id: "s6b", code: "6b", prompt: "Your wife's / husband's brother", unit: 0, band: "base", accepted: ["brother in law", "my brother in law"], ref: "brother-in-law" },
+          { id: "s6c", code: "6c", prompt: "Your father's sister", unit: 0, band: "base", accepted: ["aunt", "my aunt"], ref: "aunt" },
+          { id: "s6d", code: "6d", prompt: "Your niece's brother", unit: 0, band: "base", accepted: ["nephew", "my nephew"], ref: "nephew" },
+          { id: "s6e", code: "6e", prompt: "Your mother's grandmother", unit: 0, band: "base", accepted: ["great grandmother", "my great grandmother", "great grandma"], ref: "great-grandmother" }
+        ]
+      },
+      {
+        title: "7 – Make Up Questions",
+        items: [
+          { id: "s7a", code: "7a", prompt: "My mother goes to work at 7:30.", unit: 49, band: "present", ref: "What time does your mother go to work?" },
+          { id: "s7b", code: "7b", prompt: "I prefer Brazilian music.", unit: 49, band: "present", ref: "What kind of music do you prefer?" },
+          { id: "s7c", code: "7c", prompt: "I have lived here for 2 years.", unit: 12, band: "perfect", ref: "How long have you lived here?" },
+          { id: "s7d", code: "7d", prompt: "I think I will travel to Recife next holiday.", unit: 21, band: "future", ref: "Where do you think you will travel next holiday?" },
+          { id: "s7e", code: "7e", prompt: "No, I hadn't seen her before.", unit: 15, band: "perfect", ref: "Had you seen her before?" },
+          { id: "s7f", code: "7f", prompt: "I was talking about my father.", unit: 6, band: "past", ref: "Who were you talking about?" },
+          { id: "s7g", code: "7g", prompt: "She works hard because she needs money.", unit: 49, band: "present", ref: "Why does she work hard?" },
+          { id: "s7h", code: "7h", prompt: "Yes, I have already been to England.", unit: 8, band: "perfect", ref: "Have you ever been to England?" },
+          { id: "s7i", code: "7i", prompt: "We usually eat out twice a month.", unit: 2, band: "present", ref: "How often do you eat out?" },
+          { id: "s7j", code: "7j", prompt: "My favorite singer is Ana Carolina.", unit: 49, band: "present", ref: "Who is your favorite singer?" },
+          { id: "s7k", code: "7k", prompt: "They were having lunch when she called.", unit: 6, band: "past", ref: "What were they doing when she called?" },
+          { id: "s7l", code: "7l", prompt: "My father is watching TV now.", unit: 1, band: "present", ref: "What is your father doing now?" }
+        ]
+      },
+      {
+        title: "8 – Rewrite Using Pronouns",
+        items: [
+          { id: "s8a", code: "8a", prompt: "This is Sarah's umbrella.", unit: 83, band: "nouns", accepted: ["this is her umbrella", "this is hers", "it is her umbrella", "it's her umbrella", "it is hers", "it's hers"], ref: "This is her umbrella. / This is hers." },
+          { id: "s8b", code: "8b", prompt: "Paul is talking about Mary.", unit: 82, band: "nouns", accepted: ["he is talking about her", "he's talking about her"], ref: "He is talking about her." },
+          { id: "s8c", code: "8c", prompt: "Does Jane live alone?", unit: 83, band: "nouns", accepted: ["does she live alone", "does she live by herself"], ref: "Does she live alone? (ou by herself)" },
+          { id: "s8d", code: "8d", prompt: "Does your friend live with his parents?", unit: 82, band: "nouns", accepted: ["does he live with them"], ref: "Does he live with them?" },
+          { id: "s8e", code: "8e", prompt: "I don't like to go to the cinema alone.", unit: 83, band: "nouns", accepted: ["i don't like to go there alone", "i don't like going there alone", "i don't like to go to it alone", "i don't like to go there by myself", "i don't like going there by myself"], ref: "I don't like to go there alone (ou by myself / to it)." },
+          { id: "s8f", code: "8f", prompt: "My cat is always playing with the dogs.", unit: 82, band: "nouns", accepted: ["it is always playing with them", "it's always playing with them"], ref: "It is always playing with them." },
+          { id: "s8g", code: "8g", prompt: "Do you listen to Madonna?", unit: 82, band: "nouns", accepted: ["do you listen to her"], ref: "Do you listen to her?" }
+        ]
+      },
+      {
+        title: "9 – Pronouns and Adjectives",
+        items: [
+          { id: "s9a", code: "9a", prompt: "Sarah and Josh love ___ friends because ___ are nice to ___ .", unit: 82, band: "nouns", blanksAccepted: [["their"], ["they"], ["them"]], ref: "their / they / them" },
+          { id: "s9b", code: "9b", prompt: "The little girl hurt ___ while she was playing.", unit: 82, band: "nouns", blanksAccepted: [["herself"]], ref: "herself" },
+          { id: "s9c", code: "9c", prompt: "You shouldn't blame ___ for the accident. It wasn't ___ fault.", unit: 82, band: "nouns", customCheck: (arr) => {
+            const pairs = [["me", "my"], ["yourself", "your"], ["him", "his"], ["her", "her"], ["us", "our"], ["them", "their"]];
+            const a = norm(arr?.[0]), b = norm(arr?.[1]);
+            return pairs.some(([x, y]) => a === x && b === y);
+          }, ref: "me / my (ou yourself/your, him/his, her/her, them/their, us/our)" },
+          { id: "s9d", code: "9d", prompt: "\"No, they aren't ___ . They belong to Paul.\" \"Give ___ to ___ .\"", unit: 83, band: "nouns", blanksAccepted: [["mine"], ["them"], ["him"]], ref: "mine / them / him" },
+          { id: "s9e", code: "9e", prompt: "I think the children are enjoying ___ very much...", unit: 82, band: "nouns", blanksAccepted: [["themselves"]], ref: "themselves" },
+          { id: "s9f", code: "9f", prompt: "Do you live with ___ family? Because Paul and ___ sister don't live with ___ .", unit: 82, band: "nouns", blanksAccepted: [["your"], ["his"], ["them", "theirs"]], ref: "your / his / them (ou theirs)" }
+        ]
+      },
+      {
+        title: "10 – Answer the Following Questions",
+        items: [
+          { id: "s10a", code: "10a", prompt: "What is your best friend doing now?", unit: 1, band: "present", ref: "Present Continuous (He/She is ...-ing)" },
+          { id: "s10b", code: "10b", prompt: "What are you doing after this test?", unit: 19, band: "future", ref: "Present Continuous futuro / going to" },
+          { id: "s10c", code: "10c", prompt: "By what time will you have arrived home today?", unit: 24, band: "future", ref: "Future Perfect (will have arrived by ...)" },
+          { id: "s10d", code: "10d", prompt: "Where will you be going tomorrow morning?", unit: 24, band: "future", ref: "Future Continuous (will be going ...)" },
+          { id: "s10e", code: "10e", prompt: "Have you ever spoken to a famous person?", unit: 8, band: "perfect", ref: "Present Perfect (Yes, I have / No, I haven't)" },
+          { id: "s10f", code: "10f", prompt: "Had you already studied English before?", unit: 15, band: "perfect", ref: "Past Perfect (Yes, I had / No, I hadn't)" },
+          { id: "s10g", code: "10g", prompt: "Where were you yesterday night?", unit: 5, band: "past", ref: "Past Simple 'be' (I was ...)" },
+          { id: "s10h", code: "10h", prompt: "What did you eat at lunch yesterday?", unit: 5, band: "past", ref: "Past Simple (I ate ...)" },
+          { id: "s10i", code: "10i", prompt: "What was the weather like yesterday?", unit: 5, band: "past", ref: "It was sunny / cloudy / rainy ..." },
+          { id: "s10j", code: "10j", prompt: "How much bread do you eat in the morning?", unit: 87, band: "quant", ref: "I eat a little / a lot of / some / no bread ..." }
+        ]
+      },
+      {
+        title: "11 – Multiple Choice",
+        items: [
+          { id: "s11a", code: "11a", prompt: "Reading a book is ___ reading a newspaper.", unit: 105, band: "adj", accepted: ["better than"], ref: "better than" },
+          { id: "s11b", code: "11b", prompt: "She is ___ woman I've ever seen!", unit: 108, band: "adj", accepted: ["the prettiest"], ref: "the prettiest" },
+          { id: "s11c", code: "11c", prompt: "English is ___ Japanese.", unit: 105, band: "adj", accepted: ["easier than"], ref: "easier than" },
+          { id: "s11d", code: "11d", prompt: "Flip flops are ___ shoes ever!", unit: 108, band: "adj", accepted: ["the most comfortable"], ref: "the most comfortable" },
+          { id: "s11e", code: "11e", prompt: "How ___ water do you drink per day?", unit: 87, band: "quant", accepted: ["much"], ref: "much" },
+          { id: "s11f", code: "11f", prompt: "She looks sad because she has ___ good friends...", unit: 87, band: "quant", accepted: ["few"], ref: "few" },
+          { id: "s11g", code: "11g", prompt: "I have ___ work to do today.", unit: 87, band: "quant", accepted: ["a lot of"], ref: "a lot of" },
+          { id: "s11h", code: "11h", prompt: "She doesn't have ___ time to have fun.", unit: 87, band: "quant", accepted: ["much"], ref: "much" },
+          { id: "s11i", code: "11i", prompt: "Everybody needs ___ time to relax.", unit: 87, band: "quant", accepted: ["a little"], ref: "a little" },
+          { id: "s11j", code: "11j", prompt: "Would you like ___ coffee?", unit: 85, band: "quant", accepted: ["some"], ref: "some" },
+          { id: "s11k", code: "11k", prompt: "Sally has never visited Japan.", unit: 51, band: "aux", accepted: ["tommy hasn't either"], ref: "Tommy hasn't either." },
+          { id: "s11l", code: "11l", prompt: "We will travel next holiday.", unit: 51, band: "aux", accepted: ["so will they"], ref: "So will they." },
+          { id: "s11m", code: "11m", prompt: "I am excited about our trip.", unit: 51, band: "aux", accepted: ["he is too"], ref: "He is too." },
+          { id: "s11n", code: "11n", prompt: "Everybody saw that film, ___?", unit: 52, band: "aux", accepted: ["didn't they"], ref: "didn't they?" },
+          { id: "s11o", code: "11o", prompt: "Let's go out for some fresh air, ___?", unit: 52, band: "aux", accepted: ["shall we"], ref: "shall we?" },
+          { id: "s11p", code: "11p", prompt: "I am a nice driver, ___?", unit: 52, band: "aux", accepted: ["aren't i"], ref: "aren't I?" }
+        ]
+      },
+      {
+        title: "12 – Reported Speech",
+        items: [
+          { id: "s12a", code: "12a", prompt: "Paula said to you: \"I can't swim well.\"", unit: 47, band: "reported", accepted: ["paula told me that she couldn't swim well", "paula told me she couldn't swim well", "paula told you that she couldn't swim well", "paula told you she couldn't swim well", "paula said to me that she couldn't swim well", "paula said to you that she couldn't swim well"], ref: "Paula told me/you (that) she couldn't swim well." },
+          { id: "s12b", code: "12b", prompt: "Tommy said: \"I'm going to buy a computer next week.\"", unit: 47, band: "reported", accepted: ["tommy said he was going to buy a computer the following week", "tommy said that he was going to buy a computer the following week", "tommy said he was going to buy a computer the next week", "tommy said that he was going to buy a computer the next week"], ref: "Tommy said (that) he was going to buy a computer the following/next week." },
+          { id: "s12c", code: "12c", prompt: "He asked her: \"Where were you last night?\"", unit: 50, band: "reported", accepted: ["he asked her where she had been the night before", "he asked her where she had been the previous night"], ref: "He asked her where she had been the night before / the previous night." },
+          { id: "s12d", code: "12d", prompt: "They asked their teacher: \"Are you angry today?\"", unit: 50, band: "reported", accepted: ["they asked their teacher if he was angry that day", "they asked their teacher if she was angry that day", "they asked their teacher whether he was angry that day", "they asked their teacher whether she was angry that day"], ref: "They asked their teacher if/whether he/she was angry that day." },
+          { id: "s12e", code: "12e", prompt: "The interviewer asked the candidate: \"What is your telephone number?\"", unit: 50, band: "reported", accepted: ["the interviewer asked the candidate what his telephone number was", "the interviewer asked the candidate what her telephone number was", "the interviewer asked the candidate what his phone number was", "the interviewer asked the candidate what her phone number was"], ref: "The interviewer asked the candidate what his/her telephone number was." },
+          { id: "s12f", code: "12f", prompt: "The waiter said to the customer: \"Don't smoke in here!\"", unit: 48, band: "reported", accepted: ["the waiter told the customer not to smoke in there", "the waiter told the customer not to smoke there", "the waiter asked the customer not to smoke in there"], ref: "The waiter told the customer not to smoke (in) there." },
+          { id: "s12g", code: "12g", prompt: "The wife said to her husband: \"Come here now!\"", unit: 48, band: "reported", accepted: ["the wife told her husband to come there then", "the wife told her husband to go there then", "the wife told her husband to go there at that moment", "the wife told her husband to come there at that moment"], ref: "The wife told her husband to go/come there then / at that moment." },
+          { id: "s12h", code: "12h", prompt: "The mother asked her daughter: \"Did you have lunch by yourself yesterday?\"", unit: 50, band: "reported", accepted: ["the mother asked her daughter if she had had lunch by herself the day before", "the mother asked her daughter if she had had lunch by herself the previous day", "the mother asked her daughter whether she had had lunch by herself the day before", "the mother asked her daughter whether she had had lunch by herself the previous day"], ref: "The mother asked her daughter if/whether she had had lunch by herself the day before." }
+        ]
+      },
+      {
+        title: "13 – Passive Voice",
+        items: [
+          { id: "s13a", code: "13a", prompt: "Someone took my pen yesterday.", unit: 42, band: "passive", accepted: ["my pen was taken yesterday", "my pen was taken yesterday by someone", "my pen was taken by someone yesterday"], ref: "My pen was taken yesterday." },
+          { id: "s13b", code: "13b", prompt: "Gustave Eiffel built the Eiffel Tower.", unit: 42, band: "passive", accepted: ["the eiffel tower was built by gustave eiffel"], ref: "The Eiffel Tower was built by Gustave Eiffel." },
+          { id: "s13c", code: "13c", prompt: "Do many people speak English?", unit: 42, band: "passive", accepted: ["is english spoken by many people"], ref: "Is English spoken by many people?" },
+          { id: "s13d", code: "13d", prompt: "Has she written the e-mails?", unit: 43, band: "passive", accepted: ["have the e mails been written by her", "have the emails been written by her"], ref: "Have the e-mails been written by her?" },
+          { id: "s13e", code: "13e", prompt: "Bees make honey.", unit: 42, band: "passive", accepted: ["honey is made by bees"], ref: "Honey is made by bees." },
+          { id: "s13f", code: "13f", prompt: "The chef hasn't made dinner.", unit: 43, band: "passive", accepted: ["dinner hasn't been made by the chef", "dinner has not been made by the chef"], ref: "Dinner hasn't been made by the chef." },
+          { id: "s13g", code: "13g", prompt: "Is the boss holding the conference now?", unit: 43, band: "passive", accepted: ["is the conference being held by the boss now", "is the conference being held now by the boss"], ref: "Is the conference being held by the boss now?" },
+          { id: "s13h", code: "13h", prompt: "Alexander Graham Bell invented the telephone.", unit: 42, band: "passive", accepted: ["the telephone was invented by alexander graham bell"], ref: "The telephone was invented by Alexander Graham Bell." }
+        ]
+      },
+      {
+        title: "14 – Relative / Interrogative Pronouns",
+        items: [
+          { id: "s14a", code: "14a", prompt: "To ___ did you send that letter?", unit: 94, band: "rel", blanksAccepted: [["whom"]], ref: "whom" },
+          { id: "s14b", code: "14b", prompt: "We may never know ___ was responsible for the accident.", unit: 92, band: "rel", blanksAccepted: [["who"]], ref: "who" },
+          { id: "s14c", code: "14c", prompt: "That is the boy ___ mother is my best friend.", unit: 94, band: "rel", blanksAccepted: [["whose"]], ref: "whose" },
+          { id: "s14d", code: "14d", prompt: "With ___ will she be going to the ball?", unit: 94, band: "rel", blanksAccepted: [["whom"]], ref: "whom" },
+          { id: "s14e", code: "14e", prompt: "An airport is a place ___ planes take off and land.", unit: 94, band: "rel", blanksAccepted: [["where"]], ref: "where" },
+          { id: "s14f", code: "14f", prompt: "My mobile phone, ___ is brand new, is very important to me.", unit: 95, band: "rel", blanksAccepted: [["which"]], ref: "which" },
+          { id: "s14g", code: "14g", prompt: "This is the time of the year ___ many people catch a cold.", unit: 94, band: "rel", blanksAccepted: [["when"]], ref: "when" }
+        ]
+      },
+      {
+        title: "15 – Order of Adjectives and Adverbs",
+        items: [
+          { id: "s15a", code: "15a", prompt: "___ ___ ___ scarf [silk, long, black]", unit: 99, band: "adj", blanksAccepted: [["long"], ["black"], ["silk"]], ref: "long / black / silk" },
+          { id: "s15b", code: "15b", prompt: "___ ___ picture frames [gold, awful]", unit: 99, band: "adj", blanksAccepted: [["awful"], ["gold"]], ref: "awful / gold" },
+          { id: "s15c", code: "15c", prompt: "___ ___ ___ case [black, leather, big]", unit: 99, band: "adj", blanksAccepted: [["big"], ["black"], ["leather"]], ref: "big / black / leather" },
+          { id: "s15d", code: "15d", prompt: "___ ___ ___ purse [leather, small, gray]", unit: 99, band: "adj", blanksAccepted: [["small"], ["gray", "grey"], ["leather"]], ref: "small / gray / leather" },
+          { id: "s15e", code: "15e", prompt: "I read my book ___ ___ ___ . [last night, silently, in my bedroom]", unit: 109, band: "adj", blanksAccepted: [["silently"], ["in my bedroom"], ["last night"]], ref: "silently / in my bedroom / last night" },
+          { id: "s15f", code: "15f", prompt: "The girl ran ___ ___ ___ . [to get away from the thief, into her house, desperately]", unit: 109, band: "adj", customCheck: (arr) => {
+            const a = norm(arr?.[0]), b = norm(arr?.[1]), c = norm(arr?.[2]);
+            return (a === "desperately" && b === "into her house" && c === "to get away from the thief") ||
+                   (a === "into her house" && b === "desperately" && c === "to get away from the thief");
+          }, ref: "desperately / into her house / to get away from the thief" }
+        ]
+      },
+      {
+        title: "16 – Phrasal Verbs",
+        items: [
+          { id: "s16a", code: "16a", prompt: "To look up:", unit: 144, band: "phrasal", ref: "Ex.: I looked up the word in the dictionary." },
+          { id: "s16b", code: "16b", prompt: "To run out of:", unit: 139, band: "phrasal", ref: "Ex.: We ran out of milk this morning." },
+          { id: "s16c", code: "16c", prompt: "To figure out:", unit: 137, band: "phrasal", ref: "Ex.: I couldn't figure out the answer." },
+          { id: "s16d", code: "16d", prompt: "To look forward to:", unit: 60, band: "phrasal", ref: "Ex.: I look forward to meeting you. (+ -ing!)" },
+          { id: "s16e", code: "16e", prompt: "To pick up:", unit: 142, band: "phrasal", ref: "Ex.: Could you pick me up at 8?" },
+          { id: "s16f", code: "16f", prompt: "To give up:", unit: 137, band: "phrasal", ref: "Ex.: Never give up learning!" }
+        ]
+      },
+      {
+        title: "17 – Gerund or Infinitive",
+        items: [
+          { id: "s17a", code: "17a", prompt: "Women stop ___ when they reach sixty. [to work]", unit: 56, band: "gerinf", blanksAccepted: [["working"]], ref: "working" },
+          { id: "s17b", code: "17b", prompt: "I don't allow my students ___ in the classroom. [to smoke]", unit: 55, band: "gerinf", blanksAccepted: [["to smoke"]], ref: "to smoke" },
+          { id: "s17c", code: "17c", prompt: "My father still remembers ___ Brave Heart. [to watch]", unit: 56, band: "gerinf", blanksAccepted: [["watching"]], ref: "watching" },
+          { id: "s17d", code: "17d", prompt: "Tom, remember ___ a loaf of bread... [to buy]", unit: 56, band: "gerinf", blanksAccepted: [["to buy"]], ref: "to buy" },
+          { id: "s17e", code: "17e", prompt: "We'll try ___ the work before tonight. [to finish]", unit: 57, band: "gerinf", blanksAccepted: [["to finish"]], ref: "to finish" },
+          { id: "s17f", code: "17f", prompt: "I don't regret ___ her what I thought... [to tell]", unit: 56, band: "gerinf", blanksAccepted: [["telling"]], ref: "telling" },
+          { id: "s17g", code: "17g", prompt: "Have you finished ___ your hair? [to wash]", unit: 53, band: "gerinf", blanksAccepted: [["washing"]], ref: "washing" }
+        ]
+      },
+      {
+        title: "18 – Correct the Mistakes",
+        items: [
+          { id: "s18a", code: "18a", prompt: "I am probably going to eat out tonight.", unit: 110, band: "future", accepted: ["i am probably going to eat out tonight", "i'm probably going to eat out tonight", "i will probably eat out tonight", "i'll probably eat out tonight"], ref: "Já correta! ('I'm probably going to...' ou 'I will probably eat out tonight.')" },
+          { id: "s18b", code: "18b", prompt: "Where did you went last night?", unit: 5, band: "past", accepted: ["where did you go last night"], ref: "Where did you go last night?" },
+          { id: "s18c", code: "18c", prompt: "I will be slept tonight.", unit: 24, band: "future", accepted: ["i will be sleeping tonight", "i'll be sleeping tonight", "i will sleep tonight", "i'll sleep tonight", "i am going to sleep tonight", "i'm going to sleep tonight"], ref: "I will be sleeping / will sleep tonight." },
+          { id: "s18d", code: "18d", prompt: "How many money do you have?", unit: 87, band: "quant", accepted: ["how much money do you have"], ref: "How much money do you have?" },
+          { id: "s18e", code: "18e", prompt: "Can you to play chess?", unit: 26, band: "modals", accepted: ["can you play chess"], ref: "Can you play chess?" },
+          { id: "s18f", code: "18f", prompt: "I always try to say the truth.", unit: 48, band: "reported", accepted: ["i always try to tell the truth"], ref: "I always try to tell the truth." }
+        ]
+      },
+      {
+        title: "19 – Modal Verbs",
+        items: [
+          { id: "s19a", code: "19a", prompt: "Michael Jackson ___ sing and dance very well.", unit: 26, band: "modals", accepted: ["could"], ref: "could" },
+          { id: "s19b", code: "19b", prompt: "I ___ go out today but I'm not sure.", unit: 29, band: "modals", accepted: ["may", "could"], ref: "may (ou could — ambos válidos em Unit 29)" },
+          { id: "s19c", code: "19c", prompt: "Drivers ___ drink alcohol before driving.", unit: 32, band: "modals", accepted: ["mustn't"], ref: "mustn't" },
+          { id: "s19d", code: "19d", prompt: "___ I have the menu, please?", unit: 37, band: "modals", accepted: ["may", "can"], ref: "may (informal: can)" },
+          { id: "s19e", code: "19e", prompt: "I think you ___ put on a coat before leaving.", unit: 33, band: "modals", accepted: ["should"], ref: "should" },
+          { id: "s19f", code: "19f", prompt: "___ I stay or ___ go now?", unit: 33, band: "modals", accepted: ["should"], ref: "should" }
+        ]
+      },
+      {
+        title: "20 – Habits / Used to / Supposed to",
+        items: [
+          { id: "s20a", code: "20a", prompt: "What did you use to play when you were a child?", unit: 18, band: "usedto", ref: "I used to play ..." },
+          { id: "s20b", code: "20b", prompt: "Are you used to speaking in public?", unit: 61, band: "gerinf", ref: "Yes, I am used to speaking... / No, I'm not used to..." },
+          { id: "s20c", code: "20c", prompt: "Are you used to eating healthy food?", unit: 61, band: "gerinf", ref: "Yes, I am used to eating... / No, I'm not used to..." },
+          { id: "s20d", code: "20d", prompt: "What are doctors supposed to do?", unit: 45, band: "passive", ref: "They are supposed to treat/help patients..." },
+          { id: "s20e", code: "20e", prompt: "What were you supposed to do yesterday but you didn't?", unit: 45, band: "passive", ref: "I was supposed to ... yesterday, but ..." }
+        ]
+      },
+      {
+        title: "21 – Composition",
+        items: [
+          { id: "s21a", code: "21", prompt: "Why you want to study English, opinion and expectations:", unit: 0, band: "base", ref: "Avaliação qualitativa (vocabulário, coesão, tempos verbais e metas)." }
+        ]
+      }
+    ];
+
+    const ALL_KEY_ITEMS = KEY_SECTIONS.flatMap((s) => s.items);
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let submissions = [];
+    let resultsMap = {};
+    let profilesMap = {};
+    let accessMap = {};
+    let activeSub = null;
+    let currentGrades = {}; // itemId -> "1" | "0.5" | "0" | "skip"
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function norm(str) {
+      return String(str ?? "")
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/-/g, " ")
+        .replace(/[.,?!:;]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function setOnlyView(id) {
+      const inApp = id === "viewList" || id === "viewDetail";
+      ["viewLoading", "viewLogin"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+      $("viewApp").classList.toggle("hidden", !inApp);
+      $("viewList").classList.toggle("hidden", id !== "viewList");
+      $("viewDetail").classList.toggle("hidden", id !== "viewDetail");
+    }
+    function accountStatusBadge(p) {
+      if (!p) return `<span class="badge badge-bad">Sem ficha</span>`;
+      const st = p.accountStatus || "active";
+      if (st === "active") return `<span class="badge badge-ok">Ativo</span>`;
+      if (st === "placement") return `<span class="badge badge-info">Placement</span>`;
+      if (st === "pending") return `<span class="badge badge-warn">Pendente</span>`;
+      if (st === "paused") return `<span class="badge badge-warn">Pausado</span>`;
+      return `<span class="badge badge-bad">Suspenso</span>`;
+    }
+
+    function parseUnitNum(str, fallback = 1) {
+      const m = String(str || "").match(/(\d+)/);
+      if (!m) return fallback;
+      const n = parseInt(m[1], 10);
+      return Number.isFinite(n) ? Math.max(1, Math.min(145, n)) : fallback;
+    }
+
+    function syncUnitNumsFromText(respectHigherMax = true) {
+      const startNum = parseUnitNum($("inpStartUnit").value, 1);
+      $("inpStartUnitNum").value = startNum;
+      const existingMax = Number(accessMap[activeSub?.uid]?.maxUnitAllowed || 0);
+      const curMax = parseInt($("inpMaxUnitNum").value, 10) || 1;
+      const baseMax = respectHigherMax ? Math.max(curMax, existingMax, startNum) : startNum;
+      $("inpMaxUnitNum").value = Math.max(startNum, Math.min(145, baseMax));
+    }
+
+    function formatDuration(totalSec) {
+      if (typeof totalSec !== "number" || isNaN(totalSec) || totalSec < 0) return "";
+      const s = Math.floor(totalSec);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+    }
+    function formatAns(val) {
+      if (Array.isArray(val)) {
+        const cleaned = val.map((x) => (String(x || "").trim() ? x : "___"));
+        return cleaned.every((x) => x === "___") ? "(em branco)" : cleaned.join(" / ");
+      }
+      return String(val || "").trim() || "(em branco)";
+    }
+
+    function autoGradeItem(item, rawVal) {
+      if (item.customCheck) {
+        if (!Array.isArray(rawVal) || rawVal.every((x) => !String(x || "").trim())) return "0";
+        return item.customCheck(rawVal) ? "1" : "0";
+      }
+      if (item.blanksAccepted) {
+        if (!Array.isArray(rawVal) || rawVal.every((x) => !String(x || "").trim())) return "0";
+        let hits = 0;
+        item.blanksAccepted.forEach((opts, idx) => {
+          const got = norm(rawVal[idx]);
+          if (opts.some((o) => norm(o) === got)) hits++;
+        });
+        if (hits === item.blanksAccepted.length) return "1";
+        if (hits > 0) return "0.5";
+        return "0";
+      }
+      if (item.accepted) {
+        const got = norm(rawVal);
+        if (!got) return "0";
+        return item.accepted.some((a) => norm(a) === got) ? "1" : "0";
+      }
+      // Questões abertas ficam como "skip" até o professor clicar em Certo/Parcial/Errado
+      return "skip";
+    }
+
+    function computeDiagnosis(grades) {
+      let totalScore = 0, totalGraded = 0;
+      const bandStats = BANDS.map((b) => ({ ...b, score: 0, graded: 0, wrongUnits: new Set() }));
+      const bMap = Object.fromEntries(bandStats.map((b) => [b.id, b]));
+
+      ALL_KEY_ITEMS.forEach((item) => {
+        const g = grades[item.id];
+        if (g === "skip" || g === undefined) return;
+        const pts = Number(g);
+        totalScore += pts;
+        totalGraded += 1;
+        const bs = bMap[item.band];
+        if (bs) {
+          bs.score += pts;
+          bs.graded += 1;
+          if (pts < 1 && item.unit > 0) bs.wrongUnits.add(item.unit);
+        }
+      });
+
+      let startBand = null;
+      for (const b of bandStats) {
+        if (b.ignoreForStart || b.graded === 0) continue;
+        const pct = (b.score / b.graded) * 100;
+        if (pct < 65) {
+          startBand = b;
+          break;
+        }
+      }
+
+      let startUnitNum = null;
+      let startLabel = "Revisão avançada / Conversação (Units 137–145)";
+      const reviewSet = new Set();
+
+      if (startBand) {
+        const wrongs = [...startBand.wrongUnits].sort((a, b) => a - b);
+        startUnitNum = wrongs.length ? wrongs[0] : startBand.startUnit;
+        startLabel = `Unit ${startUnitNum}`;
+        for (const b of bandStats) {
+          if (b.ignoreForStart || b.order >= startBand.order) continue;
+          b.wrongUnits.forEach((u) => {
+            if (u < startUnitNum) reviewSet.add(u);
+          });
+        }
+      } else {
+        bandStats.filter((b) => !b.ignoreForStart).forEach((b) => b.wrongUnits.forEach((u) => reviewSet.add(u)));
+      }
+
+      const reviewUnits = [...reviewSet].sort((a, b) => a - b).map((u) => `Unit ${u}`);
+      const pctTotal = totalGraded > 0 ? Math.round((totalScore / totalGraded) * 100) : 0;
+      return { totalScore, totalGraded, pctTotal, bandStats, startLabel, reviewUnits };
+    }
+
+    function updateDiagnosisUI() {
+      const diag = computeDiagnosis(currentGrades);
+      $("dtScore").textContent = diag.totalGraded ? `${diag.totalScore}/${diag.totalGraded} (${diag.pctTotal}%)` : "Sem itens avaliados";
+      $("dtAutoStart").textContent = diag.startLabel;
+      $("dtAutoReview").textContent = diag.reviewUnits.length ? diag.reviewUnits.join(", ") : "Nenhuma pendente";
+
+      $("bandGrid").innerHTML = diag.bandStats.map((b) => {
+        if (b.graded === 0) {
+          return `<div class="band-card"><strong>${esc(b.label)}</strong><div style="color:var(--muted);margin-top:3px;">Não avaliado ainda</div></div>`;
+        }
+        const pct = Math.round((b.score / b.graded) * 100);
+        const color = pct >= 80 ? "#198754" : pct >= 65 ? "#d99b00" : "#c62828";
+        return `
+          <div class="band-card">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <strong>${esc(b.label)}</strong>
+              <span style="font-weight:800;color:${color};">${pct}%</span>
+            </div>
+            <div style="color:var(--muted);font-size:0.78rem;margin-top:2px;">${b.score}/${b.graded} pts</div>
+            <div class="band-bar"><div style="width:${pct}%;background:${color};"></div></div>
+          </div>`;
+      }).join("");
+    }
+
+    async function loadAllData() {
+      $("subTableBody").innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Carregando envios...</td></tr>`;
+      try {
+        const [subSnap, resSnap, profSnap, accSnap] = await Promise.all([
+          getDocs(collection(db, "levelingSubmissions")),
+          getDocs(collection(db, "levelingResults")),
+          getDocs(collection(db, "profiles")),
+          getDocs(collection(db, "studentAccess")).catch(() => null)
+        ]);
+        resultsMap = {};
+        resSnap.forEach((d) => { resultsMap[d.id] = d.data(); });
+        profilesMap = {};
+        profSnap.forEach((d) => { profilesMap[d.id] = d.data(); });
+        accessMap = {};
+        if (accSnap) accSnap.forEach((d) => { accessMap[d.id] = d.data(); });
+        submissions = subSnap.docs.map((d) => ({ uid: d.id, ...d.data() }))
+          .sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
+        renderList();
+      } catch (err) {
+        console.error(err);
+        $("subTableBody").innerHTML = `<tr><td colspan="7" style="color:var(--bad-text);">Erro ao ler Firestore. Confira as Regras de Segurança.</td></tr>`;
+      }
+    }
+
+    function renderList() {
+      if (!submissions.length) {
+        $("subTableBody").innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Nenhum Placement Test enviado ainda.</td></tr>`;
+        return;
+      }
+      $("subTableBody").innerHTML = submissions.map((s) => {
+        const p = profilesMap[s.uid];
+        const acc = accessMap[s.uid];
+        const name = p ? `${p.firstName || ""} ${p.lastName || ""}`.trim() : (s.studentName || s.email);
+        const dt = s.submittedAt?.toDate ? s.submittedAt.toDate().toLocaleString("pt-BR") : "—";
+        const res = resultsMap[s.uid];
+        const statusBadge = res?.published
+          ? `<span class="badge badge-ok">Liberado</span>`
+          : res
+            ? `<span class="badge badge-neutral">Rascunho</span>`
+            : `<span class="badge badge-warn">Pendente</span>`;
+        const accMeta = acc?.startUnit ? `<br><span style="font-size:0.75rem;color:var(--muted);">Units ${esc(acc.startUnit)}–${esc(acc.maxUnitAllowed || acc.startUnit)}${acc.cefrLevel ? ` • ${esc(acc.cefrLevel)}` : ""}</span>` : "";
+        return `
+          <tr>
+            <td><strong>${esc(name)}</strong><br><span style="font-size:0.8rem;color:var(--muted);">${esc(s.email)}</span></td>
+            <td>${accountStatusBadge(p)}${accMeta}</td>
+            <td>${esc(dt)}${formatDuration(s.durationSeconds) ? `<br><span style="font-size:0.78rem;color:var(--muted);">⏱ ${formatDuration(s.durationSeconds)}</span>` : ""}</td>
+            <td>${s.answeredCount || 0}/${s.totalItems || ALL_KEY_ITEMS.length}</td>
+            <td>${statusBadge}</td>
+            <td>${esc(res?.startUnit || "—")}</td>
+            <td style="text-align:right;"><button class="btn btn-sm" data-open="${esc(s.uid)}" type="button">Avaliar</button></td>
+          </tr>`;
+      }).join("");
+      document.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => openDetail(btn.dataset.open));
+      });
+    }
+
+    function openDetail(uid) {
+      activeSub = submissions.find((s) => s.uid === uid);
+      if (!activeSub) return;
+      const saved = resultsMap[uid];
+      const p = profilesMap[uid];
+      const name = p ? `${p.firstName || ""} ${p.lastName || ""}`.trim() : (activeSub.studentName || activeSub.email);
+      const dt = activeSub.submittedAt?.toDate ? activeSub.submittedAt.toDate().toLocaleString("pt-BR") : "—";
+
+      const acc = accessMap[uid] || {};
+      $("dtStudentName").textContent = name;
+      $("dtAccountBadge").outerHTML = accountStatusBadge(p).replace('class="badge ', 'id="dtAccountBadge" class="badge ');
+      const dur = formatDuration(activeSub.durationSeconds);
+      const curAccTxt = acc.startUnit ? ` • Acesso atual: Units ${acc.startUnit}–${acc.maxUnitAllowed || acc.startUnit}${acc.cefrLevel ? ` (${acc.cefrLevel})` : ""}` : "";
+      $("dtStudentMeta").textContent = `${activeSub.email} • Enviado em ${dt}${dur ? ` • Duração: ${dur}` : ""}${curAccTxt}`;
+      currentGrades = {};
+      ALL_KEY_ITEMS.forEach((item) => {
+        if (saved?.grades && saved.grades[item.id] !== undefined) {
+          currentGrades[item.id] = saved.grades[item.id];
+        } else {
+          currentGrades[item.id] = autoGradeItem(item, activeSub.answers?.[item.id]);
+        }
+      });
+
+      const autoDiag = computeDiagnosis(currentGrades);
+      $("inpStartUnit").value = saved?.startUnit || autoDiag.startLabel;
+      $("inpReviewUnits").value = saved?.reviewUnits || autoDiag.reviewUnits.join(", ");
+      $("inpNotes").value = saved?.notes || "";
+      $("chkShowScoreStudent").checked = saved?.showScore !== false;
+
+      // Configura painel de ativação automática conforme status atual
+      const curStatus = p?.accountStatus || "";
+      const hasProfile = Boolean(p);
+      $("dtPublishNoProfileWarn").classList.toggle("hidden", hasProfile);
+      $("chkActivateStudent").disabled = !hasProfile;
+      // Só vem pré-marcado para pending/placement (evita reativar ex-aluno suspenso sem querer!)
+      $("chkActivateStudent").checked = hasProfile && (curStatus === "pending" || curStatus === "placement");
+      $("chkSyncAccess").checked = true;
+      const startNum = parseUnitNum($("inpStartUnit").value, Number(acc.startUnit || 1));
+      $("inpStartUnitNum").value = startNum;
+      $("inpMaxUnitNum").value = Math.max(startNum, Number(acc.maxUnitAllowed || startNum));
+      $("inpCefrLevel").value = saved?.cefrLevel || acc.cefrLevel || "";
+      $("dtAccessHint").textContent = hasProfile
+        ? (curStatus === "active"
+            ? "O aluno já está Ativo. Marque acima apenas se precisar alterar a unidade inicial ou o nível CEFR."
+            : (curStatus === "pending" || curStatus === "placement"
+                ? "Ao liberar, a matrícula mudará automaticamente para Ativo e a unidade inicial será desbloqueada no index.html."
+                : "Atenção: este aluno está Pausado ou Suspenso. Marque ativação acima somente se quiser reativá-lo agora."))
+        : "Libera o resultado apenas em levelingPublished (sem ficha em profiles para ativar).";
+
+      $("btnUnpublishResult").classList.toggle("hidden", !saved?.published);
+      $("btnPublishResult").textContent = saved?.published ? "Atualizar resultado liberado" : "Liberar para o aluno";
+      renderItems();
+      updateDiagnosisUI();
+      setOnlyView("viewDetail");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderItems() {
+      const html = KEY_SECTIONS.map((sec) => {
+        const rows = sec.items.map((item) => {
+          const g = currentGrades[item.id] ?? "skip";
+          const ansText = formatAns(activeSub.answers?.[item.id]);
+          const unitBadge = item.unit > 0 ? `<span class="badge badge-unit">Unit ${item.unit}</span>` : `<span class="badge badge-neutral">Base</span>`;
+          return `
+            <div class="item-row">
+              <div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <strong style="color:var(--primary);">${esc(item.code)}</strong>
+                  ${unitBadge}
+                  <span style="font-size:0.9rem;font-weight:600;">${esc(item.prompt)}</span>
+                </div>
+                <div class="item-ans"><strong>Aluno:</strong> ${esc(ansText)}</div>
+                <div class="item-ref"><strong>Referência:</strong> ${esc(item.ref)}</div>
+              </div>
+              <div class="grade-btns" data-item="${item.id}">
+                <button type="button" class="gbtn ${g === "1" ? "sel-1" : ""}" data-val="1">✓ Certo</button>
+                <button type="button" class="gbtn ${g === "0.5" ? "sel-05" : ""}" data-val="0.5">~ Parcial</button>
+                <button type="button" class="gbtn ${g === "0" ? "sel-0" : ""}" data-val="0">✗ Errado</button>
+                <button type="button" class="gbtn ${g === "skip" ? "sel-skip" : ""}" data-val="skip">— Ignorar</button>
+              </div>
+            </div>`;
+        }).join("");
+        return `<div class="sec-head">${esc(sec.title)}</div>${rows}`;
+      }).join("");
+      $("itemsContainer").innerHTML = html;
+
+      $("itemsContainer").querySelectorAll(".grade-btns").forEach((group) => {
+        const id = group.dataset.item;
+        group.querySelectorAll(".gbtn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentGrades[id] = btn.dataset.val;
+            group.querySelectorAll(".gbtn").forEach((b) => {
+              b.className = "gbtn" + (b === btn ? ` sel-${btn.dataset.val === "0.5" ? "05" : btn.dataset.val}` : "");
+            });
+            updateDiagnosisUI();
+          });
+        });
+      });
+    }
+
+    $("inpStartUnit").addEventListener("change", () => syncUnitNumsFromText(true));
+    $("inpStartUnitNum").addEventListener("change", () => {
+      const s = Math.max(1, Math.min(145, parseInt($("inpStartUnitNum").value, 10) || 1));
+      $("inpStartUnitNum").value = s;
+      const m = parseInt($("inpMaxUnitNum").value, 10) || s;
+      if (m < s) $("inpMaxUnitNum").value = s;
+    });
+    $("inpMaxUnitNum").addEventListener("change", () => {
+      const s = Math.max(1, Math.min(145, parseInt($("inpStartUnitNum").value, 10) || 1));
+      const m = Math.max(s, Math.min(145, parseInt($("inpMaxUnitNum").value, 10) || s));
+      $("inpMaxUnitNum").value = m;
+    });
+
+    $("btnUseAuto").addEventListener("click", () => {
+      const diag = computeDiagnosis(currentGrades);
+      $("inpStartUnit").value = diag.startLabel;
+      $("inpReviewUnits").value = diag.reviewUnits.join(", ");
+      syncUnitNumsFromText(false);
+      showToast("Sugestão automática aplicada!");
+    });
+
+    function buildResultPayload(publishedFlag) {
+      const diag = computeDiagnosis(currentGrades);
+      const bandSummary = diag.bandStats
+        .filter((b) => b.graded > 0)
+        .map((b) => ({
+          label: b.label,
+          score: b.score,
+          graded: b.graded,
+          pct: Math.round((b.score / b.graded) * 100)
+        }));
+      const cefrLevel = $("inpCefrLevel").value.trim();
+      return {
+        draft: {
+          uid: activeSub.uid,
+          email: activeSub.email,
+          grades: currentGrades,
+          score: diag.totalScore,
+          gradedCount: diag.totalGraded,
+          percent: diag.pctTotal,
+          startUnit: $("inpStartUnit").value.trim() || diag.startLabel,
+          reviewUnits: $("inpReviewUnits").value.trim(),
+          notes: $("inpNotes").value.trim(),
+          showScore: $("chkShowScoreStudent").checked,
+          ...(cefrLevel ? { cefrLevel } : {}),
+          published: publishedFlag,
+          reviewedAt: serverTimestamp()
+        },
+        publicSummary: {
+          uid: activeSub.uid,
+          startUnit: $("inpStartUnit").value.trim() || diag.startLabel,
+          reviewUnits: $("inpReviewUnits").value.trim(),
+          notes: $("inpNotes").value.trim(),
+          showScore: $("chkShowScoreStudent").checked,
+          ...(cefrLevel ? { cefrLevel } : {}),
+          score: diag.totalScore,
+          gradedCount: diag.totalGraded,
+          percent: diag.pctTotal,
+          bandSummary,
+          publishedAt: serverTimestamp()
+        }
+      };
+    }
+
+    $("btnSaveResult").addEventListener("click", async () => {
+      if (!activeSub) return;
+      $("btnSaveResult").disabled = true;
+      const keepPublished = Boolean(resultsMap[activeSub.uid]?.published);
+      const { draft } = buildResultPayload(keepPublished);
+      try {
+        await setDoc(doc(db, "levelingResults", activeSub.uid), draft, { merge: true });
+        resultsMap[activeSub.uid] = { ...resultsMap[activeSub.uid], ...draft };
+        showToast(keepPublished ? "Rascunho salvo (clique em Atualizar resultado liberado para refletir ao aluno)." : "Rascunho salvo! O aluno ainda não vê o resultado.");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar rascunho.");
+      } finally {
+        $("btnSaveResult").disabled = false;
+      }
+    });
+
+    $("btnPublishResult").addEventListener("click", async () => {
+      if (!activeSub) return;
+      const doActivate = $("chkActivateStudent").checked && Boolean(profilesMap[activeSub.uid]);
+      const doSyncAccess = $("chkSyncAccess").checked;
+      const startNum = Math.max(1, Math.min(145, parseInt($("inpStartUnitNum").value, 10) || parseUnitNum($("inpStartUnit").value, 1)));
+      const maxNum = Math.max(startNum, Math.min(145, parseInt($("inpMaxUnitNum").value, 10) || startNum));
+      const cefrLevel = $("inpCefrLevel").value.trim();
+
+      const skipped = ALL_KEY_ITEMS.filter((it) => (currentGrades[it.id] ?? "skip") === "skip").length;
+      const extras = [];
+      if (doActivate) extras.push("• Mudar matrícula para Ativo (profiles)");
+      if (doSyncAccess) extras.push(`• Liberar Units ${startNum}–${maxNum}${cefrLevel ? ` e nível ${cefrLevel}` : ""} (studentAccess)`);
+      const extrasTxt = extras.length ? `\n\nAções extras selecionadas:\n${extras.join("\n")}` : "";
+      const msg = skipped > 0
+        ? `Ainda existem ${skipped} item(ns) marcados como "— Ignorar" (não entram na nota nem no diagnóstico).${extrasTxt}\n\nDeseja liberar o resultado para o aluno mesmo assim?`
+        : `Salvar a correção e liberar este resultado para o aluno?${extrasTxt}`;
+      if (!confirm(msg)) return;
+
+      $("btnPublishResult").disabled = true;
+      const { draft, publicSummary } = buildResultPayload(true);
+      const uid = activeSub.uid;
+      const p = profilesMap[uid];
+      const studentDisplayName = p ? `${p.firstName || ""} ${p.lastName || ""}`.trim() : (activeSub.studentName || activeSub.email);
+
+      try {
+        await Promise.all([
+          setDoc(doc(db, "levelingResults", uid), draft, { merge: true }),
+          setDoc(doc(db, "levelingPublished", uid), publicSummary)
+        ]);
+        resultsMap[uid] = { ...resultsMap[uid], ...draft };
+
+        const partialWarnings = [];
+        if (doActivate) {
+          try {
+            const profUpd = { accountStatus: "active", updatedAt: serverTimestamp() };
+            if (p.accountStatus === "paused") {
+              profUpd.statusNote = "";
+              profUpd.returnDate = "";
+            }
+            await setDoc(doc(db, "profiles", uid), profUpd, { merge: true });
+            profilesMap[uid] = { ...profilesMap[uid], accountStatus: "active", ...(p.accountStatus === "paused" ? { statusNote: "", returnDate: "" } : {}) };
+            $("dtAccountBadge").outerHTML = accountStatusBadge(profilesMap[uid]).replace('class="badge ', 'id="dtAccountBadge" class="badge ');
+          } catch (pErr) {
+            console.error(pErr);
+            partialWarnings.push(`profiles (${pErr?.code || pErr?.message || pErr})`);
+          }
+        }
+        if (doSyncAccess) {
+          try {
+            const accUpd = {
+              uid,
+              studentName: studentDisplayName || "Sem nome",
+              studentEmail: activeSub.email || p?.email || "",
+              startUnit: startNum,
+              maxUnitAllowed: maxNum,
+              ...(cefrLevel ? { cefrLevel } : {}),
+              updatedAt: serverTimestamp()
+            };
+            await setDoc(doc(db, "studentAccess", uid), accUpd, { merge: true });
+            accessMap[uid] = { ...(accessMap[uid] || {}), ...accUpd };
+          } catch (aErr) {
+            console.error(aErr);
+            partialWarnings.push(`studentAccess (${aErr?.code || aErr?.message || aErr})`);
+          }
+        }
+
+        const accNow = accessMap[uid] || {};
+        const dur = formatDuration(activeSub.durationSeconds);
+        const dt = activeSub.submittedAt?.toDate ? activeSub.submittedAt.toDate().toLocaleString("pt-BR") : "—";
+        const curAccTxt = accNow.startUnit ? ` • Acesso atual: Units ${accNow.startUnit}–${accNow.maxUnitAllowed || accNow.startUnit}${accNow.cefrLevel ? ` (${accNow.cefrLevel})` : ""}` : "";
+        $("dtStudentMeta").textContent = `${activeSub.email} • Enviado em ${dt}${dur ? ` • Duração: ${dur}` : ""}${curAccTxt}`;
+        $("btnUnpublishResult").classList.remove("hidden");
+        $("btnPublishResult").textContent = "Atualizar resultado liberado";
+
+        if (partialWarnings.length) {
+          alert(`Resultado liberado, mas não foi possível atualizar: ${partialWarnings.join(" e ")}. Confira as Regras do Firestore.`);
+        } else {
+          const toastParts = ["Resultado liberado"];
+          if (doActivate) toastParts.push("aluno ativado");
+          if (doSyncAccess) toastParts.push(`Units ${startNum}–${maxNum} definidas`);
+          showToast(toastParts.join(" • ") + "!");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao liberar resultado. Confira se a regra de levelingPublished foi publicada no Firestore.");
+      } finally {
+        $("btnPublishResult").disabled = false;
+      }
+    });
+
+    $("btnUnpublishResult").addEventListener("click", async () => {
+      if (!activeSub) return;
+      if (!confirm("Ocultar o resultado do aluno? Ele voltará a ver a mensagem de teste em revisão.")) return;
+      $("btnUnpublishResult").disabled = true;
+      try {
+        await Promise.all([
+          deleteDoc(doc(db, "levelingPublished", activeSub.uid)),
+          setDoc(doc(db, "levelingResults", activeSub.uid), { published: false }, { merge: true })
+        ]);
+        if (resultsMap[activeSub.uid]) resultsMap[activeSub.uid].published = false;
+        $("btnUnpublishResult").classList.add("hidden");
+        $("btnPublishResult").textContent = "Liberar para o aluno";
+        showToast("Resultado ocultado do aluno.");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao ocultar resultado.");
+      } finally {
+        $("btnUnpublishResult").disabled = false;
+      }
+    });
+
+    $("btnResetSub").addEventListener("click", async () => {
+      if (!activeSub) return;
+      const ok = confirm("Tem certeza? Isso apagará o envio, o rascunho de correção e qualquer resultado liberado deste aluno para que ele refaça o Placement Test.");
+      if (!ok) return;
+      try {
+        await Promise.all([
+          deleteDoc(doc(db, "levelingSubmissions", activeSub.uid)),
+          deleteDoc(doc(db, "levelingPublished", activeSub.uid)),
+          deleteDoc(doc(db, "levelingResults", activeSub.uid))
+        ]);
+        showToast("Nova tentativa liberada!");
+        await loadAllData();
+        setOnlyView("viewList");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao liberar nova tentativa.");
+      }
+    });
+    $("btnPrintPdf").addEventListener("click", () => {
+      if (!activeSub) return;
+      const diag = computeDiagnosis(currentGrades);
+      const includeDetail = $("chkPdfDetail").checked;
+      const name = $("dtStudentName").textContent;
+      const startUnit = $("inpStartUnit").value.trim() || diag.startLabel;
+      const reviewUnits = $("inpReviewUnits").value.trim() || "Nenhuma revisão prévia necessária";
+      const notes = $("inpNotes").value.trim();
+      const cefrVal = $("inpCefrLevel").value.trim();
+      const cefrLine = CEFR_MAP[cefrVal] ? `<p style="margin:0 0 4px;"><strong>Nível CEFR:</strong> ${esc(cefrVal)} — ${esc(CEFR_MAP[cefrVal])}</p>` : "";
+
+      const bandRows = diag.bandStats.filter((b) => b.graded > 0).map((b) => {
+        const pct = Math.round((b.score / b.graded) * 100);
+        return `<tr><td style="padding:6px;border-bottom:1px solid #e5e8ef;">${esc(b.label)}</td><td style="padding:6px;border-bottom:1px solid #e5e8ef;text-align:right;">${b.score}/${b.graded} (${pct}%)</td></tr>`;
+      }).join("");
+
+      let detailHtml = "";
+      if (includeDetail) {
+        detailHtml = `<h3 style="color:#142c5c;margin:18px 0 8px;">Respostas e Correção Detalhada</h3>` +
+          KEY_SECTIONS.map((sec) => {
+            const items = sec.items.map((item) => {
+              const g = currentGrades[item.id];
+              const gLabel = g === "1" ? "✓ Certo" : g === "0.5" ? "~ Parcial" : g === "0" ? "✗ Errado" : "—";
+              return `<div class="pdf-break" style="border:1px solid #e5e8ef;border-radius:8px;padding:8px 10px;margin-bottom:6px;">
+                <div><strong>${esc(item.code)}</strong> ${item.unit > 0 ? `(Unit ${item.unit})` : ""} — ${esc(item.prompt)} <strong style="float:right;">${gLabel}</strong></div>
+                <div style="margin-top:3px;"><strong>Resposta:</strong> ${esc(formatAns(activeSub.answers?.[item.id]))}</div>
+                <div style="color:#5d6a7e;"><strong>Ref.:</strong> ${esc(item.ref)}</div>
+              </div>`;
+            }).join("");
+            return `<h4 style="margin:12px 0 6px;color:#142c5c;">${esc(sec.title)}</h4>${items}`;
+          }).join("");
+      }
+
+      $("pdfReport").innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;border-bottom:3px solid #142c5c;padding-bottom:10px;margin-bottom:16px;">
+          <div style="width:74px;height:74px;border-radius:50%;overflow:hidden;flex-shrink:0;">
+            <img src="./logo-lk.jpg" alt="LK English Classes" style="width:100%;height:100%;object-fit:cover;transform:scale(1.07);display:block;" />
+          </div>
+          <div>
+            <h2 style="color:#142c5c;margin:0;">LK ENGLISH CLASSES</h2>
+            <p style="margin:2px 0 0;color:#5d6a7e;">Relatório de Nivelamento — <em>English Grammar in Use</em></p>
+          </div>
+        </div>
+        <p style="margin:0 0 4px;"><strong>Aluno(a):</strong> ${esc(name)}</p>
+        <p style="margin:0 0 4px;"><strong>E-mail:</strong> ${esc(activeSub.email)}</p>
+        ${cefrLine}
+        ${formatDuration(activeSub.durationSeconds) ? `<p style="margin:0 0 4px;"><strong>Tempo de realização:</strong> ${formatDuration(activeSub.durationSeconds)}</p>` : ""}
+        <p style="margin:0 0 14px;"><strong>Data do relatório:</strong> ${new Date().toLocaleDateString("pt-BR")}</p>
+        <div style="display:flex;gap:12px;margin-bottom:14px;">
+          <div style="flex:1;background:#f5f7fb;border:1px solid #dfe4ee;border-radius:10px;padding:10px;">
+            <div style="font-size:10px;color:#5d6a7e;text-transform:uppercase;">Início Recomendado</div>
+            <div style="font-size:16px;font-weight:800;color:#142c5c;">${esc(startUnit)}</div>
+          </div>
+          <div style="flex:1;background:#f5f7fb;border:1px solid #dfe4ee;border-radius:10px;padding:10px;">
+            <div style="font-size:10px;color:#5d6a7e;text-transform:uppercase;">Aproveitamento</div>
+            <div style="font-size:16px;font-weight:800;color:#142c5c;">${diag.totalScore}/${diag.totalGraded} (${diag.pctTotal}%)</div>
+          </div>
+        </div>
+        <div style="background:#fff9db;border:1px solid #f0dc7a;border-radius:10px;padding:10px;margin-bottom:14px;">
+          <strong>Unidades para Revisão Prévia:</strong> ${esc(reviewUnits)}
+        </div>
+        ${notes ? `<p style="margin:0 0 14px;"><strong>Observações do Professor:</strong> ${esc(notes)}</p>` : ""}
+        <h3 style="color:#142c5c;margin:10px 0 6px;">Desempenho por Bloco</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:11px;">${bandRows}</table>
+        ${detailHtml}
+      `;
+      window.print();
+    });
+
+    $("btnBackList").addEventListener("click", () => {
+      renderList();
+      setOnlyView("viewList");
+    });
+    $("btnRefresh").addEventListener("click", loadAllData);
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "Credenciais inválidas.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./portal.html";
+        return;
+      }
+      setOnlyView("viewList");
+      await loadAllData();
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

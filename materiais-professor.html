@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Gerenciar Materiais</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+
+      --cefr-a1: #4ab3a3;
+      --cefr-a2: #1b9973;
+      --cefr-b1: #f5c00b;
+      --cefr-b2: #ee7812;
+      --cefr-c1: #c61d60;
+      --cefr-c2: #6a429a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; }
+    .btn-danger { color: var(--bad-text); border-color: #f2bdbd; background: #fff9f9; }
+    .btn-danger:hover { background: var(--bad-bg); }
+    .btn-ok { color: var(--ok-text); border-color: #a9dfc0; background: #f4fbf6; }
+    .btn-ok:hover { background: var(--ok-bg); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+
+    .cefr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .cefr-A1 { background: var(--cefr-a1); color: #ffffff; }
+    .cefr-A2 { background: var(--cefr-a2); color: #ffffff; }
+    .cefr-B1 { background: var(--cefr-b1); color: #473600; }
+    .cefr-B2 { background: var(--cefr-b2); color: #ffffff; }
+    .cefr-C1 { background: var(--cefr-c1); color: #ffffff; }
+    .cefr-C2 { background: var(--cefr-c2); color: #ffffff; }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .search-wrap { min-width: 220px; flex: 1; max-width: 340px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .box-card {
+      max-width: 430px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 3px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(20, 44, 92, 0.08);
+    }
+
+    .level-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .lvl-filter {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lvl-filter.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .input, select.input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .fl { display: block; font-size: 0.81rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.data th {
+      text-align: left;
+      padding: 10px 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data td { padding: 11px 8px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+    table.data tr:last-child td { border-bottom: none; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 28, 52, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 18px 48px rgba(16, 28, 52, 0.25);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .form-grid .span-2 { grid-column: 1 / -1; }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      background: #fafbfd;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .check-card:has(input:checked) {
+      border-color: var(--primary);
+      background: #edf2fb;
+    }
+    .student-pick-list {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fafbfd;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 99;
+    }
+
+    .cefr-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
+      .brand { gap: 8px; font-size: 0.94rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+      .tabs { border-radius: 16px; max-width: 100%; }
+      .search-wrap { min-width: 0; width: 100%; max-width: 100%; }
+    }
+    @media (max-width: 760px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Biblioteca — Professor</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p>Verificando permissão do professor...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); margin-bottom:6px; text-align:center;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <form id="loginForm">
+        <label class="fl" for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
+        <label class="fl" for="loginPassword">Senha</label>
+        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="materiaisProfTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📚 Gerenciar Materiais</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="materiaisProfTeacherNav" class="sidebar-nav">
+      <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+      <div class="nav-divider"></div>
+      <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+      <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
+      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <button class="nav-btn active" type="button">📚 Gerenciar Materiais</button>
+      <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+      <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      </div>
+    </aside>
+
+    <section>
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2 style="color:var(--primary);">Livros, Conversação e Leitura</h2>
+          <p style="color:var(--muted); font-size:0.88rem;">Cadastre os links do Google Drive e defina quem vê cada material usando os níveis A1–C2 ou liberação individual.</p>
+          <div class="cefr-legend" id="cefrLegend"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnNewMaterial" class="btn btn-primary btn-sm" type="button">+ Novo material</button>
+          <a class="btn btn-sm" href="./materiais.html" target="_blank" rel="noopener noreferrer">Ver como aluno ↗</a>
+          <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar</button>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:6px;">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="grammar" type="button">Livros de Gramática (<span id="cntGrammar">0</span>)</button>
+          <button class="tab-btn" data-tab="conversation" type="button">Aulas de Conversação (<span id="cntConv">0</span>)</button>
+          <button class="tab-btn" data-tab="reading" type="button">Textos e Leitura (<span id="cntReading">0</span>)</button>
+          <button class="tab-btn" data-tab="students" type="button">Níveis dos Alunos (<span id="cntStudents">0</span>)</button>
+        </div>
+        <div class="search-wrap">
+          <input id="searchInput" class="input" type="search" placeholder="Buscar por título, tema ou aluno..." />
+        </div>
+      </div>
+
+      <section id="panelMaterials">
+        <div class="level-bar">
+          <span style="font-size:0.78rem; color:var(--muted); font-weight:700; margin-right:4px;">Filtrar nível:</span>
+          <button class="lvl-filter active" data-lvl="ALL" type="button">Todos</button>
+          <button class="lvl-filter" data-lvl="A1" type="button">A1</button>
+          <button class="lvl-filter" data-lvl="A2" type="button">A2</button>
+          <button class="lvl-filter" data-lvl="B1" type="button">B1</button>
+          <button class="lvl-filter" data-lvl="B2" type="button">B2</button>
+          <button class="lvl-filter" data-lvl="C1" type="button">C1</button>
+          <button class="lvl-filter" data-lvl="C2" type="button">C2</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Ordem</th>
+                <th>Material</th>
+                <th>Níveis / Acesso</th>
+                <th>Formato</th>
+                <th>Status</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="materialsBody">
+              <tr><td colspan="6" style="color:var(--muted);">Carregando materiais...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panelStudents" class="hidden">
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Atribua o nível CEFR (<strong>A1</strong> a <strong>C2</strong>) de cada aluno com conta no portal. Essa alteração é salva em <code>studentAccess</code> sem mexer em <code>startUnit</code> ou <code>maxUnitAllowed</code>.
+        </p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Aluno</th>
+                <th>Status</th>
+                <th>Referência (Exercícios / Nivel.)</th>
+                <th>Nível CEFR atual</th>
+                <th style="text-align:right;">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="studentsLevelBody">
+              <tr><td colspan="5" style="color:var(--muted);">Carregando alunos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    </section>
+  </main>
+
+  <!-- Modal Cadastro / Edição de Material -->
+  <div id="matModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="matModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <h2 id="matModalTitle" style="color:var(--primary); font-size:1.25rem;">Novo Material</h2>
+        <button id="btnMatClose" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+
+      <form id="matForm">
+        <div class="form-grid">
+          <div>
+            <label class="fl" for="mCategory">Seção *</label>
+            <select id="mCategory" class="input" required>
+              <option value="grammar">Livros de Gramática</option>
+              <option value="conversation">Aulas de Conversação</option>
+              <option value="reading">Textos e Leitura</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl" for="mFormat">Formato</label>
+            <select id="mFormat" class="input">
+              <option value="PDF">PDF</option>
+              <option value="Slides">Slides / Apresentação</option>
+              <option value="Documento">Documento (Docs/Word)</option>
+              <option value="Pasta do Drive">Pasta do Google Drive</option>
+              <option value="Áudio + PDF">Áudio + PDF</option>
+              <option value="Link externo">Link externo</option>
+            </select>
+          </div>
+          <div class="span-2">
+            <label class="fl" for="mTitle">Título *</label>
+            <input id="mTitle" class="input" type="text" required placeholder="Ex.: Essential Grammar in Use / Travel & Airports / The Gift of the Magi" />
+          </div>
+          <div>
+            <label class="fl" for="mTopic">Tema / Categoria curta</label>
+            <input id="mTopic" class="input" type="text" placeholder="Ex.: Viagem, Trabalho, Conto, Artigo..." />
+          </div>
+          <div>
+            <label class="fl" for="mOrder">Ordem de exibição</label>
+            <input id="mOrder" class="input" type="number" min="0" step="1" value="10" />
+          </div>
+          <div class="span-2">
+            <label class="fl" for="mDriveUrl">Link do Google Drive (ou URL https://) *</label>
+            <input id="mDriveUrl" class="input" type="url" required placeholder="https://drive.google.com/..." />
+            <span style="display:block; font-size:0.76rem; color:var(--muted); margin-top:3px;">Dica: para livros protegidos, mantenha o arquivo como <strong>Restrito</strong> no Drive e compartilhe apenas com o e-mail Google de cada aluno.</span>
+          </div>
+          <div class="span-2">
+            <label class="fl" for="mDescription">Descrição / Pergunta de aquecimento / Observações</label>
+            <textarea id="mDescription" class="input" rows="3" placeholder="Ex.: Faixa de unidades, instruções de leitura ou perguntas iniciais para conversação..."></textarea>
+          </div>
+
+          <div class="span-2" style="border-top:1px solid var(--border); padding-top:12px;">
+            <label class="fl" for="mScope">Quem pode visualizar este material? *</label>
+            <select id="mScope" class="input">
+              <option value="level">Por nível CEFR (A1–C2)</option>
+              <option value="all">Todos os alunos ativos</option>
+              <option value="selected">Apenas alunos selecionados</option>
+            </select>
+          </div>
+
+          <div id="scopeLevelsBox" class="span-2">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <label class="fl" style="margin:0;">Marque os níveis com acesso (para revisão, marque também níveis acima):</label>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <button class="btn btn-sm" type="button" data-preset="A1,A2">A1–A2</button>
+                <button class="btn btn-sm" type="button" data-preset="B1,B2">B1–B2</button>
+                <button class="btn btn-sm" type="button" data-preset="C1,C2">C1–C2</button>
+                <button class="btn btn-sm" type="button" data-preset="ALL">Todos</button>
+                <button class="btn btn-sm" type="button" data-preset="NONE">Limpar</button>
+              </div>
+            </div>
+            <div id="levelChecks" class="check-grid"></div>
+          </div>
+
+          <div id="scopeStudentsBox" class="span-2 hidden">
+            <label class="fl" for="mStudentSearch">Selecionar alunos específicos</label>
+            <input id="mStudentSearch" class="input" type="search" placeholder="Filtrar alunos pelo nome ou e-mail..." />
+            <div id="studentPickList" class="student-pick-list"></div>
+          </div>
+
+          <div class="span-2">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:600; cursor:pointer;">
+              <input id="mPublished" type="checkbox" checked />
+              Publicado (visível imediatamente para os alunos autorizados)
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid var(--border);">
+          <button id="btnDeleteMat" class="btn btn-sm btn-danger hidden" type="button">Excluir material</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button id="btnMatCancel" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnMatSave" class="btn btn-primary btn-sm" type="submit">Salvar material</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      doc,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const CEFR_LEVELS = [
+      { code: "A1", name: "Beginner" },
+      { code: "A2", name: "Elementary" },
+      { code: "B1", name: "Intermediate" },
+      { code: "B2", name: "Upper Intermediate" },
+      { code: "C1", name: "Advanced" },
+      { code: "C2", name: "Mastery" }
+    ];
+    const CEFR_CODES = CEFR_LEVELS.map((l) => l.code);
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let materials = [];
+    let materialsMap = {};
+    let students = [];
+    let accessMap = {};
+    let levelPubMap = {};
+    let activeTab = "grammar";
+    let activeLvlFilter = "ALL";
+    let editingId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function norm(str) {
+      return String(str ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function cefrBadge(code, withName = false) {
+      const info = CEFR_LEVELS.find((l) => l.code === code);
+      if (!info) return `<span class="badge badge-neutral">—</span>`;
+      return `<span class="cefr-pill cefr-${esc(info.code)}">${esc(info.code)}${withName ? " · " + esc(info.name) : ""}</span>`;
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function initCefrUi() {
+      $("cefrLegend").innerHTML = CEFR_LEVELS.map((l) => cefrBadge(l.code, true)).join("");
+      $("levelChecks").innerHTML = CEFR_LEVELS.map((l) => `
+        <label class="check-card">
+          <input type="checkbox" name="mLvl" value="${l.code}" />
+          ${cefrBadge(l.code, false)}
+          <span style="font-size:0.79rem; color:var(--muted);">${esc(l.name)}</span>
+        </label>`).join("");
+    }
+
+    async function loadAllData() {
+      try {
+        const [matRes, profRes, accRes, pubRes] = await Promise.allSettled([
+          getDocs(collection(db, "materials")),
+          getDocs(collection(db, "profiles")),
+          getDocs(collection(db, "studentAccess")),
+          getDocs(collection(db, "levelingPublished"))
+        ]);
+
+        if (matRes.status === "rejected") throw matRes.reason;
+
+        materialsMap = {};
+        materials = matRes.value.docs.map((d) => {
+          const obj = { id: d.id, ...d.data() };
+          materialsMap[d.id] = obj;
+          return obj;
+        }).sort((a, b) => (Number(a.order ?? 999) - Number(b.order ?? 999)) || String(a.title || "").localeCompare(String(b.title || ""), "pt-BR"));
+
+        accessMap = {};
+        if (accRes.status === "fulfilled") {
+          accRes.value.forEach((d) => { accessMap[d.id] = d.data(); });
+        }
+
+        levelPubMap = {};
+        if (pubRes.status === "fulfilled") {
+          pubRes.value.forEach((d) => { levelPubMap[d.id] = d.data(); });
+        }
+
+        students = [];
+        if (profRes.status === "fulfilled") {
+          profRes.value.forEach((d) => {
+            const p = d.data();
+            const email = String(p.email || "").trim().toLowerCase();
+            if (email === TEACHER_EMAIL) return;
+            const fullName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || p.fullName || p.displayName || email || d.id;
+            students.push({ uid: d.id, fullName, email, accountStatus: p.accountStatus || "active" });
+          });
+          students.sort((a, b) => a.fullName.localeCompare(b.fullName, "pt-BR"));
+        }
+
+        updateCounts();
+        renderActiveTab();
+      } catch (err) {
+        console.error(err);
+        $("materialsBody").innerHTML = `<tr><td colspan="6" style="color:var(--bad-text);">Erro ao ler a coleção <strong>materials</strong>. Confira se você publicou a regra no Firestore.</td></tr>`;
+      }
+    }
+
+    function updateCounts() {
+      $("cntGrammar").textContent = String(materials.filter((m) => m.category === "grammar").length);
+      $("cntConv").textContent = String(materials.filter((m) => m.category === "conversation").length);
+      $("cntReading").textContent = String(materials.filter((m) => m.category === "reading").length);
+      $("cntStudents").textContent = String(students.length);
+    }
+
+    function renderActiveTab() {
+      const isStudents = activeTab === "students";
+      $("panelMaterials").classList.toggle("hidden", isStudents);
+      $("panelStudents").classList.toggle("hidden", !isStudents);
+      if (isStudents) renderStudentsTable();
+      else renderMaterialsTable();
+    }
+
+    function renderMaterialsTable() {
+      const q = norm($("searchInput").value);
+      const list = materials.filter((m) => {
+        if (m.category !== activeTab) return false;
+        if (activeLvlFilter !== "ALL") {
+          const lvls = Array.isArray(m.allowedLevels) ? m.allowedLevels : [];
+          if (m.accessScope !== "all" && !lvls.includes(activeLvlFilter)) return false;
+        }
+        if (!q) return true;
+        return norm([m.title, m.topic, m.description, m.format].join(" ")).includes(q);
+      });
+
+      if (!list.length) {
+        $("materialsBody").innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhum material cadastrado nesta seção para o filtro atual.</td></tr>`;
+        return;
+      }
+
+      $("materialsBody").innerHTML = list.map((m) => {
+        let accessHtml = "";
+        if (m.accessScope === "all") {
+          accessHtml = `<span class="badge badge-info">Todos os ativos</span>`;
+        } else if (m.accessScope === "selected") {
+          const count = Array.isArray(m.allowedUids) ? m.allowedUids.length : 0;
+          accessHtml = `<span class="badge badge-neutral">${count} aluno(s) selecionado(s)</span>`;
+        } else {
+          const lvls = (Array.isArray(m.allowedLevels) ? m.allowedLevels : []).filter((c) => CEFR_CODES.includes(c));
+          accessHtml = lvls.length
+            ? `<div style="display:flex; flex-wrap:wrap; gap:4px;">${lvls.map((c) => cefrBadge(c, false)).join("")}</div>`
+            : `<span class="badge badge-warn">Nenhum nível</span>`;
+        }
+
+        const pubBadge = m.published
+          ? `<span class="badge badge-ok">Publicado</span>`
+          : `<span class="badge badge-neutral">Rascunho</span>`;
+        const href = safeUrl(m.driveUrl);
+        const linkBtn = href
+          ? `<a class="btn btn-sm" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Drive ↗</a>`
+          : "";
+
+        return `
+          <tr>
+            <td style="color:var(--muted); font-weight:700;">${esc(m.order ?? "—")}</td>
+            <td>
+              <strong>${esc(m.title)}</strong>
+              ${m.topic ? ` <span class="badge badge-neutral" style="margin-left:4px;">${esc(m.topic)}</span>` : ""}
+              ${m.description ? `<br><span style="font-size:0.79rem; color:var(--muted);">${esc(m.description.length > 90 ? m.description.slice(0, 90) + "..." : m.description)}</span>` : ""}
+            </td>
+            <td>${accessHtml}</td>
+            <td><span class="badge badge-info">${esc(m.format || "PDF")}</span></td>
+            <td>${pubBadge}</td>
+            <td style="text-align:right; white-space:nowrap;">
+              <div style="display:inline-flex; gap:5px;">
+                ${linkBtn}
+                <button class="btn btn-sm" data-toggle-pub="${esc(m.id)}" type="button">${m.published ? "Ocultar" : "Publicar"}</button>
+                <button class="btn btn-sm btn-primary" data-edit="${esc(m.id)}" type="button">Editar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderStudentsTable() {
+      const q = norm($("searchInput").value);
+      const list = students.filter((s) => !q || norm(`${s.fullName} ${s.email}`).includes(q));
+      if (!list.length) {
+        $("studentsLevelBody").innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Nenhum aluno com conta no portal encontrado.</td></tr>`;
+        return;
+      }
+
+      $("studentsLevelBody").innerHTML = list.map((s) => {
+        const acc = accessMap[s.uid] || {};
+        const pub = levelPubMap[s.uid] || {};
+        const curLvl = CEFR_CODES.includes(acc.cefrLevel) ? acc.cefrLevel : "";
+        const st = s.accountStatus || "active";
+        const stBadge = st === "pending"
+          ? `<span class="badge badge-warn">Pendente</span>`
+          : st === "placement"
+            ? `<span class="badge badge-info">Placement</span>`
+            : st === "paused"
+              ? `<span class="badge badge-warn">Pausado</span>`
+              : st === "inactive"
+                ? `<span class="badge badge-bad">Suspenso</span>`
+                : `<span class="badge badge-ok">Ativo</span>`;
+        const refParts = [];
+        if (acc.startUnit) refParts.push(`Início: Unit ${acc.startUnit}`);
+        if (acc.maxUnitAllowed) refParts.push(`Máx.: Unit ${acc.maxUnitAllowed}`);
+        if (pub.startUnit) refParts.push(`Nivel.: ${pub.startUnit}`);
+        const options = `<option value="">— Sem nível —</option>` + CEFR_LEVELS.map((l) =>
+          `<option value="${l.code}" ${curLvl === l.code ? "selected" : ""}>${l.code} — ${l.name}</option>`
+        ).join("");
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(s.fullName)}</strong>
+              <br><span style="font-size:0.78rem; color:var(--muted);">${esc(s.email)}</span>
+            </td>
+            <td>${stBadge}</td>
+            <td style="font-size:0.81rem; color:var(--muted);">${esc(refParts.join(" • ") || "—")}</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <select class="input" data-lvl-select="${esc(s.uid)}" style="max-width:210px; padding:6px 10px; font-size:0.84rem;">
+                  ${options}
+                </select>
+                ${curLvl ? cefrBadge(curLvl, false) : ""}
+              </div>
+            </td>
+            <td style="text-align:right;">
+              <button class="btn btn-sm btn-primary" data-save-level="${esc(s.uid)}" type="button">Salvar</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderStudentPickList(selectedUids = []) {
+      const set = new Set(selectedUids);
+      const q = norm($("mStudentSearch").value);
+      const list = students.filter((s) => !q || norm(`${s.fullName} ${s.email}`).includes(q));
+      if (!list.length) {
+        $("studentPickList").innerHTML = `<span style="color:var(--muted); font-size:0.82rem;">Nenhum aluno encontrado.</span>`;
+        return;
+      }
+      $("studentPickList").innerHTML = list.map((s) => `
+        <label class="check-card" style="padding:6px 8px;">
+          <input type="checkbox" name="mUid" value="${esc(s.uid)}" ${set.has(s.uid) ? "checked" : ""} />
+          <span style="font-size:0.8rem;">
+            <strong>${esc(s.fullName)}</strong>
+            ${accessMap[s.uid]?.cefrLevel ? ` ${cefrBadge(accessMap[s.uid].cefrLevel, false)}` : ""}
+            <br><span style="color:var(--muted); font-size:0.73rem;">${esc(s.email)}</span>
+          </span>
+        </label>`).join("");
+    }
+
+    function syncScopeVisibility() {
+      const scope = $("mScope").value;
+      $("scopeLevelsBox").classList.toggle("hidden", scope !== "level");
+      $("scopeStudentsBox").classList.toggle("hidden", scope !== "selected");
+    }
+
+    function openMaterialModal(mat) {
+      editingId = mat ? mat.id : null;
+      const defaultCat = activeTab === "students" ? "grammar" : activeTab;
+      $("matModalTitle").textContent = mat ? "Editar Material" : "Novo Material";
+      $("mCategory").value = mat?.category || defaultCat;
+      $("mFormat").value = mat?.format || "PDF";
+      $("mTitle").value = mat?.title || "";
+      $("mTopic").value = mat?.topic || "";
+      $("mOrder").value = mat?.order ?? 10;
+      $("mDriveUrl").value = mat?.driveUrl || "";
+      $("mDescription").value = mat?.description || "";
+      $("mScope").value = mat?.accessScope || "level";
+      $("mPublished").checked = mat ? Boolean(mat.published) : true;
+
+      const lvls = new Set(Array.isArray(mat?.allowedLevels) ? mat.allowedLevels : []);
+      document.querySelectorAll("input[name='mLvl']").forEach((cb) => { cb.checked = lvls.has(cb.value); });
+
+      $("mStudentSearch").value = "";
+      renderStudentPickList(Array.isArray(mat?.allowedUids) ? mat.allowedUids : []);
+      syncScopeVisibility();
+      $("btnDeleteMat").classList.toggle("hidden", !mat);
+      $("matModal").classList.remove("hidden");
+    }
+
+    function closeMatModal() {
+      $("matModal").classList.add("hidden");
+      editingId = null;
+    }
+
+    function buildViewerKeys(published, accessScope, allowedLevels, allowedUids) {
+      if (!published) return [];
+      if (accessScope === "all") return ["all"];
+      if (accessScope === "selected") return allowedUids.map((u) => `uid:${u}`);
+      return allowedLevels.map((l) => `lvl:${l}`);
+    }
+
+    // Eventos
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderActiveTab();
+      });
+    });
+
+    document.querySelectorAll(".lvl-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lvl-filter").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLvlFilter = btn.dataset.lvl;
+        renderMaterialsTable();
+      });
+    });
+
+    $("searchInput").addEventListener("input", renderActiveTab);
+    $("btnRefresh").addEventListener("click", loadAllData);
+    $("btnNewMaterial").addEventListener("click", () => openMaterialModal(null));
+    $("btnMatClose").addEventListener("click", closeMatModal);
+    $("btnMatCancel").addEventListener("click", closeMatModal);
+    $("matModal").addEventListener("click", (e) => { if (e.target === $("matModal")) closeMatModal(); });
+    $("mScope").addEventListener("change", syncScopeVisibility);
+
+    $("mStudentSearch").addEventListener("input", () => {
+      const checked = Array.from(document.querySelectorAll("input[name='mUid']:checked")).map((cb) => cb.value);
+      renderStudentPickList(checked);
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        document.querySelectorAll("input[name='mLvl']").forEach((cb) => {
+          if (p === "ALL") cb.checked = true;
+          else if (p === "NONE") cb.checked = false;
+          else cb.checked = p.split(",").includes(cb.value);
+        });
+      });
+    });
+
+    $("materialsBody").addEventListener("click", async (e) => {
+      const editBtn = e.target.closest("[data-edit]");
+      if (editBtn && materialsMap[editBtn.dataset.edit]) {
+        openMaterialModal(materialsMap[editBtn.dataset.edit]);
+        return;
+      }
+      const toggleBtn = e.target.closest("[data-toggle-pub]");
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.togglePub;
+        const m = materialsMap[id];
+        if (!m) return;
+        const nextPub = !m.published;
+        const viewerKeys = buildViewerKeys(
+          nextPub,
+          m.accessScope || "level",
+          Array.isArray(m.allowedLevels) ? m.allowedLevels : [],
+          Array.isArray(m.allowedUids) ? m.allowedUids : []
+        );
+        try {
+          await setDoc(doc(db, "materials", id), { published: nextPub, viewerKeys, updatedAt: serverTimestamp() }, { merge: true });
+          showToast(nextPub ? "Material publicado!" : "Material ocultado (rascunho).");
+          await loadAllData();
+        } catch (err) {
+          console.error(err);
+          alert("Erro ao alterar status de publicação.");
+        }
+      }
+    });
+
+    $("studentsLevelBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-save-level]");
+      if (!btn) return;
+      const uid = btn.dataset.saveLevel;
+      const stu = students.find((s) => s.uid === uid);
+      const sel = document.querySelector(`[data-lvl-select="${CSS.escape(uid)}"]`);
+      if (!stu || !sel) return;
+      const newLevel = sel.value;
+      btn.disabled = true;
+      try {
+        const exists = Boolean(accessMap[uid]);
+        const payload = {
+          uid,
+          studentEmail: stu.email,
+          studentName: stu.fullName,
+          cefrLevel: newLevel,
+          updatedAt: serverTimestamp()
+        };
+        if (!exists) {
+          payload.startUnit = 1;
+          payload.maxUnitAllowed = 1;
+        }
+        await setDoc(doc(db, "studentAccess", uid), payload, { merge: true });
+        accessMap[uid] = { ...(accessMap[uid] || {}), ...payload };
+        showToast(newLevel ? `Nível ${newLevel} salvo para ${stu.fullName}!` : `Nível removido de ${stu.fullName}.`);
+        renderStudentsTable();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar nível em studentAccess.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("matForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const driveUrl = $("mDriveUrl").value.trim();
+      if (!safeUrl(driveUrl)) {
+        alert("Insira uma URL válida começando com https:// ou http://");
+        return;
+      }
+      const accessScope = $("mScope").value;
+      const allowedLevels = Array.from(document.querySelectorAll("input[name='mLvl']:checked")).map((cb) => cb.value);
+      const allowedUids = Array.from(document.querySelectorAll("input[name='mUid']:checked")).map((cb) => cb.value);
+      const published = $("mPublished").checked;
+
+      if (published && accessScope === "level" && !allowedLevels.length) {
+        alert("Selecione pelo menos um nível CEFR (A1–C2) ou salve como rascunho.");
+        return;
+      }
+      if (published && accessScope === "selected" && !allowedUids.length) {
+        alert("Selecione pelo menos um aluno ou salve como rascunho.");
+        return;
+      }
+
+      const payload = {
+        category: $("mCategory").value,
+        format: $("mFormat").value,
+        title: $("mTitle").value.trim(),
+        topic: $("mTopic").value.trim(),
+        order: Number($("mOrder").value) || 0,
+        driveUrl,
+        description: $("mDescription").value.trim(),
+        accessScope,
+        allowedLevels,
+        allowedUids,
+        published,
+        viewerKeys: buildViewerKeys(published, accessScope, allowedLevels, allowedUids),
+        updatedAt: serverTimestamp()
+      };
+
+      $("btnMatSave").disabled = true;
+      try {
+        if (editingId) {
+          await setDoc(doc(db, "materials", editingId), payload, { merge: true });
+          showToast("Material atualizado!");
+        } else {
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, "materials"), payload);
+          showToast("Material cadastrado!");
+        }
+        closeMatModal();
+        await loadAllData();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar material no Firestore.");
+      } finally {
+        $("btnMatSave").disabled = false;
+      }
+    });
+
+    $("btnDeleteMat").addEventListener("click", async () => {
+      if (!editingId) return;
+      if (!confirm("Excluir permanentemente este material da biblioteca? (O arquivo no Google Drive não é apagado.)")) return;
+      try {
+        await deleteDoc(doc(db, "materials", editingId));
+        showToast("Material excluído.");
+        closeMatModal();
+        await loadAllData();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao excluir material.");
+      }
+    });
+
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "Credenciais inválidas.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    initCefrUi();
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) { setOnlyView("viewLogin"); return; }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./materiais.html";
+        return;
+      }
+      setOnlyView("viewApp");
+      await loadAllData();
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
