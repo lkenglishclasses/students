@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Agenda</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img, .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-chip {
+      font-size: 0.86rem;
+      color: var(--muted);
+      max-width: 230px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 17px;
+      border-radius: 999px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok {
+      background: var(--ok-bg);
+      border-color: #b4e2c6;
+      color: var(--ok-text);
+    }
+    .btn-ok:hover { background: #d5f0de; }
+    .btn-sm { padding: 6px 13px; font-size: 0.82rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    /* Auth */
+    .auth-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 26px;
+    }
+    .auth-card h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 6px; text-align: center; }
+    .auth-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; text-align: center; }
+
+    /* Forms */
+    .field { margin-bottom: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label.fl { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+    .input, select.input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.91rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+
+    /* App Shell */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    /* Tabs */
+    .pill-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 17px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Cards & Stats */
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 1.2rem; color: var(--primary); margin-bottom: 6px; }
+    .card h3 { font-size: 1.02rem; color: var(--primary); margin-bottom: 8px; }
+    .card-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .stat-label { font-size: 0.81rem; color: var(--muted); margin-bottom: 5px; }
+    .stat-value { font-size: 1.22rem; font-weight: 800; color: var(--primary); }
+    .stat-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .muted-sm { color: var(--muted); font-size: 0.81rem; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Class cards */
+    .class-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .class-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      background: #fcfdff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .class-card.is-next {
+      border-color: #b7caee;
+      background: #f5f8ff;
+    }
+    .class-card.is-hol {
+      border-color: #eed073;
+      background: #fffdf3;
+    }
+    .class-card-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 240px;
+      flex: 1;
+    }
+    .date-box {
+      width: 60px;
+      min-width: 60px;
+      height: 62px;
+      border-radius: 13px;
+      background: #edf1f9;
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+    .class-card.is-hol .date-box {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .date-box .db-day { font-size: 1.35rem; font-weight: 800; }
+    .date-box .db-mon { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+    .class-title {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.99rem;
+    }
+    .class-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .class-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .class-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Slot chips */
+    .slot-chip {
+      display: inline-block;
+      background: #edf1f9;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      margin: 2px 5px 2px 0;
+    }
+
+    /* Free slot picker inside modal */
+    .slot-group {
+      margin-bottom: 14px;
+    }
+    .slot-group-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slot-btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .slot-pick-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .slot-pick-btn:hover {
+      border-color: var(--primary);
+      background: #f0f4fc;
+    }
+    .slot-pick-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .slot-pick-btn.hol {
+      border-color: #eed073;
+      background: #fffdf0;
+    }
+    .slot-pick-btn.hol.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .slot-scroll {
+      width: 100%;
+      max-width: 100%;
+      max-height: 290px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      background: #fafbfd;
+      margin-bottom: 14px;
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.data th {
+      text-align: left;
+      padding: 9px 10px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #edf0f5;
+      vertical-align: middle;
+    }
+    table.data tr:last-child td { border-bottom: none; }
+
+    /* Alerts & Toast */
+    .alert {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      z-index: 120;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 45, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slot-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .slot-pick-btn.auto {
+      border-color: #93c5b2;
+    }
+    .slot-pick-btn.auto:hover {
+      border-color: #136c38;
+      background: #f2fbf5;
+    }
+    .slot-pick-btn.auto.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .banner-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .banner-dismiss {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+    .banner-dismiss:hover { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 0.96rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+      .class-card-left { min-width: 0; width: 100%; }
+      .grid-stats, .field-row { grid-template-columns: 1fr; }
+      .user-chip { display: none; }
+      .class-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div class="topbar-right">
+      <span id="topUserEmail" class="user-chip hidden"></span>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <!-- Loading -->
+  <main id="viewLoading" class="auth-wrap">
+    <div class="auth-card" style="text-align:center;">
+      <p style="margin:0;">Carregando sua agenda...</p>
+    </div>
+  </main>
+
+  <!-- Login -->
+  <main id="viewLogin" class="auth-wrap hidden">
+    <div class="auth-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h1>Minha Agenda</h1>
+      <p>Entre com o mesmo e-mail e senha do seu portal de aluno.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <div id="loginMsg" class="alert alert-ok hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" placeholder="seuemail@exemplo.com" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button id="btnLoginSubmit" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+      <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:0.84rem;">
+        <button id="btnForgotPw" type="button" style="background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Esqueci minha senha</button>
+        <a href="./portal.html" style="color:var(--muted);text-decoration:none;">Ir para o portal</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Student Shell -->
+  <main id="viewStudent" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="agendaStudentNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📅 Agenda</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="agendaStudentNav" class="sidebar-nav">
+      <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
+      <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
+      <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+      <button class="nav-btn active" type="button">📅 Agenda</button>
+      <div class="nav-divider"></div>
+      <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
+      <a class="nav-btn side-leveling-link" href="./nivelamento.html">📝 Leveling Test</a>
+      <div class="nav-divider"></div>
+      <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
+      <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+      <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+      </div>
+    </aside>
+
+    <section>
+      <div id="statusBanner" class="hidden"></div>
+
+      <!-- Conta bloqueada (sem perfil / pending / placement / inactive) -->
+      <div id="blockedBox" class="card hidden">
+        <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+        <h2 id="blockedTitle">Agenda indisponível</h2>
+        <p id="blockedText" class="card-sub" style="margin-bottom:16px;"></p>
+        <a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Portal</a>
+      </div>
+
+      <!-- Conteúdo principal da Agenda -->
+      <div id="agendaContent" class="hidden">
+        <div id="policyNotice" class="alert alert-info hidden"></div>
+        <div id="minorReadOnlyBanner" class="alert alert-warn hidden"></div>
+        <div id="apiConfigBanner" class="alert alert-warn hidden"></div>
+
+        <div class="grid-stats">
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">Próxima aula</div>
+            <div id="stNextClass" class="stat-value">—</div>
+            <div id="stNextClassSub" class="stat-sub"></div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">Política de remarcação</div>
+            <div id="stPolicy" class="stat-value">12h</div>
+            <div id="stPolicySub" class="stat-sub"></div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">Solicitações abertas</div>
+            <div id="stOpenReqs" class="stat-value">0</div>
+            <div id="stOpenReqsSub" class="stat-sub"></div>
+          </div>
+        </div>
+
+        <div class="pill-tabs">
+          <button class="pill-tab active" data-tab="tabClasses" type="button">Próximas Aulas</button>
+          <button class="pill-tab" data-tab="tabRequests" type="button">Solicitações <span id="tabReqBadge" class="badge badge-warn hidden" style="margin-left:5px;">0</span></button>
+          <button class="pill-tab" data-tab="tabHistory" type="button">Histórico</button>
+        </div>
+
+        <!-- TAB 1: PRÓXIMAS AULAS -->
+        <div id="tabClasses">
+          <div id="reschedSuccessBanner" class="alert alert-ok hidden"></div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2>Suas Próximas Aulas</h2>
+                <p class="card-sub" style="margin-bottom:0;">Entre direto na sala do Google Meet ou remarque automaticamente aulas pontuais (≥ 12h, hora cheia, seg–sáb, 07:00–22:00).</p>
+              </div>
+              <div class="toolbar-group">
+                <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar</button>
+              </div>
+            </div>
+            <div id="classesHint" class="alert alert-info hidden"></div>
+            <div id="classesList" class="class-list">
+              <p class="muted-sm">Buscando suas aulas na Google Agenda...</p>
+            </div>
+          </div>
+
+          <div id="fallbackScheduleCard" class="card">
+            <div class="toolbar" style="margin-bottom:10px;">
+              <div>
+                <h3 style="margin-bottom:2px;">Seus horários cadastrados no portal</h3>
+                <p class="muted-sm">Preferência semanal registrada em Minha Conta.</p>
+              </div>
+              <div class="toolbar-group">
+                <button id="btnManualResched" class="btn btn-sm" type="button">Pedir remarcação</button>
+                <button id="btnNewReqFixed" class="btn btn-sm" type="button">Alterar horário fixo</button>
+              </div>
+            </div>
+            <div id="fallbackAvail"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SOLICITAÇÕES -->
+        <div id="tabRequests" class="hidden">
+          <div id="reqFormCard" class="card">
+            <h2>Nova Solicitação de Agenda</h2>
+            <p class="card-sub">Envie pedidos de mudança de horário fixo semanal, blocos extras de 30 minutos, feriados ou ajustes fora das regras automáticas.</p>
+            <div class="alert alert-info" style="font-size:0.83rem;">
+              <strong>Dica:</strong> para trocar 1 aula já agendada com <strong>≥ 12h de antecedência</strong> (seg–sáb, hora cheia, 07:00–22:00), clique em <strong>Remarcar</strong> na aba <strong>Próximas Aulas</strong> — a alteração é feita automaticamente na Google Agenda.
+            </div>
+            <form id="reqForm">
+              <div class="field-row">
+                <div class="field">
+                  <label class="fl" for="reqType">Tipo de solicitação *</label>
+                  <select id="reqType" class="input">
+                    <option value="reschedule_once">Remarcação pontual (1 aula)</option>
+                    <option value="holiday_move">Reagendamento de feriado</option>
+                    <option value="extra_30">Blocos extras de 30 min</option>
+                    <option value="fixed_change">Mudança de horário fixo semanal</option>
+                    <option value="other">Outro ajuste</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="fl" for="reqOriginalSlot">Aula / horário atual *</label>
+                  <input id="reqOriginalSlot" class="input" type="text" required placeholder="Ex.: 22/12/2026 19:00–20:00" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="fl" for="reqRequestedSlot">Novo horário desejado *</label>
+                <input id="reqRequestedSlot" class="input" type="text" required placeholder="Ex.: 23/12/2026 10:00–11:00 (ou escolha abaixo)" />
+              </div>
+              <div id="reqFreeSlotsWrap" class="field hidden">
+                <label class="fl">Sugestões livres na agenda do professor <span class="muted-sm">(clique para preencher)</span></label>
+                <div id="reqFreeSlotsPicker" class="slot-scroll" style="max-height:190px; margin-bottom:0;"></div>
+              </div>
+              <div class="field">
+                <label class="fl" for="reqStudentNote">Observação (opcional)</label>
+                <textarea id="reqStudentNote" class="input" rows="2" placeholder="Ex.: Preciso trocar esta semana por causa de uma consulta."></textarea>
+              </div>
+              <button id="btnSubmitReq" class="btn btn-primary btn-sm" type="submit">Enviar solicitação ao professor</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Minhas Solicitações</h3>
+            <p class="card-sub">Acompanhe o retorno do professor sobre os seus pedidos.</p>
+            <div id="myReqList">
+              <p class="muted-sm">Nenhuma solicitação enviada ainda.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HISTÓRICO -->
+        <div id="tabHistory" class="hidden">
+          <div class="card">
+            <h2>Histórico de Remarcações</h2>
+            <p class="card-sub">Registro das trocas e reposições realizadas na sua agenda.</p>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>De → Para</th>
+                    <th>Prazo</th>
+                    <th>Data / Nota</th>
+                  </tr>
+                </thead>
+                <tbody id="myLogsBody">
+                  <tr><td colspan="4" class="muted-sm">Carregando...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-bottom:0;">
+          <strong>Resumo da política de horários:</strong> trocas pontuais com no mínimo <strong id="footerMinHours">12 horas</strong> de antecedência em hora cheia (seg–sáb, 07:00–22:00, fora de feriados) são remarcadas <strong>automaticamente</strong> na Google Agenda com confirmação por e-mail. Feriados, domingos, blocos extras de 30 min e mudanças de horário fixo são enviados como solicitação ao professor. Cancelamentos abaixo desse prazo ou ausências sem aviso não geram reposição nem reembolso. Tolerância de atraso: 10 minutos.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: REMARCAR AULA -->
+  <div id="reschedModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="rmModalTitle" style="color:var(--primary); font-size:1.22rem;">Remarcar Aula</h2>
+          <p id="rmClassInfo" class="muted-sm"></p>
+        </div>
+        <button id="btnCloseResched" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+
+      <div id="rmHolidayAlert" class="alert alert-warn hidden"></div>
+      <div id="rmStatusAlert" class="alert alert-warn hidden"></div>
+
+      <form id="rmForm">
+        <div class="field-row" style="align-items:end; margin-bottom:8px;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="fl" for="rmDateFilter">Filtrar por data (opcional)</label>
+            <select id="rmDateFilter" class="input"></select>
+          </div>
+          <div class="muted-sm" style="padding-bottom:10px;">
+            Horários exibidos já consideram a duração exata da sua aula e os horários ocupados da agenda.
+          </div>
+        </div>
+
+        <div class="slot-legend">
+          <span>⚡ Remarcação automática na hora (≥ 12h, hora cheia, seg–sáb, 07:00–22:00)</span>
+          <span>⚠ Feriado ou exceção (vira solicitação ao professor)</span>
+        </div>
+
+        <div id="rmSlotGrid" class="slot-scroll"></div>
+
+        <div id="rmSelectedSummary" class="alert alert-info hidden"></div>
+
+        <div class="field">
+          <label class="fl" for="rmNote">Motivo / observação (opcional)</label>
+          <textarea id="rmNote" class="input" rows="2" maxlength="200" placeholder="Ex.: Viagem de trabalho; preciso apenas trocar esta aula desta semana."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span id="rmFooterHint" class="muted-sm">Selecione um horário livre acima.</span>
+          <div style="display:flex; gap:8px;">
+            <button id="btnCancelResched" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnConfirmResched" class="btn btn-primary btn-sm" type="submit" disabled>Confirmar remarcação</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Cole abaixo a URL original do seu Web App do Apps Script terminada em /exec (sem /u/2/)
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoYLzK6d6nYvObdN-BtBtYmWLw0eb_ZVLoq2aYb0TpFeDRe4YtZBNSScqqP6yWGmrTgA/exec";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const AUTO_MIN_HOURS = 12;   // alinhado a MIN_RESCHEDULE_HOURS no Code.gs
+    const AUTO_HOUR_START = 7;   // 07:00
+    const AUTO_HOUR_END = 21;    // último início em hora cheia (término <= 22:00)
+    const AUTO_MAX_DAYS = 90;    // alinhado a DAYS_BUSY_AHEAD no Code.gs
+    const DAY_KEYS_ALL = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+    const DAY_NAMES_ALL = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const DAY_SHORT_PORTAL = { seg: "Seg", ter: "Ter", qua: "Qua", qui: "Qui", sex: "Sex", sab: "Sáb" };
+    const MONTHS_PT = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+    const TYPE_LABELS = {
+      reschedule_once: "Remarcação pontual",
+      extra_30: "Blocos de 30 min",
+      fixed_change: "Horário fixo",
+      holiday_move: "Feriado",
+      other: "Outro ajuste"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentProfile = null;
+    let billingProfile = null;
+    let isFinanceHidden = false;
+    let teacherWhatsApp = "";
+    let scheduleCfg = {
+      minCancelHours: 12,
+      minBookAheadHours: 4,
+      bookingWindowMode: "30_days",
+      maxAutoReschedulesPerClass: 1,
+      workDays: ["seg", "ter", "qua", "qui", "sex", "sab"],
+      hourStart: 7,
+      hourEnd: 21,
+      blockedHours: [],
+      allowMinorsReschedule: false,
+      studentNotice: "Em feriados a aula é mantida por padrão — avise se preferir reagendar."
+    };
+    let calendarSnap = { updatedAt: "", busyByDate: {}, recurringBusy: {}, holidays: [] };
+    let upcomingClasses = [];
+    let classesLoadError = "";
+    let myRequests = [];
+    let myLogs = [];
+
+    let reschedTargetClass = null;
+    let reschedSlots = [];
+    let selectedSlot = null;
+    let reschedMode = "auto";           // "auto" | "request"
+    let reschedForceReqReason = "";     // preenchido quando servidor devolve requiresRequest ou falha de rede
+    let reschedForceReqSticky = false;  // true quando o motivo é da aula atual (não do slot destino)
+    let isRescheduling = false;
+    let lastReschedBanner = null;       // { title, oldTxt, newTxt, emailSent, emailWarning, meetLink }
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function setOnlyView(viewId) {
+      ["viewLoading", "viewLogin", "viewStudent"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function setLinkDisabled(el, disabled) {
+      if (!el) return;
+      el.style.pointerEvents = disabled ? "none" : "auto";
+      el.style.opacity = disabled ? "0.45" : "1";
+      el.setAttribute("aria-disabled", disabled ? "true" : "false");
+    }
+
+    function normalizeScriptUrl(raw) {
+      return String(raw || "").trim().replace(/\/macros\/u\/\d+\/s\//, "/macros/s/");
+    }
+
+    function safeMeetUrl(url) {
+      const s = String(url || "").trim();
+      return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+    }
+
+    function toISO(y, m, d) {
+      return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = String(iso || "").split("-").map(Number);
+      return { y, m, d };
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return toISO(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    }
+
+    function currentMonthStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatDateWithDow(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      const { y, m, d } = parseISO(iso);
+      const dt = new Date(y, m - 1, d);
+      return `${DAY_NAMES_ALL[dt.getDay()]}, ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+    }
+
+    function formatShortTs(ts) {
+      if (!ts) return "—";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (isNaN(d.getTime())) return "—";
+      return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatDuration(min) {
+      const m = Number(min) || 60;
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      if (h && r) return `${h}h${String(r).padStart(2, "0")}`;
+      if (h) return `${h}h`;
+      return `${r}min`;
+    }
+
+    function formatEndTime(startHour, durationMin) {
+      const total = startHour * 60 + (Number(durationMin) || 60);
+      const eh = Math.floor(total / 60);
+      const em = total % 60;
+      return `${String(eh).padStart(2, "0")}:${String(em).padStart(2, "0")}`;
+    }
+
+    function waDigits(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      return d.length === 10 || d.length === 11 ? `55${d}` : d;
+    }
+
+    function waUrl(text) {
+      const d = waDigits(teacherWhatsApp);
+      if (!d) return "";
+      return `https://wa.me/${d}?text=${encodeURIComponent(text)}`;
+    }
+
+    function studentFullName() {
+      return `${currentProfile?.firstName || ""} ${currentProfile?.lastName || ""}`.trim() || currentUser?.email || "Aluno(a)";
+    }
+
+    function canModifySchedule() {
+      if (isFinanceHidden && !scheduleCfg.allowMinorsReschedule) return false;
+      return true;
+    }
+
+    function defaultIsRealHoliday(name) {
+      const n = String(name || "").toLowerCase();
+      if (/mães|maes|pais|namorados|professor|servidor|véspera|vespera|cinzas|sexta-feira de carnaval|sábado de carnaval|sabado de carnaval|domingo de carnaval|domingo de páscoa|domingo de pascoa|após às|apos as|até \d+ horas|ate \d+ horas/.test(n)) {
+        return false;
+      }
+      return true;
+    }
+
+    function mergePublicCalendarData(publicData) {
+      if (!publicData || typeof publicData !== "object") return;
+      const prevHolMap = {};
+      (calendarSnap.holidays || []).forEach((h) => {
+        if (h && h.date) prevHolMap[h.date] = h;
+      });
+      const mergedHolidays = Array.isArray(publicData.holidays)
+        ? publicData.holidays.filter((h) => h && h.date).map((h) => {
+            const prev = prevHolMap[h.date];
+            return {
+              date: h.date,
+              name: String(h.name || "Feriado"),
+              isHoliday: prev ? (prev.isHoliday !== false) : defaultIsRealHoliday(h.name)
+            };
+          })
+        : (calendarSnap.holidays || []);
+      calendarSnap = {
+        updatedAt: publicData.updatedAt || calendarSnap.updatedAt || new Date().toISOString(),
+        timezone: publicData.timezone || calendarSnap.timezone || "America/Sao_Paulo",
+        busyByDate: publicData.busyByDate || calendarSnap.busyByDate || {},
+        recurringBusy: publicData.recurringBusy || calendarSnap.recurringBusy || {},
+        holidays: mergedHolidays
+      };
+    }
+
+    async function refreshPublicSnapshotFromScript() {
+      const url = normalizeScriptUrl(APPS_SCRIPT_URL);
+      if (!url) return false;
+      try {
+        const res = await fetch(url, { redirect: "follow" });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (data && data.busyByDate) {
+          mergePublicCalendarData(data);
+          return true;
+        }
+      } catch (err) {
+        console.warn("Falha ao atualizar snapshot público:", err);
+      }
+      return false;
+    }
+
+    function evaluateSlotAutoEligibility(cls, slot) {
+      if (!cls || !slot) return { auto: false, reason: "Selecione um horário." };
+      if (!normalizeScriptUrl(APPS_SCRIPT_URL)) {
+        return { auto: false, reason: "Agenda ao vivo não configurada — será enviado como solicitação." };
+      }
+      if (!cls.id) {
+        return { auto: false, reason: "Identificador da aula indisponível — será enviado como solicitação." };
+      }
+      const nowMs = Date.now();
+      const minAutoOld = Math.max(AUTO_MIN_HOURS, Number(scheduleCfg.minCancelHours ?? AUTO_MIN_HOURS));
+      const diffOldH = (new Date(cls.startIso).getTime() - nowMs) / 3600000;
+      if (diffOldH < minAutoOld) {
+        return { auto: false, reason: `Faltam menos de ${minAutoOld}h para esta aula — será enviado como solicitação.` };
+      }
+      const [ny, nm, nd] = String(slot.date || "").split("-").map(Number);
+      const [nh, nmin] = String(slot.start || "").split(":").map(Number);
+      if (!ny || !nm || !nd || Number.isNaN(nh) || Number.isNaN(nmin)) {
+        return { auto: false, reason: "Horário inválido." };
+      }
+      const targetStart = new Date(ny, nm - 1, nd, nh, nmin, 0);
+      const durationMin = Math.max(15, Number(cls.durationMinutes) || 60);
+      const targetEnd = new Date(targetStart.getTime() + durationMin * 60000);
+      const diffNewH = (targetStart.getTime() - nowMs) / 3600000;
+      if (diffNewH < AUTO_MIN_HOURS) {
+        return { auto: false, reason: `O novo horário está a menos de ${AUTO_MIN_HOURS}h — será enviado como solicitação.` };
+      }
+      if (targetStart.getTime() > nowMs + AUTO_MAX_DAYS * 86400000) {
+        return { auto: false, reason: `Data além da janela automática (${AUTO_MAX_DAYS} dias) — será enviado como solicitação.` };
+      }
+      if (nmin !== 0) {
+        return { auto: false, reason: "Horário quebrado (bloco de 30 min) — precisa de confirmação do professor." };
+      }
+      if (targetStart.getDay() === 0) {
+        return { auto: false, reason: "Remarcações aos domingos precisam de confirmação do professor." };
+      }
+      const sameDayEnd = targetEnd.getFullYear() === ny && targetEnd.getMonth() === (nm - 1) && targetEnd.getDate() === nd;
+      const endMinOfDay = targetEnd.getHours() * 60 + targetEnd.getMinutes();
+      if (nh < AUTO_HOUR_START || nh > AUTO_HOUR_END || !sameDayEnd || endMinOfDay > (AUTO_HOUR_END + 1) * 60) {
+        return { auto: false, reason: "Fora da janela automática (07:00–22:00) — será enviado como solicitação." };
+      }
+      if (slot.holidayName) {
+        return { auto: false, reason: `A data cai em feriado/recesso (${slot.holidayName}) — será enviado como solicitação.` };
+      }
+      return { auto: true, reason: "" };
+    }
+
+    function activeHolidayMap() {
+      const map = {};
+      (calendarSnap.holidays || []).forEach((h) => {
+        if (h && h.date && h.isHoliday !== false) map[h.date] = h.name || "Feriado";
+      });
+      return map;
+    }
+
+    function resolveRealHolidayName(cls) {
+      if (!cls || !cls.date) return "";
+      const hasConfigList = Array.isArray(calendarSnap.holidays) && calendarSnap.holidays.length > 0;
+      if (hasConfigList) {
+        return activeHolidayMap()[cls.date] || "";
+      }
+      return cls.holidayName || "";
+    }
+
+    function formatCountdown(diffHours) {
+      if (diffHours <= 0) return "Em andamento";
+      if (diffHours < 1) return `Em ${Math.max(1, Math.round(diffHours * 60))} min`;
+      if (diffHours < 24) {
+        const h = Math.floor(diffHours);
+        const m = Math.round((diffHours - h) * 60);
+        return m > 0 ? `Em ${h}h ${m}min` : `Em ${h}h`;
+      }
+      const days = Math.floor(diffHours / 24);
+      return days === 1 ? "Amanhã / em 1 dia" : `Em ${days} dias`;
+    }
+
+    function reqStatusBadge(st) {
+      if (st === "approved") return `<span class="badge badge-ok">Aprovada</span>`;
+      if (st === "rejected") return `<span class="badge badge-bad">Recusada</span>`;
+      return `<span class="badge badge-warn">Pendente</span>`;
+    }
+
+    function slotLabel(cls) {
+      return `${formatDateBR(cls.date)} ${cls.start}–${cls.end}`;
+    }
+
+    function hasPendingRequestForClass(cls) {
+      const lbl = slotLabel(cls);
+      return myRequests.some((r) => (r.status || "pending") === "pending" && r.originalSlot === lbl);
+    }
+
+    // Free slot builder from calendarPublic/snapshot + settings/schedule
+    function buildFreeSlots(durationMinutes, originalDateIso, originalStart) {
+      const now = new Date();
+      const minBookAhead = Math.max(0, Number(scheduleCfg.minBookAheadHours ?? 4));
+      const minBookMs = now.getTime() + minBookAhead * 3600000;
+      const hStart = Number(scheduleCfg.hourStart ?? 7);
+      const hEnd = Number(scheduleCfg.hourEnd ?? 21);
+      const blockedSet = new Set(Array.isArray(scheduleCfg.blockedHours) ? scheduleCfg.blockedHours : []);
+      const workDaysSet = new Set(
+        Array.isArray(scheduleCfg.workDays) && scheduleCfg.workDays.length
+          ? scheduleCfg.workDays
+          : ["seg", "ter", "qua", "qui", "sex", "sab"]
+      );
+      const holMap = activeHolidayMap();
+      const slotsNeeded = Math.max(1, Math.ceil((Number(durationMinutes) || 60) / 60));
+
+      const snapDate = calendarSnap.updatedAt ? new Date(calendarSnap.updatedAt) : null;
+      const snapValid = snapDate && !isNaN(snapDate.getTime());
+      const snapMaxMs = snapValid ? snapDate.getTime() + 85 * 86400000 : 0;
+
+      const datesToCheck = [];
+      if (scheduleCfg.bookingWindowMode === "same_month") {
+        const targetMonth = (originalDateIso && /^\d{4}-\d{2}-\d{2}$/.test(originalDateIso))
+          ? originalDateIso.slice(0, 7)
+          : currentMonthStr();
+        const [ty, tm] = targetMonth.split("-").map(Number);
+        const lastDay = new Date(ty, tm, 0).getDate();
+        const todayStr = todayISO();
+        for (let day = 1; day <= lastDay; day++) {
+          const iso = toISO(ty, tm, day);
+          if (iso >= todayStr) datesToCheck.push(new Date(ty, tm - 1, day));
+        }
+      } else {
+        for (let i = 0; i <= 30; i++) {
+          datesToCheck.push(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i));
+        }
+      }
+
+      const out = [];
+      datesToCheck.forEach((dt) => {
+        const iso = toISO(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+        const dk = DAY_KEYS_ALL[dt.getDay()];
+        if (!workDaysSet.has(dk)) return;
+
+        const useByDate = snapValid && dt.getTime() <= snapMaxMs && calendarSnap.busyByDate && typeof calendarSnap.busyByDate === "object";
+        const busyArr = useByDate
+          ? (calendarSnap.busyByDate[iso] || [])
+          : (calendarSnap.recurringBusy?.[dk] || []);
+        const busySet = new Set(Array.isArray(busyArr) ? busyArr : []);
+
+        for (let h = hStart; h <= hEnd; h++) {
+          const startLabel = `${String(h).padStart(2, "0")}:00`;
+          if (iso === originalDateIso && startLabel === originalStart) continue;
+
+          const startMs = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), h, 0, 0).getTime();
+          if (startMs < minBookMs) continue;
+
+          let free = true;
+          for (let k = 0; k < slotsNeeded; k++) {
+            const hh = h + k;
+            const lbl = `${String(hh).padStart(2, "0")}:00`;
+            if (hh > hEnd || blockedSet.has(lbl) || busySet.has(lbl)) {
+              free = false;
+              break;
+            }
+          }
+          if (!free) continue;
+
+          out.push({
+            date: iso,
+            start: startLabel,
+            end: formatEndTime(h, durationMinutes),
+            holidayName: holMap[iso] || ""
+          });
+        }
+      });
+
+      return out;
+    }
+
+    function renderSlotGroups(containerEl, slots, options = {}) {
+      const filterDate = options.filterDate || "all";
+      const pickAttr = options.pickAttr || "data-pick-slot";
+      const currentSelected = options.selected || null;
+
+      const list = filterDate === "all" ? slots : slots.filter((s) => s.date === filterDate);
+      if (!list.length) {
+        containerEl.innerHTML = `<p class="muted-sm">Nenhum horário livre encontrado nesta janela com a duração da sua aula. Envie uma sugestão em texto ou fale com o professor.</p>`;
+        return;
+      }
+
+      const byDate = {};
+      list.forEach((s) => {
+        if (!byDate[s.date]) byDate[s.date] = [];
+        byDate[s.date].push(s);
+      });
+
+      containerEl.innerHTML = Object.keys(byDate).sort().map((iso) => {
+        const items = byDate[iso];
+        const holName = items[0]?.holidayName || "";
+        const holTag = holName ? `<span class="badge badge-warn" style="padding:2px 8px; font-size:0.7rem;">⚠ ${esc(holName)}</span>` : "";
+        const btns = items.map((s) => {
+          const isSel = currentSelected && currentSelected.date === s.date && currentSelected.start === s.start;
+          const autoInfo = typeof options.autoCheckFn === "function" ? options.autoCheckFn(s) : null;
+          const isAuto = Boolean(autoInfo && autoInfo.auto);
+          const prefix = isAuto ? "⚡ " : "";
+          const tip = autoInfo ? (isAuto ? "Remarcação automática imediata" : autoInfo.reason) : "";
+          const cls = `slot-pick-btn${holName ? " hol" : (isAuto ? " auto" : "")}${isSel ? " selected" : ""}`;
+          return `<button type="button" class="${cls}" ${tip ? `title="${esc(tip)}" ` : ""}${pickAttr}="${esc(`${s.date}|${s.start}|${s.end}|${s.holidayName}`)}">${prefix}${esc(s.start)}–${esc(s.end)}</button>`;
+        }).join("");
+        return `
+          <div class="slot-group">
+            <div class="slot-group-title">${esc(formatDateWithDow(iso))}${holTag}</div>
+            <div class="slot-btn-grid">${btns}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function parseSlotKey(key) {
+      const parts = String(key || "").split("|");
+      return { date: parts[0] || "", start: parts[1] || "", end: parts[2] || "", holidayName: parts.slice(3).join("|") };
+    }
+
+    // Tabs
+    function switchTab(target) {
+      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      ["tabClasses", "tabRequests", "tabHistory"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== target);
+      });
+    }
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Render Blocked
+    function renderBlocked(badgeHtml, title, text) {
+      $("agendaContent").classList.add("hidden");
+      $("blockedBadgeWrap").innerHTML = badgeHtml;
+      $("blockedTitle").textContent = title;
+      $("blockedText").textContent = text;
+      $("blockedBox").classList.remove("hidden");
+    }
+
+    function renderFallbackAvail() {
+      const map = currentProfile?.availability || {};
+      const parts = Object.keys(DAY_SHORT_PORTAL)
+        .filter((k) => Array.isArray(map[k]) && map[k].length > 0)
+        .map((k) => `<span class="slot-chip">${DAY_SHORT_PORTAL[k]}: ${esc([...map[k]].sort().join(", "))}</span>`);
+      $("fallbackAvail").innerHTML = parts.length
+        ? parts.join("")
+        : `<span class="muted-sm">Nenhum horário preferido salvo no portal.</span>`;
+    }
+
+    function renderReschedSuccessBanner() {
+      const el = $("reschedSuccessBanner");
+      if (!lastReschedBanner) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+      const b = lastReschedBanner;
+      const meetSafe = safeMeetUrl(b.meetLink);
+      const emailTxt = b.emailSent
+        ? "Enviamos confirmação por e-mail para você e para o professor."
+        : `A agenda já foi atualizada${b.emailWarning ? ", mas houve falha no envio do e-mail automático" : ""}. Se preferir, avise o professor pelo WhatsApp.`;
+      const waFallback = (!b.emailSent && waUrl(`Olá! Acabei de remarcar minha aula (${b.title}) automaticamente pelo portal: de ${b.oldTxt} para ${b.newTxt}.`))
+        ? `<a class="btn btn-sm btn-ok" href="${waUrl(`Olá! Acabei de remarcar minha aula (${b.title}) automaticamente pelo portal: de ${b.oldTxt} para ${b.newTxt}.`)}" target="_blank" rel="noopener noreferrer">Avisar no WhatsApp</a>`
+        : "";
+      const meetBtn = meetSafe
+        ? `<a class="btn btn-sm btn-primary" href="${esc(meetSafe)}" target="_blank" rel="noopener noreferrer">Link do Meet ↗</a>`
+        : "";
+      el.innerHTML = `
+        <div class="banner-row">
+          <div>
+            <strong>⚡ Aula remarcada automaticamente!</strong><br>
+            <span>${esc(b.title)}: de ${esc(b.oldTxt)} → <strong>${esc(b.newTxt)}</strong>.</span><br>
+            <span class="muted-sm" style="color:inherit;">${esc(emailTxt)}</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            ${meetBtn}
+            ${waFallback}
+            <button type="button" id="btnDismissReschedBanner" class="banner-dismiss">Fechar</button>
+          </div>
+        </div>`;
+      el.classList.remove("hidden");
+      const dismissBtn = $("btnDismissReschedBanner");
+      if (dismissBtn) {
+        dismissBtn.onclick = () => {
+          lastReschedBanner = null;
+          el.classList.add("hidden");
+          el.innerHTML = "";
+        };
+      }
+    }
+
+    function renderAgendaView() {
+      $("blockedBox").classList.add("hidden");
+      $("agendaContent").classList.remove("hidden");
+
+      const canMod = canModifySchedule();
+      const minCancel = Number(scheduleCfg.minCancelHours ?? 12);
+      const minBook = Number(scheduleCfg.minBookAheadHours ?? 4);
+      const windowTxt = scheduleCfg.bookingWindowMode === "same_month" ? "mesmo mês" : "até 30 dias";
+
+      $("footerMinHours").textContent = `${minCancel} horas`;
+      $("stPolicy").textContent = `${minCancel}h de aviso`;
+      $("stPolicySub").textContent = `Auto: ≥ ${Math.max(AUTO_MIN_HOURS, minCancel)}h, hora cheia (seg–sáb) • Pedidos: ≥ ${minBook}h (${windowTxt})`;
+      renderReschedSuccessBanner();
+
+      if (scheduleCfg.studentNotice) {
+        $("policyNotice").textContent = scheduleCfg.studentNotice;
+        $("policyNotice").classList.remove("hidden");
+      } else {
+        $("policyNotice").classList.add("hidden");
+      }
+
+      if (!canMod) {
+        $("minorReadOnlyBanner").innerHTML = `<strong>Modo somente-leitura:</strong> você pode acompanhar seus horários e entrar nas aulas pelo Google Meet normalmente. Para remarcar ou alterar dias fixos, solicite por meio do responsável financeiro ou diretamente com o professor.`;
+        $("minorReadOnlyBanner").classList.remove("hidden");
+        $("reqFormCard").classList.add("hidden");
+        $("btnManualResched").classList.add("hidden");
+        $("btnNewReqFixed").classList.add("hidden");
+      } else {
+        $("minorReadOnlyBanner").classList.add("hidden");
+        $("reqFormCard").classList.remove("hidden");
+        $("btnManualResched").classList.remove("hidden");
+        $("btnNewReqFixed").classList.remove("hidden");
+      }
+
+      const scriptUrl = normalizeScriptUrl(APPS_SCRIPT_URL);
+      if (!scriptUrl) {
+        $("apiConfigBanner").innerHTML = `<strong>Sincronização ao vivo pendente:</strong> a URL <code>/exec</code> do Google Agenda ainda não foi configurada em <code>agenda.html</code>. Enquanto isso, você pode usar a aba <em>Solicitações</em> abaixo.`;
+        $("apiConfigBanner").classList.remove("hidden");
+      } else {
+        $("apiConfigBanner").classList.add("hidden");
+      }
+
+      // Stats
+      const nextCls = upcomingClasses[0] || null;
+      if (nextCls) {
+        const diffH = (new Date(nextCls.startIso).getTime() - Date.now()) / 3600000;
+        $("stNextClass").textContent = `${formatDateBR(nextCls.date).slice(0, 5)} às ${nextCls.start}`;
+        $("stNextClassSub").textContent = `${formatCountdown(diffH)} • ${formatDuration(nextCls.durationMinutes)}`;
+      } else {
+        $("stNextClass").textContent = "—";
+        $("stNextClassSub").textContent = scriptUrl ? "Nenhuma aula futura vinculada." : "Aguardando URL /exec.";
+      }
+
+      const pendingCount = myRequests.filter((r) => (r.status || "pending") === "pending").length;
+      $("stOpenReqs").textContent = pendingCount;
+      $("stOpenReqsSub").textContent = pendingCount ? "Aguardando retorno do professor." : "Nenhum pedido pendente.";
+      const badge = $("tabReqBadge");
+      badge.textContent = pendingCount;
+      badge.classList.toggle("hidden", pendingCount === 0);
+
+      // Classes list
+      const hintEl = $("classesHint");
+      const listEl = $("classesList");
+      if (classesLoadError) {
+        hintEl.className = "alert alert-warn";
+        hintEl.textContent = `Não foi possível consultar a Google Agenda agora (${classesLoadError}). Você pode tentar atualizar ou enviar uma solicitação manualmente.`;
+        hintEl.classList.remove("hidden");
+        listEl.innerHTML = `<p class="muted-sm">Sem conexão com a agenda ao vivo no momento.</p>`;
+      } else if (!scriptUrl) {
+        hintEl.classList.add("hidden");
+        listEl.innerHTML = `<p class="muted-sm">Quando a URL da Google Agenda for configurada, suas próximas aulas e os links do Google Meet aparecerão aqui automaticamente.</p>`;
+      } else if (!upcomingClasses.length) {
+        hintEl.className = "alert alert-info";
+        hintEl.innerHTML = `Nenhuma aula futura foi encontrada vinculada a <strong>${esc(currentUser?.email || "")}</strong> nos próximos 35 dias. Se você já tem aula fixa combinada, avise o professor para adicionar seu e-mail ao convite da Google Agenda.`;
+        hintEl.classList.remove("hidden");
+        listEl.innerHTML = `<p class="muted-sm">Nenhuma aula listada.</p>`;
+      } else {
+        hintEl.classList.add("hidden");
+        const nowMs = Date.now();
+        listEl.innerHTML = upcomingClasses.map((cls, idx) => {
+          const { y, m, d } = parseISO(cls.date);
+          const dt = new Date(y, m - 1, d);
+          const dowName = DAY_NAMES_ALL[dt.getDay()];
+          const monTxt = MONTHS_PT[m - 1];
+          const diffH = (new Date(cls.startIso).getTime() - nowMs) / 3600000;
+          const realHol = resolveRealHolidayName(cls);
+          const meetHref = safeMeetUrl(cls.meetLink);
+          const alreadyReq = hasPendingRequestForClass(cls);
+
+          const badges = [];
+          if (idx === 0) badges.push(`<span class="badge badge-info">Próxima aula</span>`);
+          badges.push(`<span class="badge badge-neutral">${esc(formatCountdown(diffH))}</span>`);
+          if (realHol) badges.push(`<span class="badge badge-warn">⚠ Feriado: ${esc(realHol)}</span>`);
+          if (alreadyReq) badges.push(`<span class="badge badge-warn">Pedido enviado</span>`);
+          else if (diffH > 0 && diffH < minCancel) badges.push(`<span class="badge badge-bad">Prazo &lt; ${minCancel}h</span>`);
+
+          const meetBtn = meetHref
+            ? `<a class="btn btn-primary btn-sm" href="${esc(meetHref)}" target="_blank" rel="noopener noreferrer">Entrar no Meet ↗</a>`
+            : `<span class="muted-sm">Link do Meet pendente</span>`;
+
+          let actionBtn = "";
+          if (canMod) {
+            if (alreadyReq) {
+              actionBtn = `<button class="btn btn-sm" type="button" data-goto-reqs="1">Ver pedido</button>`;
+            } else if (diffH <= 0) {
+              actionBtn = `<button class="btn btn-sm" type="button" disabled>Em andamento</button>`;
+            } else if (diffH < minCancel) {
+              const waUrg = waUrl(`Olá! Preciso falar sobre minha aula de hoje/próxima (${slotLabel(cls)} — ${studentFullName()}).`);
+              actionBtn = `<button class="btn btn-sm" type="button" disabled title="Prazo mínimo de ${minCancel}h atingido">Remarcar (&lt; ${minCancel}h)</button>` +
+                (waUrg ? `<a class="btn btn-sm" href="${waUrg}" target="_blank" rel="noopener noreferrer">Avisar professor</a>` : "");
+            } else {
+              actionBtn = `<button class="btn btn-sm" type="button" data-resched-idx="${idx}">${realHol ? "Manter / Remarcar" : "Remarcar"}</button>`;
+            }
+          }
+
+          return `
+            <div class="class-card${idx === 0 ? " is-next" : ""}${realHol ? " is-hol" : ""}">
+              <div class="class-card-left">
+                <div class="date-box">
+                  <span class="db-day">${String(d).padStart(2, "0")}</span>
+                  <span class="db-mon">${monTxt}</span>
+                </div>
+                <div>
+                  <div class="class-title">${esc(dowName)} • ${esc(cls.start)}–${esc(cls.end)}</div>
+                  <div class="class-meta">${esc(cls.title || "Aula de Inglês")} • ${formatDuration(cls.durationMinutes)}</div>
+                  <div class="class-badges">${badges.join("")}</div>
+                </div>
+              </div>
+              <div class="class-actions">
+                ${meetBtn}
+                ${actionBtn}
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      renderFallbackAvail();
+      renderRequestsTab();
+      renderHistoryTab();
+    }
+
+    function renderRequestsTab() {
+      // Populate free slot suggestions for the manual form
+      const freeWrap = $("reqFreeSlotsWrap");
+      const dur = Number(billingProfile?.durationMinutes) || (upcomingClasses[0]?.durationMinutes) || 60;
+      const canShowSlots = canModifySchedule() && (Boolean(calendarSnap.updatedAt) || Object.keys(calendarSnap.recurringBusy || {}).length > 0);
+      if (canShowSlots) {
+        const previewSlots = buildFreeSlots(dur, "", "").slice(0, 60);
+        freeWrap.classList.remove("hidden");
+        renderSlotGroups($("reqFreeSlotsPicker"), previewSlots, { pickAttr: "data-form-slot" });
+      } else {
+        freeWrap.classList.add("hidden");
+      }
+
+      const listEl = $("myReqList");
+      if (!myRequests.length) {
+        listEl.innerHTML = `<p class="muted-sm">Você ainda não enviou nenhuma solicitação de alteração.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = myRequests.map((r) => {
+        const st = r.status || "pending";
+        const waMsg = `Olá! Enviei uma solicitação na Agenda (${TYPE_LABELS[r.type] || "ajuste"}): ${r.originalSlot || ""} → ${r.requestedSlot || ""} (${studentFullName()}).`;
+        const waBtn = (st === "pending" && waUrl(waMsg))
+          ? `<a class="btn btn-sm btn-ok" href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer">Avisar no WhatsApp</a>`
+          : "";
+        return `
+          <div class="class-card" style="padding:14px 16px; margin-bottom:10px;">
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:4px;">
+                <span class="badge badge-info">${esc(TYPE_LABELS[r.type] || r.type || "Ajuste")}</span>
+                ${reqStatusBadge(st)}
+                <span class="muted-sm">${formatShortTs(r.createdAt)}</span>
+              </div>
+              <div style="font-size:0.9rem;">
+                ${esc(r.originalSlot || "—")} <span class="muted-sm">→</span> <strong>${esc(r.requestedSlot || "—")}</strong>
+              </div>
+              ${r.studentNote ? `<div class="muted-sm" style="margin-top:4px;">Sua nota: ${esc(r.studentNote)}</div>` : ""}
+              ${r.teacherNote ? `<div class="alert alert-info" style="margin-top:8px; margin-bottom:0; padding:8px 11px; font-size:0.83rem;"><strong>Resposta do professor:</strong> ${esc(r.teacherNote)}</div>` : ""}
+            </div>
+            <div class="class-actions">${waBtn}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderHistoryTab() {
+      const tbody = $("myLogsBody");
+      if (!myLogs.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="muted-sm">Nenhuma remarcação registrada até o momento.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = myLogs.map((l) => {
+        const fromTxt = [l.fromDate ? formatDateBR(l.fromDate) : "", l.fromTime || ""].filter(Boolean).join(" ") || "—";
+        const toTxt = [l.toDate ? formatDateBR(l.toDate) : "", l.toTime || ""].filter(Boolean).join(" ") || "—";
+        const ruleBadge = l.within12hRule !== false
+          ? `<span class="badge badge-ok">≥ ${Number(scheduleCfg.minCancelHours ?? 12)}h</span>`
+          : `<span class="badge badge-warn">Exceção</span>`;
+        return `
+          <tr>
+            <td><span class="badge badge-info">${esc(TYPE_LABELS[l.type] || l.type || "Troca")}</span></td>
+            <td>${esc(fromTxt)} <span class="muted-sm">→</span> <strong>${esc(toTxt)}</strong></td>
+            <td>${ruleBadge}</td>
+            <td class="muted-sm">${formatShortTs(l.createdAt)}${l.note ? ` • ${esc(l.note)}` : ""}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    // Reschedule modal (automática via Code.gs rescheduleClass com fallback para scheduleRequests)
+    function setReschedModalBusy(busy) {
+      isRescheduling = busy;
+      $("btnCloseResched").disabled = busy;
+      $("btnCancelResched").disabled = busy;
+      $("rmDateFilter").disabled = busy;
+      $("rmNote").disabled = busy;
+      $("rmSlotGrid").querySelectorAll("button").forEach((b) => { b.disabled = busy; });
+    }
+
+    function showRmStatusAlert(kind, htmlMsg) {
+      const el = $("rmStatusAlert");
+      el.className = `alert alert-${kind}`;
+      el.innerHTML = htmlMsg;
+      el.classList.remove("hidden");
+    }
+
+    function hideRmStatusAlert() {
+      $("rmStatusAlert").classList.add("hidden");
+      $("rmStatusAlert").innerHTML = "";
+    }
+
+    function rebuildReschedSlots(keepFilter = false) {
+      if (!reschedTargetClass) return;
+      const prevFilter = keepFilter ? ($("rmDateFilter").value || "all") : "all";
+      reschedSlots = buildFreeSlots(reschedTargetClass.durationMinutes, reschedTargetClass.date, reschedTargetClass.start);
+      const uniqueDates = [...new Set(reschedSlots.map((s) => s.date))].sort();
+      $("rmDateFilter").innerHTML = `<option value="all">Todas as datas livres (${reschedSlots.length} opções)</option>` +
+        uniqueDates.map((iso) => `<option value="${iso}">${esc(formatDateWithDow(iso))}</option>`).join("");
+      $("rmDateFilter").value = (prevFilter === "all" || uniqueDates.includes(prevFilter)) ? prevFilter : "all";
+      renderSlotGroups($("rmSlotGrid"), reschedSlots, {
+        filterDate: $("rmDateFilter").value,
+        pickAttr: "data-pick-slot",
+        selected: selectedSlot,
+        autoCheckFn: (s) => evaluateSlotAutoEligibility(reschedTargetClass, s)
+      });
+    }
+
+    function syncReschedModalMode() {
+      const summaryEl = $("rmSelectedSummary");
+      const btn = $("btnConfirmResched");
+      const hint = $("rmFooterHint");
+      const titleEl = $("rmModalTitle");
+
+      if (!selectedSlot) {
+        reschedMode = reschedForceReqReason ? "request" : "auto";
+        titleEl.textContent = reschedMode === "auto" ? "Remarcar Aula" : "Solicitar Remarcação";
+        summaryEl.classList.add("hidden");
+        hint.textContent = "Selecione um horário livre acima.";
+        btn.textContent = "Confirmar remarcação";
+        btn.disabled = true;
+        return;
+      }
+
+      const clientCheck = evaluateSlotAutoEligibility(reschedTargetClass, selectedSlot);
+      if (!reschedForceReqReason && clientCheck.auto) {
+        reschedMode = "auto";
+        titleEl.textContent = "Remarcar Aula (Automático)";
+        summaryEl.className = "alert alert-ok";
+        summaryEl.innerHTML = `<strong>⚡ Remarcação automática imediata:</strong> ${esc(formatDateWithDow(selectedSlot.date))} • <strong>${esc(selectedSlot.start)}–${esc(selectedSlot.end)}</strong>.<br><span class="muted-sm" style="color:inherit;">Ao confirmar, apenas esta aula será movida na Google Agenda e ambos receberão e-mail de confirmação.</span>`;
+        summaryEl.classList.remove("hidden");
+        hint.textContent = "Seus horários fixos das demais semanas permanecem iguais.";
+        btn.textContent = "⚡ Confirmar remarcação";
+        btn.disabled = false;
+      } else {
+        const why = reschedForceReqReason || clientCheck.reason;
+        reschedMode = "request";
+        titleEl.textContent = "Solicitar Remarcação";
+        summaryEl.className = "alert alert-warn";
+        summaryEl.innerHTML = `<strong>📨 Envio como solicitação:</strong> ${esc(formatDateWithDow(selectedSlot.date))} • <strong>${esc(selectedSlot.start)}–${esc(selectedSlot.end)}</strong>.<br><span class="muted-sm" style="color:inherit;">${esc(why)}</span>`;
+        summaryEl.classList.remove("hidden");
+        hint.textContent = "O professor recebe seu pedido no painel para confirmar na Google Agenda.";
+        btn.textContent = "Enviar solicitação ao professor";
+        btn.disabled = false;
+      }
+    }
+
+    function openReschedModal(idx) {
+      const cls = upcomingClasses[idx];
+      if (!cls || !canModifySchedule()) return;
+      reschedTargetClass = cls;
+      selectedSlot = null;
+      reschedMode = "auto";
+      reschedForceReqReason = "";
+      reschedForceReqSticky = false;
+
+      $("rmClassInfo").textContent = `Aula atual: ${formatDateWithDow(cls.date)} • ${cls.start}–${cls.end} (${formatDuration(cls.durationMinutes)})`;
+      $("rmNote").value = "";
+      hideRmStatusAlert();
+
+      const realHol = resolveRealHolidayName(cls);
+      if (realHol) {
+        $("rmHolidayAlert").textContent = `Esta aula cai em feriado (${realHol}). A princípio mantemos a aula — escolha abaixo um novo horário livre se preferir reagendar.`;
+        $("rmHolidayAlert").classList.remove("hidden");
+      } else {
+        $("rmHolidayAlert").classList.add("hidden");
+      }
+
+      rebuildReschedSlots(false);
+      syncReschedModalMode();
+      $("reschedModal").classList.remove("hidden");
+    }
+
+    function closeReschedModal() {
+      if (isRescheduling) return;
+      $("reschedModal").classList.add("hidden");
+      reschedTargetClass = null;
+      selectedSlot = null;
+      reschedForceReqReason = "";
+      reschedForceReqSticky = false;
+      hideRmStatusAlert();
+    }
+
+    $("rmDateFilter").addEventListener("change", () => {
+      renderSlotGroups($("rmSlotGrid"), reschedSlots, {
+        filterDate: $("rmDateFilter").value,
+        pickAttr: "data-pick-slot",
+        selected: selectedSlot,
+        autoCheckFn: (s) => evaluateSlotAutoEligibility(reschedTargetClass, s)
+      });
+    });
+
+    $("rmSlotGrid").addEventListener("click", (e) => {
+      if (isRescheduling) return;
+      const btn = e.target.closest("[data-pick-slot]");
+      if (!btn) return;
+      selectedSlot = parseSlotKey(btn.dataset.pickSlot);
+      if (!reschedForceReqSticky) {
+        reschedForceReqReason = "";
+        hideRmStatusAlert();
+      }
+      renderSlotGroups($("rmSlotGrid"), reschedSlots, {
+        filterDate: $("rmDateFilter").value,
+        pickAttr: "data-pick-slot",
+        selected: selectedSlot,
+        autoCheckFn: (s) => evaluateSlotAutoEligibility(reschedTargetClass, s)
+      });
+      syncReschedModalMode();
+    });
+
+    $("btnCloseResched").addEventListener("click", closeReschedModal);
+    $("btnCancelResched").addEventListener("click", closeReschedModal);
+    $("reschedModal").addEventListener("click", (e) => {
+      if (e.target === $("reschedModal")) closeReschedModal();
+    });
+
+    async function submitFallbackRequest(cls, slot, noteText) {
+      const realHol = resolveRealHolidayName(cls);
+      const reqPayload = {
+        uid: currentUser.uid,
+        studentName: studentFullName(),
+        studentEmail: currentUser.email || "",
+        type: (realHol || slot.holidayName) ? "holiday_move" : "reschedule_once",
+        originalSlot: slotLabel(cls),
+        requestedSlot: `${formatDateBR(slot.date)} ${slot.start}–${slot.end}`,
+        studentNote: noteText,
+        status: "pending",
+        teacherNote: "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      const ref = await addDoc(collection(db, "scheduleRequests"), reqPayload);
+      myRequests.unshift({ id: ref.id, ...reqPayload, createdAt: new Date() });
+      setReschedModalBusy(false);
+      closeReschedModal();
+      renderAgendaView();
+      switchTab("tabRequests");
+      showToast("Solicitação de remarcação enviada ao professor!");
+    }
+
+    $("rmForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isRescheduling || !reschedTargetClass || !selectedSlot || !canModifySchedule()) return;
+
+      const cls = reschedTargetClass;
+      const slot = selectedSlot;
+      const noteText = $("rmNote").value.trim();
+
+      // Caminho 1: solicitação manual (ou fallback após requiresRequest/falha de conexão)
+      if (reschedMode === "request") {
+        setReschedModalBusy(true);
+        $("btnConfirmResched").disabled = true;
+        $("btnConfirmResched").textContent = "Enviando solicitação...";
+        try {
+          await submitFallbackRequest(cls, slot, noteText);
+        } catch (err) {
+          console.error(err);
+          setReschedModalBusy(false);
+          showRmStatusAlert("bad", `Não foi possível enviar a solicitação: ${esc(err?.code || err?.message || err)}`);
+          syncReschedModalMode();
+        }
+        return;
+      }
+
+      // Caminho 2: remarcação automática imediata via Code.gs (action: "rescheduleClass")
+      const url = normalizeScriptUrl(APPS_SCRIPT_URL);
+      if (!url) {
+        reschedForceReqReason = "URL da agenda ao vivo não configurada.";
+        reschedForceReqSticky = true;
+        syncReschedModalMode();
+        return;
+      }
+
+      hideRmStatusAlert();
+      setReschedModalBusy(true);
+      $("btnConfirmResched").disabled = true;
+      $("btnConfirmResched").textContent = "Remarcando na agenda...";
+
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "rescheduleClass",
+            idToken,
+            eventId: cls.id,
+            calendarId: cls.calendarId || "primary",
+            newDate: slot.date,
+            newStart: slot.start,
+            changeType: "single",
+            reason: noteText
+          }),
+          redirect: "follow"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // Sucesso: movido automaticamente na Google Agenda!
+        if (data && data.ok === true && data.autoMoved === true) {
+          if (data.publicData) mergePublicCalendarData(data.publicData);
+          if (Array.isArray(data.classes)) {
+            upcomingClasses = data.classes;
+          } else {
+            await loadLiveClasses();
+          }
+
+          const oldTxt = data.old
+            ? `${formatDateBR(data.old.date)} ${data.old.start}–${data.old.end}`
+            : slotLabel(cls);
+          const newTxt = data.updated
+            ? `${formatDateBR(data.updated.date)} ${data.updated.start}–${data.updated.end}`
+            : `${formatDateBR(slot.date)} ${slot.start}–${slot.end}`;
+
+          // Registro opcional em rescheduleLogs (ignora permission-denied caso as regras restrinjam escrita pelo aluno)
+          try {
+            const realHol = resolveRealHolidayName(cls);
+            const logPayload = {
+              uid: currentUser.uid,
+              studentName: studentFullName(),
+              studentEmail: currentUser.email || "",
+              type: realHol ? "holiday_move" : "reschedule_once",
+              eventId: data.updated?.id || cls.id || "",
+              fromDate: data.old?.date || cls.date,
+              fromTime: data.old ? `${data.old.start}–${data.old.end}` : `${cls.start}–${cls.end}`,
+              toDate: data.updated?.date || slot.date,
+              toTime: data.updated ? `${data.updated.start}–${data.updated.end}` : `${slot.start}–${slot.end}`,
+              within12hRule: true,
+              autoMoved: true,
+              note: noteText ? `Automática via portal — ${noteText}` : "Automática via portal",
+              createdAt: serverTimestamp()
+            };
+            const logRef = await addDoc(collection(db, "rescheduleLogs"), logPayload);
+            myLogs.unshift({ id: logRef.id, ...logPayload, createdAt: new Date() });
+          } catch (logErr) {
+            console.warn("Histórico local não gravado em rescheduleLogs:", logErr?.code || logErr?.message || logErr);
+          }
+
+          lastReschedBanner = {
+            title: data.updated?.title || cls.title || "Aula de Inglês",
+            oldTxt,
+            newTxt,
+            emailSent: Boolean(data.emailSent),
+            emailWarning: data.emailWarning || "",
+            meetLink: data.updated?.meetLink || cls.meetLink || ""
+          };
+
+          setReschedModalBusy(false);
+          closeReschedModal();
+          renderAgendaView();
+          switchTab("tabClasses");
+          $("reschedSuccessBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+          showToast(data.message || "Aula remarcada automaticamente!");
+          return;
+        }
+
+        // Fallback: o servidor validou uma exceção e pediu envio como solicitação
+        if (data && data.requiresRequest === true) {
+          const msg = data.error || "Este horário exige confirmação do professor.";
+          reschedForceReqReason = msg;
+          reschedForceReqSticky = ["LESS_THAN_12H", "FIXED_SCHEDULE_REQUIRES_REQUEST", "INVALID_EVENT_TYPE"].includes(data.code);
+          setReschedModalBusy(false);
+          showRmStatusAlert(
+            "warn",
+            `<strong>A aula ainda não foi movida.</strong> ${esc(msg)} Clique em <strong>Enviar solicitação ao professor</strong> abaixo para registrar o pedido com a mesma data e observação.`
+          );
+          syncReschedModalMode();
+          return;
+        }
+
+        // Conflito simultâneo: atualiza os horários livres e mantém o modal aberto
+        if (data && data.code === "SLOT_CONFLICT") {
+          setReschedModalBusy(false);
+          showRmStatusAlert("bad", `<strong>Horário indisponível:</strong> ${esc(data.error || "Este horário acabou de ser ocupado.")} Atualizamos a lista abaixo — escolha outro horário livre.`);
+          selectedSlot = null;
+          await Promise.all([refreshPublicSnapshotFromScript(), loadLiveClasses()]);
+          rebuildReschedSlots(true);
+          syncReschedModalMode();
+          return;
+        }
+
+        // Lock ocupado ou outro erro recuperável
+        setReschedModalBusy(false);
+        const errText = data?.error || "Não foi possível remarcar automaticamente agora.";
+        if (data && ["EVENT_NOT_FOUND", "EVENT_CANCELLED", "EVENT_PAST"].includes(data.code)) {
+          await loadLiveClasses();
+          renderAgendaView();
+          selectedSlot = null;
+        }
+        showRmStatusAlert("bad", esc(errText));
+        syncReschedModalMode();
+      } catch (err) {
+        console.error(err);
+        setReschedModalBusy(false);
+        reschedForceReqReason = "Não foi possível concluir a remarcação automática por falha de conexão. Clique abaixo para enviar como solicitação ao professor.";
+        reschedForceReqSticky = false;
+        showRmStatusAlert("warn", `<strong>Falha na conexão com a agenda ao vivo.</strong> ${esc(reschedForceReqReason)}`);
+        syncReschedModalMode();
+      }
+    });
+
+    // Manual request form
+    $("reqFreeSlotsPicker").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-form-slot]");
+      if (!btn) return;
+      const s = parseSlotKey(btn.dataset.formSlot);
+      $("reqRequestedSlot").value = `${formatDateBR(s.date)} ${s.start}–${s.end}`;
+      renderSlotGroups($("reqFreeSlotsPicker"), buildFreeSlots(
+        Number(billingProfile?.durationMinutes) || (upcomingClasses[0]?.durationMinutes) || 60,
+        "",
+        ""
+      ).slice(0, 60), { pickAttr: "data-form-slot", selected: s });
+    });
+
+    $("reqForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!canModifySchedule()) return;
+      $("btnSubmitReq").disabled = true;
+      const payload = {
+        uid: currentUser.uid,
+        studentName: studentFullName(),
+        studentEmail: currentUser.email || "",
+        type: $("reqType").value,
+        originalSlot: $("reqOriginalSlot").value.trim(),
+        requestedSlot: $("reqRequestedSlot").value.trim(),
+        studentNote: $("reqStudentNote").value.trim(),
+        status: "pending",
+        teacherNote: "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        const ref = await addDoc(collection(db, "scheduleRequests"), payload);
+        myRequests.unshift({ id: ref.id, ...payload, createdAt: new Date() });
+        $("reqForm").reset();
+        renderAgendaView();
+        showToast("Solicitação enviada ao professor!");
+      } catch (err) {
+        console.error(err);
+        alert(`Não foi possível enviar a solicitação: ${err?.code || ""} ${err?.message || err}`.trim());
+      } finally {
+        $("btnSubmitReq").disabled = false;
+      }
+    });
+
+    // Delegated clicks inside classes list & shortcuts
+    $("classesList").addEventListener("click", (e) => {
+      const rBtn = e.target.closest("[data-resched-idx]");
+      if (rBtn) {
+        openReschedModal(Number(rBtn.dataset.reschedIdx));
+        return;
+      }
+      if (e.target.closest("[data-goto-reqs]")) {
+        switchTab("tabRequests");
+      }
+    });
+
+    $("btnManualResched").addEventListener("click", () => {
+      $("reqType").value = "reschedule_once";
+      switchTab("tabRequests");
+      $("reqOriginalSlot").focus();
+    });
+
+    $("btnNewReqFixed").addEventListener("click", () => {
+      $("reqType").value = "fixed_change";
+      switchTab("tabRequests");
+      $("reqOriginalSlot").focus();
+    });
+
+    // Data loader
+    async function loadLiveClasses() {
+      upcomingClasses = [];
+      classesLoadError = "";
+      const url = normalizeScriptUrl(APPS_SCRIPT_URL);
+      if (!url) return;
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "studentClasses", idToken }),
+          redirect: "follow"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || data.ok === false || !Array.isArray(data.classes)) {
+          throw new Error(data?.error || "Resposta inesperada da agenda.");
+        }
+        upcomingClasses = data.classes;
+      } catch (err) {
+        console.error(err);
+        classesLoadError = err?.message || "erro de conexão";
+      }
+    }
+
+    async function loadStudentAgenda() {
+      const uid = currentUser.uid;
+      $("statusBanner").className = "hidden";
+
+      const profSnap = await getDoc(doc(db, "profiles", uid));
+      if (!profSnap.exists()) {
+        document.querySelectorAll(".side-study-link, .side-leveling-link").forEach((el) => setLinkDisabled(el, true));
+        $("sideFinanceLink").classList.add("hidden");
+        renderBlocked(
+          `<span class="badge badge-warn">Cadastro incompleto</span>`,
+          "Conclua seu cadastro primeiro",
+          "Para acessar sua agenda e os links do Google Meet, finalize o aceite das condições e seus dados no Portal."
+        );
+        return;
+      }
+
+      currentProfile = profSnap.data();
+      const st = currentProfile.accountStatus || "active";
+      const disableStudy = st === "pending" || st === "placement" || st === "inactive";
+      const disableLeveling = st === "pending" || st === "inactive";
+
+      document.querySelectorAll(".side-study-link").forEach((el) => setLinkDisabled(el, disableStudy));
+      document.querySelectorAll(".side-leveling-link").forEach((el) => setLinkDisabled(el, disableLeveling));
+
+      if (st === "pending") {
+        $("sideFinanceLink").classList.add("hidden");
+        renderBlocked(
+          `<span class="badge badge-warn">Aguardando aprovação</span>`,
+          "Cadastro em análise",
+          "Seu cadastro ainda está sendo revisado pelo professor. A agenda será liberada após a aprovação e ativação da sua matrícula."
+        );
+        return;
+      }
+      if (st === "placement") {
+        $("sideFinanceLink").classList.add("hidden");
+        renderBlocked(
+          `<span class="badge badge-info">Placement Test liberado</span>`,
+          "Finalize seu nivelamento primeiro",
+          "Realize o Placement Test no portal. Sua agenda fixa e os links do Meet serão liberados após o início das aulas."
+        );
+        return;
+      }
+      if (st === "inactive") {
+        $("sideFinanceLink").classList.add("hidden");
+        renderBlocked(
+          `<span class="badge badge-bad">Acesso suspenso</span>`,
+          "Conta temporariamente inativa",
+          "Entre em contato com o professor para reativar suas aulas."
+        );
+        return;
+      }
+
+      if (st === "paused") {
+        let extra = "";
+        if (currentProfile.statusNote) extra += ` Motivo: ${esc(currentProfile.statusNote)}.`;
+        if (currentProfile.returnDate) extra += ` Previsão de retorno: ${formatDateBR(currentProfile.returnDate)}.`;
+        $("statusBanner").className = "alert alert-warn";
+        $("statusBanner").innerHTML = `<strong>Matrícula congelada / pausada.</strong>${extra} (Lembrete: ausências superiores a 30 dias liberam o horário fixo da agenda.)`;
+      }
+
+      // Check billingProfiles only to determine hideFromStudent + default class duration (never show values)
+      isFinanceHidden = false;
+      billingProfile = null;
+      try {
+        const bpSnap = await getDoc(doc(db, "billingProfiles", uid));
+        billingProfile = bpSnap.exists() ? bpSnap.data() : null;
+        if (billingProfile?.hideFromStudent === true) isFinanceHidden = true;
+      } catch (err) {
+        if (err?.code === "permission-denied") isFinanceHidden = true;
+      }
+      $("sideFinanceLink").classList.toggle("hidden", isFinanceHidden);
+
+      const [schedSnap, finSnap, calSnap, reqSnap, logSnap] = await Promise.all([
+        getDoc(doc(db, "settings", "schedule")).catch(() => null),
+        getDoc(doc(db, "settings", "finance")).catch(() => null),
+        getDoc(doc(db, "calendarPublic", "snapshot")).catch(() => null),
+        getDocs(query(collection(db, "scheduleRequests"), where("uid", "==", uid))).catch(() => null),
+        getDocs(query(collection(db, "rescheduleLogs"), where("uid", "==", uid))).catch(() => null)
+      ]);
+
+      if (schedSnap && schedSnap.exists()) scheduleCfg = { ...scheduleCfg, ...schedSnap.data() };
+      if (finSnap && finSnap.exists()) teacherWhatsApp = finSnap.data().teacherWhatsApp || "";
+      if (calSnap && calSnap.exists()) {
+        calendarSnap = { updatedAt: "", busyByDate: {}, recurringBusy: {}, holidays: [], ...calSnap.data() };
+      }
+
+      myRequests = reqSnap
+        ? reqSnap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0))
+        : [];
+      myLogs = logSnap
+        ? logSnap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0))
+        : [];
+
+      await loadLiveClasses();
+      renderAgendaView();
+    }
+
+    $("btnRefresh").addEventListener("click", async () => {
+      $("btnRefresh").disabled = true;
+      try {
+        await loadStudentAgenda();
+        showToast("Agenda atualizada!");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao atualizar agenda.");
+      } finally {
+        $("btnRefresh").disabled = false;
+      }
+    });
+
+    // Login / Logout / Reset
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+      $("btnLoginSubmit").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos. Confira e tente novamente.";
+        $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLoginSubmit").disabled = false;
+      }
+    });
+
+    $("btnForgotPw").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+      if (!email) {
+        $("loginError").textContent = "Digite seu e-mail acima antes de clicar em 'Esqueci minha senha'.";
+        $("loginError").classList.remove("hidden");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        $("loginMsg").textContent = "Se este e-mail estiver cadastrado, enviamos um link de redefinição (confira o Spam).";
+        $("loginMsg").classList.remove("hidden");
+      } catch {
+        $("loginError").textContent = "Não foi possível enviar o link. Verifique o e-mail informado.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      $("topUserEmail").classList.toggle("hidden", !user);
+      $("btnLogout").classList.toggle("hidden", !user);
+
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+
+      $("topUserEmail").textContent = user.email || "";
+      if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
+        window.location.href = "./agenda-professor.html";
+        return;
+      }
+
+      setOnlyView("viewStudent");
+      try {
+        await loadStudentAgenda();
+      } catch (err) {
+        console.error(err);
+        renderBlocked(
+          `<span class="badge badge-bad">Erro de leitura</span>`,
+          "Não foi possível carregar sua agenda",
+          "Verifique sua conexão e tente atualizar a página. Se o problema persistir, avise o professor."
+        );
+      }
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
