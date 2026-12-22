@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Interesse — LK English Classes</title>
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.02rem;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-sm { padding: 7px 14px; font-size: 0.84rem; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok {
+      background: #1a7f46;
+      border-color: #1a7f46;
+      color: #ffffff;
+    }
+    .btn-ok:hover { background: #146838; }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #142c5c 0%, #1c3d7d 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 26px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(244, 197, 49, 0.14);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffe380;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      max-width: 58ch;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pill {
+      font-size: 0.79rem;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .sec-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .fl {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .fl .req { color: #c02828; }
+    .fl .opt { color: var(--muted); font-weight: 400; font-size: 0.79rem; }
+    .input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.12);
+    }
+    textarea.input { resize: vertical; min-height: 82px; }
+    .char-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-opt {
+      position: relative;
+      display: inline-flex;
+      cursor: pointer;
+    }
+    .chip-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .chip-opt span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .chip-opt:hover span { border-color: #b7c3da; }
+    .chip-opt input:checked + span {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .chip-opt input:focus-visible + span {
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.22);
+    }
+
+    .consent-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 2px;
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .alert-bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid #f4c6c6; }
+    .alert-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid #b4e2c6; }
+    .alert a { color: inherit; font-weight: 700; }
+
+    .submit-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .submit-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hp-wrap {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Success card */
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .summary-list {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.89rem;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+    .summary-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .summary-item span:first-child { color: var(--muted); flex-shrink: 0; }
+    .summary-item strong { text-align: right; color: var(--primary); word-break: break-word; }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0 14px; height: 62px; }
+      .brand { font-size: 0.94rem; gap: 9px; }
+      .brand-badge { width: 38px; height: 38px; }
+      .wrap { padding: 18px 12px 36px; }
+      .hero { padding: 20px 18px; }
+      .hero h1 { font-size: 1.32rem; }
+      .card { padding: 18px 16px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .summary-item { flex-direction: column; gap: 2px; }
+      .summary-item strong { text-align: left; }
+    }
+
+    @media print {
+      .topbar, .hero-pills, .success-actions, footer { display: none !important; }
+      body { background: #fff; }
+      .wrap { max-width: 100%; padding: 0; }
+      .card, .hero { box-shadow: none; border: 1px solid #d0d7e2; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./portal.html">Já sou aluno(a)</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="hero-tag">Aulas Particulares Online • 2027</span>
+      <h1>Quer retomar ou destravar seu inglês?</h1>
+      <p>Preencha este cadastro rápido (leva menos de 1 minuto) para eu conferir sua disponibilidade e te retornar pelo WhatsApp com a melhor opção de horário — sem senha e sem compromisso.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">Sem criar conta</span>
+        <span class="hero-pill">Retorno pelo WhatsApp</span>
+        <span class="hero-pill">Horários flexíveis</span>
+      </div>
+    </section>
+
+    <div id="viewForm">
+      <form id="leadForm" novalidate>
+        <!-- Honeypot anti-spam -->
+        <div class="hp-wrap" aria-hidden="true">
+          <label for="hpWebsite">Não preencha este campo</label>
+          <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <section class="card">
+          <div class="sec-title"><span class="sec-num">1</span>Seus dados de contato</div>
+          <p class="sec-sub">Usados apenas para responder ao seu pedido de informações.</p>
+
+          <div class="field">
+            <label class="fl" for="inpName">Nome completo <span class="req">*</span></label>
+            <input id="inpName" class="input" type="text" required maxlength="120" autocomplete="name" placeholder="Ex.: Ana Paula Souza" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="fl" for="inpWhatsapp">WhatsApp (com DDD) <span class="req">*</span></label>
+              <input id="inpWhatsapp" class="input" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpEmail">E-mail <span class="opt">(opcional)</span></label>
+              <input id="inpEmail" class="input" type="email" maxlength="160" autocomplete="email" placeholder="seuemail@exemplo.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpOrigin">De onde nos conhecemos? <span class="opt">(opcional)</span></label>
+            <select id="inpOrigin" class="input">
+              <option value="">Selecione uma opção...</option>
+              <option value="Ex-aluno(a) British & American — Centro RJ">Ex-aluno(a) British &amp; American — Centro RJ</option>
+              <option value="Ex-aluno(a) British & American — Recreio">Ex-aluno(a) British &amp; American — Recreio</option>
+              <option value="Ex-aluno(a) Minds Idiomas">Ex-aluno(a) Minds Idiomas</option>
+              <option value="Indicação / Novo aluno(a)">Indicação / Novo aluno(a)</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="sec-title"><span class="sec-num">2</span>Objetivo e nível atual</div>
+          <p class="sec-sub">Ajuda a preparar o plano e o nivelamento certo para você.</p>
+
+          <div class="field">
+            <span class="fl">Objetivo principal <span class="req">*</span> <span class="opt">(pode marcar mais de um)</span></span>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="goals" value="Conversação" /><span>Conversação</span></label>
+              <label class="chip-opt"><input type="checkbox" name="goals" value="Trabalho / Carreira" /><span>Trabalho / Carreira</span></label>
+              <label class="chip-opt"><input type="checkbox" name="goals" value="Viagem" /><span>Viagem</span></label>
+              <label class="chip-opt"><input type="checkbox" name="goals" value="Provas / Certificação" /><span>Provas / Certificação</span></label>
+              <label class="chip-opt"><input type="checkbox" name="goals" value="Inglês do zero" /><span>Inglês do zero</span></label>
+              <label class="chip-opt"><input type="checkbox" name="goals" value="Escolar / Teen" /><span>Escolar / Teen</span></label>
+              <label class="chip-opt"><input type="checkbox" name="goals" value="Ainda avaliando" /><span>Ainda avaliando</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpLevel">Como você avalia seu nível hoje? <span class="req">*</span></label>
+            <select id="inpLevel" class="input" required>
+              <option value="">Selecione...</option>
+              <option value="Iniciante / Nunca estudei (A1)">Iniciante / Nunca estudei (A1)</option>
+              <option value="Básico (A2)">Básico — entendo frases simples (A2)</option>
+              <option value="Pré-intermediário (B1-)">Pré-intermediário — já estudei, quero destravar (B1-)</option>
+              <option value="Intermediário (B1/B2)">Intermediário — me comunico, busco fluência (B1/B2)</option>
+              <option value="Avançado (C1/C2)">Avançado — manutenção e vocabulário refinado (C1/C2)</option>
+              <option value="Não sei / Prefiro fazer o Placement Test">Não sei / Prefiro fazer o teste de nível</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="sec-title"><span class="sec-num">3</span>Frequência e horários preferidos</div>
+          <p class="sec-sub">Assim já verificamos quem tem vaga no seu turno.</p>
+
+          <div class="field">
+            <span class="fl">Frequência desejada <span class="req">*</span></span>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="radio" name="classesPerWeek" value="1x por semana" /><span>1x por semana</span></label>
+              <label class="chip-opt"><input type="radio" name="classesPerWeek" value="2x por semana" /><span>2x por semana</span></label>
+              <label class="chip-opt"><input type="radio" name="classesPerWeek" value="3x ou mais" /><span>3x ou mais</span></label>
+              <label class="chip-opt"><input type="radio" name="classesPerWeek" value="Ainda avaliando" /><span>Ainda avaliando</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="fl">Turnos preferidos <span class="req">*</span> <span class="opt">(pode marcar mais de um)</span></span>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Manhã (07h–12h)" /><span>Manhã (07h–12h)</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Tarde (12h–18h)" /><span>Tarde (12h–18h)</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Noite (18h–22h)" /><span>Noite (18h–22h)</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Sábado" /><span>Sábado</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="fl">Melhores dias <span class="opt">(opcional)</span></span>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Seg" /><span>Seg</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Ter" /><span>Ter</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Qua" /><span>Qua</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Qui" /><span>Qui</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Sex" /><span>Sex</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Sáb" /><span>Sáb</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpNotes">Melhor faixa de horário ou observação <span class="opt">(opcional)</span></label>
+            <textarea id="inpNotes" class="input" maxlength="600" placeholder="Ex.: Consigo às terças e quintas às 19h. Quero foco em reuniões no trabalho..."></textarea>
+            <div id="notesCount" class="char-hint">0 / 600</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="consent-box">
+            <label class="check-row">
+              <input id="chkConsent" type="checkbox" required />
+              <span><strong>Autorizo contato</strong> pelo WhatsApp e/ou e-mail para retorno sobre horários e condições das aulas. <span style="color:#c02828;">*</span></span>
+            </label>
+            <label class="check-row">
+              <input id="chkPartner" type="checkbox" />
+              <span>
+                Se não houver vaga no mesmo turno com o Léo, aceito ser apresentado(a) a um <strong>professor parceiro de confiança</strong>.
+                <small>Opcional — ajuda a agilizar seu atendimento caso a agenda do Léo esteja fechada nesse horário.</small>
+              </span>
+            </label>
+          </div>
+
+          <div id="formError" class="alert alert-bad hidden" role="alert"></div>
+
+          <div class="submit-bar">
+            <button id="btnSubmit" class="btn btn-primary" style="padding:13px 22px; font-size:0.98rem;" type="submit">Enviar interesse</button>
+            <p class="submit-note">Seus dados não são vendidos nem compartilhados fora da triagem de horários (LGPD).</p>
+          </div>
+        </section>
+      </form>
+    </div>
+
+    <section id="viewSuccess" class="card hidden" style="text-align:center;">
+      <div class="success-icon">✓</div>
+      <h2 style="color:var(--primary); margin-bottom:6px;">Cadastro recebido!</h2>
+      <p style="color:var(--muted); font-size:0.94rem; max-width:50ch; margin:0 auto;">Obrigado pelo interesse! Vou conferir a disponibilidade para os seus horários e entrar em contato pelo WhatsApp em breve.</p>
+
+      <div id="successSummary" class="summary-list" style="text-align:left;"></div>
+
+      <div class="success-actions">
+        <a id="btnWaDirect" class="btn btn-ok" href="#" target="_blank" rel="noopener noreferrer">Falar com o Léo no WhatsApp ↗</a>
+        <button id="btnNewLead" class="btn" type="button">Enviar outro cadastro</button>
+      </div>
+    </section>
+
+    <footer>
+      LK English Classes • Já possui login de aluno(a)? <a href="./portal.html">Acessar o Portal</a>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const LK_WHATSAPP = "5521988177890";
+    const COOLDOWN_KEY = "lk_lead_last_submit_ms";
+    const COOLDOWN_MS = 30000;
+    const loadedAtMs = Date.now();
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function sanitizeSource() {
+      const p = new URLSearchParams(window.location.search);
+      const raw = (p.get("origem") || p.get("utm_source") || "direto").trim().toLowerCase();
+      const cleaned = raw.replace(/[^a-z0-9_-]/g, "").slice(0, 60);
+      return cleaned || "direto";
+    }
+
+    function formatBrPhone(value) {
+      let digits = String(value || "").replace(/\D/g, "");
+      if (digits.startsWith("55") && digits.length >= 12) digits = digits.slice(2);
+      digits = digits.slice(0, 11);
+      if (digits.length <= 2) return digits ? `(${digits}` : "";
+      if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    }
+
+    function getChecked(name) {
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);
+    }
+
+    function getRadio(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : "";
+    }
+
+    function showError(msg, htmlMode = false) {
+      const el = $("formError");
+      if (htmlMode) el.innerHTML = msg;
+      else el.textContent = msg;
+      el.classList.remove("hidden");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function hideError() {
+      $("formError").classList.add("hidden");
+    }
+
+    $("inpWhatsapp").addEventListener("input", (e) => {
+      e.target.value = formatBrPhone(e.target.value);
+    });
+
+    $("inpNotes").addEventListener("input", () => {
+      $("notesCount").textContent = `${$("inpNotes").value.length} / 600`;
+    });
+
+    $("leadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      // Honeypot check (silent ignore)
+      if ($("hpWebsite").value.trim() !== "") return;
+
+      // Minimum human interaction time
+      if (Date.now() - loadedAtMs < 2000) {
+        showError("Aguarde um instante e tente enviar novamente.");
+        return;
+      }
+
+      // Duplicate submit cooldown
+      const lastMs = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
+      if (lastMs && Date.now() - lastMs < COOLDOWN_MS) {
+        const waitSec = Math.ceil((COOLDOWN_MS - (Date.now() - lastMs)) / 1000);
+        showError(`Recebemos um envio agora há pouco. Aguarde ${waitSec}s antes de enviar outro.`);
+        return;
+      }
+
+      const name = $("inpName").value.trim();
+      const rawPhone = $("inpWhatsapp").value.trim();
+      const digitsOnly = rawPhone.replace(/\D/g, "");
+      const whatsapp = formatBrPhone(rawPhone);
+      const email = $("inpEmail").value.trim().toLowerCase();
+      const originCourse = $("inpOrigin").value.trim();
+      const goals = getChecked("goals");
+      const levelApprox = $("inpLevel").value.trim();
+      const classesPerWeek = getRadio("classesPerWeek");
+      const preferredShifts = getChecked("preferredShifts");
+      const preferredDays = getChecked("preferredDays");
+      const notes = $("inpNotes").value.trim();
+      const consentContact = $("chkConsent").checked;
+      const allowPartnerReferral = $("chkPartner").checked;
+      const source = sanitizeSource();
+
+      if (name.length < 2) {
+        showError("Informe seu nome completo para continuarmos.");
+        $("inpName").focus();
+        return;
+      }
+      if (digitsOnly.length < 10 || digitsOnly.length > 13) {
+        showError("Informe um WhatsApp válido com DDD (ex.: (21) 99999-9999).");
+        $("inpWhatsapp").focus();
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("O e-mail informado não parece válido. Corrija ou deixe em branco.");
+        $("inpEmail").focus();
+        return;
+      }
+      if (!goals.length) {
+        showError("Selecione pelo menos um objetivo principal.");
+        return;
+      }
+      if (!levelApprox) {
+        showError("Selecione seu nível aproximado (ou escolha fazer o teste de nível).");
+        $("inpLevel").focus();
+        return;
+      }
+      if (!classesPerWeek) {
+        showError("Escolha a frequência semanal desejada.");
+        return;
+      }
+      if (!preferredShifts.length) {
+        showError("Selecione pelo menos um turno de preferência.");
+        return;
+      }
+      if (!consentContact) {
+        showError("Marque a autorização de contato pelo WhatsApp/e-mail para enviar.");
+        $("chkConsent").focus();
+        return;
+      }
+
+      const payload = {
+        name: name.slice(0, 120),
+        whatsapp: whatsapp.slice(0, 30),
+        whatsappDigits: digitsOnly.slice(0, 13),
+        email: email.slice(0, 160),
+        originCourse: originCourse.slice(0, 80),
+        goals: goals.slice(0, 10),
+        levelApprox: levelApprox.slice(0, 80),
+        classesPerWeek: classesPerWeek.slice(0, 40),
+        preferredShifts: preferredShifts.slice(0, 6),
+        preferredDays: preferredDays.slice(0, 7),
+        notes: notes.slice(0, 600),
+        source,
+        consentContact: true,
+        allowPartnerReferral: Boolean(allowPartnerReferral),
+        status: "novo",
+        assignedTeacher: "",
+        internalNotes: "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+
+      const btn = $("btnSubmit");
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+
+      try {
+        await addDoc(collection(db, "leads"), payload);
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+
+        const summaryRows = [
+          ["Nome", payload.name],
+          ["WhatsApp", payload.whatsapp],
+          ["Objetivo", payload.goals.join(", ")],
+          ["Nível", payload.levelApprox],
+          ["Frequência", payload.classesPerWeek],
+          ["Turnos", payload.preferredShifts.join(", ")],
+          ...(payload.preferredDays.length ? [["Dias", payload.preferredDays.join(", ")]] : []),
+          ["Professor parceiro", payload.allowPartnerReferral ? "Aceito se necessário" : "Somente com o Léo"]
+        ];
+        $("successSummary").innerHTML = summaryRows
+          .map(([k, v]) => `<div class="summary-item"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`)
+          .join("");
+
+        const waMsg = [
+          `Oi, Léo! Acabei de preencher o cadastro de interesse na LK English Classes.`,
+          `• Nome: ${payload.name}`,
+          `• Objetivo: ${payload.goals.join(", ")}`,
+          `• Nível: ${payload.levelApprox}`,
+          `• Frequência: ${payload.classesPerWeek}`,
+          `• Turnos: ${payload.preferredShifts.join(", ")}${payload.preferredDays.length ? ` (${payload.preferredDays.join("/")})` : ""}`
+        ].join("\n");
+        $("btnWaDirect").href = `https://wa.me/${LK_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
+
+        $("viewForm").classList.add("hidden");
+        $("viewSuccess").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Erro ao gravar lead:", err);
+        const fallbackWa = `https://wa.me/${LK_WHATSAPP}?text=${encodeURIComponent(
+          `Oi, Léo! Tentei preencher o cadastro de interesse (${name}, ${whatsapp}), mas deu erro no envio. Pode me retornar por aqui?`
+        )}`;
+        showError(
+          `Não foi possível enviar seu cadastro agora. Tente novamente em instantes ou <a href="${fallbackWa}" target="_blank" rel="noopener noreferrer">clique aqui para chamar no WhatsApp</a>.`,
+          true
+        );
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar interesse";
+      }
+    });
+
+    $("btnNewLead").addEventListener("click", () => {
+      $("leadForm").reset();
+      $("notesCount").textContent = "0 / 600";
+      hideError();
+      $("viewSuccess").classList.add("hidden");
+      $("viewForm").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
