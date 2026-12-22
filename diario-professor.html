@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Diário de Classe (Professor)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+
+      --cefr-a1: #4ab3a3;
+      --cefr-a2: #1b9973;
+      --cefr-b1: #f5c00b;
+      --cefr-b2: #ee7812;
+      --cefr-c1: #c61d60;
+      --cefr-c2: #6a429a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; }
+    .btn-xs { padding: 4px 9px; font-size: 0.75rem; }
+    .btn-danger { color: var(--bad-text); border-color: #f2bdbd; background: #fff9f9; }
+    .btn-danger:hover { background: var(--bad-bg); }
+    .btn-ok { color: var(--ok-text); border-color: #a9dfc0; background: #f4fbf6; }
+    .btn-ok:hover { background: var(--ok-bg); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+
+    .cefr-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .cefr-A1 { background: var(--cefr-a1); color: #ffffff; }
+    .cefr-A2 { background: var(--cefr-a2); color: #ffffff; }
+    .cefr-B1 { background: var(--cefr-b1); color: #473600; }
+    .cefr-B2 { background: var(--cefr-b2); color: #ffffff; }
+    .cefr-C1 { background: var(--cefr-c1); color: #ffffff; }
+    .cefr-C2 { background: var(--cefr-c2); color: #ffffff; }
+
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card { min-width: 0; }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.91rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: var(--primary); color: #ffffff; font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .box-card {
+      max-width: 430px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.02em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin-top: 4px; line-height: 1.15; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 3px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(20, 44, 92, 0.08);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1.1fr 0.85fr 1fr 1fr 0.95fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .input, select.input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .input:focus, select.input:focus, textarea.input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .fl { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 860px; }
+    table.data th {
+      text-align: left;
+      padding: 10px 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data td { padding: 11px 8px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+    table.data tr:last-child td { border-bottom: none; }
+
+    .today-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .today-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .today-card.is-logged {
+      background: #f5fbf7;
+      border-color: #bce3c9;
+    }
+    .today-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .today-time { font-size: 0.82rem; font-weight: 800; color: var(--primary); background: var(--info-bg); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .today-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+    .score-mini-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .score-high { background: var(--ok-bg); color: var(--ok-text); }
+    .score-good { background: var(--info-bg); color: var(--info-text); }
+    .score-mid  { background: var(--warn-bg); color: var(--warn-text); }
+    .score-low  { background: var(--bad-bg); color: var(--bad-text); }
+
+    .ratio-bar {
+      width: 110px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e9edf5;
+      overflow: hidden;
+      display: inline-flex;
+      vertical-align: middle;
+    }
+    .ratio-g { background: var(--primary); height: 100%; }
+    .ratio-c { background: var(--cefr-a1); height: 100%; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 28, 52, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 18px 48px rgba(16, 28, 52, 0.25);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .form-grid .span-2 { grid-column: span 2; }
+    .form-grid .span-3 { grid-column: 1 / -1; }
+
+    .stu-context-bar {
+      background: #f5f8fe;
+      border: 1px solid #d1dcf2;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.81rem;
+      color: var(--primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-type-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .type-pill {
+      border: 1.5px solid var(--border);
+      background: #fafbfd;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .type-pill:hover { background: var(--surface-alt); }
+    .type-pill.active {
+      border-color: var(--primary);
+      background: var(--info-bg);
+      color: var(--primary);
+    }
+
+    .scores-section {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fafcff;
+      margin-bottom: 12px;
+    }
+    .scores-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .score-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+    }
+    .score-box label.score-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .score-box .score-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .quick-nums {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 7px;
+    }
+    .qn-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .qn-btn:hover { background: var(--info-bg); color: var(--primary); border-color: #c2d1ef; }
+    .ex-calc-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .ex-calc-row input {
+      width: 54px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    details.private-note-box {
+      border: 1px dashed #cbd5e8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fafbfd;
+      margin-top: 6px;
+    }
+    details.private-note-box summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.89rem;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(20, 44, 92, 0.25);
+    }
+    .empty-msg { color: var(--muted); font-size: 0.88rem; padding: 14px 4px; }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .brand { gap: 8px; font-size: 0.94rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar { position: static; display: block; padding: 10px; }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mobile-menu-lead { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .mobile-menu-right { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+      .mobile-menu-current { font-size: 0.8rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev { flex-shrink: 0; transition: transform 0.18s ease; }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev { transform: rotate(180deg); }
+      .sidebar-nav { display: none; }
+      .sidebar.is-open .sidebar-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      .nav-btn { margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { margin: 6px 4px; }
+      .card { padding: 16px; }
+      .tabs { border-radius: 16px; max-width: 100%; }
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .span-2, .form-grid .span-3 { grid-column: 1 / -1; }
+      .scores-grid { grid-template-columns: 1fr; }
+      .lesson-type-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Diário de Classe — Professor</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./diario.html" target="_blank" rel="noopener noreferrer">Ver como aluno ↗</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p>Verificando permissão do professor...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); margin-bottom:6px; text-align:center;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <form id="loginForm">
+        <label class="fl" for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
+        <label class="fl" for="loginPassword">Senha</label>
+        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="diarioProfTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📓 Diário de Classe</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="diarioProfTeacherNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+        <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
+        <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+        <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
+        <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+        <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+        <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+        <button class="nav-btn active" type="button">📓 Diário de Classe</button>
+      </div>
+    </aside>
+
+    <section>
+      <div id="rulesAlert" class="alert alert-bad hidden"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Aulas dadas</div>
+          <div id="kpiGiven" class="kpi-value">0</div>
+          <div id="kpiGivenSub" class="kpi-sub">de 0 registros</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Taxa de presença</div>
+          <div id="kpiAttRate" class="kpi-value">—</div>
+          <div id="kpiAttSub" class="kpi-sub">Presente + Atraso</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Média geral</div>
+          <div id="kpiAvg" class="kpi-value">—</div>
+          <div id="kpiAvgSub" class="kpi-sub">3 critérios (0–10)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Equilíbrio 1+1</div>
+          <div id="kpiBalance" class="kpi-value">0 / 0</div>
+          <div class="kpi-sub">Gramática / Conversação</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Faltas / Trocas</div>
+          <div id="kpiMissed" class="kpi-value">0</div>
+          <div id="kpiMissedSub" class="kpi-sub">Avisadas + s/ aviso</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 style="color:var(--primary); font-size:1.3rem;">Presença, Conteúdo &amp; Notas por Aula</h2>
+            <p style="color:var(--muted); font-size:0.86rem;">Lance presença, unidade de gramática/livro ou conversação (por nível CEFR) e as 3 notas liberadas ao aluno.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar</button>
+            <button id="btnExportCsv" class="btn btn-sm" type="button">Exportar CSV</button>
+            <button id="btnNewLog" class="btn btn-primary btn-sm" type="button">+ Registrar aula</button>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:14px;">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="today" type="button">Aulas do Dia</button>
+            <button class="tab-btn" data-tab="history" type="button">Histórico &amp; Filtros (<span id="cntHistory">0</span>)</button>
+            <button class="tab-btn" data-tab="summary" type="button">Resumo por Aluno (<span id="cntSummary">0</span>)</button>
+          </div>
+          <div id="todayDateWrap" style="display:flex; align-items:center; gap:6px;">
+            <label for="todayDateInput" style="font-size:0.8rem; font-weight:700; color:var(--muted); white-space:nowrap;">Data:</label>
+            <input id="todayDateInput" class="input" type="date" style="width:auto; padding:6px 10px; font-size:0.84rem;" />
+            <button id="btnTodayGo" class="btn btn-sm" type="button">Hoje</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: AULAS DO DIA -->
+        <section id="panelToday">
+          <div id="todayBanner" class="alert alert-info" style="font-size:0.83rem;"></div>
+          <div id="todayGrid" class="today-grid"></div>
+          <div id="todayExtraBox" class="hidden" style="margin-top:16px;">
+            <h3 style="font-size:0.9rem; color:var(--primary); margin-bottom:8px;">Registros já lançados nesta data (fora da grade fixa)</h3>
+            <div id="todayExtraGrid" class="today-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: HISTÓRICO -->
+        <section id="panelHistory" class="hidden">
+          <div class="filters-grid">
+            <input id="fltSearch" class="input" type="search" placeholder="Buscar aluno, unidade, tema, feedback..." />
+            <select id="fltStudent" class="input"><option value="ALL">Aluno: todos</option></select>
+            <select id="fltMonth" class="input"><option value="ALL">Mês: todos</option></select>
+            <select id="fltType" class="input">
+              <option value="ALL">Tipo: todos</option>
+              <option value="grammar">Gramática / Livro</option>
+              <option value="conversation">Conversação</option>
+              <option value="review">Revisão</option>
+              <option value="checkpoint">Checkpoint</option>
+            </select>
+            <select id="fltAttendance" class="input">
+              <option value="ALL">Presença: todas</option>
+              <option value="present">Presente</option>
+              <option value="late">Atraso</option>
+              <option value="absent_excused">Falta avisada</option>
+              <option value="absent_unexcused">Falta sem aviso</option>
+              <option value="rescheduled">Remarcada / Reposição</option>
+              <option value="teacher_canceled">Cancelada (prof.)</option>
+            </select>
+            <select id="fltPub" class="input">
+              <option value="ALL">Visibilidade: todas</option>
+              <option value="true">Liberado ao aluno</option>
+              <option value="false">Rascunho (oculto)</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Data / Hora</th>
+                  <th>Aluno / Nível</th>
+                  <th>Presença</th>
+                  <th>Tipo &amp; Conteúdo</th>
+                  <th>Notas (Leit. • Fala/Pron. • PDF)</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr><td colspan="7" class="empty-msg">Carregando registros...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: RESUMO POR ALUNO -->
+        <section id="panelSummary" class="hidden">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <p style="font-size:0.84rem; color:var(--muted);">Consolidado de presença, equilíbrio <strong>Gramática vs. Conversação</strong> e médias individuais nos 3 critérios.</p>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <label for="sumMonthSelect" style="font-size:0.8rem; font-weight:700; color:var(--muted);">Período:</label>
+              <select id="sumMonthSelect" class="input" style="width:auto; min-width:155px; padding:6px 10px; font-size:0.84rem;"></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Aluno / CEFR</th>
+                  <th>Aulas / Faltas</th>
+                  <th>Presença</th>
+                  <th>Modelo 1+1 (G × C)</th>
+                  <th>Médias (L • F/P • PDF)</th>
+                  <th>Última aula</th>
+                  <th style="text-align:right;">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="summaryBody">
+                <tr><td colspan="7" class="empty-msg">Carregando resumo...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Registrar / Editar Aula -->
+  <div id="logModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h2 id="logModalTitle" style="color:var(--primary); font-size:1.25rem;">Registrar Aula</h2>
+        <button id="btnLogClose" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+
+      <form id="logForm">
+        <div class="form-grid">
+          <div class="span-2">
+            <label class="fl" for="lgStudent">Aluno *</label>
+            <select id="lgStudent" class="input" required></select>
+          </div>
+          <div>
+            <label class="fl" for="lgCefrSnapshot">Nível CEFR na aula</label>
+            <select id="lgCefrSnapshot" class="input">
+              <option value="">— Sem nível —</option>
+              <option value="A1">A1 — Beginner</option>
+              <option value="A2">A2 — Elementary</option>
+              <option value="B1">B1 — Intermediate</option>
+              <option value="B2">B2 — Upper Intermediate</option>
+              <option value="C1">C1 — Advanced</option>
+              <option value="C2">C2 — Mastery</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="stuContextBar" class="stu-context-bar hidden"></div>
+
+        <div class="form-grid">
+          <div>
+            <label class="fl" for="lgDate">Data *</label>
+            <input id="lgDate" class="input" type="date" required />
+          </div>
+          <div>
+            <label class="fl" for="lgTime">Horário</label>
+            <input id="lgTime" class="input" type="time" />
+          </div>
+          <div>
+            <label class="fl" for="lgDuration">Duração (min)</label>
+            <input id="lgDuration" class="input" type="number" min="15" max="240" step="1" value="60" />
+          </div>
+          <div class="span-3">
+            <label class="fl" for="lgAttendance">Presença *</label>
+            <select id="lgAttendance" class="input" required>
+              <option value="present">✅ Presente</option>
+              <option value="late">⏰ Atraso (participou)</option>
+              <option value="absent_excused">📝 Falta avisada (reposição / justificativa)</option>
+              <option value="absent_unexcused">❌ Falta sem aviso</option>
+              <option value="rescheduled">🔁 Remarcada / Reposição</option>
+              <option value="teacher_canceled">🚫 Cancelada pelo professor</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="missedNotice" class="alert alert-warn hidden" style="font-size:0.81rem; padding:8px 12px;">
+          Para faltas ou cancelamentos, conteúdo e notas ficam opcionais (basta salvar para registrar no histórico de presença).
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="fl">Tipo da aula *</label>
+          <div class="lesson-type-pills" role="group" aria-label="Tipo da aula">
+            <button type="button" class="type-pill active" data-ltype="grammar">📘 Gramática / Livro</button>
+            <button type="button" class="type-pill" data-ltype="conversation">💬 Conversação</button>
+            <button type="button" class="type-pill" data-ltype="review">🔁 Revisão</button>
+            <button type="button" class="type-pill" data-ltype="checkpoint">📝 Checkpoint</button>
+          </div>
+        </div>
+
+        <!-- Campos: Gramática / Unidade do Livro (unificados!) -->
+        <div id="boxTypeGrammar" class="form-grid" style="background:#f7f9fe; border:1px solid #d9e2f3; border-radius:12px; padding:12px;">
+          <div>
+            <label class="fl" for="lgUnitNum">Unidade do livro (1–145)</label>
+            <input id="lgUnitNum" class="input" type="number" min="1" max="145" step="1" placeholder="Ex.: 8" />
+          </div>
+          <div class="span-2">
+            <label class="fl" for="lgUnitTitle">Assunto / Título da unidade (opcional)</label>
+            <input id="lgUnitTitle" class="input" type="text" maxlength="120" placeholder="Ex.: Present Perfect 2 (English Grammar in Use)" />
+          </div>
+          <div class="span-3">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:600; color:var(--primary); cursor:pointer;">
+              <input id="lgUnlockNext" type="checkbox" />
+              <span id="lgUnlockNextLabel">Liberar próxima unidade (+1 Unit) no portal do aluno ao salvar</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Campos: Conversação / Habilidades -->
+        <div id="boxTypeConv" class="form-grid hidden" style="background:#f4fbf9; border:1px solid #c2e5da; border-radius:12px; padding:12px;">
+          <div>
+            <label class="fl" for="lgSeries">Série / Nível</label>
+            <select id="lgSeries" class="input">
+              <option value="">— Selecionar —</option>
+              <option value="LAB">LAB (A1)</option>
+              <option value="Basic">Basic (A2)</option>
+              <option value="SPIN">SPIN (B1)</option>
+              <option value="Intermediate">Intermediate (B1–B2)</option>
+              <option value="Advanced">Advanced (C1–C2)</option>
+              <option value="Vídeo / Tema livre">Vídeo / Tema livre</option>
+            </select>
+          </div>
+          <div class="span-2">
+            <label class="fl" for="lgMaterial">Material da biblioteca (filtrado pelo nível CEFR)</label>
+            <select id="lgMaterial" class="input"><option value="">— Sem vínculo / digitar manualmente —</option></select>
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:var(--muted); margin-top:4px; cursor:pointer;">
+              <input id="lgShowAllMats" type="checkbox" />
+              Mostrar materiais de todos os níveis (incluindo rascunhos)
+            </label>
+          </div>
+          <div class="span-3">
+            <label class="fl" for="lgConvTopic">Tema / Vídeo / Atividade realizada</label>
+            <input id="lgConvTopic" class="input" type="text" maxlength="160" placeholder="Ex.: Life Experiences &amp; Unforgettable Trips (TED-Ed + Speaking)" />
+          </div>
+        </div>
+
+        <!-- Campos: Revisão / Checkpoint -->
+        <div id="boxTypeOther" class="form-grid hidden" style="background:#faf8f2; border:1px solid #ebdcb5; border-radius:12px; padding:12px;">
+          <div>
+            <label class="fl" for="lgOtherRef">Unidade(s) / Bloco</label>
+            <input id="lgOtherRef" class="input" type="text" maxlength="60" placeholder="Ex.: Units 1–10" />
+          </div>
+          <div class="span-2">
+            <label class="fl" for="lgOtherTopic">Descrição / Tema avaliado</label>
+            <input id="lgOtherTopic" class="input" type="text" maxlength="160" placeholder="Ex.: Revisão de tempos verbais / Checkpoint 1 (oral + escrita)" />
+          </div>
+        </div>
+
+        <!-- Avaliação em 3 pontos -->
+        <div class="scores-section">
+          <div class="scores-header">
+            <div>
+              <strong style="font-size:0.9rem; color:var(--primary);">Avaliação da Aula (3 pontos — 0,0 a 10,0)</strong>
+              <span style="display:block; font-size:0.75rem; color:var(--muted);">Deixe em branco se não foi avaliado nessa aula (aparece como <em>N/A</em>). O aluno vê estas notas assim que você liberar.</span>
+            </div>
+            <div id="liveAvgBadge" class="badge badge-neutral" style="font-size:0.8rem; padding:5px 11px;">Média: N/A</div>
+          </div>
+
+          <div class="scores-grid">
+            <div class="score-box">
+              <label class="score-title" for="lgScoreReading">1. Leitura</label>
+              <span class="score-sub">Compreensão, ritmo e fluidez</span>
+              <input id="lgScoreReading" class="input" type="number" min="0" max="10" step="0.1" placeholder="0 a 10" />
+              <div class="quick-nums" data-target="lgScoreReading">
+                <button type="button" class="qn-btn" data-val="6">6</button>
+                <button type="button" class="qn-btn" data-val="7">7</button>
+                <button type="button" class="qn-btn" data-val="8">8</button>
+                <button type="button" class="qn-btn" data-val="9">9</button>
+                <button type="button" class="qn-btn" data-val="10">10</button>
+                <button type="button" class="qn-btn" data-val="">N/A</button>
+              </div>
+            </div>
+
+            <div class="score-box">
+              <label class="score-title" for="lgScoreSpeaking">2. Fala &amp; Pronúncia</label>
+              <span class="score-sub">Oralidade, entonação e clareza</span>
+              <input id="lgScoreSpeaking" class="input" type="number" min="0" max="10" step="0.1" placeholder="0 a 10" />
+              <div class="quick-nums" data-target="lgScoreSpeaking">
+                <button type="button" class="qn-btn" data-val="6">6</button>
+                <button type="button" class="qn-btn" data-val="7">7</button>
+                <button type="button" class="qn-btn" data-val="8">8</button>
+                <button type="button" class="qn-btn" data-val="9">9</button>
+                <button type="button" class="qn-btn" data-val="10">10</button>
+                <button type="button" class="qn-btn" data-val="">N/A</button>
+              </div>
+            </div>
+
+            <div class="score-box">
+              <label class="score-title" for="lgScoreExercises">3. Exercícios do Livro / PDF</label>
+              <span class="score-sub">Respostas corretas nos exercícios</span>
+              <input id="lgScoreExercises" class="input" type="number" min="0" max="10" step="0.1" placeholder="0 a 10" />
+              <div class="quick-nums" data-target="lgScoreExercises">
+                <button type="button" class="qn-btn" data-val="6">6</button>
+                <button type="button" class="qn-btn" data-val="7">7</button>
+                <button type="button" class="qn-btn" data-val="8">8</button>
+                <button type="button" class="qn-btn" data-val="9">9</button>
+                <button type="button" class="qn-btn" data-val="10">10</button>
+                <button type="button" class="qn-btn" data-val="">N/A</button>
+              </div>
+              <div class="ex-calc-row">
+                <span>Acertos:</span>
+                <input id="lgExCorrect" type="number" min="0" max="500" step="1" placeholder="Ex: 8" aria-label="Exercícios certos" />
+                <span>/</span>
+                <input id="lgExTotal" type="number" min="1" max="500" step="1" placeholder="10" aria-label="Total de exercícios" />
+                <span id="lgExCalcLabel" style="margin-left:auto; font-weight:700; color:var(--primary);"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="span-3">
+            <label class="fl" for="lgStudentSummary">Feedback / Resumo da aula para o aluno (visível em <code>diario.html</code>)</label>
+            <textarea id="lgStudentSummary" class="input" rows="2" maxlength="800" placeholder="Ex.: Ótima evolução na pronúncia de -ed! Nos exercícios da Unit 8, só atenção ao uso de 'since' vs. 'for'."></textarea>
+          </div>
+          <div class="span-3">
+            <label class="fl" for="lgHomework">Homework / Próximo passo (visível ao aluno)</label>
+            <input id="lgHomework" class="input" type="text" maxlength="300" placeholder="Ex.: Fazer Unit 8 no portal (mín. 70%) + revisar as 5 frases do caderno." />
+          </div>
+          <div class="span-3">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700; cursor:pointer;">
+              <input id="lgPublished" type="checkbox" checked />
+              Liberar nota e feedback no diário do aluno agora (pode deixar desmarcado como rascunho até revisar)
+            </label>
+          </div>
+        </div>
+
+        <details id="privDetails" class="private-note-box">
+          <summary>🔒 Anotação interna do professor (opcional — o aluno NÃO vê)</summary>
+          <div style="margin-top:8px;">
+            <textarea id="lgInternalNote" class="input" rows="2" maxlength="1000" placeholder="Erros recorrentes p/ retomar na próxima aula, observação sobre mudança de nível, comportamento..."></textarea>
+            <span style="display:block; font-size:0.72rem; color:var(--muted); margin-top:3px;">Salvo isoladamente em <code>classLogsPrivate</code> (acesso restrito ao professor).</span>
+          </div>
+        </details>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-top:14px; margin-top:14px; border-top:1px solid var(--border);">
+          <button id="btnDeleteLog" class="btn btn-sm btn-danger hidden" type="button">Excluir registro</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-left:auto;">
+            <button id="btnLogCancel" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnSaveAndCopy" class="btn btn-sm btn-ok" type="submit" data-after="copy">Salvar e Copiar WhatsApp</button>
+            <button id="btnSaveLog" class="btn btn-primary btn-sm" type="submit" data-after="close">Salvar Aula</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      getDoc,
+      doc,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const PORTAL_DIARY_URL = "https://students.lkenglishclasses.com.br/diario.html";
+    const CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    const DAY_KEYS_ALL = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+    const DAY_NAMES_ALL = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const MONTH_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+    const ATTENDANCE_META = {
+      present:          { label: "Presente",              short: "Presente",   cls: "badge-ok",      given: true,  missed: false },
+      late:             { label: "Atraso",                short: "Atraso",     cls: "badge-info",    given: true,  missed: false },
+      absent_excused:   { label: "Falta avisada",         short: "Falta av.",  cls: "badge-warn",    given: false, missed: true  },
+      absent_unexcused: { label: "Falta sem aviso",       short: "Falta s/av", cls: "badge-bad",     given: false, missed: true  },
+      rescheduled:      { label: "Remarcada / Reposição", short: "Remarcada",  cls: "badge-info",    given: false, missed: false },
+      teacher_canceled: { label: "Cancelada (prof.)",     short: "Canc. prof", cls: "badge-neutral", given: false, missed: false }
+    };
+
+    const LESSON_TYPE_META = {
+      grammar:      { label: "Gramática / Livro", icon: "📘", cls: "badge-info" },
+      conversation: { label: "Conversação",       icon: "💬", cls: "badge-ok" },
+      review:       { label: "Revisão",           icon: "🔁", cls: "badge-warn" },
+      checkpoint:   { label: "Checkpoint",        icon: "📝", cls: "badge-neutral" }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let students = [];
+    let studentsMap = {};
+    let accessMap = {};
+    let billingMap = {};
+    let materials = [];
+    let logs = [];
+    let logsMap = {};
+    let privateNotesMap = {};
+    let calendarPrivate = { eventsByDate: {}, recurringEvents: {} };
+    let activeTab = "today";
+    let editingId = null;
+    let selectedLessonType = "grammar";
+    let pendingSubmitAction = "close";
+    let missingLogsRules = false;
+    let missingPrivateRules = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function norm(str) {
+      return String(str ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function todayLocalIso() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function isoToDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "—";
+      const [y, m] = ym.split("-").map(Number);
+      return `${MONTH_NAMES[m - 1] || m}/${y}`;
+    }
+
+    function parseScore(raw) {
+      if (raw === null || raw === undefined) return null;
+      const s = String(raw).trim().replace(",", ".");
+      if (s === "") return null;
+      const v = Number(s);
+      if (!Number.isFinite(v)) return null;
+      return Math.max(0, Math.min(10, Math.round(v * 10) / 10));
+    }
+
+    function computeAverage(r, sp, ex) {
+      const vals = [r, sp, ex].filter((v) => typeof v === "number" && Number.isFinite(v));
+      if (!vals.length) return null;
+      return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
+    }
+
+    function fmtScore(v) {
+      if (typeof v !== "number" || !Number.isFinite(v)) return "N/A";
+      return v.toFixed(1).replace(".", ",");
+    }
+
+    function scoreCls(v) {
+      if (typeof v !== "number" || !Number.isFinite(v)) return "";
+      if (v >= 8.0) return "score-high";
+      if (v >= 7.0) return "score-good";
+      if (v >= 5.0) return "score-mid";
+      return "score-low";
+    }
+
+    function cefrBadge(code) {
+      if (!CEFR_ORDER.includes(code)) return "";
+      return `<span class="cefr-pill cefr-${esc(code)}">${esc(code)}</span>`;
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function inferSeriesFromText(txt) {
+      const t = String(txt || "");
+      if (/(?:^|[^a-z])lab(?:$|[^a-z]|\d)/i.test(t)) return "LAB";
+      if (/basic/i.test(t)) return "Basic";
+      if (/(?:^|[^a-z])spin(?:$|[^a-z]|\d)/i.test(t)) return "SPIN";
+      if (/intermediate/i.test(t)) return "Intermediate";
+      if (/advanced/i.test(t)) return "Advanced";
+      return "";
+    }
+
+    function suggestSeriesForLevel(cefr) {
+      if (cefr === "A1") return "LAB";
+      if (cefr === "A2") return "Basic";
+      if (cefr === "B1") return "SPIN";
+      if (cefr === "B2") return "Intermediate";
+      if (cefr === "C1" || cefr === "C2") return "Advanced";
+      return "";
+    }
+
+    function getStudentLastLog(uid, lessonType = null) {
+      return logs.find((l) => l.uid === uid && (!lessonType || l.lessonType === lessonType) && ATTENDANCE_META[l.attendance]?.given) || null;
+    }
+
+    function sortLogsDesc(arr) {
+      return arr.sort((a, b) => {
+        const da = `${a.date || ""} ${a.time || "00:00"}`;
+        const dbv = `${b.date || ""} ${b.time || "00:00"}`;
+        return dbv.localeCompare(da);
+      });
+    }
+
+    function renderRulesBanner() {
+      const msgs = [];
+      if (missingLogsRules) msgs.push("Publique a regra <strong>classLogs</strong> no Firebase Console (<code>exercicios-lk</code>) para ler e salvar registros de aula.");
+      if (missingPrivateRules) msgs.push("Publique a regra <strong>classLogsPrivate</strong> para salvar anotações internas privadas.");
+      if (msgs.length) {
+        $("rulesAlert").innerHTML = msgs.join("<br>");
+        $("rulesAlert").classList.remove("hidden");
+      } else {
+        $("rulesAlert").classList.add("hidden");
+      }
+    }
+
+    async function loadAllData() {
+      missingLogsRules = false;
+      missingPrivateRules = false;
+      try {
+        const [profRes, accRes, billRes, matRes, logsRes, privRes, calRes] = await Promise.allSettled([
+          getDocs(collection(db, "profiles")),
+          getDocs(collection(db, "studentAccess")),
+          getDocs(collection(db, "billingProfiles")),
+          getDocs(collection(db, "materials")),
+          getDocs(collection(db, "classLogs")),
+          getDocs(collection(db, "classLogsPrivate")),
+          getDoc(doc(db, "calendarPrivate", "snapshot"))
+        ]);
+
+        students = [];
+        studentsMap = {};
+        if (profRes.status === "fulfilled") {
+          profRes.value.forEach((d) => {
+            const p = d.data() || {};
+            const email = String(p.email || "").trim().toLowerCase();
+            if (email === TEACHER_EMAIL) return;
+            const fullName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || p.fullName || p.displayName || email || d.id;
+            const obj = {
+              uid: d.id,
+              fullName,
+              firstName: p.firstName || fullName.split(" ")[0] || "Aluno",
+              email,
+              accountStatus: p.accountStatus || "active",
+              availability: p.availability || {}
+            };
+            students.push(obj);
+            studentsMap[d.id] = obj;
+          });
+          students.sort((a, b) => a.fullName.localeCompare(b.fullName, "pt-BR"));
+        }
+
+        accessMap = {};
+        if (accRes.status === "fulfilled") {
+          accRes.value.forEach((d) => { accessMap[d.id] = d.data() || {}; });
+        }
+
+        billingMap = {};
+        if (billRes.status === "fulfilled") {
+          billRes.value.forEach((d) => { billingMap[d.id] = d.data() || {}; });
+        }
+
+        materials = [];
+        if (matRes.status === "fulfilled") {
+          materials = matRes.value.docs.map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (Number(a.order ?? 999) - Number(b.order ?? 999)) || String(a.title || "").localeCompare(String(b.title || ""), "pt-BR"));
+        }
+
+        logsMap = {};
+        if (logsRes.status === "fulfilled") {
+          logs = sortLogsDesc(logsRes.value.docs.map((d) => {
+            const obj = { id: d.id, ...d.data() };
+            logsMap[d.id] = obj;
+            return obj;
+          }));
+        } else {
+          logs = [];
+          missingLogsRules = true;
+          console.error("classLogs error:", logsRes.reason);
+        }
+
+        privateNotesMap = {};
+        if (privRes.status === "fulfilled") {
+          privRes.value.forEach((d) => {
+            privateNotesMap[d.id] = String(d.data()?.internalNote || "");
+          });
+        } else {
+          const code = privRes.reason?.code || "";
+          if (code === "permission-denied") missingPrivateRules = true;
+          console.warn("classLogsPrivate unavailable:", privRes.reason);
+        }
+
+        if (calRes.status === "fulfilled" && calRes.value.exists()) {
+          calendarPrivate = { eventsByDate: {}, recurringEvents: {}, ...calRes.value.data() };
+        } else {
+          calendarPrivate = { eventsByDate: {}, recurringEvents: {} };
+        }
+
+        renderRulesBanner();
+        populateDropdowns();
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        $("rulesAlert").innerHTML = "Erro inesperado ao carregar dados do Firebase.";
+        $("rulesAlert").classList.remove("hidden");
+      }
+    }
+
+    function populateDropdowns() {
+      const prevStu = $("fltStudent").value || "ALL";
+      const prevMonth = $("fltMonth").value || "ALL";
+      const prevSumMonth = $("sumMonthSelect").value || todayLocalIso().slice(0, 7);
+
+      const stuOpts = students.map((s) =>
+        `<option value="${esc(s.uid)}">${esc(s.fullName)}${accessMap[s.uid]?.cefrLevel ? ` (${esc(accessMap[s.uid].cefrLevel)})` : ""}</option>`
+      ).join("");
+      $("fltStudent").innerHTML = `<option value="ALL">Aluno: todos</option>` + stuOpts;
+      $("fltStudent").value = studentsMap[prevStu] ? prevStu : "ALL";
+
+      $("lgStudent").innerHTML = `<option value="">— Selecione um aluno —</option>` + stuOpts;
+
+      const monthSet = new Set([todayLocalIso().slice(0, 7)]);
+      logs.forEach((l) => {
+        const comp = l.competence || (l.date ? String(l.date).slice(0, 7) : "");
+        if (/^\d{4}-\d{2}$/.test(comp)) monthSet.add(comp);
+      });
+      const monthsSorted = Array.from(monthSet).sort().reverse();
+      const mOpts = monthsSorted.map((ym) => `<option value="${esc(ym)}">${esc(formatMonthLabel(ym))}</option>`).join("");
+      $("fltMonth").innerHTML = `<option value="ALL">Mês: todos</option>` + mOpts;
+      $("fltMonth").value = (prevMonth === "ALL" || monthSet.has(prevMonth)) ? prevMonth : "ALL";
+
+      $("sumMonthSelect").innerHTML = `<option value="ALL">Todo o período</option>` + mOpts;
+      $("sumMonthSelect").value = (prevSumMonth === "ALL" || monthSet.has(prevSumMonth)) ? prevSumMonth : monthsSorted[0];
+    }
+
+    function getFilteredHistory() {
+      const q = norm($("fltSearch").value);
+      const stu = $("fltStudent").value;
+      const mon = $("fltMonth").value;
+      const typ = $("fltType").value;
+      const att = $("fltAttendance").value;
+      const pub = $("fltPub").value;
+
+      return logs.filter((l) => {
+        if (stu !== "ALL" && l.uid !== stu) return false;
+        const comp = l.competence || String(l.date || "").slice(0, 7);
+        if (mon !== "ALL" && comp !== mon) return false;
+        if (typ !== "ALL" && l.lessonType !== typ) return false;
+        if (att !== "ALL" && l.attendance !== att) return false;
+        if (pub === "true" && l.publishedToStudent === false) return false;
+        if (pub === "false" && l.publishedToStudent !== false) return false;
+        if (!q) return true;
+        const hay = [
+          l.studentName, l.studentEmail, l.unitLabel, l.series,
+          l.materialTitle, l.topic, l.studentSummary, l.homeworkNote,
+          l.cefrLevel, l.date
+        ].join(" ");
+        return norm(hay).includes(q);
+      });
+    }
+
+    function renderKPIs(sourceList) {
+      const given = sourceList.filter((l) => ATTENDANCE_META[l.attendance]?.given);
+      const missed = sourceList.filter((l) => ATTENDANCE_META[l.attendance]?.missed);
+      const denom = given.length + missed.length;
+      const avgs = given.map((l) => typeof l.classAverage === "number" ? l.classAverage : computeAverage(l.scoreReading, l.scoreSpeakingPron, l.scoreExercises))
+        .filter((v) => typeof v === "number");
+      const gCnt = given.filter((l) => l.lessonType === "grammar").length;
+      const cCnt = given.filter((l) => l.lessonType === "conversation").length;
+
+      $("kpiGiven").textContent = String(given.length);
+      $("kpiGivenSub").textContent = `de ${sourceList.length} registro(s)`;
+      $("kpiAttRate").textContent = denom ? `${Math.round((given.length / denom) * 100)}%` : "—";
+      $("kpiAttSub").textContent = denom ? `${given.length} de ${denom} aulas previstas` : "Sem aulas no filtro";
+      $("kpiAvg").textContent = avgs.length ? fmtScore(avgs.reduce((a, b) => a + b, 0) / avgs.length) : "—";
+      $("kpiAvgSub").textContent = avgs.length ? `${avgs.length} aula(s) avaliada(s)` : "Sem notas lançadas";
+      $("kpiBalance").textContent = `${gCnt} / ${cCnt}`;
+      $("kpiMissed").textContent = String(missed.length);
+    }
+
+    function formatContentSummary(l) {
+      const parts = [];
+      if (l.lessonType === "grammar") {
+        if (l.unitNumber) parts.push(`Unit ${l.unitNumber}`);
+        if (l.unitLabel) parts.push(l.unitLabel);
+      } else if (l.lessonType === "conversation") {
+        if (l.series) parts.push(l.series);
+        if (l.materialTitle) parts.push(l.materialTitle);
+        else if (l.topic) parts.push(l.topic);
+      } else {
+        if (l.unitLabel) parts.push(l.unitLabel);
+        if (l.topic) parts.push(l.topic);
+      }
+      return parts.filter(Boolean).join(" — ") || "—";
+    }
+
+    function scoreChipHtml(label, val) {
+      if (typeof val !== "number" || !Number.isFinite(val)) {
+        return `<span class="score-chip">${esc(label)}: N/A</span>`;
+      }
+      return `<span class="score-chip ${scoreCls(val)}">${esc(label)}: ${esc(fmtScore(val))}</span>`;
+    }
+
+    function renderTodayPanel() {
+      const dateIso = $("todayDateInput").value || todayLocalIso();
+      const dt = isoToDate(dateIso);
+      const dayIdx = dt ? dt.getDay() : new Date().getDay();
+      const dayKey = DAY_KEYS_ALL[dayIdx];
+      const dayName = DAY_NAMES_ALL[dayIdx];
+      const logsOnDate = logs.filter((l) => l.date === dateIso);
+      const usedLogIds = new Set();
+
+      const scheduled = [];
+      students.forEach((s) => {
+        if (s.accountStatus === "pending" || s.accountStatus === "inactive") return;
+        const slots = Array.isArray(s.availability?.[dayKey]) ? [...s.availability[dayKey]].sort() : [];
+        slots.forEach((h) => {
+          scheduled.push({ stu: s, time: String(h).slice(0, 5), dur: billingMap[s.uid]?.durationMinutes || 60 });
+        });
+      });
+      scheduled.sort((a, b) => a.time.localeCompare(b.time) || a.stu.fullName.localeCompare(b.stu.fullName, "pt-BR"));
+
+      const privDayEvents = Array.isArray(calendarPrivate.eventsByDate?.[dateIso]) ? calendarPrivate.eventsByDate[dateIso] : [];
+      $("todayBanner").innerHTML =
+        `<strong>${esc(dayName)}, ${esc(formatDateBR(dateIso))}</strong> — ` +
+        `${scheduled.length} horário(s) fixo(s) na grade de disponibilidade • ${logsOnDate.length} registro(s) já salvo(s) neste dia` +
+        (privDayEvents.length ? ` • ${privDayEvents.length} evento(s) no Google Agenda` : "") +
+        `.`;
+
+      if (!scheduled.length) {
+        $("todayGrid").innerHTML =
+          `<div class="today-card" style="grid-column:1/-1; background:#fafcff; border-style:dashed;">
+            <p class="empty-msg" style="padding:2px 0;">Nenhum aluno com horário fixo marcado em <strong>${esc(dayName)}</strong>. Use o botão <strong>+ Registrar aula</strong> para lançar qualquer aula avulsa ou reposição.</p>
+          </div>`;
+      } else {
+        $("todayGrid").innerHTML = scheduled.map(({ stu, time, dur }) => {
+          const acc = accessMap[stu.uid] || {};
+          const matchLog = logsOnDate.find((l) => l.uid === stu.uid && (!l.time || l.time.slice(0, 5) === time))
+            || logsOnDate.find((l) => l.uid === stu.uid && !usedLogIds.has(l.id));
+          if (matchLog) usedLogIds.add(matchLog.id);
+
+          const lastGram = getStudentLastLog(stu.uid, "grammar");
+          const lastConv = getStudentLastLog(stu.uid, "conversation");
+          const nextInfo = matchLog
+            ? `${LESSON_TYPE_META[matchLog.lessonType]?.icon || ""} ${esc(LESSON_TYPE_META[matchLog.lessonType]?.label || "")}: ${esc(formatContentSummary(matchLog))}`
+            : `Últ. Gram.: ${lastGram?.unitNumber ? `Unit ${lastGram.unitNumber}` : "—"} • Últ. Conv.: ${lastConv ? esc(lastConv.series || lastConv.topic || "registrada") : "—"}`;
+
+          const avg = matchLog ? (typeof matchLog.classAverage === "number" ? matchLog.classAverage : computeAverage(matchLog.scoreReading, matchLog.scoreSpeakingPron, matchLog.scoreExercises)) : null;
+
+          return `
+            <article class="today-card ${matchLog ? "is-logged" : ""}">
+              <div>
+                <div class="today-head">
+                  <div style="min-width:0;">
+                    <strong style="color:var(--primary); font-size:0.96rem;">${esc(stu.fullName)}</strong>
+                    <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;">
+                      ${acc.cefrLevel ? cefrBadge(acc.cefrLevel) : `<span class="badge badge-neutral">Sem CEFR</span>`}
+                      ${acc.maxUnitAllowed ? `<span class="badge badge-neutral">Units ${esc(acc.startUnit || 1)}–${esc(acc.maxUnitAllowed)}</span>` : ""}
+                      ${matchLog ? `<span class="badge ${esc(ATTENDANCE_META[matchLog.attendance]?.cls || "badge-neutral")}">${esc(ATTENDANCE_META[matchLog.attendance]?.short || matchLog.attendance)}</span>` : ""}
+                    </div>
+                  </div>
+                  <span class="today-time">${esc(time)} · ${esc(dur)}m</span>
+                </div>
+                <p class="today-meta" style="margin-top:9px;">${nextInfo}</p>
+                ${matchLog && avg !== null ? `<div class="score-mini-row" style="margin-top:7px;">${scoreChipHtml("Média", avg)}${scoreChipHtml("L", matchLog.scoreReading)}${scoreChipHtml("F/P", matchLog.scoreSpeakingPron)}${scoreChipHtml("PDF", matchLog.scoreExercises)}</div>` : ""}
+              </div>
+              <div style="display:flex; gap:6px; justify-content:flex-end;">
+                ${matchLog
+                  ? `<button class="btn btn-sm" data-copy-wa="${esc(matchLog.id)}" type="button">WhatsApp</button>
+                     <button class="btn btn-sm btn-primary" data-edit-log="${esc(matchLog.id)}" type="button">Editar</button>`
+                  : `<button class="btn btn-sm btn-primary" data-quick-uid="${esc(stu.uid)}" data-quick-date="${esc(dateIso)}" data-quick-time="${esc(time)}" data-quick-dur="${esc(dur)}" type="button">Lançar aula</button>`}
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      const extras = logsOnDate.filter((l) => !usedLogIds.has(l.id));
+      $("todayExtraBox").classList.toggle("hidden", !extras.length);
+      if (extras.length) {
+        $("todayExtraGrid").innerHTML = extras.map((l) => {
+          const avg = typeof l.classAverage === "number" ? l.classAverage : computeAverage(l.scoreReading, l.scoreSpeakingPron, l.scoreExercises);
+          return `
+            <article class="today-card is-logged">
+              <div>
+                <div class="today-head">
+                  <div>
+                    <strong style="color:var(--primary);">${esc(l.studentName || studentsMap[l.uid]?.fullName || "Aluno")}</strong>
+                    <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:4px;">
+                      ${l.cefrLevel ? cefrBadge(l.cefrLevel) : ""}
+                      <span class="badge ${esc(ATTENDANCE_META[l.attendance]?.cls || "badge-neutral")}">${esc(ATTENDANCE_META[l.attendance]?.short || l.attendance)}</span>
+                    </div>
+                  </div>
+                  <span class="today-time">${esc(l.time || "—")} · ${esc(l.durationMinutes || 60)}m</span>
+                </div>
+                <p class="today-meta" style="margin-top:8px;">${LESSON_TYPE_META[l.lessonType]?.icon || ""} ${esc(formatContentSummary(l))}</p>
+                ${avg !== null ? `<div class="score-mini-row" style="margin-top:6px;">${scoreChipHtml("Média", avg)}</div>` : ""}
+              </div>
+              <div style="display:flex; gap:6px; justify-content:flex-end;">
+                <button class="btn btn-sm" data-copy-wa="${esc(l.id)}" type="button">WhatsApp</button>
+                <button class="btn btn-sm btn-primary" data-edit-log="${esc(l.id)}" type="button">Editar</button>
+              </div>
+            </article>`;
+        }).join("");
+      }
+    }
+
+    function renderHistoryTable() {
+      const list = getFilteredHistory();
+      $("cntHistory").textContent = String(list.length);
+      if (!list.length) {
+        $("historyBody").innerHTML = `<tr><td colspan="7" class="empty-msg">Nenhuma aula encontrada com os filtros atuais.</td></tr>`;
+        return;
+      }
+
+      $("historyBody").innerHTML = list.map((l) => {
+        const att = ATTENDANCE_META[l.attendance] || { short: l.attendance, cls: "badge-neutral" };
+        const lt = LESSON_TYPE_META[l.lessonType] || { label: l.lessonType, icon: "", cls: "badge-neutral" };
+        const avg = typeof l.classAverage === "number" ? l.classAverage : computeAverage(l.scoreReading, l.scoreSpeakingPron, l.scoreExercises);
+        const exSub = (typeof l.exercisesCorrect === "number" && typeof l.exercisesTotal === "number" && l.exercisesTotal > 0)
+          ? ` <span style="font-size:0.7rem; color:var(--muted);">(${l.exercisesCorrect}/${l.exercisesTotal})</span>`
+          : "";
+        const hasPriv = Boolean(privateNotesMap[l.id]);
+        const pubBadge = l.publishedToStudent === false
+          ? `<span class="badge badge-warn">Rascunho</span>`
+          : `<span class="badge badge-ok">Liberado</span>`;
+        const matHref = safeUrl(l.materialUrl);
+
+        return `
+          <tr>
+            <td style="white-space:nowrap;">
+              <strong>${esc(formatDateBR(l.date))}</strong>
+              <br><span style="font-size:0.76rem; color:var(--muted);">${esc(l.time || "—")} • ${esc(l.durationMinutes || 60)} min</span>
+            </td>
+            <td>
+              <strong>${esc(l.studentName || studentsMap[l.uid]?.fullName || "Aluno")}</strong>
+              <div style="display:flex; gap:4px; align-items:center; margin-top:2px;">
+                ${l.cefrLevel ? cefrBadge(l.cefrLevel) : `<span style="font-size:0.72rem; color:var(--muted);">Sem nível</span>`}
+                ${hasPriv ? `<span title="Possui anotação interna privada" style="font-size:0.75rem;">🔒</span>` : ""}
+              </div>
+            </td>
+            <td><span class="badge ${esc(att.cls)}">${esc(att.short)}</span></td>
+            <td style="max-width:250px;">
+              <span class="badge ${esc(lt.cls)}" style="margin-bottom:3px;">${lt.icon} ${esc(lt.label)}</span>
+              <div style="font-size:0.82rem; font-weight:600; color:var(--text);">
+                ${esc(formatContentSummary(l))}
+                ${matHref ? ` <a href="${esc(matHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:none;">↗</a>` : ""}
+              </div>
+              ${l.homeworkNote ? `<div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">📌 ${esc(l.homeworkNote.length > 60 ? l.homeworkNote.slice(0, 60) + "…" : l.homeworkNote)}</div>` : ""}
+            </td>
+            <td>
+              <div class="score-mini-row">
+                ${scoreChipHtml("L", l.scoreReading)}
+                ${scoreChipHtml("F/P", l.scoreSpeakingPron)}
+                ${scoreChipHtml("PDF", l.scoreExercises)}${exSub}
+              </div>
+              ${avg !== null ? `<div style="margin-top:4px;"><span class="score-chip ${scoreCls(avg)}">Média: ${esc(fmtScore(avg))}</span></div>` : ""}
+            </td>
+            <td>${pubBadge}</td>
+            <td style="text-align:right; white-space:nowrap;">
+              <div style="display:inline-flex; gap:4px;">
+                <button class="btn btn-xs" data-copy-wa="${esc(l.id)}" type="button" title="Copiar resumo p/ WhatsApp">WhatsApp</button>
+                <button class="btn btn-xs btn-primary" data-edit-log="${esc(l.id)}" type="button">Editar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderSummaryTable() {
+      const period = $("sumMonthSelect").value || "ALL";
+      const periodLogs = period === "ALL"
+        ? logs
+        : logs.filter((l) => (l.competence || String(l.date || "").slice(0, 7)) === period);
+
+      const activeList = students.filter((s) => s.accountStatus !== "pending");
+      $("cntSummary").textContent = String(activeList.length);
+      if (!activeList.length) {
+        $("summaryBody").innerHTML = `<tr><td colspan="7" class="empty-msg">Nenhum aluno encontrado.</td></tr>`;
+        return;
+      }
+
+      $("summaryBody").innerHTML = activeList.map((s) => {
+        const sLogs = periodLogs.filter((l) => l.uid === s.uid);
+        const given = sLogs.filter((l) => ATTENDANCE_META[l.attendance]?.given);
+        const missed = sLogs.filter((l) => ATTENDANCE_META[l.attendance]?.missed);
+        const denom = given.length + missed.length;
+        const pct = denom ? Math.round((given.length / denom) * 100) : null;
+
+        const gCnt = given.filter((l) => l.lessonType === "grammar").length;
+        const cCnt = given.filter((l) => l.lessonType === "conversation").length;
+        const gcTot = gCnt + cCnt;
+        const gPct = gcTot ? Math.round((gCnt / gcTot) * 100) : 0;
+        const cPct = gcTot ? 100 - gPct : 0;
+
+        const avgOf = (field) => {
+          const vals = given.map((x) => x[field]).filter((v) => typeof v === "number" && Number.isFinite(v));
+          return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+        };
+        const mR = avgOf("scoreReading");
+        const mS = avgOf("scoreSpeakingPron");
+        const mE = avgOf("scoreExercises");
+        const acc = accessMap[s.uid] || {};
+        const lastLog = sLogs[0] || null;
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(s.fullName)}</strong>
+              <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap; margin-top:3px;">
+                ${acc.cefrLevel ? cefrBadge(acc.cefrLevel) : `<span class="badge badge-neutral">Sem CEFR</span>`}
+                ${acc.maxUnitAllowed ? `<span class="badge badge-neutral">U${esc(acc.startUnit || 1)}–${esc(acc.maxUnitAllowed)}</span>` : ""}
+              </div>
+            </td>
+            <td style="white-space:nowrap;">
+              <strong>${given.length}</strong> dada(s)
+              ${missed.length ? `<br><span style="font-size:0.75rem; color:var(--bad-text);">${missed.length} falta(s)</span>` : ""}
+            </td>
+            <td>
+              ${pct !== null ? `<span class="badge ${pct >= 80 ? "badge-ok" : pct >= 60 ? "badge-warn" : "badge-bad"}">${pct}%</span>` : `<span style="color:var(--muted);">—</span>`}
+            </td>
+            <td>
+              <div style="font-size:0.78rem; margin-bottom:4px;"><strong>${gCnt}</strong> Gram. • <strong>${cCnt}</strong> Conv.</div>
+              ${gcTot ? `<div class="ratio-bar" title="Gramática ${gPct}% / Conversação ${cPct}%"><div class="ratio-g" style="width:${gPct}%;"></div><div class="ratio-c" style="width:${cPct}%;"></div></div>` : `<span style="font-size:0.73rem; color:var(--muted);">—</span>`}
+            </td>
+            <td>
+              <div class="score-mini-row">
+                ${scoreChipHtml("L", mR)}
+                ${scoreChipHtml("F/P", mS)}
+                ${scoreChipHtml("PDF", mE)}
+              </div>
+            </td>
+            <td style="font-size:0.79rem; color:var(--muted);">
+              ${lastLog ? `<strong>${esc(formatDateBR(lastLog.date))}</strong><br>${esc(formatContentSummary(lastLog))}` : "—"}
+            </td>
+            <td style="text-align:right; white-space:nowrap;">
+              <button class="btn btn-xs btn-primary" data-quick-uid="${esc(s.uid)}" data-quick-date="${esc(todayLocalIso())}" type="button">+ Lançar</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderAll() {
+      const filtered = getFilteredHistory();
+      const kpiSrc = activeTab === "summary" && $("sumMonthSelect").value !== "ALL"
+        ? logs.filter((l) => (l.competence || String(l.date || "").slice(0, 7)) === $("sumMonthSelect").value)
+        : (activeTab === "history" ? filtered : logs.filter((l) => (l.competence || String(l.date || "").slice(0, 7)) === ($("todayDateInput").value || todayLocalIso()).slice(0, 7)));
+      renderKPIs(kpiSrc);
+      $("todayDateWrap").classList.toggle("hidden", activeTab !== "today");
+      $("panelToday").classList.toggle("hidden", activeTab !== "today");
+      $("panelHistory").classList.toggle("hidden", activeTab !== "history");
+      $("panelSummary").classList.toggle("hidden", activeTab !== "summary");
+
+      renderTodayPanel();
+      renderHistoryTable();
+      renderSummaryTable();
+    }
+
+    // ---- Modal helpers ----
+    function syncLessonTypeUI() {
+      document.querySelectorAll(".type-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.ltype === selectedLessonType);
+      });
+      $("boxTypeGrammar").classList.toggle("hidden", selectedLessonType !== "grammar");
+      $("boxTypeConv").classList.toggle("hidden", selectedLessonType !== "conversation");
+      $("boxTypeOther").classList.toggle("hidden", selectedLessonType !== "review" && selectedLessonType !== "checkpoint");
+    }
+
+    function syncAttendanceUI() {
+      const att = $("lgAttendance").value;
+      const isGiven = Boolean(ATTENDANCE_META[att]?.given);
+      $("missedNotice").classList.toggle("hidden", isGiven);
+    }
+
+    function syncUnlockLabel() {
+      const uid = $("lgStudent").value;
+      const acc = accessMap[uid] || {};
+      const curMax = Number(acc.maxUnitAllowed || 1);
+      const next = Math.min(145, curMax + 1);
+      $("lgUnlockNextLabel").textContent = uid
+        ? `Liberar próxima unidade (+1 Unit) no portal — atual: maxUnitAllowed = ${curMax} → ${next}`
+        : "Liberar próxima unidade (+1 Unit) no portal do aluno ao salvar";
+    }
+
+    function updateLiveAvg() {
+      const r = parseScore($("lgScoreReading").value);
+      const sp = parseScore($("lgScoreSpeaking").value);
+      const ex = parseScore($("lgScoreExercises").value);
+      const avg = computeAverage(r, sp, ex);
+      const badge = $("liveAvgBadge");
+      badge.className = "badge " + (avg === null ? "badge-neutral" : (avg >= 8 ? "badge-ok" : avg >= 7 ? "badge-info" : avg >= 5 ? "badge-warn" : "badge-bad"));
+      badge.textContent = avg === null ? "Média: N/A" : `Média da aula: ${fmtScore(avg)} / 10`;
+    }
+
+    function updateStudentContextBar() {
+      const uid = $("lgStudent").value;
+      const bar = $("stuContextBar");
+      if (!uid || !studentsMap[uid]) {
+        bar.classList.add("hidden");
+        syncUnlockLabel();
+        return;
+      }
+      const acc = accessMap[uid] || {};
+      const lastG = getStudentLastLog(uid, "grammar");
+      const lastC = getStudentLastLog(uid, "conversation");
+      const parts = [];
+      parts.push(acc.cefrLevel ? `CEFR atual: ${cefrBadge(acc.cefrLevel)}` : `CEFR: <strong>a definir</strong>`);
+      if (acc.maxUnitAllowed) parts.push(`Portal: <strong>Units ${esc(acc.startUnit || 1)}–${esc(acc.maxUnitAllowed)}</strong>`);
+      parts.push(`Últ. Gram.: <strong>${lastG?.unitNumber ? `Unit ${lastG.unitNumber}` : "—"}</strong>`);
+      parts.push(`Últ. Conv.: <strong>${lastC ? esc(lastC.series || lastC.materialTitle || lastC.topic || "ok") : "—"}</strong>`);
+      bar.innerHTML = parts.join(`<span style="color:#b8c7e4;">•</span>`);
+      bar.classList.remove("hidden");
+      syncUnlockLabel();
+    }
+
+    function populateMaterialOptions(selectedId = "") {
+      const cefr = $("lgCefrSnapshot").value || accessMap[$("lgStudent").value]?.cefrLevel || "";
+      const showAll = $("lgShowAllMats").checked;
+      const eligible = materials.filter((m) => {
+        if (m.category !== "conversation" && m.category !== "reading") return false;
+        if (showAll) return true;
+        if (m.published === false) return false;
+        if (m.accessScope === "all") return true;
+        if (m.accessScope === "selected" && Array.isArray(m.allowedUids) && m.allowedUids.includes($("lgStudent").value)) return true;
+        if (cefr && Array.isArray(m.allowedLevels) && m.allowedLevels.includes(cefr)) return true;
+        if (!cefr) return true;
+        return false;
+      });
+      const opts = eligible.map((m) => {
+        const lvls = m.accessScope === "all" ? "Todos" : (Array.isArray(m.allowedLevels) ? m.allowedLevels.join("/") : "");
+        const cat = m.category === "reading" ? "Leitura" : "Conv.";
+        return `<option value="${esc(m.id)}">[${cat}${lvls ? " · " + lvls : ""}] ${esc(m.title)}</option>`;
+      }).join("");
+      $("lgMaterial").innerHTML = `<option value="">— Sem vínculo / digitar manualmente —</option>` + opts;
+      if (selectedId && eligible.some((m) => m.id === selectedId)) {
+        $("lgMaterial").value = selectedId;
+      } else if (selectedId && materials.some((m) => m.id === selectedId)) {
+        const extra = materials.find((m) => m.id === selectedId);
+        $("lgMaterial").innerHTML += `<option value="${esc(extra.id)}" selected>${esc(extra.title)} (salvo anteriormente)</option>`;
+      }
+    }
+
+    function recalcFromExerciseCounts() {
+      const cRaw = $("lgExCorrect").value.trim();
+      const tRaw = $("lgExTotal").value.trim();
+      if (cRaw === "" || tRaw === "") {
+        $("lgExCalcLabel").textContent = "";
+        return;
+      }
+      const c = Number(cRaw);
+      const t = Number(tRaw);
+      if (!Number.isFinite(c) || !Number.isFinite(t) || t <= 0 || c < 0 || c > t) {
+        $("lgExCalcLabel").textContent = "inválido";
+        return;
+      }
+      const score = Math.round((c / t) * 100) / 10;
+      $("lgScoreExercises").value = String(score);
+      $("lgExCalcLabel").textContent = `= ${fmtScore(score)}`;
+      updateLiveAvg();
+    }
+
+    function openLogModal(opts = {}) {
+      const log = opts.log || null;
+      editingId = log ? log.id : null;
+      $("logModalTitle").textContent = log ? "Editar Registro de Aula" : "Registrar Nova Aula";
+      $("btnDeleteLog").classList.toggle("hidden", !log);
+
+      const uid = log?.uid || opts.uid || "";
+      $("lgStudent").value = uid;
+      $("lgCefrSnapshot").value = log?.cefrLevel || accessMap[uid]?.cefrLevel || "";
+      $("lgDate").value = log?.date || opts.date || $("todayDateInput").value || todayLocalIso();
+      $("lgTime").value = log?.time || opts.time || "";
+      $("lgDuration").value = log?.durationMinutes || opts.dur || billingMap[uid]?.durationMinutes || 60;
+      $("lgAttendance").value = log?.attendance || "present";
+
+      selectedLessonType = log?.lessonType || "grammar";
+      $("lgUnitNum").value = log?.lessonType === "grammar" && log?.unitNumber ? log.unitNumber : "";
+      $("lgUnitTitle").value = log?.lessonType === "grammar" ? (log?.unitLabel || "") : "";
+      $("lgUnlockNext").checked = false;
+
+      $("lgShowAllMats").checked = false;
+      populateMaterialOptions(log?.materialId || "");
+      $("lgSeries").value = log?.series || (log ? "" : suggestSeriesForLevel($("lgCefrSnapshot").value));
+      $("lgConvTopic").value = log?.lessonType === "conversation" ? (log?.topic || "") : "";
+
+      $("lgOtherRef").value = (log?.lessonType === "review" || log?.lessonType === "checkpoint") ? (log?.unitLabel || "") : "";
+      $("lgOtherTopic").value = (log?.lessonType === "review" || log?.lessonType === "checkpoint") ? (log?.topic || "") : "";
+
+      // If NEW record for a student, smartly suggest next grammar unit!
+      if (!log && uid) {
+        const lastG = getStudentLastLog(uid, "grammar");
+        const suggested = lastG?.unitNumber
+          ? Math.min(145, Number(lastG.unitNumber) + 1)
+          : Number(accessMap[uid]?.maxUnitAllowed || accessMap[uid]?.startUnit || 1);
+        $("lgUnitNum").value = String(suggested);
+      }
+
+      $("lgScoreReading").value = typeof log?.scoreReading === "number" ? String(log.scoreReading) : "";
+      $("lgScoreSpeaking").value = typeof log?.scoreSpeakingPron === "number" ? String(log.scoreSpeakingPron) : "";
+      $("lgScoreExercises").value = typeof log?.scoreExercises === "number" ? String(log.scoreExercises) : "";
+      $("lgExCorrect").value = typeof log?.exercisesCorrect === "number" ? String(log.exercisesCorrect) : "";
+      $("lgExTotal").value = typeof log?.exercisesTotal === "number" ? String(log.exercisesTotal) : "";
+      $("lgExCalcLabel").textContent = (typeof log?.exercisesCorrect === "number" && typeof log?.exercisesTotal === "number" && log.exercisesTotal > 0)
+        ? `= ${fmtScore(log.scoreExercises)}`
+        : "";
+
+      $("lgStudentSummary").value = log?.studentSummary || "";
+      $("lgHomework").value = log?.homeworkNote || "";
+      $("lgPublished").checked = log ? log.publishedToStudent !== false : true;
+      const privTxt = log ? (privateNotesMap[log.id] || "") : "";
+      $("lgInternalNote").value = privTxt;
+      $("privDetails").open = Boolean(privTxt);
+
+      syncLessonTypeUI();
+      syncAttendanceUI();
+      updateStudentContextBar();
+      updateLiveAvg();
+      $("logModal").classList.remove("hidden");
+    }
+
+    function closeLogModal() {
+      $("logModal").classList.add("hidden");
+      editingId = null;
+    }
+
+    function buildWhatsAppMessage(l) {
+      const att = ATTENDANCE_META[l.attendance]?.label || l.attendance;
+      const lt = LESSON_TYPE_META[l.lessonType]?.label || l.lessonType;
+      const firstName = studentsMap[l.uid]?.firstName || (l.studentName || "aluno(a)").split(" ")[0];
+      const lines = [
+        `Oi, ${firstName}! Segue o resumo da sua aula de ${formatDateBR(l.date)}${l.time ? ` (${l.time})` : ""}:`,
+        `• Presença: ${att}`,
+        `• Tipo: ${lt}${l.cefrLevel ? ` (${l.cefrLevel})` : ""}`,
+        `• Conteúdo: ${formatContentSummary(l)}`
+      ];
+      const r = l.scoreReading;
+      const sp = l.scoreSpeakingPron;
+      const ex = l.scoreExercises;
+      const avg = typeof l.classAverage === "number" ? l.classAverage : computeAverage(r, sp, ex);
+      if (avg !== null) {
+        const exExtra = (typeof l.exercisesCorrect === "number" && typeof l.exercisesTotal === "number" && l.exercisesTotal > 0)
+          ? ` (${l.exercisesCorrect}/${l.exercisesTotal} acertos)` : "";
+        lines.push(`• Notas da aula:`);
+        lines.push(`  - Leitura: ${typeof r === "number" ? `${fmtScore(r)}/10` : "N/A"}`);
+        lines.push(`  - Fala & Pronúncia: ${typeof sp === "number" ? `${fmtScore(sp)}/10` : "N/A"}`);
+        lines.push(`  - Exercícios Livro/PDF: ${typeof ex === "number" ? `${fmtScore(ex)}/10${exExtra}` : "N/A"}`);
+        lines.push(`  - Média: ${fmtScore(avg)}/10`);
+      }
+      if (l.studentSummary) lines.push(`• Feedback: ${l.studentSummary}`);
+      if (l.homeworkNote) lines.push(`• Homework: ${l.homeworkNote}`);
+      lines.push(`\nVeja seu histórico completo no portal:\n${PORTAL_DIARY_URL}`);
+      return lines.join("\n");
+    }
+
+    async function copyWhatsAppById(id) {
+      const l = logsMap[id];
+      if (!l) return;
+      const msg = buildWhatsAppMessage(l);
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("Resumo copiado! Cole no WhatsApp do aluno.");
+      } catch {
+        prompt("Copie a mensagem abaixo:", msg);
+      }
+    }
+
+    function csvCell(val) {
+      let s = String(val === null || val === undefined ? "" : val);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function exportCsv() {
+      const list = getFilteredHistory();
+      if (!list.length) { alert("Nenhum registro no filtro atual para exportar."); return; }
+      const header = [
+        "Data", "Hora", "Duração (min)", "Aluno", "E-mail", "Nível CEFR",
+        "Presença", "Tipo", "Unidade / Série / Material", "Leitura",
+        "Fala & Pronúncia", "Exercícios Livro/PDF", "Acertos PDF", "Total PDF",
+        "Média", "Liberado ao aluno", "Feedback aluno", "Homework"
+      ];
+      const rows = list.map((l) => [
+        formatDateBR(l.date), l.time || "", l.durationMinutes || 60,
+        l.studentName || "", l.studentEmail || "", l.cefrLevel || "",
+        ATTENDANCE_META[l.attendance]?.label || l.attendance,
+        LESSON_TYPE_META[l.lessonType]?.label || l.lessonType,
+        formatContentSummary(l),
+        typeof l.scoreReading === "number" ? fmtScore(l.scoreReading) : "",
+        typeof l.scoreSpeakingPron === "number" ? fmtScore(l.scoreSpeakingPron) : "",
+        typeof l.scoreExercises === "number" ? fmtScore(l.scoreExercises) : "",
+        typeof l.exercisesCorrect === "number" ? l.exercisesCorrect : "",
+        typeof l.exercisesTotal === "number" ? l.exercisesTotal : "",
+        typeof l.classAverage === "number" ? fmtScore(l.classAverage) : "",
+        l.publishedToStudent === false ? "Não (Rascunho)" : "Sim",
+        l.studentSummary || "", l.homeworkNote || ""
+      ]);
+      const csv = "\uFEFF" + [header, ...rows].map((r) => r.map(csvCell).join(";")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `diario-de-classe-lk-${todayLocalIso()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV exportado com sucesso!");
+    }
+
+    // ---- Events ----
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderAll();
+      });
+    });
+
+    $("todayDateInput").value = todayLocalIso();
+    $("todayDateInput").addEventListener("change", renderAll);
+    $("btnTodayGo").addEventListener("click", () => {
+      $("todayDateInput").value = todayLocalIso();
+      renderAll();
+    });
+
+    ["fltSearch", "fltStudent", "fltMonth", "fltType", "fltAttendance", "fltPub"].forEach((id) => {
+      $(id).addEventListener(id === "fltSearch" ? "input" : "change", () => {
+        renderHistoryTable();
+        if (activeTab === "history") renderKPIs(getFilteredHistory());
+      });
+    });
+    $("sumMonthSelect").addEventListener("change", renderAll);
+
+    $("btnRefresh").addEventListener("click", loadAllData);
+    $("btnExportCsv").addEventListener("click", exportCsv);
+    $("btnNewLog").addEventListener("click", () => openLogModal({}));
+    $("btnLogClose").addEventListener("click", closeLogModal);
+    $("btnLogCancel").addEventListener("click", closeLogModal);
+    $("logModal").addEventListener("click", (e) => { if (e.target === $("logModal")) closeLogModal(); });
+
+    document.addEventListener("click", (e) => {
+      const qBtn = e.target.closest("[data-quick-uid]");
+      if (qBtn) {
+        openLogModal({
+          uid: qBtn.dataset.quickUid,
+          date: qBtn.dataset.quickDate,
+          time: qBtn.dataset.quickTime || "",
+          dur: qBtn.dataset.quickDur ? Number(qBtn.dataset.quickDur) : undefined
+        });
+        return;
+      }
+      const edBtn = e.target.closest("[data-edit-log]");
+      if (edBtn && logsMap[edBtn.dataset.editLog]) {
+        openLogModal({ log: logsMap[edBtn.dataset.editLog] });
+        return;
+      }
+      const waBtn = e.target.closest("[data-copy-wa]");
+      if (waBtn) {
+        copyWhatsAppById(waBtn.dataset.copyWa);
+      }
+    });
+
+    document.querySelectorAll(".type-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedLessonType = btn.dataset.ltype;
+        syncLessonTypeUI();
+      });
+    });
+
+    $("lgStudent").addEventListener("change", () => {
+      const uid = $("lgStudent").value;
+      if (uid) {
+        const cefr = accessMap[uid]?.cefrLevel || "";
+        $("lgCefrSnapshot").value = cefr;
+        $("lgDuration").value = billingMap[uid]?.durationMinutes || 60;
+        if (!editingId) {
+          const lastG = getStudentLastLog(uid, "grammar");
+          const suggested = lastG?.unitNumber
+            ? Math.min(145, Number(lastG.unitNumber) + 1)
+            : Number(accessMap[uid]?.maxUnitAllowed || accessMap[uid]?.startUnit || 1);
+          $("lgUnitNum").value = String(suggested);
+          if (!$("lgSeries").value) $("lgSeries").value = suggestSeriesForLevel(cefr);
+        }
+      }
+      populateMaterialOptions($("lgMaterial").value);
+      updateStudentContextBar();
+    });
+
+    $("lgCefrSnapshot").addEventListener("change", () => {
+      populateMaterialOptions($("lgMaterial").value);
+    });
+    $("lgShowAllMats").addEventListener("change", () => {
+      populateMaterialOptions($("lgMaterial").value);
+    });
+    $("lgMaterial").addEventListener("change", () => {
+      const mat = materials.find((m) => m.id === $("lgMaterial").value);
+      if (mat) {
+        if (!$("lgSeries").value) $("lgSeries").value = inferSeriesFromText(mat.title) || inferSeriesFromText(mat.topic) || "";
+        if (!$("lgConvTopic").value) $("lgConvTopic").value = mat.topic || mat.title;
+      }
+    });
+    $("lgAttendance").addEventListener("change", syncAttendanceUI);
+
+    document.querySelectorAll(".quick-nums").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".qn-btn");
+        if (!btn) return;
+        const target = $(group.dataset.target);
+        if (!target) return;
+        target.value = btn.dataset.val;
+        if (group.dataset.target === "lgScoreExercises" && btn.dataset.val === "") {
+          $("lgExCorrect").value = "";
+          $("lgExTotal").value = "";
+          $("lgExCalcLabel").textContent = "";
+        }
+        updateLiveAvg();
+      });
+    });
+
+    ["lgScoreReading", "lgScoreSpeaking", "lgScoreExercises"].forEach((id) => {
+      $(id).addEventListener("input", updateLiveAvg);
+    });
+    ["lgExCorrect", "lgExTotal"].forEach((id) => {
+      $(id).addEventListener("input", recalcFromExerciseCounts);
+    });
+
+    $("btnSaveLog").addEventListener("click", () => { pendingSubmitAction = "close"; });
+    $("btnSaveAndCopy").addEventListener("click", () => { pendingSubmitAction = "copy"; });
+
+    $("logForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (missingLogsRules) {
+        alert("Publique primeiro a regra classLogs no Firebase Console (exercicios-lk).");
+        return;
+      }
+      const uid = $("lgStudent").value;
+      const stu = studentsMap[uid];
+      const date = $("lgDate").value;
+      if (!uid || !stu || !date) {
+        alert("Selecione o aluno e a data da aula.");
+        return;
+      }
+
+      const attendance = $("lgAttendance").value;
+      const rScore = parseScore($("lgScoreReading").value);
+      const spScore = parseScore($("lgScoreSpeaking").value);
+      const exScore = parseScore($("lgScoreExercises").value);
+      const classAverage = computeAverage(rScore, spScore, exScore);
+
+      const exCRaw = $("lgExCorrect").value.trim();
+      const exTRaw = $("lgExTotal").value.trim();
+      const exValidCounts = exCRaw !== "" && exTRaw !== "" && Number(exTRaw) > 0 && Number(exCRaw) >= 0 && Number(exCRaw) <= Number(exTRaw);
+      const exCorrect = exValidCounts ? Math.round(Number(exCRaw)) : null;
+      const exTotal = exValidCounts ? Math.round(Number(exTRaw)) : null;
+
+      let unitNumber = null;
+      let unitLabel = "";
+      let series = "";
+      let materialId = "";
+      let materialTitle = "";
+      let materialUrl = "";
+      let topic = "";
+
+      if (selectedLessonType === "grammar") {
+        const un = parseInt($("lgUnitNum").value, 10);
+        unitNumber = Number.isFinite(un) ? Math.max(1, Math.min(145, un)) : null;
+        unitLabel = $("lgUnitTitle").value.trim().slice(0, 120);
+      } else if (selectedLessonType === "conversation") {
+        series = $("lgSeries").value;
+        materialId = $("lgMaterial").value;
+        const mat = materials.find((m) => m.id === materialId);
+        if (mat) {
+          materialTitle = String(mat.title || "").slice(0, 160);
+          materialUrl = safeUrl(mat.driveUrl || "");
+        }
+        topic = $("lgConvTopic").value.trim().slice(0, 160);
+      } else {
+        unitLabel = $("lgOtherRef").value.trim().slice(0, 60);
+        topic = $("lgOtherTopic").value.trim().slice(0, 160);
+      }
+
+      const payload = {
+        uid,
+        studentName: stu.fullName,
+        studentEmail: stu.email,
+        cefrLevel: $("lgCefrSnapshot").value,
+        date,
+        time: $("lgTime").value || "",
+        durationMinutes: Math.max(15, Math.min(240, parseInt($("lgDuration").value, 10) || 60)),
+        competence: date.slice(0, 7),
+        attendance,
+        lessonType: selectedLessonType,
+        unitNumber,
+        unitLabel,
+        series,
+        materialId,
+        materialTitle,
+        materialUrl,
+        topic,
+        scoreReading: rScore,
+        scoreSpeakingPron: spScore,
+        scoreExercises: exScore,
+        exercisesCorrect: exCorrect,
+        exercisesTotal: exTotal,
+        classAverage,
+        studentSummary: $("lgStudentSummary").value.trim().slice(0, 800),
+        homeworkNote: $("lgHomework").value.trim().slice(0, 300),
+        publishedToStudent: $("lgPublished").checked,
+        updatedAt: serverTimestamp()
+      };
+
+      const internalNote = $("lgInternalNote").value.trim().slice(0, 1000);
+      const shouldUnlock = selectedLessonType === "grammar" && $("lgUnlockNext").checked;
+      const actionAfter = pendingSubmitAction;
+
+      $("btnSaveLog").disabled = true;
+      $("btnSaveAndCopy").disabled = true;
+      try {
+        let savedId = editingId;
+        if (editingId) {
+          await setDoc(doc(db, "classLogs", editingId), payload, { merge: true });
+        } else {
+          payload.createdAt = serverTimestamp();
+          const ref = await addDoc(collection(db, "classLogs"), payload);
+          savedId = ref.id;
+        }
+
+        // Salva anotação interna privada somente se houver texto ou já existir nota anterior
+        if (!missingPrivateRules && (internalNote || privateNotesMap[savedId])) {
+          try {
+            if (internalNote) {
+              await setDoc(doc(db, "classLogsPrivate", savedId), {
+                uid,
+                logId: savedId,
+                internalNote,
+                updatedAt: serverTimestamp()
+              }, { merge: true });
+              privateNotesMap[savedId] = internalNote;
+            } else if (privateNotesMap[savedId]) {
+              await deleteDoc(doc(db, "classLogsPrivate", savedId));
+              delete privateNotesMap[savedId];
+            }
+          } catch (privErr) {
+            console.warn("Falha ao salvar classLogsPrivate:", privErr);
+            if (privErr?.code === "permission-denied") {
+              missingPrivateRules = true;
+              renderRulesBanner();
+            }
+          }
+        }
+
+        // Opcional: liberar +1 Unit em studentAccess
+        if (shouldUnlock) {
+          const curAcc = accessMap[uid] || {};
+          const nextMax = Math.min(145, Number(curAcc.maxUnitAllowed || 1) + 1);
+          const accPatch = {
+            uid,
+            studentEmail: stu.email,
+            studentName: stu.fullName,
+            maxUnitAllowed: nextMax,
+            updatedAt: serverTimestamp()
+          };
+          if (!curAcc.startUnit) accPatch.startUnit = 1;
+          await setDoc(doc(db, "studentAccess", uid), accPatch, { merge: true });
+          accessMap[uid] = { ...curAcc, ...accPatch };
+        }
+
+        const localObj = { id: savedId, ...payload };
+        logsMap[savedId] = localObj;
+        const idx = logs.findIndex((x) => x.id === savedId);
+        if (idx >= 0) logs[idx] = localObj;
+        else logs.push(localObj);
+        sortLogsDesc(logs);
+
+        populateDropdowns();
+        closeLogModal();
+        renderAll();
+
+        if (actionAfter === "copy") {
+          await copyWhatsAppById(savedId);
+        } else {
+          showToast(editingId ? "Registro atualizado!" : (shouldUnlock ? "Aula salva e +1 Unit liberada!" : "Aula registrada no diário!"));
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar registro de aula no Firestore (" + (err?.code || "erro") + ").");
+      } finally {
+        $("btnSaveLog").disabled = false;
+        $("btnSaveAndCopy").disabled = false;
+        pendingSubmitAction = "close";
+      }
+    });
+
+    $("btnDeleteLog").addEventListener("click", async () => {
+      if (!editingId) return;
+      if (!confirm("Excluir permanentemente este registro do diário de classe?")) return;
+      try {
+        await deleteDoc(doc(db, "classLogs", editingId));
+        if (!missingPrivateRules && privateNotesMap[editingId]) {
+          await deleteDoc(doc(db, "classLogsPrivate", editingId)).catch(() => null);
+          delete privateNotesMap[editingId];
+        }
+        delete logsMap[editingId];
+        logs = logs.filter((l) => l.id !== editingId);
+        populateDropdowns();
+        closeLogModal();
+        renderAll();
+        showToast("Registro excluído.");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao excluir registro.");
+      }
+    });
+
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "Credenciais inválidas.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) { setOnlyView("viewLogin"); return; }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./diario.html";
+        return;
+      }
+      setOnlyView("viewApp");
+      await loadAllData();
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+      }
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+        syncCurrentLabel(sidebar);
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) setOpen(sidebar, false);
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
