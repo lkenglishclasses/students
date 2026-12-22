@@ -1482,9 +1482,7 @@
       const seenUid = new Set();
       bulkDriveRows = [];
 
-      raw.split(/
-?
-/).forEach((line) => {
+      raw.split(/\r?\n/).forEach((line) => {
         const clean = line.trim();
         if (!clean) return;
         // Skip header line
