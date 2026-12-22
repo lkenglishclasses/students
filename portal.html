@@ -1045,6 +1045,7 @@
       <a id="sideAgendaLink" class="nav-btn" href="./agenda.html">📅 Agenda</a>
       <div class="nav-divider"></div>
       <a id="sideExercisesLink" class="nav-btn" href="./index.html">📘 Exercícios / Homework</a>
+      <a id="sideDiaryLink" class="nav-btn" href="./diario.html">📓 Meu Diário</a>
       <a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
       <div class="nav-divider"></div>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
@@ -1094,6 +1095,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a id="sdExercisesBtn" class="btn btn-primary" href="./index.html">Ir para Exercícios / Homework</a>
             <a id="sdAgendaBtn" class="btn" href="./agenda.html">📅 Minha Agenda</a>
+            <a id="sdDiaryBtn" class="btn" href="./diario.html">📓 Meu Diário</a>
             <button id="sdGoAccountBtn" class="btn" type="button">Ver meus dados e plano</button>
           </div>
         </div>
@@ -1319,6 +1321,7 @@
       <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
       <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
       <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
       </div>
     </aside>
 
@@ -2123,6 +2126,8 @@
       }
       setLinkDisabled($("sideAgendaLink"), disableFinance);
       setLinkDisabled($("sdAgendaBtn"), disableFinance);
+      setLinkDisabled($("sideDiaryLink"), disableFinance);
+      setLinkDisabled($("sdDiaryBtn"), disableFinance);
 
       setLinkDisabled($("topExercisesLink"), disableStudy);
       setLinkDisabled($("sideExercisesLink"), disableStudy);

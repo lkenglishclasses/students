@@ -347,6 +347,7 @@
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
       <a id="topAgendaLink" class="btn btn-sm" href="./agenda.html">Agenda</a>
+      <a id="topDiaryLink" class="btn btn-sm" href="./diario.html">Meu Diário</a>
       <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
       <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
     </div>
@@ -716,12 +717,14 @@
         myFolderNote = "";
         $("personalFolderCard").classList.add("hidden");
         setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topDiaryLink"), false);
         setLinkDisabled($("topExercisesLink"), false);
         setOnlyView("viewLogin");
         return;
       }
       if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
         setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topDiaryLink"), false);
         setLinkDisabled($("topExercisesLink"), false);
         setOnlyView("viewTeacherNotice");
         return;
@@ -733,6 +736,7 @@
         const pSnap = await getDoc(doc(db, "profiles", user.uid));
         if (!pSnap.exists()) {
           setLinkDisabled($("topAgendaLink"), true);
+          setLinkDisabled($("topDiaryLink"), true);
           setLinkDisabled($("topExercisesLink"), true);
           showBlocked(
             `<span class="badge badge-warn">Cadastro incompleto</span>`,
@@ -745,6 +749,7 @@
       } catch (err) {
         console.error(err);
         setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topDiaryLink"), true);
         setLinkDisabled($("topExercisesLink"), true);
         showBlocked(
           `<span class="badge badge-bad">Erro de leitura</span>`,
@@ -757,6 +762,7 @@
       const st = profData.accountStatus || "active";
       if (st === "pending") {
         setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topDiaryLink"), true);
         setLinkDisabled($("topExercisesLink"), true);
         showBlocked(
           `<span class="badge badge-warn">Aguardando aprovação</span>`,
@@ -767,6 +773,7 @@
       }
       if (st === "placement") {
         setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topDiaryLink"), true);
         setLinkDisabled($("topExercisesLink"), true);
         showBlocked(
           `<span class="badge badge-info">Placement Test liberado</span>`,
@@ -779,6 +786,7 @@
       }
       if (st === "inactive") {
         setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topDiaryLink"), true);
         setLinkDisabled($("topExercisesLink"), true);
         showBlocked(
           `<span class="badge badge-bad">Acesso suspenso</span>`,
@@ -789,6 +797,7 @@
       }
 
       setLinkDisabled($("topAgendaLink"), false);
+      setLinkDisabled($("topDiaryLink"), false);
       setLinkDisabled($("topExercisesLink"), false);
 
       if (st === "paused") {
