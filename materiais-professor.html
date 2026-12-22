@@ -383,6 +383,81 @@
       gap: 6px;
       margin-top: 8px;
     }
+    .students-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .folder-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .folder-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .security-tip {
+      background: #f5f7fc;
+      border: 1px solid #d8e0ef;
+      color: #425068;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .bulk-import-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafbfd;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .bulk-import-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--primary);
+      user-select: none;
+    }
+    .bulk-import-body { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .bulk-preview-wrap {
+      max-height: 240px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    table.bulk-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 560px; }
+    table.bulk-table th {
+      text-align: left;
+      padding: 7px 8px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+    table.bulk-table td { padding: 7px 8px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+    table.bulk-table tr:last-child td { border-bottom: none; }
+    .drive-cell { min-width: 270px; max-width: 380px; }
+    .drive-input-row { display: flex; align-items: center; gap: 6px; }
+    .drive-input-row .input { padding: 6px 9px; font-size: 0.8rem; }
+    .drive-note-input { margin-top: 5px; padding: 5px 9px !important; font-size: 0.78rem !important; background: #fafbfd !important; }
+    .drive-hint { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .drive-hint-warn { color: var(--warn-text); font-weight: 600; }
+    #panelStudents table.data { min-width: 880px; }
+    .row-saved-flash { background: #eef9f2 !important; transition: background 0.6s ease; }
+
 
     @media (max-width: 960px) {
       .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
@@ -568,7 +643,7 @@
           <button class="tab-btn active" data-tab="grammar" type="button">Livros de Gramática (<span id="cntGrammar">0</span>)</button>
           <button class="tab-btn" data-tab="conversation" type="button">Aulas de Conversação (<span id="cntConv">0</span>)</button>
           <button class="tab-btn" data-tab="reading" type="button">Textos e Leitura (<span id="cntReading">0</span>)</button>
-          <button class="tab-btn" data-tab="students" type="button">Níveis dos Alunos (<span id="cntStudents">0</span>)</button>
+          <button class="tab-btn" data-tab="students" type="button">Níveis &amp; Pasta Drive (<span id="cntStudents">0</span>)</button>
         </div>
         <div class="search-wrap">
           <input id="searchInput" class="input" type="search" placeholder="Buscar por título, tema ou aluno..." />
@@ -607,22 +682,74 @@
       </section>
 
       <section id="panelStudents" class="hidden">
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
-          Atribua o nível CEFR (<strong>A1</strong> a <strong>C2</strong>) de cada aluno com conta no portal. Essa alteração é salva em <code>studentAccess</code> sem mexer em <code>startUnit</code> ou <code>maxUnitAllowed</code>.
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+          Atribua o nível CEFR (<strong>A1</strong> a <strong>C2</strong>) e o link da <strong>pasta pessoal no Google Drive</strong> (<code>driveFolderUrl</code>) de cada aluno. Tudo é salvo em <code>studentAccess</code> sem mexer em <code>startUnit</code> ou <code>maxUnitAllowed</code>.
         </p>
+        <div class="security-tip">
+          <strong>Dica de permissão no Drive:</strong> compartilhe livros mestres e pastas de leitura como <strong>Leitor</strong> (ou use atalhos) para impedir edição/exclusão acidental. Reserve permissão de <strong>Editor</strong> apenas para arquivos individuais do aluno (ex.: caderno ou redações).
+        </div>
+
+        <div class="students-toolbar">
+          <div class="folder-filters">
+            <span style="font-size:0.78rem; color:var(--muted); font-weight:700; margin-right:2px;">Pasta Drive:</span>
+            <button class="lvl-filter active" data-folder-filter="ALL" type="button">Todos</button>
+            <button class="lvl-filter" data-folder-filter="WITH" type="button">Com pasta</button>
+            <button class="lvl-filter" data-folder-filter="WITHOUT" type="button">Sem pasta</button>
+          </div>
+          <div id="folderStatsBox" class="folder-stats"></div>
+        </div>
+
+        <details id="bulkDriveDetails" class="bulk-import-box">
+          <summary>📥 Colar lista da planilha PVT_STDS_Pastas (vínculo em lote por e-mail)</summary>
+          <div class="bulk-import-body">
+            <p style="font-size:0.81rem; color:var(--muted); margin:0;">
+              Copie linhas direto da aba <code>PVT_STDS_Pastas</code> do Google Sheets (ou cole linhas contendo <code>e-mail</code> e o link <code>https://drive.google.com/drive/folders/...</code> separados por tabulação, vírgula ou espaço). O sistema identifica automaticamente e-mail e link em cada linha.
+            </p>
+            <textarea id="bulkDriveInput" class="input" rows="4" placeholder="Ex.: aluno@gmail.com	https://drive.google.com/drive/folders/1AbCdEf..."></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <button id="btnParseBulkDrive" class="btn btn-sm btn-primary" type="button">Analisar lista</button>
+              <button id="btnClearBulkDrive" class="btn btn-sm" type="button">Limpar</button>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--muted); cursor:pointer;">
+                <input id="chkBulkOverwrite" type="checkbox" />
+                Marcar também alunos que já têm pasta salva
+              </label>
+            </div>
+            <div id="bulkDrivePreviewArea" class="hidden">
+              <div id="bulkDriveSummary" style="font-size:0.82rem; margin-bottom:8px; color:var(--text);"></div>
+              <div class="bulk-preview-wrap">
+                <table class="bulk-table">
+                  <thead>
+                    <tr>
+                      <th style="width:36px;">Sel.</th>
+                      <th>Aluno / E-mail</th>
+                      <th>Link detectado</th>
+                      <th>Situação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bulkDrivePreviewBody"></tbody>
+                </table>
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+                <button id="btnApplyBulkDrive" class="btn btn-primary btn-sm" type="button">Vincular pastas selecionadas</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
         <div class="table-wrap">
           <table class="data">
             <thead>
               <tr>
                 <th>Aluno</th>
                 <th>Status</th>
-                <th>Referência (Exercícios / Nivel.)</th>
-                <th>Nível CEFR atual</th>
+                <th>Referência</th>
+                <th>Nível CEFR</th>
+                <th>Pasta pessoal no Drive (<code>driveFolderUrl</code>)</th>
                 <th style="text-align:right;">Ação</th>
               </tr>
             </thead>
             <tbody id="studentsLevelBody">
-              <tr><td colspan="5" style="color:var(--muted);">Carregando alunos...</td></tr>
+              <tr><td colspan="6" style="color:var(--muted);">Carregando alunos...</td></tr>
             </tbody>
           </table>
         </div>
@@ -782,6 +909,8 @@
     let levelPubMap = {};
     let activeTab = "grammar";
     let activeLvlFilter = "ALL";
+    let activeFolderFilter = "ALL";
+    let bulkDriveRows = [];
     let editingId = null;
 
     const $ = (id) => document.getElementById(id);
@@ -812,6 +941,25 @@
       } catch {
         return "";
       }
+    }
+
+    function isGoogleDriveUrl(url) {
+      try {
+        const h = new URL(url).hostname.toLowerCase();
+        return h === "drive.google.com" || h === "docs.google.com";
+      } catch {
+        return false;
+      }
+    }
+
+    function updateFolderStats() {
+      const box = $("folderStatsBox");
+      if (!box) return;
+      const withFolder = students.filter((s) => Boolean(safeUrl(accessMap[s.uid]?.driveFolderUrl))).length;
+      const withoutFolder = Math.max(0, students.length - withFolder);
+      box.innerHTML =
+        `<span class="badge badge-ok">${withFolder} com pasta</span>` +
+        `<span class="badge badge-neutral">${withoutFolder} sem pasta</span>`;
     }
 
     function cefrBadge(code, withName = false) {
@@ -967,10 +1115,18 @@
     }
 
     function renderStudentsTable() {
+      updateFolderStats();
       const q = norm($("searchInput").value);
-      const list = students.filter((s) => !q || norm(`${s.fullName} ${s.email}`).includes(q));
+      const list = students.filter((s) => {
+        const acc = accessMap[s.uid] || {};
+        const hasFolder = Boolean(safeUrl(acc.driveFolderUrl));
+        if (activeFolderFilter === "WITH" && !hasFolder) return false;
+        if (activeFolderFilter === "WITHOUT" && hasFolder) return false;
+        if (!q) return true;
+        return norm(`${s.fullName} ${s.email} ${acc.driveFolderUrl || ""} ${acc.driveFolderNote || ""}`).includes(q);
+      });
       if (!list.length) {
-        $("studentsLevelBody").innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Nenhum aluno com conta no portal encontrado.</td></tr>`;
+        $("studentsLevelBody").innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhum aluno encontrado para o filtro atual.</td></tr>`;
         return;
       }
 
@@ -978,6 +1134,10 @@
         const acc = accessMap[s.uid] || {};
         const pub = levelPubMap[s.uid] || {};
         const curLvl = CEFR_CODES.includes(acc.cefrLevel) ? acc.cefrLevel : "";
+        const curFolder = String(acc.driveFolderUrl || "").trim();
+        const validFolder = safeUrl(curFolder);
+        const curFolderNote = String(acc.driveFolderNote || "").trim();
+        const nonDriveWarn = validFolder && !isGoogleDriveUrl(validFolder);
         const st = s.accountStatus || "active";
         const stBadge = st === "pending"
           ? `<span class="badge badge-warn">Pendente</span>`
@@ -997,7 +1157,7 @@
         ).join("");
 
         return `
-          <tr>
+          <tr data-stu-row="${esc(s.uid)}">
             <td>
               <strong>${esc(s.fullName)}</strong>
               <br><span style="font-size:0.78rem; color:var(--muted);">${esc(s.email)}</span>
@@ -1005,14 +1165,22 @@
             <td>${stBadge}</td>
             <td style="font-size:0.81rem; color:var(--muted);">${esc(refParts.join(" • ") || "—")}</td>
             <td>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <select class="input" data-lvl-select="${esc(s.uid)}" style="max-width:210px; padding:6px 10px; font-size:0.84rem;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <select class="input" data-lvl-select="${esc(s.uid)}" style="max-width:170px; padding:6px 10px; font-size:0.82rem;">
                   ${options}
                 </select>
-                ${curLvl ? cefrBadge(curLvl, false) : ""}
+                <span data-lvl-badge-wrap="${esc(s.uid)}">${curLvl ? cefrBadge(curLvl, false) : ""}</span>
               </div>
             </td>
-            <td style="text-align:right;">
+            <td class="drive-cell">
+              <div class="drive-input-row">
+                <input class="input" type="url" data-folder-for="${esc(s.uid)}" value="${esc(curFolder)}" placeholder="https://drive.google.com/drive/folders/..." />
+                <a class="btn btn-sm ${validFolder ? "" : "hidden"}" data-folder-open="${esc(s.uid)}" href="${esc(validFolder || "#")}" target="_blank" rel="noopener noreferrer" title="Abrir pasta no Google Drive">Abrir ↗</a>
+              </div>
+              <input class="input drive-note-input" type="text" maxlength="160" data-folder-note-for="${esc(s.uid)}" value="${esc(curFolderNote)}" placeholder="Obs. p/ o aluno (opcional: ex. Livro + caderno)" />
+              <span class="drive-hint ${nonDriveWarn ? "drive-hint-warn" : ""}" data-folder-hint="${esc(s.uid)}">${nonDriveWarn ? "Atenção: este link não é de drive.google.com." : (validFolder ? "Pasta vinculada — visível no topo de materiais.html." : "Deixe em branco se o aluno não tiver pasta individual.")}</span>
+            </td>
+            <td style="text-align:right; white-space:nowrap;">
               <button class="btn btn-sm btn-primary" data-save-level="${esc(s.uid)}" type="button">Salvar</button>
             </td>
           </tr>`;
@@ -1090,9 +1258,9 @@
       });
     });
 
-    document.querySelectorAll(".lvl-filter").forEach((btn) => {
+    document.querySelectorAll("[data-lvl]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".lvl-filter").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-lvl]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeLvlFilter = btn.dataset.lvl;
         renderMaterialsTable();
@@ -1152,15 +1320,59 @@
       }
     });
 
+    function syncRowFolderUi(uid, rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      const valid = safeUrl(trimmed);
+      const openBtn = document.querySelector(`[data-folder-open="${CSS.escape(uid)}"]`);
+      const hintEl = document.querySelector(`[data-folder-hint="${CSS.escape(uid)}"]`);
+      if (openBtn) {
+        openBtn.classList.toggle("hidden", !valid);
+        openBtn.href = valid || "#";
+      }
+      if (hintEl) {
+        if (!trimmed) {
+          hintEl.textContent = "Deixe em branco se o aluno não tiver pasta individual.";
+          hintEl.classList.remove("drive-hint-warn");
+        } else if (!valid) {
+          hintEl.textContent = "URL inválida — use http:// ou https://.";
+          hintEl.classList.add("drive-hint-warn");
+        } else if (!isGoogleDriveUrl(valid)) {
+          hintEl.textContent = "Atenção: este link não é de drive.google.com.";
+          hintEl.classList.add("drive-hint-warn");
+        } else {
+          hintEl.textContent = "Pasta vinculada — visível no topo de materiais.html.";
+          hintEl.classList.remove("drive-hint-warn");
+        }
+      }
+    }
+
+    $("studentsLevelBody").addEventListener("input", (e) => {
+      const inp = e.target.closest("[data-folder-for]");
+      if (inp) syncRowFolderUi(inp.dataset.folderFor, inp.value);
+    });
+
     $("studentsLevelBody").addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-save-level]");
       if (!btn) return;
       const uid = btn.dataset.saveLevel;
       const stu = students.find((s) => s.uid === uid);
       const sel = document.querySelector(`[data-lvl-select="${CSS.escape(uid)}"]`);
+      const folderInp = document.querySelector(`[data-folder-for="${CSS.escape(uid)}"]`);
+      const noteInp = document.querySelector(`[data-folder-note-for="${CSS.escape(uid)}"]`);
       if (!stu || !sel) return;
       const newLevel = sel.value;
+      const rawFolder = folderInp ? folderInp.value.trim() : "";
+      const newFolder = rawFolder ? safeUrl(rawFolder) : "";
+      if (rawFolder && !newFolder) {
+        alert("Insira uma URL válida para a pasta (começando com https:// ou http://) ou deixe em branco.");
+        if (folderInp) folderInp.focus();
+        return;
+      }
+      const newFolderNote = noteInp ? noteInp.value.trim().slice(0, 160) : "";
+
       btn.disabled = true;
+      const origTxt = btn.textContent;
+      btn.textContent = "Salvando...";
       try {
         const exists = Boolean(accessMap[uid]);
         const payload = {
@@ -1168,6 +1380,8 @@
           studentEmail: stu.email,
           studentName: stu.fullName,
           cefrLevel: newLevel,
+          driveFolderUrl: newFolder,
+          driveFolderNote: newFolderNote,
           updatedAt: serverTimestamp()
         };
         if (!exists) {
@@ -1176,14 +1390,207 @@
         }
         await setDoc(doc(db, "studentAccess", uid), payload, { merge: true });
         accessMap[uid] = { ...(accessMap[uid] || {}), ...payload };
-        showToast(newLevel ? `Nível ${newLevel} salvo para ${stu.fullName}!` : `Nível removido de ${stu.fullName}.`);
-        renderStudentsTable();
+        if (folderInp) folderInp.value = newFolder;
+        if (noteInp) noteInp.value = newFolderNote;
+        syncRowFolderUi(uid, newFolder);
+        const badgeWrap = document.querySelector(`[data-lvl-badge-wrap="${CSS.escape(uid)}"]`);
+        if (badgeWrap) badgeWrap.innerHTML = newLevel ? cefrBadge(newLevel, false) : "";
+        const tr = document.querySelector(`tr[data-stu-row="${CSS.escape(uid)}"]`);
+        if (tr) {
+          tr.classList.add("row-saved-flash");
+          setTimeout(() => tr.classList.remove("row-saved-flash"), 900);
+        }
+        updateFolderStats();
+        showToast(`Dados salvos para ${stu.fullName}!`);
       } catch (err) {
         console.error(err);
-        alert("Erro ao salvar nível em studentAccess.");
+        alert("Erro ao salvar dados em studentAccess.");
       } finally {
         btn.disabled = false;
+        btn.textContent = origTxt;
       }
+    });
+
+    // Filtro com/sem pasta + importação em lote da planilha PVT_STDS_Pastas
+    document.querySelectorAll("[data-folder-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-folder-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFolderFilter = btn.dataset.folderFilter;
+        renderStudentsTable();
+      });
+    });
+
+    function renderBulkDrivePreview() {
+      const allowOverwrite = $("chkBulkOverwrite").checked;
+      let readyCnt = 0, overwriteCnt = 0, notFoundCnt = 0;
+      const bodyHtml = bulkDriveRows.map((row, idx) => {
+        let statusHtml = "";
+        let canSelect = false;
+        if (row.kind === "ready") {
+          readyCnt++;
+          canSelect = true;
+          statusHtml = `<span class="badge badge-ok">Pronto p/ vincular</span>`;
+        } else if (row.kind === "overwrite") {
+          overwriteCnt++;
+          canSelect = true;
+          statusHtml = `<span class="badge badge-warn">Já tem pasta (substituir)</span>`;
+        } else if (row.kind === "same") {
+          statusHtml = `<span class="badge badge-neutral">Já salvo (igual)</span>`;
+        } else if (row.kind === "no_account") {
+          notFoundCnt++;
+          statusHtml = `<span class="badge badge-neutral">Sem conta no portal</span>`;
+        } else {
+          statusHtml = `<span class="badge badge-bad">Ignorada (falta e-mail/URL)</span>`;
+        }
+        const checked = (row.kind === "ready" || (row.kind === "overwrite" && allowOverwrite)) && row.selected;
+        const shortUrl = row.url ? (row.url.length > 48 ? row.url.slice(0, 48) + "…" : row.url) : "—";
+        return `
+          <tr>
+            <td><input type="checkbox" data-bulk-idx="${idx}" ${checked ? "checked" : ""} ${canSelect ? "" : "disabled"} /></td>
+            <td>
+              ${row.student ? `<strong>${esc(row.student.fullName)}</strong><br>` : ""}
+              <span style="color:var(--muted);">${esc(row.email || "—")}</span>
+            </td>
+            <td style="font-family:monospace; font-size:0.74rem; word-break:break-all;">${row.url ? `<a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">${esc(shortUrl)}</a>` : "—"}</td>
+            <td>${statusHtml}</td>
+          </tr>`;
+      }).join("");
+
+      $("bulkDrivePreviewBody").innerHTML = bodyHtml;
+      $("bulkDriveSummary").innerHTML =
+        `<strong>${readyCnt}</strong> novo(s) vínculo(s) • <strong>${overwriteCnt}</strong> com pasta existente • <strong>${notFoundCnt}</strong> e-mail(s) ainda sem conta no portal.`;
+      $("bulkDrivePreviewArea").classList.remove("hidden");
+      syncBulkApplyBtn();
+    }
+
+    function syncBulkApplyBtn() {
+      const checkedCount = document.querySelectorAll("input[data-bulk-idx]:checked").length;
+      $("btnApplyBulkDrive").disabled = checkedCount === 0;
+      $("btnApplyBulkDrive").textContent = checkedCount
+        ? `Vincular ${checkedCount} pasta(s) selecionada(s)`
+        : "Vincular pastas selecionadas";
+    }
+
+    $("btnParseBulkDrive").addEventListener("click", () => {
+      const raw = $("bulkDriveInput").value.trim();
+      if (!raw) {
+        alert("Cole primeiro as linhas copiadas da planilha PVT_STDS_Pastas.");
+        return;
+      }
+      const stuByEmail = new Map(students.map((s) => [s.email, s]));
+      const seenUid = new Set();
+      bulkDriveRows = [];
+
+      raw.split(/
+?
+/).forEach((line) => {
+        const clean = line.trim();
+        if (!clean) return;
+        // Skip header line
+        if (/nome da pasta|e-mail sugerido|drivefolderurl/i.test(clean) && !/https?:\/\//i.test(clean)) return;
+
+        const emailMatches = clean.match(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/g) || [];
+        const urlMatches = clean.match(/https?:\/\/[^\s"'<>]+/gi) || [];
+        const email = emailMatches.length ? emailMatches[0].toLowerCase().trim() : "";
+        // Prefer Google Drive folder URL if multiple URLs exist on the same row
+        const driveCandidate = urlMatches.find((u) => /drive\.google\.com\/drive\/folders\//i.test(u))
+          || urlMatches.find((u) => /drive\.google\.com|docs\.google\.com/i.test(u))
+          || urlMatches[0] || "";
+        const url = driveCandidate ? safeUrl(driveCandidate.replace(/[,;)\]]+$/, "")) : "";
+
+        if (!email || !url) {
+          bulkDriveRows.push({ email, url, student: null, kind: "invalid", selected: false });
+          return;
+        }
+        const stu = stuByEmail.get(email);
+        if (!stu) {
+          bulkDriveRows.push({ email, url, student: null, kind: "no_account", selected: false });
+          return;
+        }
+        if (seenUid.has(stu.uid)) return;
+        seenUid.add(stu.uid);
+
+        const existingUrl = safeUrl(accessMap[stu.uid]?.driveFolderUrl || "");
+        let kind = "ready";
+        if (existingUrl && existingUrl === url) kind = "same";
+        else if (existingUrl && existingUrl !== url) kind = "overwrite";
+        bulkDriveRows.push({
+          email,
+          url,
+          student: stu,
+          kind,
+          selected: kind === "ready" || kind === "overwrite"
+        });
+      });
+
+      if (!bulkDriveRows.length) {
+        alert("Nenhuma linha válida encontrada.");
+        return;
+      }
+      renderBulkDrivePreview();
+    });
+
+    $("chkBulkOverwrite").addEventListener("change", () => {
+      if (!bulkDriveRows.length) return;
+      renderBulkDrivePreview();
+    });
+
+    $("bulkDrivePreviewBody").addEventListener("change", (e) => {
+      const cb = e.target.closest("input[data-bulk-idx]");
+      if (!cb) return;
+      const idx = Number(cb.dataset.bulkIdx);
+      if (bulkDriveRows[idx]) bulkDriveRows[idx].selected = cb.checked;
+      syncBulkApplyBtn();
+    });
+
+    $("btnClearBulkDrive").addEventListener("click", () => {
+      $("bulkDriveInput").value = "";
+      bulkDriveRows = [];
+      $("bulkDrivePreviewBody").innerHTML = "";
+      $("bulkDrivePreviewArea").classList.add("hidden");
+    });
+
+    $("btnApplyBulkDrive").addEventListener("click", async () => {
+      const idxs = Array.from(document.querySelectorAll("input[data-bulk-idx]:checked"))
+        .map((cb) => Number(cb.dataset.bulkIdx))
+        .filter((i) => bulkDriveRows[i] && bulkDriveRows[i].student && bulkDriveRows[i].url);
+      if (!idxs.length) return;
+
+      const btn = $("btnApplyBulkDrive");
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+      let ok = 0, fail = 0;
+      for (const i of idxs) {
+        const row = bulkDriveRows[i];
+        const stu = row.student;
+        try {
+          const exists = Boolean(accessMap[stu.uid]);
+          const payload = {
+            uid: stu.uid,
+            studentEmail: stu.email,
+            studentName: stu.fullName,
+            driveFolderUrl: row.url,
+            updatedAt: serverTimestamp()
+          };
+          if (!exists) {
+            payload.startUnit = 1;
+            payload.maxUnitAllowed = 1;
+            payload.cefrLevel = "";
+          }
+          await setDoc(doc(db, "studentAccess", stu.uid), payload, { merge: true });
+          accessMap[stu.uid] = { ...(accessMap[stu.uid] || {}), ...payload };
+          row.kind = "same";
+          row.selected = false;
+          ok++;
+        } catch (err) {
+          console.error(err);
+          fail++;
+        }
+      }
+      renderBulkDrivePreview();
+      renderStudentsTable();
+      showToast(fail ? `${ok} pasta(s) salva(s), ${fail} erro(s).` : `${ok} pasta(s) vinculada(s) com sucesso!`);
     });
 
     $("matForm").addEventListener("submit", async (e) => {
