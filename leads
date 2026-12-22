@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leads & Triagem — LK English Classes</title>
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #eaf1fc;
+      --info-text: #1c3d7d;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: #1a7f46; border-color: #1a7f46; color: #fff; }
+    .btn-ok:hover { background: #146838; }
+    .btn-danger { background: var(--bad-bg); border-color: #f3c4c4; color: var(--bad-text); }
+    .btn-danger:hover { background: #fadada; }
+
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .lk-logo-login {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .lk-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+    .nav-divider { height: 1px; background: var(--border); margin: 8px 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 2px; }
+    .card-sub { color: var(--muted); font-size: 0.88rem; }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.55rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .field { margin-bottom: 12px; }
+    .fl { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    .input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.89rem;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.12);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 0.86rem; }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbfd; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-novo { background: var(--info-bg); color: var(--info-text); }
+    .badge-contatado { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-triagem { background: #ede9fe; color: #5b21b6; }
+    .badge-repassado { background: #e0f2fe; color: #0369a1; }
+    .badge-matriculado { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-arquivado { background: var(--surface-alt); color: var(--muted); }
+    .badge-sem_interesse { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    .muted-sm { font-size: 0.79rem; color: var(--muted); }
+    .alert { border-radius: 12px; padding: 10px 13px; font-size: 0.87rem; margin-bottom: 12px; }
+    .alert-bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid #f4c6c6; }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .link-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .link-chip strong { color: var(--primary); display: block; }
+    .link-chip code { font-size: 0.74rem; color: var(--muted); word-break: break-all; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+    .detail-grid .full { grid-column: 1 / -1; }
+    .detail-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(20, 44, 92, 0.25);
+      z-index: 90;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1080px) {
+      .grid-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+      .sidebar { position: static; padding: 8px; }
+      .mobile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-lead, .mobile-menu-right { display: flex; align-items: center; gap: 8px; }
+      .mobile-menu-current { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev { transition: transform 0.2s; }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev { transform: rotate(180deg); }
+      .sidebar-nav { display: none; margin-top: 8px; }
+      .sidebar.is-open .sidebar-nav { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 14px; height: 62px; }
+      .grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: 1fr; }
+      .links-grid { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .modal { padding: 18px; }
+    }
+    @media print {
+      .topbar, .sidebar, .toolbar-group, .filters-grid, details, #toast, .modal-backdrop { display: none !important; }
+      .shell { display: block; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Leads &amp; Triagem — Professor</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./interesse.html" target="_blank" rel="noopener noreferrer">Abrir formulário ↗</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="auth-card" style="text-align:center;">
+      <p style="color:var(--muted);">Verificando acesso...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="auth-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); text-align:center; margin-bottom:6px;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; text-align:center; margin-bottom:16px;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside id="leadsSidebar" class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="leadsTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">🎯 Leads / Triagem</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="leadsTeacherNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+        <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
+        <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+        <button class="nav-btn active" type="button">🎯 Leads / Triagem</button>
+        <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+        <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+        <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      </div>
+    </aside>
+
+    <section style="min-width:0;">
+      <div class="grid-stats">
+        <div class="stat-card"><div class="stat-label">Total de leads</div><div id="stTotal" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Novos</div><div id="stNovo" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Contatados / Triagem</div><div id="stTriagem" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Repassados (T1–T4)</div><div id="stRepassado" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Matriculados</div><div id="stMatriculado" class="stat-value">0</div></div>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary style="cursor:pointer; font-weight:700; color:var(--primary); font-size:0.95rem;">Links da página de interesse com rastreamento de origem (clique para copiar)</summary>
+          <div id="sourceLinksGrid" class="links-grid"></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Leads Recebidos (coleção <code>leads</code>)</h2>
+            <p class="card-sub">Cadastros da página <code>interesse.html</code> separados dos alunos ativos até você decidir o encaminhamento.</p>
+          </div>
+          <div class="toolbar-group">
+            <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar</button>
+            <button id="btnExportCsv" class="btn btn-primary btn-sm" type="button">Exportar CSV (Excel)</button>
+          </div>
+        </div>
+
+        <div class="filters-grid">
+          <input id="fSearch" class="input" type="search" placeholder="Buscar nome, WhatsApp, e-mail..." />
+          <select id="fStatus" class="input">
+            <option value="">Status: todos</option>
+            <option value="novo">Novo</option>
+            <option value="contatado">Contatado</option>
+            <option value="em_triagem">Em triagem</option>
+            <option value="repassado">Repassado</option>
+            <option value="matriculado">Matriculado</option>
+            <option value="sem_interesse">Sem interesse</option>
+            <option value="arquivado">Arquivado</option>
+          </select>
+          <select id="fTeacher" class="input">
+            <option value="">Professor: todos</option>
+            <option value="__none__">Sem atribuição</option>
+          </select>
+          <select id="fShift" class="input">
+            <option value="">Turno: todos</option>
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+            <option value="Sábado">Sábado</option>
+          </select>
+          <select id="fPartner" class="input">
+            <option value="">Parceiro: todos</option>
+            <option value="yes">Aceita parceiro</option>
+            <option value="no">Somente Léo</option>
+          </select>
+        </div>
+
+        <div id="loadError" class="alert alert-bad hidden"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Interessado / Origem</th>
+                <th>Nível &amp; Objetivo</th>
+                <th>Freq. / Turnos &amp; Dias</th>
+                <th>Parceiro?</th>
+                <th>Status</th>
+                <th>Professor</th>
+                <th style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">Carregando leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Triagem -->
+  <div id="leadModal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mdLeadName">
+      <div class="modal-head">
+        <div>
+          <h2 id="mdLeadName" style="color:var(--primary); font-size:1.25rem;">—</h2>
+          <div id="mdLeadMeta" class="muted-sm">—</div>
+        </div>
+        <button id="btnCloseModal" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+
+      <div id="mdDetails" class="detail-grid"></div>
+
+      <form id="leadEditForm">
+        <div class="detail-grid" style="background:#fff; padding:0; border:none;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="fl" for="mdStatus">Status da triagem</label>
+            <select id="mdStatus" class="input">
+              <option value="novo">Novo</option>
+              <option value="contatado">Contatado</option>
+              <option value="em_triagem">Em triagem</option>
+              <option value="repassado">Repassado</option>
+              <option value="matriculado">Matriculado</option>
+              <option value="sem_interesse">Sem interesse</option>
+              <option value="arquivado">Arquivado</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="fl" for="mdTeacherSel">Professor atribuído</label>
+            <select id="mdTeacherSel" class="input">
+              <option value="">Sem atribuição</option>
+              <option value="Léo (LK English Classes)">Léo (LK English Classes)</option>
+              <option value="Teacher 1">Teacher 1</option>
+              <option value="Teacher 2">Teacher 2</option>
+              <option value="Teacher 3">Teacher 3</option>
+              <option value="Teacher 4">Teacher 4</option>
+              <option value="__custom__">Outro (digitar nome)...</option>
+            </select>
+          </div>
+          <div id="mdCustomTeacherWrap" class="field full hidden" style="margin-bottom:0;">
+            <label class="fl" for="mdCustomTeacher">Nome real do professor</label>
+            <input id="mdCustomTeacher" class="input" type="text" maxlength="80" placeholder="Ex.: Prof. Mariana Silva" />
+          </div>
+          <div class="field full" style="margin-bottom:0;">
+            <label class="fl" for="mdInternalNotes">Observações internas (CRM)</label>
+            <textarea id="mdInternalNotes" class="input" rows="3" placeholder="Anotações da conversa, proposta enviada, data de retorno, comissão combinada..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <div class="toolbar-group">
+            <a id="mdWaLink" class="btn btn-sm btn-ok" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
+            <button id="btnCopyHandoff" class="btn btn-sm" type="button">Copiar resumo p/ Teacher</button>
+            <button id="btnDeleteLead" class="btn btn-sm btn-danger" type="button">Excluir</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="btnCancelModal" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnSaveLead" class="btn btn-primary btn-sm" type="submit">Salvar alterações</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden" role="status"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const DEFAULT_TEACHERS = [
+      "Léo (LK English Classes)",
+      "Teacher 1",
+      "Teacher 2",
+      "Teacher 3",
+      "Teacher 4"
+    ];
+
+    const STATUS_META = {
+      novo: { label: "Novo", cls: "badge-novo" },
+      contatado: { label: "Contatado", cls: "badge-contatado" },
+      em_triagem: { label: "Em triagem", cls: "badge-triagem" },
+      repassado: { label: "Repassado", cls: "badge-repassado" },
+      matriculado: { label: "Matriculado", cls: "badge-matriculado" },
+      sem_interesse: { label: "Sem interesse", cls: "badge-sem_interesse" },
+      arquivado: { label: "Arquivado", cls: "badge-arquivado" }
+    };
+
+    const SOURCE_PRESETS = [
+      { label: "Link geral (direto)", qs: "" },
+      { label: "WhatsApp Onda 1 (P1)", qs: "?origem=wa-p1" },
+      { label: "E-mail Onda 1 (Adultos)", qs: "?origem=email-p1" },
+      { label: "E-mail Onda 1 (KIDS/JUNIOR)", qs: "?origem=email-kids" },
+      { label: "Onda 2 (Recreio)", qs: "?origem=p2-recreio" },
+      { label: "Instagram / Bio", qs: "?origem=instagram" }
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+
+    let allLeads = [];
+    let activeLeadId = null;
+    let toastTimer = null;
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function setOnlyView(viewId) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function fmtDateTime(ts) {
+      if (!ts) return "—";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      if (isNaN(d.getTime())) return "—";
+      return d.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function toWaUrl(lead, msgText = "") {
+      let digits = String(lead.whatsappDigits || lead.whatsapp || "").replace(/\D/g, "");
+      if (digits.length === 10 || digits.length === 11) digits = "55" + digits;
+      if (!digits) return "#";
+      return msgText
+        ? `https://wa.me/${digits}?text=${encodeURIComponent(msgText)}`
+        : `https://wa.me/${digits}`;
+    }
+
+    function renderSourceLinks() {
+      const base = new URL("./interesse.html", window.location.href).href;
+      $("sourceLinksGrid").innerHTML = SOURCE_PRESETS.map((p) => {
+        const full = base + p.qs;
+        return `
+          <div class="link-chip">
+            <div style="min-width:0;">
+              <strong>${esc(p.label)}</strong>
+              <code>${esc(p.qs || "/interesse.html")}</code>
+            </div>
+            <button class="btn btn-sm" type="button" data-copy-url="${esc(full)}">Copiar</button>
+          </div>`;
+      }).join("");
+    }
+
+    $("sourceLinksGrid").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy-url]");
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyUrl);
+        showToast("Link copiado!");
+      } catch {
+        prompt("Copie o link:", btn.dataset.copyUrl);
+      }
+    });
+
+    function refreshTeacherFilterOptions() {
+      const cur = $("fTeacher").value;
+      const custom = [...new Set(allLeads.map((l) => (l.assignedTeacher || "").trim()).filter((x) => x && !DEFAULT_TEACHERS.includes(x)))].sort();
+      const opts = [...DEFAULT_TEACHERS, ...custom];
+      $("fTeacher").innerHTML =
+        `<option value="">Professor: todos</option>` +
+        `<option value="__none__">Sem atribuição</option>` +
+        opts.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      $("fTeacher").value = cur;
+    }
+
+    function renderStats() {
+      $("stTotal").textContent = allLeads.length;
+      $("stNovo").textContent = allLeads.filter((l) => (l.status || "novo") === "novo").length;
+      $("stTriagem").textContent = allLeads.filter((l) => ["contatado", "em_triagem"].includes(l.status)).length;
+      $("stRepassado").textContent = allLeads.filter((l) => l.status === "repassado").length;
+      $("stMatriculado").textContent = allLeads.filter((l) => l.status === "matriculado").length;
+    }
+
+    function getFilteredLeads() {
+      const q = $("fSearch").value.trim().toLowerCase();
+      const fSt = $("fStatus").value;
+      const fTc = $("fTeacher").value;
+      const fSh = $("fShift").value.toLowerCase();
+      const fPa = $("fPartner").value;
+
+      return allLeads.filter((l) => {
+        if (fSt && (l.status || "novo") !== fSt) return false;
+        if (fTc === "__none__" && (l.assignedTeacher || "").trim()) return false;
+        if (fTc && fTc !== "__none__" && (l.assignedTeacher || "") !== fTc) return false;
+        if (fSh) {
+          const shStr = Array.isArray(l.preferredShifts) ? l.preferredShifts.join(" ").toLowerCase() : "";
+          if (!shStr.includes(fSh)) return false;
+        }
+        if (fPa === "yes" && !l.allowPartnerReferral) return false;
+        if (fPa === "no" && l.allowPartnerReferral) return false;
+        if (q) {
+          const hay = [
+            l.name, l.whatsapp, l.email, l.originCourse, l.source,
+            l.levelApprox, l.notes, l.internalNotes, l.assignedTeacher,
+            ...(Array.isArray(l.goals) ? l.goals : [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const rows = getFilteredLeads();
+      if (!rows.length) {
+        $("leadsBody").innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:26px;">Nenhum lead encontrado com os filtros atuais.</td></tr>`;
+        return;
+      }
+
+      $("leadsBody").innerHTML = rows.map((l) => {
+        const sm = STATUS_META[l.status] || STATUS_META.novo;
+        const goals = Array.isArray(l.goals) ? l.goals.join(", ") : "";
+        const shifts = Array.isArray(l.preferredShifts) ? l.preferredShifts.join(", ") : "—";
+        const days = Array.isArray(l.preferredDays) && l.preferredDays.length ? l.preferredDays.join("/") : "";
+        const partnerBadge = l.allowPartnerReferral
+          ? `<span class="badge badge-ok">Sim</span>`
+          : `<span class="badge badge-neutral">Só Léo</span>`;
+        const firstName = (l.name || "").split(/\s+/)[0] || "tudo bem";
+        const quickMsg = `Oi, ${firstName}! Aqui é o Léo, da LK English Classes. Recebi seu cadastro de interesse e queria confirmar seus horários!`;
+        return `
+          <tr>
+            <td>
+              <strong>${esc(l.name || "—")}</strong>
+              <div class="muted-sm">${esc(l.whatsapp || "—")}${l.email ? ` • ${esc(l.email)}` : ""}</div>
+              <div class="muted-sm">${esc(fmtDateTime(l.createdAt))} • origem: <strong>${esc(l.source || "direto")}</strong></div>
+            </td>
+            <td>
+              <div><strong>${esc(l.levelApprox || "—")}</strong></div>
+              <div class="muted-sm">${esc(goals || "—")}</div>
+            </td>
+            <td>
+              <div>${esc(l.classesPerWeek || "—")}</div>
+              <div class="muted-sm">${esc(shifts)}${days ? ` • ${esc(days)}` : ""}</div>
+            </td>
+            <td>${partnerBadge}</td>
+            <td><span class="badge ${sm.cls}">${sm.label}</span></td>
+            <td>${l.assignedTeacher ? `<strong>${esc(l.assignedTeacher)}</strong>` : `<span class="muted-sm">—</span>`}</td>
+            <td style="text-align:right; white-space:nowrap;">
+              <div class="toolbar-group" style="justify-content:flex-end;">
+                <a class="btn btn-sm btn-ok" href="${toWaUrl(l, quickMsg)}" target="_blank" rel="noopener noreferrer">WA</a>
+                <button class="btn btn-sm" type="button" data-open-lead="${esc(l.id)}">Triar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function loadLeads() {
+      $("loadError").classList.add("hidden");
+      $("leadsBody").innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">Carregando leads...</td></tr>`;
+      try {
+        const snap = await getDocs(collection(db, "leads"));
+        allLeads = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+            return tb - ta;
+          });
+        refreshTeacherFilterOptions();
+        renderStats();
+        renderTable();
+      } catch (err) {
+        console.error("Erro ao carregar leads:", err);
+        $("loadError").innerHTML = `Erro ao ler a coleção <code>leads</code> (${esc(err?.code || "erro")}). Confira se as Regras de Segurança de <code>leads</code> foram publicadas no Firebase <code>exercicios-lk</code>.`;
+        $("loadError").classList.remove("hidden");
+        $("leadsBody").innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">Sem dados carregados.</td></tr>`;
+      }
+    }
+
+    function openLeadModal(id) {
+      const l = allLeads.find((x) => x.id === id);
+      if (!l) return;
+      activeLeadId = id;
+      $("mdLeadName").textContent = l.name || "Sem nome";
+      $("mdLeadMeta").textContent = `Enviado em ${fmtDateTime(l.createdAt)} • Origem do link: ${l.source || "direto"} • Consentimento LGPD: ${l.consentContact ? "Sim" : "Não"}`;
+
+      const goals = Array.isArray(l.goals) ? l.goals.join(", ") : "—";
+      const shifts = Array.isArray(l.preferredShifts) ? l.preferredShifts.join(", ") : "—";
+      const days = Array.isArray(l.preferredDays) && l.preferredDays.length ? l.preferredDays.join(", ") : "Não especificado";
+      $("mdDetails").innerHTML = `
+        <div><div class="detail-label">WhatsApp</div><div><strong>${esc(l.whatsapp || "—")}</strong></div></div>
+        <div><div class="detail-label">E-mail</div><div>${esc(l.email || "—")}</div></div>
+        <div><div class="detail-label">Relação anterior</div><div>${esc(l.originCourse || "—")}</div></div>
+        <div><div class="detail-label">Aceita professor parceiro?</div><div><strong>${l.allowPartnerReferral ? "Sim" : "Somente com o Léo"}</strong></div></div>
+        <div><div class="detail-label">Nível aproximado</div><div>${esc(l.levelApprox || "—")}</div></div>
+        <div><div class="detail-label">Frequência desejada</div><div>${esc(l.classesPerWeek || "—")}</div></div>
+        <div class="full"><div class="detail-label">Objetivo(s)</div><div>${esc(goals)}</div></div>
+        <div><div class="detail-label">Turnos preferidos</div><div>${esc(shifts)}</div></div>
+        <div><div class="detail-label">Dias preferidos</div><div>${esc(days)}</div></div>
+        <div class="full"><div class="detail-label">Observações do interessado</div><div>${esc(l.notes || "—")}</div></div>
+      `;
+
+      $("mdStatus").value = l.status || "novo";
+      const curTeacher = (l.assignedTeacher || "").trim();
+      if (!curTeacher || DEFAULT_TEACHERS.includes(curTeacher)) {
+        $("mdTeacherSel").value = curTeacher;
+        $("mdCustomTeacherWrap").classList.add("hidden");
+        $("mdCustomTeacher").value = "";
+      } else {
+        $("mdTeacherSel").value = "__custom__";
+        $("mdCustomTeacherWrap").classList.remove("hidden");
+        $("mdCustomTeacher").value = curTeacher;
+      }
+      $("mdInternalNotes").value = l.internalNotes || "";
+
+      const firstName = (l.name || "").split(/\s+/)[0] || "tudo bem";
+      const waGreeting = `Oi, ${firstName}! Aqui é o Léo, da LK English Classes. Vi seu interesse nas aulas (${l.classesPerWeek || "online"} — ${shifts}) e vim combinar com você!`;
+      $("mdWaLink").href = toWaUrl(l, waGreeting);
+
+      $("leadModal").classList.remove("hidden");
+    }
+
+    function closeLeadModal() {
+      activeLeadId = null;
+      $("leadModal").classList.add("hidden");
+    }
+
+    $("mdTeacherSel").addEventListener("change", () => {
+      const isCustom = $("mdTeacherSel").value === "__custom__";
+      $("mdCustomTeacherWrap").classList.toggle("hidden", !isCustom);
+      if (isCustom) $("mdCustomTeacher").focus();
+    });
+
+    $("leadsBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-lead]");
+      if (btn) openLeadModal(btn.dataset.openLead);
+    });
+
+    $("btnCloseModal").addEventListener("click", closeLeadModal);
+    $("btnCancelModal").addEventListener("click", closeLeadModal);
+    $("leadModal").addEventListener("click", (e) => {
+      if (e.target === $("leadModal")) closeLeadModal();
+    });
+
+    $("btnCopyHandoff").addEventListener("click", async () => {
+      const l = allLeads.find((x) => x.id === activeLeadId);
+      if (!l) return;
+      const goals = Array.isArray(l.goals) ? l.goals.join(", ") : "—";
+      const shifts = Array.isArray(l.preferredShifts) ? l.preferredShifts.join(", ") : "—";
+      const days = Array.isArray(l.preferredDays) && l.preferredDays.length ? l.preferredDays.join("/") : "flexível";
+      const text = [
+        `Lead LK English Classes — Triagem`,
+        `• Nome: ${l.name || "—"}`,
+        `• WhatsApp: ${l.whatsapp || "—"}`,
+        `• E-mail: ${l.email || "—"}`,
+        `• Nível aproximado: ${l.levelApprox || "—"}`,
+        `• Objetivo: ${goals}`,
+        `• Frequência: ${l.classesPerWeek || "—"}`,
+        `• Turnos/dias: ${shifts} (${days})`,
+        `• Aceita parceiro: ${l.allowPartnerReferral ? "Sim" : "Não — somente Léo"}`,
+        ...(l.notes ? [`• Obs. do aluno: ${l.notes}`] : [])
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Resumo copiado para repassar ao Teacher!");
+      } catch {
+        prompt("Copie o resumo:", text);
+      }
+    });
+
+    $("leadEditForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeLeadId) return;
+      const selVal = $("mdTeacherSel").value;
+      const assignedTeacher = selVal === "__custom__" ? $("mdCustomTeacher").value.trim() : selVal;
+      const updates = {
+        status: $("mdStatus").value,
+        assignedTeacher,
+        internalNotes: $("mdInternalNotes").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      $("btnSaveLead").disabled = true;
+      try {
+        await updateDoc(doc(db, "leads", activeLeadId), updates);
+        const idx = allLeads.findIndex((x) => x.id === activeLeadId);
+        if (idx >= 0) allLeads[idx] = { ...allLeads[idx], ...updates, updatedAt: new Date() };
+        refreshTeacherFilterOptions();
+        renderStats();
+        renderTable();
+        closeLeadModal();
+        showToast("Triagem atualizada!");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar alterações do lead.");
+      } finally {
+        $("btnSaveLead").disabled = false;
+      }
+    });
+
+    $("btnDeleteLead").addEventListener("click", async () => {
+      if (!activeLeadId) return;
+      const l = allLeads.find((x) => x.id === activeLeadId);
+      if (!confirm(`Excluir definitivamente o lead "${l?.name || ""}"?`)) return;
+      try {
+        await deleteDoc(doc(db, "leads", activeLeadId));
+        allLeads = allLeads.filter((x) => x.id !== activeLeadId);
+        refreshTeacherFilterOptions();
+        renderStats();
+        renderTable();
+        closeLeadModal();
+        showToast("Lead excluído.");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao excluir lead.");
+      }
+    });
+
+    function csvCell(v) {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    $("btnExportCsv").addEventListener("click", () => {
+      const rows = getFilteredLeads();
+      const headers = [
+        "Data Cadastro", "Origem Link", "Nome", "WhatsApp", "E-mail",
+        "Relação Anterior", "Nível Aproximado", "Objetivos", "Frequência",
+        "Turnos Preferidos", "Dias Preferidos", "Aceita Parceiro",
+        "Obs. Interessado", "Status", "Professor Atribuído", "Obs. Internas"
+      ];
+      const lines = [headers.map(csvCell).join(";")];
+      for (const l of rows) {
+        lines.push([
+          fmtDateTime(l.createdAt),
+          l.source || "direto",
+          l.name || "",
+          l.whatsapp || "",
+          l.email || "",
+          l.originCourse || "",
+          l.levelApprox || "",
+          Array.isArray(l.goals) ? l.goals.join(", ") : "",
+          l.classesPerWeek || "",
+          Array.isArray(l.preferredShifts) ? l.preferredShifts.join(", ") : "",
+          Array.isArray(l.preferredDays) ? l.preferredDays.join(", ") : "",
+          l.allowPartnerReferral ? "Sim" : "Não",
+          l.notes || "",
+          (STATUS_META[l.status] || STATUS_META.novo).label,
+          l.assignedTeacher || "",
+          l.internalNotes || ""
+        ].map(csvCell).join(";"));
+      }
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `leads-triagem-lk-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    ["fSearch", "fStatus", "fTeacher", "fShift", "fPartner"].forEach((id) => {
+      $(id).addEventListener("input", renderTable);
+      $(id).addEventListener("change", renderTable);
+    });
+    $("btnRefresh").addEventListener("click", loadLeads);
+
+    // Mobile collapsible sidebar
+    const sidebar = $("leadsSidebar");
+    const menuToggle = sidebar.querySelector(".mobile-menu-toggle");
+    menuToggle.addEventListener("click", () => {
+      const open = !sidebar.classList.contains("is-open");
+      sidebar.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+        sidebar.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Auth
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "Credenciais inválidas.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    renderSourceLinks();
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./portal.html";
+        return;
+      }
+      setOnlyView("viewApp");
+      await loadLeads();
+    });
+  </script>
+</body>
+</html>
