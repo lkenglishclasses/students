@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Meu Diário de Classe</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+
+      --cefr-a1: #4ab3a3;
+      --cefr-a2: #1b9973;
+      --cefr-b1: #f5c00b;
+      --cefr-b2: #ee7812;
+      --cefr-c1: #c61d60;
+      --cefr-c2: #6a429a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 66px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; }
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+
+    .cefr-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .cefr-A1 { background: var(--cefr-a1); color: #ffffff; }
+    .cefr-A2 { background: var(--cefr-a2); color: #ffffff; }
+    .cefr-B1 { background: var(--cefr-b1); color: #473600; }
+    .cefr-B2 { background: var(--cefr-b2); color: #ffffff; }
+    .cefr-C1 { background: var(--cefr-c1); color: #ffffff; }
+    .cefr-C2 { background: var(--cefr-c2); color: #ffffff; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad  { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+
+    .center-wrap {
+      min-height: calc(100vh - 66px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .box-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 26px;
+    }
+    .wrap { max-width: 1120px; margin: 24px auto 64px; padding: 0 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.02em; }
+    .kpi-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-top: 4px; line-height: 1.15; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: #fafcff;
+      margin-bottom: 18px;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 138px;
+      padding-top: 22px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .chart-col {
+      flex: 1;
+      min-width: 44px;
+      max-width: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-val { font-size: 0.72rem; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
+    .chart-bar {
+      width: 100%;
+      max-width: 34px;
+      border-radius: 8px 8px 0 0;
+      min-height: 6px;
+      transition: height 0.25s ease;
+    }
+    .chart-lbls {
+      display: flex;
+      gap: 10px;
+      padding-top: 6px;
+      overflow-x: auto;
+    }
+    .chart-lbl {
+      flex: 1;
+      min-width: 44px;
+      max-width: 78px;
+      text-align: center;
+      font-size: 0.71rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .input, select.input {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .fl { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+
+    .lessons-list { display: flex; flex-direction: column; gap: 14px; }
+    .lesson-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(20, 44, 92, 0.03);
+    }
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .lesson-date { font-size: 1.02rem; font-weight: 800; color: var(--primary); }
+    .lesson-time { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .lesson-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .lesson-content-line {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scores-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sc-tile {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      background: #fafbfd;
+    }
+    .sc-tile.sc-avg {
+      background: var(--info-bg);
+      border-color: #c5d4f0;
+    }
+    .sc-lbl { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+    .sc-num { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .sc-sub { display: block; font-size: 0.71rem; color: var(--muted); margin-top: 1px; }
+    .sc-high { color: var(--ok-text); }
+    .sc-good { color: var(--primary); }
+    .sc-mid  { color: var(--warn-text); }
+    .sc-low  { color: var(--bad-text); }
+
+    .feedback-box {
+      background: #f5f8fe;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+    }
+    .homework-box {
+      background: #fff9e8;
+      border-left: 4px solid #e6b422;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      color: #5c4000;
+    }
+
+    .empty-state {
+      border: 1px dashed #c8d2e6;
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      background: #fafcff;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .card { padding: 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scores-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
+      <a id="topMaterialsLink" class="btn btn-sm" href="./materiais.html">Materiais</a>
+      <a id="topAgendaLink" class="btn btn-sm" href="./agenda.html">Agenda</a>
+      <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p>Carregando seu diário de classe...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h1 style="font-size:1.35rem; color:var(--primary); margin-bottom:6px; text-align:center;">Meu Diário de Classe</h1>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Acompanhe suas presenças, unidades estudadas, aulas de conversação e suas notas após cada aula.</p>
+      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <form id="loginForm">
+        <label class="fl" for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" required style="width:100%; margin-bottom:12px;" />
+        <label class="fl" for="loginPassword">Senha</label>
+        <input id="loginPassword" class="input" type="password" required style="width:100%; margin-bottom:16px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewTeacherNotice" class="center-wrap hidden">
+    <div class="box-card">
+      <h1 style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Área do Professor</h1>
+      <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">Você está conectado como professor. Acesse o Diário de Classe do Professor para registrar presenças, conteúdos e notas das aulas.</p>
+      <a class="btn btn-primary" style="width:100%;" href="./diario-professor.html">Abrir Diário do Professor</a>
+    </div>
+  </main>
+
+  <main id="viewBlocked" class="center-wrap hidden">
+    <div class="box-card">
+      <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+      <h1 id="blockedTitle" style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Diário indisponível</h1>
+      <p id="blockedText" style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;"></p>
+      <div id="blockedActions" class="btn-stack"></div>
+    </div>
+  </main>
+
+  <main id="viewDiary" class="wrap hidden">
+    <div id="pausedBanner" class="alert alert-warn hidden"></div>
+    <div id="errorBanner" class="alert alert-bad hidden"></div>
+
+    <div class="card" style="padding:20px 22px;">
+      <div class="hero-head" style="margin-bottom:0;">
+        <div>
+          <h1 style="font-size:1.42rem; color:var(--primary); margin-bottom:2px;">Meu Diário de Classe</h1>
+          <p style="color:var(--muted); font-size:0.9rem;">Presenças, conteúdo trabalhado e suas notas em <strong>Leitura</strong>, <strong>Fala &amp; Pronúncia</strong> e <strong>Exercícios do Livro/PDF</strong>.</p>
+        </div>
+        <div id="myStatusBox" style="text-align:right;"></div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Aulas &amp; Presença</div>
+        <div id="kpiPresence" class="kpi-value">0</div>
+        <div id="kpiPresenceSub" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Média Leitura</div>
+        <div id="kpiRead" class="kpi-value">—</div>
+        <div class="kpi-sub">de 0 a 10</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Fala &amp; Pronúncia</div>
+        <div id="kpiSpeak" class="kpi-value">—</div>
+        <div class="kpi-sub">de 0 a 10</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Exercícios PDF</div>
+        <div id="kpiEx" class="kpi-value">—</div>
+        <div class="kpi-sub">de 0 a 10</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Aulas (1+1)</div>
+        <div id="kpiSplit" class="kpi-value">0 / 0</div>
+        <div class="kpi-sub">Gramática / Conversação</div>
+      </div>
+    </div>
+
+    <div id="chartCard" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h2 style="font-size:1.02rem; color:var(--primary);">Evolução das Últimas Aulas Avaliadas</h2>
+        <span style="font-size:0.78rem; color:var(--muted);">Média geral por aula (0–10)</span>
+      </div>
+      <div id="chartBars" class="chart-bars"></div>
+      <div id="chartLbls" class="chart-lbls"></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="font-size:1.1rem; color:var(--primary);">Histórico de Aulas</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <select id="fltMonth" class="input"><option value="ALL">Mês: todos</option></select>
+          <select id="fltType" class="input">
+            <option value="ALL">Tipo: todos</option>
+            <option value="grammar">Gramática / Livro</option>
+            <option value="conversation">Conversação</option>
+            <option value="review">Revisão</option>
+            <option value="checkpoint">Checkpoint</option>
+          </select>
+        </div>
+      </div>
+      <div id="lessonsContainer" class="lessons-list"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      getDocs,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const CEFR_MAP = {
+      A1: "Beginner",
+      A2: "Elementary",
+      B1: "Intermediate",
+      B2: "Upper Intermediate",
+      C1: "Advanced",
+      C2: "Mastery"
+    };
+    const DAY_NAMES = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const MONTH_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+    const ATTENDANCE_META = {
+      present:          { label: "Presente",              cls: "badge-ok",      given: true,  missed: false },
+      late:             { label: "Atraso",                cls: "badge-info",    given: true,  missed: false },
+      absent_excused:   { label: "Falta avisada",         cls: "badge-warn",    given: false, missed: true  },
+      absent_unexcused: { label: "Falta sem aviso",       cls: "badge-bad",     given: false, missed: true  },
+      rescheduled:      { label: "Remarcada / Reposição", cls: "badge-info",    given: false, missed: false },
+      teacher_canceled: { label: "Cancelada pelo prof.",  cls: "badge-neutral", given: false, missed: false }
+    };
+
+    const LESSON_TYPE_META = {
+      grammar:      { label: "Gramática / Livro", icon: "📘", cls: "badge-info" },
+      conversation: { label: "Conversação",       icon: "💬", cls: "badge-ok" },
+      review:       { label: "Revisão",           icon: "🔁", cls: "badge-warn" },
+      checkpoint:   { label: "Checkpoint",        icon: "📝", cls: "badge-neutral" }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let logs = [];
+    let myAccess = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatShortDate(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "—";
+      const [, m, d] = iso.split("-");
+      return `${d}/${m}`;
+    }
+
+    function getDayName(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+      const [y, m, d] = iso.split("-").map(Number);
+      return DAY_NAMES[new Date(y, m - 1, d).getDay()] || "";
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "—";
+      const [y, m] = ym.split("-").map(Number);
+      return `${MONTH_NAMES[m - 1] || m}/${y}`;
+    }
+
+    function computeAverage(l) {
+      if (typeof l.classAverage === "number" && Number.isFinite(l.classAverage)) return l.classAverage;
+      const vals = [l.scoreReading, l.scoreSpeakingPron, l.scoreExercises].filter((v) => typeof v === "number" && Number.isFinite(v));
+      if (!vals.length) return null;
+      return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
+    }
+
+    function fmtScore(v) {
+      if (typeof v !== "number" || !Number.isFinite(v)) return "N/A";
+      return v.toFixed(1).replace(".", ",");
+    }
+
+    function scoreTextCls(v) {
+      if (typeof v !== "number" || !Number.isFinite(v)) return "";
+      if (v >= 8.0) return "sc-high";
+      if (v >= 7.0) return "sc-good";
+      if (v >= 5.0) return "sc-mid";
+      return "sc-low";
+    }
+
+    function barColor(v) {
+      if (v >= 8.0) return "#1b9973";
+      if (v >= 7.0) return "#142c5c";
+      if (v >= 5.0) return "#e5a800";
+      return "#c83b3b";
+    }
+
+    function cefrBadge(code, withName = false) {
+      if (!CEFR_MAP[code]) return "";
+      return `<span class="cefr-pill cefr-${esc(code)}">${esc(code)}${withName ? " — " + esc(CEFR_MAP[code]) : ""}</span>`;
+    }
+
+    function setLinkDisabled(el, disabled) {
+      if (!el) return;
+      el.style.pointerEvents = disabled ? "none" : "auto";
+      el.style.opacity = disabled ? "0.45" : "1";
+      el.setAttribute("aria-disabled", disabled ? "true" : "false");
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewTeacherNotice", "viewBlocked", "viewDiary"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    function showBlocked(badgeHtml, title, text, actionsHtml = "") {
+      $("blockedBadgeWrap").innerHTML = badgeHtml;
+      $("blockedTitle").textContent = title;
+      $("blockedText").textContent = text;
+      $("blockedActions").innerHTML = actionsHtml || `<a class="btn btn-primary" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>`;
+      setOnlyView("viewBlocked");
+    }
+
+    function formatContent(l) {
+      const parts = [];
+      if (l.lessonType === "grammar") {
+        if (l.unitNumber) parts.push(`Unit ${l.unitNumber}`);
+        if (l.unitLabel) parts.push(l.unitLabel);
+      } else if (l.lessonType === "conversation") {
+        if (l.series) parts.push(l.series);
+        if (l.materialTitle) parts.push(l.materialTitle);
+        else if (l.topic) parts.push(l.topic);
+      } else {
+        if (l.unitLabel) parts.push(l.unitLabel);
+        if (l.topic) parts.push(l.topic);
+      }
+      return parts.filter(Boolean).join(" — ") || "Aula registrada";
+    }
+
+    function getFilteredLogs() {
+      const mon = $("fltMonth").value;
+      const typ = $("fltType").value;
+      return logs.filter((l) => {
+        const comp = l.competence || String(l.date || "").slice(0, 7);
+        if (mon !== "ALL" && comp !== mon) return false;
+        if (typ !== "ALL" && l.lessonType !== typ) return false;
+        return true;
+      });
+    }
+
+    function renderDiary() {
+      const list = getFilteredLogs();
+      const given = list.filter((l) => ATTENDANCE_META[l.attendance]?.given);
+      const missed = list.filter((l) => ATTENDANCE_META[l.attendance]?.missed);
+      const denom = given.length + missed.length;
+
+      const avgField = (field) => {
+        const vals = given.map((l) => l[field]).filter((v) => typeof v === "number" && Number.isFinite(v));
+        return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+      };
+      const mRead = avgField("scoreReading");
+      const mSpeak = avgField("scoreSpeakingPron");
+      const mEx = avgField("scoreExercises");
+      const gCnt = given.filter((l) => l.lessonType === "grammar").length;
+      const cCnt = given.filter((l) => l.lessonType === "conversation").length;
+
+      $("kpiPresence").textContent = String(given.length);
+      $("kpiPresenceSub").textContent = denom ? `${Math.round((given.length / denom) * 100)}% presença` : "Sem faltas";
+      $("kpiRead").textContent = mRead !== null ? fmtScore(mRead) : "—";
+      $("kpiSpeak").textContent = mSpeak !== null ? fmtScore(mSpeak) : "—";
+      $("kpiEx").textContent = mEx !== null ? fmtScore(mEx) : "—";
+      $("kpiSplit").textContent = `${gCnt} / ${cCnt}`;
+
+      // Simple SVG-free bar chart of last 10 evaluated lessons (chronological left→right)
+      const evals = [...list]
+        .filter((l) => ATTENDANCE_META[l.attendance]?.given && computeAverage(l) !== null)
+        .slice(0, 10)
+        .reverse();
+      $("chartCard").classList.toggle("hidden", evals.length < 2);
+      if (evals.length >= 2) {
+        $("chartBars").innerHTML = evals.map((l) => {
+          const avg = computeAverage(l);
+          const pct = Math.max(8, Math.round((avg / 10) * 100));
+          const title = `${formatDateBR(l.date)} — ${LESSON_TYPE_META[l.lessonType]?.label || l.lessonType}: ${fmtScore(avg)}/10`;
+          return `
+            <div class="chart-col" title="${esc(title)}">
+              <span class="chart-val">${esc(fmtScore(avg))}</span>
+              <div class="chart-bar" style="height:${pct}%; background:${barColor(avg)};"></div>
+            </div>`;
+        }).join("");
+        $("chartLbls").innerHTML = evals.map((l) =>
+          `<div class="chart-lbl">${esc(formatShortDate(l.date))}</div>`
+        ).join("");
+      }
+
+      if (!list.length) {
+        $("lessonsContainer").innerHTML = `<div class="empty-state">${logs.length ? "Nenhuma aula encontrada para este filtro." : "Suas aulas aparecerão aqui assim que o professor registrar presença, conteúdo e notas."}</div>`;
+        return;
+      }
+
+      $("lessonsContainer").innerHTML = list.map((l) => {
+        const att = ATTENDANCE_META[l.attendance] || { label: l.attendance, cls: "badge-neutral", given: false };
+        const lt = LESSON_TYPE_META[l.lessonType] || { label: l.lessonType, icon: "", cls: "badge-neutral" };
+        const avg = computeAverage(l);
+        const showScores = avg !== null || att.given;
+        const matHref = safeUrl(l.materialUrl);
+        const exSub = (typeof l.exercisesCorrect === "number" && typeof l.exercisesTotal === "number" && l.exercisesTotal > 0)
+          ? `${l.exercisesCorrect}/${l.exercisesTotal} acertos`
+          : "de 0 a 10";
+
+        return `
+          <article class="lesson-card">
+            <div class="lesson-top">
+              <div>
+                <div class="lesson-date">${esc(formatDateBR(l.date))} <span style="font-weight:500; font-size:0.86rem; color:var(--muted);">• ${esc(getDayName(l.date))}</span></div>
+                <div class="lesson-time">${l.time ? esc(l.time) + " • " : ""}${esc(l.durationMinutes || 60)} min</div>
+              </div>
+              <div class="lesson-badges">
+                ${l.cefrLevel ? cefrBadge(l.cefrLevel, false) : ""}
+                <span class="badge ${esc(lt.cls)}">${lt.icon} ${esc(lt.label)}</span>
+                <span class="badge ${esc(att.cls)}">${esc(att.label)}</span>
+              </div>
+            </div>
+
+            <div class="lesson-content-line">
+              <span>${esc(formatContent(l))}</span>
+              ${matHref ? `<a class="btn btn-sm" href="${esc(matHref)}" target="_blank" rel="noopener noreferrer">Abrir material ↗</a>` : ""}
+            </div>
+
+            ${showScores ? `
+              <div class="scores-strip">
+                <div class="sc-tile">
+                  <span class="sc-lbl">1. Leitura</span>
+                  <span class="sc-num ${scoreTextCls(l.scoreReading)}">${esc(fmtScore(l.scoreReading))}</span>
+                  <span class="sc-sub">${typeof l.scoreReading === "number" ? "de 0 a 10" : "não avaliado"}</span>
+                </div>
+                <div class="sc-tile">
+                  <span class="sc-lbl">2. Fala &amp; Pronúncia</span>
+                  <span class="sc-num ${scoreTextCls(l.scoreSpeakingPron)}">${esc(fmtScore(l.scoreSpeakingPron))}</span>
+                  <span class="sc-sub">${typeof l.scoreSpeakingPron === "number" ? "de 0 a 10" : "não avaliado"}</span>
+                </div>
+                <div class="sc-tile">
+                  <span class="sc-lbl">3. Exercícios Livro/PDF</span>
+                  <span class="sc-num ${scoreTextCls(l.scoreExercises)}">${esc(fmtScore(l.scoreExercises))}</span>
+                  <span class="sc-sub">${typeof l.scoreExercises === "number" ? esc(exSub) : "não avaliado"}</span>
+                </div>
+                <div class="sc-tile sc-avg">
+                  <span class="sc-lbl">Média da aula</span>
+                  <span class="sc-num ${scoreTextCls(avg)}">${avg !== null ? esc(fmtScore(avg)) : "—"}</span>
+                  <span class="sc-sub">${avg !== null ? "de 0 a 10" : "sem notas"}</span>
+                </div>
+              </div>` : ""}
+
+            ${l.studentSummary ? `<div class="feedback-box"><strong>Feedback do professor:</strong>\n${esc(l.studentSummary)}</div>` : ""}
+            ${l.homeworkNote ? `<div class="homework-box"><strong>📌 Homework / Próximo passo:</strong> ${esc(l.homeworkNote)}</div>` : ""}
+          </article>`;
+      }).join("");
+    }
+
+    async function loadStudentDiary(uid) {
+      $("errorBanner").classList.add("hidden");
+      myAccess = null;
+      try {
+        const accSnap = await getDoc(doc(db, "studentAccess", uid));
+        if (accSnap.exists()) myAccess = accSnap.data() || {};
+      } catch (err) {
+        console.error(err);
+      }
+
+      const lvl = myAccess?.cefrLevel || "";
+      const unitsTxt = myAccess?.maxUnitAllowed
+        ? `<div style="font-size:0.78rem; color:var(--muted); margin-top:4px; font-weight:600;">Units liberadas: ${esc(myAccess.startUnit || 1)}–${esc(myAccess.maxUnitAllowed)}</div>`
+        : "";
+      $("myStatusBox").innerHTML = (lvl ? cefrBadge(lvl, true) : `<span class="badge badge-neutral">Nível a definir</span>`) + unitsTxt;
+
+      try {
+        // Filtra estritamente apenas aulas liberadas ao aluno (compatível com regra Firestore sem índice composto!)
+        const q = query(
+          collection(db, "classLogs"),
+          where("uid", "==", uid),
+          where("publishedToStudent", "==", true)
+        );
+        const snap = await getDocs(q);
+        logs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => {
+          const da = `${a.date || ""} ${a.time || "00:00"}`;
+          const dbv = `${b.date || ""} ${b.time || "00:00"}`;
+          return dbv.localeCompare(da);
+        });
+      } catch (err) {
+        console.error("classLogs read error:", err);
+        logs = [];
+        $("errorBanner").textContent = "Não foi possível carregar seu diário de classe agora. Verifique sua conexão ou avise o professor.";
+        $("errorBanner").classList.remove("hidden");
+      }
+
+      const monthSet = new Set();
+      logs.forEach((l) => {
+        const comp = l.competence || String(l.date || "").slice(0, 7);
+        if (/^\d{4}-\d{2}$/.test(comp)) monthSet.add(comp);
+      });
+      const months = Array.from(monthSet).sort().reverse();
+      $("fltMonth").innerHTML = `<option value="ALL">Mês: todos</option>` + months.map((ym) =>
+        `<option value="${esc(ym)}">${esc(formatMonthLabel(ym))}</option>`
+      ).join("");
+
+      renderDiary();
+    }
+
+    $("fltMonth").addEventListener("change", renderDiary);
+    $("fltType").addEventListener("change", renderDiary);
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setLinkDisabled($("topMaterialsLink"), false);
+        setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topExercisesLink"), false);
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
+        setLinkDisabled($("topMaterialsLink"), false);
+        setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topExercisesLink"), false);
+        setOnlyView("viewTeacherNotice");
+        return;
+      }
+
+      $("pausedBanner").classList.add("hidden");
+      let profData = null;
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", user.uid));
+        if (!pSnap.exists()) {
+          setLinkDisabled($("topMaterialsLink"), true);
+          setLinkDisabled($("topAgendaLink"), true);
+          setLinkDisabled($("topExercisesLink"), true);
+          showBlocked(
+            `<span class="badge badge-warn">Cadastro incompleto</span>`,
+            "Conclua seu cadastro primeiro",
+            "Finalize seus dados e aceite das condições no Meu Portal para acessar seu diário de classe."
+          );
+          return;
+        }
+        profData = pSnap.data();
+      } catch (err) {
+        console.error(err);
+        showBlocked(
+          `<span class="badge badge-bad">Erro de leitura</span>`,
+          "Não foi possível verificar seu cadastro",
+          "Verifique sua conexão e tente recarregar a página."
+        );
+        return;
+      }
+
+      const st = profData.accountStatus || "active";
+      if (st === "pending") {
+        setLinkDisabled($("topMaterialsLink"), true);
+        setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topExercisesLink"), true);
+        showBlocked(
+          `<span class="badge badge-warn">Aguardando aprovação</span>`,
+          "Cadastro em análise",
+          "Seu diário de classe será liberado após a aprovação do cadastro e início das suas aulas."
+        );
+        return;
+      }
+      if (st === "placement") {
+        setLinkDisabled($("topMaterialsLink"), true);
+        setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topExercisesLink"), true);
+        showBlocked(
+          `<span class="badge badge-info">Placement Test liberado</span>`,
+          "Finalize seu nivelamento primeiro",
+          "Realize o Placement Test antes de acompanhar o diário de classe.",
+          `<a class="btn btn-primary" style="width:100%;" href="./nivelamento.html">Fazer Placement Test</a>
+           <a class="btn" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>`
+        );
+        return;
+      }
+      if (st === "inactive") {
+        setLinkDisabled($("topMaterialsLink"), true);
+        setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topExercisesLink"), true);
+        showBlocked(
+          `<span class="badge badge-bad">Acesso suspenso</span>`,
+          "Conta temporariamente inativa",
+          "Entre em contato com o professor para reativar suas aulas."
+        );
+        return;
+      }
+
+      setLinkDisabled($("topMaterialsLink"), false);
+      setLinkDisabled($("topAgendaLink"), false);
+      setLinkDisabled($("topExercisesLink"), false);
+
+      if (st === "paused") {
+        const extra = profData.statusNote ? ` Motivo: ${esc(profData.statusNote)}.` : "";
+        $("pausedBanner").innerHTML = `<strong>Matrícula congelada / pausada.</strong>${extra} Seu histórico de aulas continua disponível para consulta.`;
+        $("pausedBanner").classList.remove("hidden");
+      }
+
+      setOnlyView("viewDiary");
+      await loadStudentDiary(user.uid);
+    });
+  </script>
+</body>
+</html>
