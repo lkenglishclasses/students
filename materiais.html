@@ -264,9 +264,77 @@
       background: #fafcff;
     }
 
+
+    .personal-folder-card {
+      background: linear-gradient(135deg, #f4f7fd 0%, #ffffff 100%);
+      border: 1.5px solid #c9d6ef;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .pf-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+    .pf-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .pf-meta { min-width: 0; }
+    .pf-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .pf-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .pf-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .pf-tip {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .pf-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
     @media (max-width: 640px) {
       .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
       .card { padding: 16px; }
+      .personal-folder-card { padding: 16px; }
+      .pf-actions { width: 100%; }
+      .pf-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -325,6 +393,25 @@
 
   <main id="viewLibrary" class="wrap hidden">
     <div id="pausedBanner" class="alert alert-warn hidden"></div>
+
+    <section id="personalFolderCard" class="personal-folder-card hidden" aria-label="Minha pasta pessoal no Google Drive">
+      <div class="pf-left">
+        <div class="pf-icon" aria-hidden="true">📁</div>
+        <div class="pf-meta">
+          <div class="pf-kicker">
+            <span class="badge badge-info">Exclusiva para você</span>
+            <span class="badge badge-neutral">Google Drive</span>
+          </div>
+          <h2 class="pf-title">Minha Pasta Pessoal no Google Drive</h2>
+          <p id="personalFolderNote" class="pf-desc">Acesse seus livros, cadernos de aula e atividades individuais separados diretamente no Google Drive.</p>
+          <span class="pf-tip">Use a mesma conta Google autorizada pelo professor para abrir a pasta.</span>
+        </div>
+      </div>
+      <div class="pf-actions">
+        <a id="personalFolderBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Abrir minha pasta ↗</a>
+      </div>
+    </section>
+
     <div class="card">
       <div class="hero-head">
         <div>
@@ -392,6 +479,8 @@
 
     let items = [];
     let myLevel = "";
+    let myFolderUrl = "";
+    let myFolderNote = "";
     let activeTab = resolveInitialTab();
 
     const $ = (id) => document.getElementById(id);
@@ -488,9 +577,16 @@
       });
 
       if (!list.length) {
-        const msg = !items.length && !myLevel
-          ? "Seu nível CEFR ainda não foi atribuído pelo professor. Assim que ele definir seu nível ou liberar materiais, eles aparecerão aqui."
-          : (q ? "Nenhum material encontrado nesta aba para a busca digitada." : "Nenhum material disponível nesta seção no momento.");
+        let msg = "";
+        if (q) {
+          msg = "Nenhum material encontrado nesta aba para a busca digitada.";
+        } else if (myFolderUrl) {
+          msg = "Nenhum material compartilhado nesta aba no momento — seus arquivos individuais já estão disponíveis na sua pasta pessoal acima.";
+        } else if (!items.length && !myLevel) {
+          msg = "Seu nível CEFR ainda não foi atribuído pelo professor. Assim que ele definir seu nível ou liberar materiais, eles aparecerão aqui.";
+        } else {
+          msg = "Nenhum material disponível nesta seção no momento.";
+        }
         $("materialsContainer").innerHTML = `<div class="empty-state">${esc(msg)}</div>`;
         return;
       }
@@ -524,17 +620,38 @@
       }).join("")}</div>`;
     }
 
+    const DEFAULT_FOLDER_NOTE = "Acesse seus livros, cadernos de aula e atividades individuais separados diretamente no Google Drive.";
+
+    function renderPersonalFolder() {
+      const card = $("personalFolderCard");
+      const href = safeUrl(myFolderUrl);
+      if (!href) {
+        card.classList.add("hidden");
+        $("personalFolderBtn").href = "#";
+        return;
+      }
+      $("personalFolderBtn").href = href;
+      $("personalFolderNote").textContent = myFolderNote || DEFAULT_FOLDER_NOTE;
+      card.classList.remove("hidden");
+    }
+
     async function loadStudentMaterials(uid) {
       myLevel = "";
+      myFolderUrl = "";
+      myFolderNote = "";
       try {
         const accSnap = await getDoc(doc(db, "studentAccess", uid));
         if (accSnap.exists()) {
-          const lvl = accSnap.data().cefrLevel || "";
+          const data = accSnap.data() || {};
+          const lvl = data.cefrLevel || "";
           if (CEFR_MAP[lvl]) myLevel = lvl;
+          myFolderUrl = safeUrl(data.driveFolderUrl || "");
+          myFolderNote = String(data.driveFolderNote || "").trim();
         }
       } catch (err) {
         console.error(err);
       }
+      renderPersonalFolder();
 
       $("myLevelBox").innerHTML = myLevel
         ? `<div style="text-align:right;"><span style="display:block;font-size:0.74rem;color:var(--muted);margin-bottom:3px;font-weight:700;">Seu nível atual</span>${cefrBadge(myLevel, true)}</div>`
@@ -595,6 +712,9 @@
     onAuthStateChanged(auth, async (user) => {
       $("btnLogout").classList.toggle("hidden", !user);
       if (!user) {
+        myFolderUrl = "";
+        myFolderNote = "";
+        $("personalFolderCard").classList.add("hidden");
         setLinkDisabled($("topAgendaLink"), false);
         setLinkDisabled($("topExercisesLink"), false);
         setOnlyView("viewLogin");
