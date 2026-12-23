@@ -423,6 +423,11 @@
       overflow: hidden;
     }
     .gm-status-tag { margin-top: 4px; display: inline-flex; }
+    .gm-match-hint { display: inline-block; font-size: 0.68rem; font-weight: 700; color: var(--ok-text); background: var(--ok-bg); padding: 1px 6px; border-radius: 6px; margin-top: 3px; }
+    .gm-match-alias { color: var(--info-text); background: var(--info-bg); }
+    .gm-save-alias-btn { margin-top: 4px; display: inline-flex; align-items: center; gap: 3px; border: 1px solid #c2d1ef; background: #f2f6fe; color: var(--primary); font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+    .gm-save-alias-btn:hover { background: var(--info-bg); }
+    .gm-save-alias-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .input, select.input, textarea.input {
       width: 100%;
@@ -1587,11 +1592,19 @@
             const email = String(p.email || "").trim().toLowerCase();
             if (email === TEACHER_EMAIL) return;
             const fullName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || p.fullName || p.displayName || email || d.id;
+            const secSet = new Set();
+            if (Array.isArray(p.secondaryEmails)) {
+              p.secondaryEmails.forEach((em) => {
+                const low = String(em || "").trim().toLowerCase();
+                if (low && low !== email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(low)) secSet.add(low);
+              });
+            }
             const obj = {
               uid: d.id,
               fullName,
               firstName: p.firstName || fullName.split(" ")[0] || "Aluno",
               email,
+              secondaryEmails: Array.from(secSet),
               accountStatus: p.accountStatus || "active",
               availability: p.availability || {}
             };
@@ -1707,8 +1720,9 @@
         if (pub === "true" && l.publishedToStudent === false) return false;
         if (pub === "false" && l.publishedToStudent !== false) return false;
         if (!q) return true;
+        const stuSecs = studentsMap[l.uid]?.secondaryEmails || [];
         const hay = [
-          l.studentName, l.studentEmail, l.unitLabel, l.series,
+          l.studentName, l.studentEmail, l.sourceEmail, stuSecs.join(" "), l.unitLabel, l.series,
           l.materialTitle, l.topic, l.studentSummary, l.homeworkNote,
           l.cefrLevel, l.date
         ].join(" ");
@@ -2678,25 +2692,53 @@
       el.classList.remove("hidden");
     }
 
+    function emailMatchKey(em) {
+      const low = String(em || "").toLowerCase().trim();
+      const at = low.lastIndexOf("@");
+      if (at <= 0) return low;
+      let local = low.slice(0, at);
+      let domain = low.slice(at + 1);
+      if (domain === "googlemail.com") domain = "gmail.com";
+      if (domain === "gmail.com") local = local.replace(/\./g, "");
+      return `${local}@${domain}`;
+    }
+
     function resolveEmailAlias(em) {
       const low = String(em || "").toLowerCase().trim();
       return CLIENT_EMAIL_ALIASES[low] || low;
     }
 
     function matchStudentForGmail(rec) {
-      const emailsToTry = [];
-      if (rec.studentEmail) emailsToTry.push(resolveEmailAlias(rec.studentEmail));
-      if (Array.isArray(rec.allEmails)) {
-        rec.allEmails.forEach((em) => {
-          const r = resolveEmailAlias(em);
-          if (r && !emailsToTry.includes(r)) emailsToTry.push(r);
-        });
+      const rawEmails = [];
+      const addRaw = (em) => {
+        const low = String(em || "").toLowerCase().trim();
+        if (low && !rawEmails.includes(low)) rawEmails.push(low);
+      };
+      addRaw(rec.studentEmail || rec.rawEmail);
+      if (Array.isArray(rec.allEmails)) rec.allEmails.forEach(addRaw);
+
+      // 1) Match direto por e-mail principal (normaliza pontos em Gmail)
+      for (const em of rawEmails) {
+        const k = emailMatchKey(em);
+        const found = students.find((s) => emailMatchKey(s.email) === k);
+        if (found) return { uid: found.uid, matchType: "primary" };
       }
-      for (const em of emailsToTry) {
-        const found = students.find((s) => s.email === em);
-        if (found) return found.uid;
+      // 2) Match por e-mails secundários / Agenda salvos em profiles/{uid}.secondaryEmails
+      for (const em of rawEmails) {
+        const k = emailMatchKey(em);
+        const found = students.find((s) => Array.isArray(s.secondaryEmails) && s.secondaryEmails.some((sec) => emailMatchKey(sec) === k));
+        if (found) return { uid: found.uid, matchType: "secondary" };
       }
-      // Fallback: cruza nome do título do Meet com o nome completo do aluno
+      // 3) Fallback: aliases fixos de código (CLIENT_EMAIL_ALIASES)
+      for (const em of rawEmails) {
+        const mapped = resolveEmailAlias(em);
+        if (mapped && mapped !== em) {
+          const mk = emailMatchKey(mapped);
+          const found = students.find((s) => emailMatchKey(s.email) === mk || (Array.isArray(s.secondaryEmails) && s.secondaryEmails.some((sec) => emailMatchKey(sec) === mk)));
+          if (found) return { uid: found.uid, matchType: "alias" };
+        }
+      }
+      // 4) Fallback: cruza nome do título do Meet com o nome completo do aluno
       const titleNorm = norm(rec.meetTitle || "");
       if (titleNorm) {
         let bestUid = "";
@@ -2708,9 +2750,22 @@
             bestLen = fnNorm.length;
           }
         });
-        if (bestUid) return bestUid;
+        if (bestUid) return { uid: bestUid, matchType: "name" };
       }
-      return "";
+      return { uid: "", matchType: "" };
+    }
+
+    function canOfferSaveSecondary(row) {
+      if (!row || !row.uid || row.dupState !== "new") return false;
+      const rawEm = String(row.rawEmail || "").toLowerCase().trim();
+      if (!rawEm || rawEm === TEACHER_EMAIL.toLowerCase()) return false;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEm)) return false;
+      const stu = studentsMap[row.uid];
+      if (!stu) return false;
+      const rawKey = emailMatchKey(rawEm);
+      if (emailMatchKey(stu.email) === rawKey) return false;
+      if (Array.isArray(stu.secondaryEmails) && stu.secondaryEmails.some((sec) => emailMatchKey(sec) === rawKey)) return false;
+      return true;
     }
 
     function computeDupState(row) {
@@ -2735,7 +2790,8 @@
       gmailRows = list
         .filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || "")))
         .map((r) => {
-          const uid = matchStudentForGmail(r);
+          const matchInfo = matchStudentForGmail(r);
+          const uid = matchInfo.uid;
           const langRaw = String(r.language || "en").toLowerCase().trim();
           const language = langRaw === "es" || langRaw === "espanhol" ? "es" : (langRaw === "pt" || langRaw === "portugues" ? "pt" : "en");
           const detStatus = String(r.detectedStatus || "given_detected");
@@ -2756,7 +2812,9 @@
             detectedStatus: detStatus,
             detectedStatusLabel: String(r.detectedStatusLabel || (detStatus === "no_record" ? "Sem registro" : (detStatus === "notes_error" ? "Erro na Ata" : "Dada"))),
             meetTitle: String(r.meetTitle || ""),
-            rawEmail: String(r.studentEmail || ""),
+            rawEmail: String(r.studentEmail || "").trim().toLowerCase(),
+            allEmails: Array.isArray(r.allEmails) ? r.allEmails.map((em) => String(em || "").trim().toLowerCase()).filter(Boolean) : [],
+            matchType: matchInfo.matchType,
             subject: String(r.subject || ""),
             summarySuggested: String(r.summarySuggested || "").slice(0, 800),
             homeworkSuggested: String(r.homeworkSuggested || "").slice(0, 300),
@@ -2914,6 +2972,8 @@
               <td>
                 <select class="gm-sel" data-gm-uid="${idx}" ${isDup ? "disabled" : ""}>${stuOpts}</select>
                 <div style="font-size:0.7rem; color:var(--muted); margin-top:3px; word-break:break-word;">${esc(row.rawEmail || row.meetTitle || "—")}</div>
+                ${row.matchType === "secondary" ? `<span class="gm-match-hint">↪ e-mail secundário</span>` : (row.matchType === "alias" ? `<span class="gm-match-hint gm-match-alias">↪ alias interno</span>` : (row.matchType === "name" ? `<span class="gm-match-hint gm-match-alias">↪ via nome Meet</span>` : ""))}
+                ${canOfferSaveSecondary(row) ? `<div><button type="button" class="gm-save-alias-btn" data-gm-save-alias="${idx}" title="Salvar ${esc(row.rawEmail)} na ficha deste aluno em profiles.secondaryEmails">+ Vincular este e-mail</button></div>` : ""}
               </td>
               <td>
                 <select class="gm-sel" data-gm-lang="${idx}" ${isDup ? "disabled" : ""}>
@@ -3033,6 +3093,64 @@
       renderGmailPreview();
     });
 
+    $("gmPreviewBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-gm-save-alias]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.gmSaveAlias);
+      const row = gmailRows[idx];
+      if (!row || !canOfferSaveSecondary(row)) return;
+      const stu = studentsMap[row.uid];
+      const newEm = String(row.rawEmail || "").trim().toLowerCase();
+
+      // Garante que o e-mail não pertença já a outro aluno
+      const newKey = emailMatchKey(newEm);
+      const otherOwner = students.find((s) =>
+        s.uid !== stu.uid && (emailMatchKey(s.email) === newKey || (Array.isArray(s.secondaryEmails) && s.secondaryEmails.some((sec) => emailMatchKey(sec) === newKey)))
+      );
+      if (otherOwner) {
+        alert(`O e-mail "${newEm}" já está vinculado a ${otherOwner.fullName}.`);
+        return;
+      }
+      if (!confirm(`Salvar "${newEm}" como e-mail secundário de ${stu.fullName}?\n\nO e-mail de login (${stu.email}) não será alterado, e as próximas importações do Gmail/Agenda reconhecerão esse e-mail automaticamente.`)) return;
+
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+      try {
+        const nextSecs = Array.from(new Set([...(Array.isArray(stu.secondaryEmails) ? stu.secondaryEmails : []), newEm]));
+        await setDoc(doc(db, "profiles", stu.uid), {
+          secondaryEmails: nextSecs,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        stu.secondaryEmails = nextSecs;
+
+        // Re-vincula automaticamente todas as outras linhas ainda sem aluno/match por nome que contenham esse e-mail
+        let extraMatched = 0;
+        gmailRows.forEach((gr) => {
+          if (gr.dupState !== "new") return;
+          const hasEm = emailMatchKey(gr.rawEmail) === newKey || (Array.isArray(gr.allEmails) && gr.allEmails.some((em) => emailMatchKey(em) === newKey));
+          if (!hasEm) return;
+          if (!gr.uid || (gr.uid === stu.uid && gr.matchType !== "primary")) {
+            if (!gr.uid) extraMatched++;
+            gr.uid = stu.uid;
+            gr.matchType = "secondary";
+            gr.dupState = computeDupState(gr);
+            if (gr.dupState === "new" && gr.detectedStatus === "given_detected") gr.selected = true;
+          }
+        });
+
+        renderGmailPreview();
+        showToast(extraMatched
+          ? `E-mail vinculado a ${stu.firstName} (+${extraMatched} aula(s) associada(s) na prévia)!`
+          : `E-mail secundário salvo para ${stu.firstName}!`
+        );
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar e-mail secundário no Firestore (" + (err?.code || "erro") + ").");
+        btn.disabled = false;
+        btn.textContent = "+ Vincular este e-mail";
+      }
+    });
+
     $("gmPreviewBody").addEventListener("change", (e) => {
       const selCb = e.target.closest("[data-gm-sel]");
       if (selCb) {
@@ -3054,6 +3172,7 @@
         const row = gmailRows[idx];
         if (!row) return;
         row.uid = uidSel.value;
+        row.matchType = row.uid ? "manual" : "";
         row.dupState = computeDupState(row);
         row.selected = row.dupState === "new" && Boolean(row.uid) && row.detectedStatus === "given_detected";
         renderGmailPreview();
@@ -3135,6 +3254,7 @@
           studentSummary: (row.summarySuggested || "").slice(0, 800),
           homeworkNote: (row.homeworkSuggested || "").slice(0, 300),
           publishedToStudent: false,
+          ...(row.rawEmail && row.rawEmail !== stu.email ? { sourceEmail: row.rawEmail } : {}),
           externalKey: row.externalKey,
           importSource: row.source,
           createdAt: serverTimestamp(),
