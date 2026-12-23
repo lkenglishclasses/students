@@ -1034,6 +1034,17 @@
         .trim();
     }
 
+    function emailMatchKey(em) {
+      const low = String(em || "").toLowerCase().trim();
+      const at = low.lastIndexOf("@");
+      if (at <= 0) return low;
+      let local = low.slice(0, at);
+      let domain = low.slice(at + 1);
+      if (domain === "googlemail.com") domain = "gmail.com";
+      if (domain === "gmail.com") local = local.replace(/\./g, "");
+      return `${local}@${domain}`;
+    }
+
     function safeUrl(url) {
       const s = String(url || "").trim();
       if (!s) return "";
@@ -1170,7 +1181,10 @@
             const email = String(p.email || "").trim().toLowerCase();
             if (email === TEACHER_EMAIL) return;
             const fullName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || p.fullName || p.displayName || email || d.id;
-            students.push({ uid: d.id, fullName, email, accountStatus: p.accountStatus || "active" });
+            const secondaryEmails = Array.isArray(p.secondaryEmails)
+              ? Array.from(new Set(p.secondaryEmails.map((em) => String(em || "").trim().toLowerCase()).filter((em) => em && em !== email)))
+              : [];
+            students.push({ uid: d.id, fullName, email, secondaryEmails, accountStatus: p.accountStatus || "active" });
           });
           students.sort((a, b) => a.fullName.localeCompare(b.fullName, "pt-BR"));
         }
@@ -1285,7 +1299,7 @@
         if (activeFolderFilter === "WITH" && !hasFolder) return false;
         if (activeFolderFilter === "WITHOUT" && hasFolder) return false;
         if (!q) return true;
-        return norm(`${s.fullName} ${s.email} ${acc.driveFolderUrl || ""} ${acc.driveFolderNote || ""}`).includes(q);
+        return norm(`${s.fullName} ${s.email} ${(s.secondaryEmails || []).join(" ")} ${acc.driveFolderUrl || ""} ${acc.driveFolderNote || ""}`).includes(q);
       });
       if (!list.length) {
         $("studentsLevelBody").innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhum aluno encontrado para o filtro atual.</td></tr>`;
@@ -1322,7 +1336,7 @@
           <tr data-stu-row="${esc(s.uid)}">
             <td>
               <strong>${esc(s.fullName)}</strong>
-              <br><span style="font-size:0.78rem; color:var(--muted);">${esc(s.email)}</span>
+              <br><span style="font-size:0.78rem; color:var(--muted);">${esc(s.email)}</span>${(s.secondaryEmails || []).length ? `<br><span style="font-size:0.72rem; color:var(--primary); font-weight:600;">Alt.: ${esc(s.secondaryEmails.join(", "))}</span>` : ""}
             </td>
             <td>${stBadge}</td>
             <td style="font-size:0.81rem; color:var(--muted);">${esc(refParts.join(" • ") || "—")}</td>
@@ -1673,7 +1687,14 @@
         alert("Cole primeiro as linhas copiadas da planilha PVT_STDS_Pastas.");
         return;
       }
-      const stuByEmail = new Map(students.map((s) => [s.email, s]));
+      const stuByEmail = new Map();
+      students.forEach((s) => {
+        if (s.email) stuByEmail.set(emailMatchKey(s.email), s);
+        (s.secondaryEmails || []).forEach((sec) => {
+          const k = emailMatchKey(sec);
+          if (!stuByEmail.has(k)) stuByEmail.set(k, s);
+        });
+      });
       const seenUid = new Set();
       bulkDriveRows = [];
 
@@ -1696,7 +1717,7 @@
           bulkDriveRows.push({ email, url, student: null, kind: "invalid", selected: false });
           return;
         }
-        const stu = stuByEmail.get(email);
+        const stu = stuByEmail.get(emailMatchKey(email));
         if (!stu) {
           bulkDriveRows.push({ email, url, student: null, kind: "no_account", selected: false });
           return;
