@@ -143,6 +143,10 @@
     .cefr-B2 { background: var(--cefr-b2); color: #ffffff; }
     .cefr-C1 { background: var(--cefr-c1); color: #ffffff; }
     .cefr-C2 { background: var(--cefr-c2); color: #ffffff; }
+    .lang-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
+    .lang-en { background: #e8eefb; color: #142c5c; }
+    .lang-es { background: #fff1db; color: #9a4a00; }
+    .lang-pt { background: #e6f7ed; color: #116938; }
 
     .alert {
       padding: 12px 15px;
@@ -479,6 +483,12 @@
       <div class="toolbar">
         <h2 style="font-size:1.1rem; color:var(--primary);">Histórico de Aulas</h2>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <select id="fltLanguage" class="input hidden">
+            <option value="ALL">Idioma: todos</option>
+            <option value="en">Inglês</option>
+            <option value="es">Espanhol</option>
+            <option value="pt">Português</option>
+          </select>
           <select id="fltMonth" class="input"><option value="ALL">Mês: todos</option></select>
           <select id="fltType" class="input">
             <option value="ALL">Tipo: todos</option>
@@ -521,6 +531,11 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const LANGUAGE_META = {
+      en: { label: "Inglês",    cls: "lang-en" },
+      es: { label: "Espanhol",  cls: "lang-es" },
+      pt: { label: "Português", cls: "lang-pt" }
+    };
     const CEFR_MAP = {
       A1: "Beginner",
       A2: "Elementary",
@@ -628,6 +643,16 @@
       return "#c83b3b";
     }
 
+    function getLogLang(l) {
+      const v = String(l?.language || "en").toLowerCase().trim();
+      return LANGUAGE_META[v] ? v : "en";
+    }
+
+    function langBadge(code) {
+      const k = LANGUAGE_META[code] ? code : "en";
+      return `<span class="lang-pill ${esc(LANGUAGE_META[k].cls)}">${esc(LANGUAGE_META[k].label)}</span>`;
+    }
+
     function cefrBadge(code, withName = false) {
       if (!CEFR_MAP[code]) return "";
       return `<span class="cefr-pill cefr-${esc(code)}">${esc(code)}${withName ? " — " + esc(CEFR_MAP[code]) : ""}</span>`;
@@ -656,8 +681,9 @@
 
     function formatContent(l) {
       const parts = [];
+      const lang = getLogLang(l);
       if (l.lessonType === "grammar") {
-        if (l.unitNumber) parts.push(`Unit ${l.unitNumber}`);
+        if (l.unitNumber) parts.push(lang === "en" ? `Unit ${l.unitNumber}` : `Lição ${l.unitNumber}`);
         if (l.unitLabel) parts.push(l.unitLabel);
       } else if (l.lessonType === "conversation") {
         if (l.series) parts.push(l.series);
@@ -671,9 +697,11 @@
     }
 
     function getFilteredLogs() {
+      const lang = $("fltLanguage").value;
       const mon = $("fltMonth").value;
       const typ = $("fltType").value;
       return logs.filter((l) => {
+        if (lang !== "ALL" && getLogLang(l) !== lang) return false;
         const comp = l.competence || String(l.date || "").slice(0, 7);
         if (mon !== "ALL" && comp !== mon) return false;
         if (typ !== "ALL" && l.lessonType !== typ) return false;
@@ -682,6 +710,10 @@
     }
 
     function renderDiary() {
+      const uniqueLangs = new Set(logs.map((l) => getLogLang(l)));
+      const showLangUi = uniqueLangs.size > 1 || uniqueLangs.has("es") || uniqueLangs.has("pt");
+      $("fltLanguage").classList.toggle("hidden", !showLangUi);
+      if (!showLangUi) $("fltLanguage").value = "ALL";
       const list = getFilteredLogs();
       const given = list.filter((l) => ATTENDANCE_META[l.attendance]?.given);
       const missed = list.filter((l) => ATTENDANCE_META[l.attendance]?.missed);
@@ -749,7 +781,8 @@
                 <div class="lesson-time">${l.time ? esc(l.time) + " • " : ""}${esc(l.durationMinutes || 60)} min</div>
               </div>
               <div class="lesson-badges">
-                ${l.cefrLevel ? cefrBadge(l.cefrLevel, false) : ""}
+                ${showLangUi ? langBadge(getLogLang(l)) : ""}
+                ${l.cefrLevel && getLogLang(l) === "en" ? cefrBadge(l.cefrLevel, false) : ""}
                 <span class="badge ${esc(lt.cls)}">${lt.icon} ${esc(lt.label)}</span>
                 <span class="badge ${esc(att.cls)}">${esc(att.label)}</span>
               </div>
@@ -839,6 +872,7 @@
       renderDiary();
     }
 
+    $("fltLanguage").addEventListener("change", renderDiary);
     $("fltMonth").addEventListener("change", renderDiary);
     $("fltType").addEventListener("change", renderDiary);
     $("btnLogout").addEventListener("click", () => signOut(auth));
