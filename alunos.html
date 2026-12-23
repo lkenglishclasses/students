@@ -278,6 +278,104 @@
     table.data tr:last-child td { border-bottom: none; }
     .row-actions { display: inline-flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .muted-sm { color: var(--muted); font-size: 0.79rem; }
+    .alt-email-line { display: block; color: var(--primary); font-size: 0.74rem; font-weight: 600; margin-top: 2px; word-break: break-word; }
+    .field-hint { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 3px; line-height: 1.35; }
+    .email-mgr-box {
+      border: 1px solid #d5dff2;
+      background: #f6f9ff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+    .email-mgr-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .email-mgr-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .email-add-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .email-add-row .input { background: #fff; }
+    .sec-email-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .sec-email-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+    }
+    .sec-email-addr {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .sec-email-actions {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-xs { padding: 4px 10px; font-size: 0.76rem; }
+    .btn-danger { color: var(--bad-text); border-color: #f2bdbd; background: #fff9f9; }
+    .btn-danger:hover { background: var(--bad-bg); }
+    .swap-panel {
+      margin-top: 12px;
+      background: #fffdf5;
+      border: 1.5px solid #edd278;
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .swap-panel.is-admin {
+      background: #f8faff;
+      border-color: #9bb4e4;
+    }
+    .swap-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    .swap-code {
+      width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      background: #10203f;
+      color: #eaf0fc;
+      border: 1px solid #243b69;
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin: 8px 0;
+      resize: vertical;
+    }
+    .primary-email-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .primary-email-row .input { flex: 1; min-width: 220px; background: #fff; }
+
 
     /* Forms */
     .field { margin-bottom: 14px; }
@@ -743,6 +841,11 @@
                 <input id="crBirthDate" class="input" type="date" />
               </div>
             </div>
+            <div class="field">
+              <label class="fl" for="crSecondaryEmails">E-mails secundários / Agenda (opcional)</label>
+              <input id="crSecondaryEmails" class="input" type="text" placeholder="Ex.: outro@gmail.com, aluno@empresa.com" />
+              <span class="field-hint">Separe por vírgula. Usados para vincular automaticamente convites do Google Agenda, Meet, rascunhos do Gmail e pastas do Drive (não altera o login).</span>
+            </div>
 
             <div class="field-row">
               <div class="field">
@@ -956,11 +1059,7 @@
             <input id="edLastName" class="input" type="text" required />
           </div>
         </div>
-        <div class="field-row-3">
-          <div class="field">
-            <label class="fl" for="edEmail">E-mail (login)</label>
-            <input id="edEmail" class="input" type="email" disabled />
-          </div>
+        <div class="field-row">
           <div class="field">
             <label class="fl" for="edPhone">Telefone / WhatsApp</label>
             <input id="edPhone" class="input" type="tel" />
@@ -969,6 +1068,34 @@
             <label class="fl" for="edBirthDate">Data de Nascimento</label>
             <input id="edBirthDate" class="input" type="date" />
           </div>
+        </div>
+
+        <div class="email-mgr-box">
+          <div class="email-mgr-head">
+            <span class="email-mgr-title">E-mails &amp; Login (exclusivo do professor)</span>
+            <span id="edAuthStateBadge" class="badge badge-neutral">—</span>
+          </div>
+
+          <div class="field" style="margin-bottom:10px;">
+            <label class="fl" for="edEmail">E-mail principal (login)</label>
+            <div class="primary-email-row">
+              <input id="edEmail" class="input" type="email" placeholder="aluno@exemplo.com" />
+              <button id="edCreateLoginBtn" class="btn btn-sm btn-primary hidden" type="button">Criar login com este e-mail</button>
+            </div>
+            <span id="edPrimaryEmailHint" class="field-hint"></span>
+          </div>
+
+          <div class="field" style="margin-bottom:4px;">
+            <label class="fl" for="edNewSecEmail">E-mails secundários (Google Agenda, Meet, Gmail, Drive)</label>
+            <div class="email-add-row">
+              <input id="edNewSecEmail" class="input" type="email" placeholder="Ex.: camy.stefani2@gmail.com" />
+              <button id="btnAddSecEmail" class="btn btn-sm" type="button">+ Adicionar</button>
+            </div>
+            <span class="field-hint">Para Gmail, variações com ou sem ponto (ex.: <code>a.b@gmail.com</code> e <code>ab@gmail.com</code>) são reconhecidas automaticamente na busca e na importação do Diário.</span>
+            <div id="edSecList" class="sec-email-list"></div>
+          </div>
+
+          <div id="edSwapPanel" class="swap-panel hidden"></div>
         </div>
         <div class="field-row">
           <div class="field">
@@ -1076,9 +1203,13 @@
       getFirestore,
       collection,
       doc,
+      getDoc,
       getDocs,
       setDoc,
       updateDoc,
+      deleteDoc,
+      query,
+      where,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1103,7 +1234,7 @@
     ];
     const HOURS = Array.from({ length: 15 }, (_, i) => `${String(i + 7).padStart(2, "0")}:00`);
     const EXPORT_HEADERS = [
-      "Nome", "Sobrenome", "E-mail", "Telefone", "Data Nascimento",
+      "Nome", "Sobrenome", "E-mail", "E-mails Secundarios", "Telefone", "Data Nascimento",
       "Interesses", "Perdeu Oportunidade", "Endereco", "Complemento",
       "Cidade", "Estado", "CEP", "Aulas/Semana", "Plano",
       "Disponibilidade", "Status", "Previsao Retorno", "Observacao",
@@ -1114,6 +1245,7 @@
       firstName: ["nome", "first name", "firstname", "aluno", "alunoa", "nome completo", "nome do aluno", "estudante"],
       lastName: ["sobrenome", "last name", "lastname", "apelido"],
       email: ["email", "e-mail", "mail", "login", "email do aluno", "e-mail do aluno"],
+      secondaryEmails: ["emails secundarios", "e mails secundarios", "email secundario", "e mail secundario", "email alternativo", "emails alternativos", "e mail alternativo", "alias", "aliases", "email agenda", "secondaryemails", "secondary emails"],
       phone: ["telefone", "celular", "whatsapp", "fone", "contato", "tel", "phone", "telefone celular whatsapp", "telefone whatsapp"],
       birthDate: ["data nascimento", "data de nascimento", "nascimento", "aniversario", "birth date", "birthdate", "dt nasc"],
       interests: ["interesses", "interesse", "objetivo", "objetivos", "interests"],
@@ -1147,6 +1279,8 @@
     let allStudents = [];
     let billingMap = {};
     let editingUid = null;
+    let edSecondaryList = [];
+    let pendingSwapEmail = "";
     let parsedMatrix = [];
     let previewRows = [];
     let lastFileName = "";
@@ -1194,6 +1328,72 @@
 
     function isValidEmail(email) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+    }
+
+    function emailMatchKey(email) {
+      const low = String(email || "").trim().toLowerCase();
+      const at = low.lastIndexOf("@");
+      if (at <= 0) return low;
+      let local = low.slice(0, at);
+      let domain = low.slice(at + 1);
+      if (domain === "googlemail.com") domain = "gmail.com";
+      if (domain === "gmail.com") local = local.replace(/\./g, "");
+      return `${local}@${domain}`;
+    }
+
+    function normalizeSecondaryArray(arr, primaryEmail = "") {
+      const primKey = emailMatchKey(primaryEmail);
+      const seenKeys = new Set();
+      const out = [];
+      (Array.isArray(arr) ? arr : []).forEach((item) => {
+        const em = String(item || "").trim().toLowerCase();
+        if (!em || !isValidEmail(em)) return;
+        const mk = emailMatchKey(em);
+        if (primKey && mk === primKey) return;
+        if (seenKeys.has(mk)) return;
+        seenKeys.add(mk);
+        out.push(em);
+      });
+      return out;
+    }
+
+    function parseSecondaryEmailsInput(raw, primaryEmail = "") {
+      const prim = String(primaryEmail || "").trim().toLowerCase();
+      const tokens = String(raw || "").split(/[\s,;]+/).map((t) => t.trim().toLowerCase()).filter(Boolean);
+      const invalid = [];
+      const valid = [];
+      const seen = new Set();
+      tokens.forEach((em) => {
+        if (!isValidEmail(em)) {
+          if (!invalid.includes(em)) invalid.push(em);
+          return;
+        }
+        if (em === prim || seen.has(em)) return;
+        seen.add(em);
+        valid.push(em);
+      });
+      return { valid, invalid };
+    }
+
+    function findEmailConflict(candidateEmails, ignoreUid = "") {
+      const teacherKey = emailMatchKey(TEACHER_EMAIL);
+      for (const em of candidateEmails) {
+        const mk = emailMatchKey(em);
+        if (mk === teacherKey) {
+          return { email: em, owner: "conta do professor" };
+        }
+        for (const s of allStudents) {
+          if (ignoreUid && s.uid === ignoreUid) continue;
+          const pEm = String(s.email || "").trim().toLowerCase();
+          const pKey = emailMatchKey(pEm);
+          const secs = normalizeSecondaryArray(s.secondaryEmails, pEm);
+          if (pKey === mk || secs.some((sec) => emailMatchKey(sec) === mk)) {
+            const ownerName = `${s.firstName || ""} ${s.lastName || ""}`.trim() || pEm || s.uid;
+            return { email: em, owner: ownerName };
+          }
+        }
+      }
+      return null;
     }
 
     function generateTempPassword() {
@@ -1372,7 +1572,8 @@
           return false;
         }
         if (!q) return true;
-        return normPlain(`${s.firstName || ""} ${s.lastName || ""} ${s.email || ""} ${s.phone || ""} ${s.address?.city || ""}`).includes(q);
+        const secs = normalizeSecondaryArray(s.secondaryEmails, s.email);
+        return normPlain(`${s.firstName || ""} ${s.lastName || ""} ${s.email || ""} ${secs.join(" ")} ${s.phone || ""} ${s.address?.city || ""}`).includes(q);
       });
 
       if (!rows.length) {
@@ -1393,9 +1594,13 @@
         const resetBtn = (!pre && s.email)
           ? `<button class="btn btn-sm" data-reset-pw="${esc(s.email)}" type="button" title="Enviar e-mail de criação/redefinição de senha">Link senha</button>`
           : "";
+        const altEmails = normalizeSecondaryArray(s.secondaryEmails, s.email);
+        const altHtml = altEmails.length
+          ? `<span class="alt-email-line" title="E-mails secundários / Agenda">Alt.: ${esc(altEmails.join(", "))}</span>`
+          : "";
         return `
           <tr>
-            <td><strong>${esc(s.firstName)} ${esc(s.lastName)}</strong>${vipBadge}${preBadge}<br><span class="muted-sm">${esc(s.email || "")}</span></td>
+            <td><strong>${esc(s.firstName)} ${esc(s.lastName)}</strong>${vipBadge}${preBadge}<br><span class="muted-sm">${esc(s.email || "")}</span>${altHtml}</td>
             <td>${phoneHtml}${s.address?.city ? `<br><span class="muted-sm">${esc(s.address.city)}${s.address?.state ? `/${esc(s.address.state)}` : ""}</span>` : ""}</td>
             <td>${esc(s.paymentPlan || "—")}<br><span class="muted-sm">${s.classesPerWeek ? `${s.classesPerWeek}x/sem.` : "—"}</span></td>
             <td><span class="badge ${meta.cls}">${meta.label}</span><br><span class="muted-sm">${termsTxt}</span></td>
@@ -1455,7 +1660,12 @@
         return;
       }
 
-      const dup = allStudents.find((s) => String(s.email || "").toLowerCase() === email);
+      const emailKey = emailMatchKey(email);
+      const dup = allStudents.find((s) => {
+        const pEm = String(s.email || "").toLowerCase();
+        if (emailMatchKey(pEm) === emailKey) return true;
+        return normalizeSecondaryArray(s.secondaryEmails, pEm).some((sec) => emailMatchKey(sec) === emailKey);
+      });
       if (dup && mode !== "existing_uid") {
         $("crError").textContent = `Já existe uma ficha para ${email} (${dup.firstName} ${dup.lastName}). Edite-a na aba Lista & Edição.`;
         $("crError").classList.remove("hidden");
@@ -1485,6 +1695,15 @@
           }
         }
 
+        const crSecParsed = parseSecondaryEmailsInput($("crSecondaryEmails").value, email);
+        if (crSecParsed.invalid.length) {
+          throw new Error(`E-mail secundário inválido: ${crSecParsed.invalid.join(", ")}`);
+        }
+        const crConflict = findEmailConflict(crSecParsed.valid, mode === "existing_uid" ? targetUid : "");
+        if (crConflict) {
+          throw new Error(`O e-mail secundário "${crConflict.email}" já está vinculado a ${crConflict.owner}.`);
+        }
+
         const missedVal = getRadio("crMissed");
         const cpwRaw = $("crClassesPerWeek").value;
         const termsAccepted = $("crTermsAccepted").checked
@@ -1495,6 +1714,7 @@
           firstName,
           lastName,
           email,
+          secondaryEmails: crSecParsed.valid,
           phone: $("crPhone").value.trim(),
           birthDate: $("crBirthDate").value || "",
           interests: collectChecks("crInterest"),
@@ -1555,19 +1775,322 @@
       }
     });
 
-    // EDIT MODAL
+    // EDIT MODAL & GERENCIADOR DE E-MAILS / LOGIN
+    function renderEdSecondaryList() {
+      const box = $("edSecList");
+      if (!edSecondaryList.length) {
+        box.innerHTML = `<span class="field-hint" style="margin-top:6px;">Nenhum e-mail secundário cadastrado ainda.</span>`;
+        return;
+      }
+      box.innerHTML = edSecondaryList.map((em, idx) => `
+        <div class="sec-email-item">
+          <span class="sec-email-addr">${esc(em)}</span>
+          <div class="sec-email-actions">
+            <button class="btn btn-xs btn-primary" type="button" data-promote-sec="${idx}" title="Tornar este o e-mail principal de login (o atual vira secundário)">⇄ Mudar para principal</button>
+            <button class="btn btn-xs btn-danger" type="button" data-remove-sec="${idx}">Remover</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function hideSwapPanel() {
+      pendingSwapEmail = "";
+      $("edSwapPanel").classList.add("hidden");
+      $("edSwapPanel").innerHTML = "";
+    }
+
+    function buildCloudShellSwapCommand(uid, oldEmail, newEmail) {
+      const jsLines = [
+        'const admin = require("firebase-admin");',
+        'admin.initializeApp({ projectId: "exercicios-lk" });',
+        `const UID = ${JSON.stringify(uid)};`,
+        `const OLD_EMAIL = ${JSON.stringify(oldEmail)};`,
+        `const NEW_EMAIL = ${JSON.stringify(newEmail)};`,
+        'function emailKey(em) {',
+        '  const low = String(em || "").trim().toLowerCase();',
+        '  const i = low.lastIndexOf("@");',
+        '  if (i <= 0) return low;',
+        '  let l = low.slice(0, i), d = low.slice(i + 1);',
+        '  if (d === "googlemail.com") d = "gmail.com";',
+        '  if (d === "gmail.com") l = l.replace(/\\./g, "");',
+        '  return l + "@" + d;',
+        '}',
+        '(async () => {',
+        '  const authAdmin = admin.auth();',
+        '  const db = admin.firestore();',
+        '  try {',
+        '    const existing = await authAdmin.getUserByEmail(NEW_EMAIL);',
+        '    if (existing.uid !== UID) {',
+        '      console.error("ABORTADO: " + NEW_EMAIL + " ja pertence a outro UID (" + existing.uid + ").");',
+        '      process.exit(1);',
+        '    }',
+        '  } catch (e) {',
+        '    if (e.code !== "auth/user-not-found") throw e;',
+        '  }',
+        '  await authAdmin.updateUser(UID, { email: NEW_EMAIL, emailVerified: false });',
+        '  const pRef = db.collection("profiles").doc(UID);',
+        '  const pSnap = await pRef.get();',
+        '  const curSecs = pSnap.exists && Array.isArray(pSnap.data().secondaryEmails) ? pSnap.data().secondaryEmails : [];',
+        '  const newKey = emailKey(NEW_EMAIL);',
+        '  const seen = new Set();',
+        '  const nextSecs = [];',
+        '  for (const em of [...curSecs, OLD_EMAIL]) {',
+        '    const low = String(em || "").trim().toLowerCase();',
+        '    if (!low) continue;',
+        '    const mk = emailKey(low);',
+        '    if (mk === newKey || seen.has(mk)) continue;',
+        '    seen.add(mk); nextSecs.push(low);',
+        '  }',
+        '  await pRef.set({ email: NEW_EMAIL, secondaryEmails: nextSecs, updatedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });',
+        '  const aRef = db.collection("studentAccess").doc(UID);',
+        '  if ((await aRef.get()).exists) await aRef.set({ studentEmail: NEW_EMAIL, updatedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });',
+        '  const logsSnap = await db.collection("classLogs").where("uid", "==", UID).get();',
+        '  for (let i = 0; i < logsSnap.docs.length; i += 400) {',
+        '    const batch = db.batch();',
+        '    logsSnap.docs.slice(i, i + 400).forEach((d) => batch.update(d.ref, { studentEmail: NEW_EMAIL }));',
+        '    await batch.commit();',
+        '  }',
+        '  console.log("OK! Login e Firestore atualizados para " + NEW_EMAIL + " (UID mantido: " + UID + "). Aulas atualizadas: " + logsSnap.size);',
+        '})().catch((err) => { console.error(err); process.exit(1); });'
+      ];
+      return [
+        'gcloud config set project exercicios-lk',
+        'mkdir -p /tmp/lk-admin && npm --prefix /tmp/lk-admin install --no-save firebase-admin >/dev/null',
+        "cat << 'EOF' > /tmp/lk-admin/trocar-email.js",
+        ...jsLines,
+        'EOF',
+        'NODE_PATH=/tmp/lk-admin/node_modules GOOGLE_CLOUD_PROJECT=exercicios-lk node /tmp/lk-admin/trocar-email.js'
+      ].join('\n');
+    }
+
+    function openSwapPanel(newEmail) {
+      const s = allStudents.find((x) => x.uid === editingUid);
+      if (!s) return;
+      const oldEmail = String(s.email || "").trim().toLowerCase();
+      const targetEmail = String(newEmail || "").trim().toLowerCase();
+      pendingSwapEmail = targetEmail;
+      const panel = $("edSwapPanel");
+      $("edError").classList.add("hidden");
+
+      if (isPreProfile(s)) {
+        panel.className = "swap-panel";
+        panel.innerHTML = `
+          <div class="swap-title">⇄ Mudar para e-mail principal (ficha ainda sem login)</div>
+          <p style="font-size:0.83rem; color:var(--text); margin-bottom:9px;">
+            O principal passará de <strong>${esc(oldEmail || "—")}</strong> para <strong>${esc(targetEmail)}</strong>${oldEmail ? ` (e <strong>${esc(oldEmail)}</strong> será movido para os e-mails secundários).` : "."}
+          </p>
+          <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:11px;">
+            <label class="check-item" style="font-size:0.83rem;">
+              <input id="swapCreateAuth" type="checkbox" checked />
+              <span><strong>Criar login no Firebase Authentication</strong> com <code>${esc(targetEmail)}</code> (migra a ficha e aulas vinculadas para o novo UID real)</span>
+            </label>
+            <label class="check-item" style="font-size:0.83rem; padding-left:22px;">
+              <input id="swapSendReset" type="checkbox" checked />
+              <span>Enviar link de criação/redefinição de senha para <strong>${esc(targetEmail)}</strong></span>
+            </label>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnConfirmSwapPre" class="btn btn-sm btn-primary" type="button">Confirmar troca</button>
+            <button id="btnCancelSwap" class="btn btn-sm" type="button">Cancelar</button>
+          </div>`;
+        const cAuth = $("swapCreateAuth");
+        const cReset = $("swapSendReset");
+        if (cAuth && cReset) {
+          cAuth.addEventListener("change", () => {
+            cReset.disabled = !cAuth.checked;
+            if (!cAuth.checked) cReset.checked = false;
+          });
+        }
+      } else {
+        const cmd = buildCloudShellSwapCommand(s.uid, oldEmail, targetEmail);
+        panel.className = "swap-panel is-admin";
+        panel.innerHTML = `
+          <div class="swap-title">🔐 Trocar e-mail de login (conta já ativa no Firebase Auth)</div>
+          <p style="font-size:0.82rem; color:var(--text); line-height:1.45;">
+            Como este aluno já possui login no Firebase Authentication (UID <code>${esc(s.uid)}</code>), por segurança o navegador não altera o login de outra conta sozinho.
+            Rode o comando abaixo no <strong>Google Cloud Shell</strong> (gratuito, no navegador): ele altera o login para <strong>${esc(targetEmail)}</strong>, move <strong>${esc(oldEmail)}</strong> para secundários e atualiza o Firestore mantendo 100% do histórico.
+          </p>
+          <textarea id="swapCloudCmd" class="swap-code" rows="8" readonly></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <button id="btnCopyCloudCmd" class="btn btn-sm btn-primary" type="button">Copiar comando Cloud Shell</button>
+            <button id="btnVerifyAndReset" class="btn btn-sm btn-ok" type="button">Já executei → Verificar e enviar reset de senha</button>
+            <button id="btnCancelSwap" class="btn btn-sm" type="button">Fechar</button>
+          </div>`;
+        $("swapCloudCmd").value = cmd;
+      }
+      panel.classList.remove("hidden");
+    }
+
+    async function migratePreProfileToAuth(oldUid, newPrimaryEmail, nextSecondaryList, sendReset) {
+      const oldStu = allStudents.find((x) => x.uid === oldUid);
+      if (!oldStu) throw new Error("Ficha do aluno não encontrada.");
+      const conflict = findEmailConflict([newPrimaryEmail], oldUid);
+      if (conflict) {
+        throw new Error(`O e-mail "${conflict.email}" já está vinculado a ${conflict.owner}.`);
+      }
+
+      const sAuth = getSecondaryAuth();
+      let newUid = "";
+      try {
+        const cred = await createUserWithEmailAndPassword(sAuth, newPrimaryEmail, generateTempPassword());
+        newUid = cred.user.uid;
+      } finally {
+        try { await signOut(sAuth); } catch {}
+      }
+
+      // Copia a ficha profiles/{oldUid} para profiles/{newUid} preservando todos os dados atuais da tela
+      const pOldSnap = await getDoc(doc(db, "profiles", oldUid));
+      const baseData = pOldSnap.exists() ? { ...pOldSnap.data() } : { ...oldStu };
+      delete baseData.uid;
+      const missedVal = getRadio("edMissed");
+      const cpwRaw = $("edClassesPerWeek").value;
+      const newProfilePayload = {
+        ...baseData,
+        firstName: $("edFirstName").value.trim() || baseData.firstName || "",
+        lastName: $("edLastName").value.trim() || baseData.lastName || "",
+        email: newPrimaryEmail,
+        secondaryEmails: normalizeSecondaryArray(nextSecondaryList, newPrimaryEmail),
+        phone: $("edPhone").value.trim(),
+        birthDate: $("edBirthDate").value || "",
+        interests: collectChecks("edInterest"),
+        missedOpportunity: missedVal === "sim" ? true : missedVal === "nao" ? false : null,
+        address: {
+          street: $("edStreet").value.trim(),
+          complement: $("edComplement").value.trim(),
+          city: $("edCity").value.trim(),
+          state: $("edState").value.trim(),
+          zip: $("edZip").value.trim()
+        },
+        classesPerWeek: cpwRaw ? Number(cpwRaw) : null,
+        paymentPlan: getRadio("edPlan") || baseData.paymentPlan || "",
+        availability: collectAvail("ed"),
+        accountStatus: $("edStatus").value,
+        returnDate: $("edReturnDate").value || "",
+        statusNote: $("edStatusNote").value.trim(),
+        isPreProfile: false,
+        migratedFromUid: oldUid,
+        updatedAt: serverTimestamp()
+      };
+      await setDoc(doc(db, "profiles", newUid), newProfilePayload, { merge: true });
+
+      // Migra studentAccess e billingProfiles (se existirem)
+      let migratedCount = 0;
+      const accOldRef = doc(db, "studentAccess", oldUid);
+      const accOldSnap = await getDoc(accOldRef).catch(() => null);
+      if (accOldSnap && accOldSnap.exists()) {
+        await setDoc(doc(db, "studentAccess", newUid), {
+          ...accOldSnap.data(),
+          uid: newUid,
+          studentEmail: newPrimaryEmail,
+          studentName: `${newProfilePayload.firstName} ${newProfilePayload.lastName}`.trim(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        await deleteDoc(accOldRef).catch(() => null);
+        migratedCount++;
+      }
+
+      const bpOldRef = doc(db, "billingProfiles", oldUid);
+      const bpOldSnap = await getDoc(bpOldRef).catch(() => null);
+      if (bpOldSnap && bpOldSnap.exists()) {
+        await setDoc(doc(db, "billingProfiles", newUid), {
+          ...bpOldSnap.data(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        await deleteDoc(bpOldRef).catch(() => null);
+        migratedCount++;
+      }
+
+      // Migra coleções que usam campo uid
+      for (const colName of ["classLogs", "rescheduleLogs", "scheduleRequests"]) {
+        const snap = await getDocs(query(collection(db, colName), where("uid", "==", oldUid))).catch(() => null);
+        if (!snap) continue;
+        for (const d of snap.docs) {
+          await updateDoc(d.ref, { uid: newUid, studentEmail: newPrimaryEmail }).catch(() => null);
+          migratedCount++;
+        }
+      }
+      const privSnap = await getDocs(query(collection(db, "classLogsPrivate"), where("uid", "==", oldUid))).catch(() => null);
+      if (privSnap) {
+        for (const d of privSnap.docs) {
+          await updateDoc(d.ref, { uid: newUid }).catch(() => null);
+          migratedCount++;
+        }
+      }
+
+      // Atualiza materiais com acesso individual (allowedUids / viewerKeys)
+      const matSnap = await getDocs(query(collection(db, "materials"), where("allowedUids", "array-contains", oldUid))).catch(() => null);
+      if (matSnap) {
+        for (const d of matSnap.docs) {
+          const md = d.data() || {};
+          const nextUids = Array.from(new Set((Array.isArray(md.allowedUids) ? md.allowedUids : []).map((u) => (u === oldUid ? newUid : u))));
+          const nextKeys = Array.from(new Set((Array.isArray(md.viewerKeys) ? md.viewerKeys : []).map((k) => (k === `uid:${oldUid}` ? `uid:${newUid}` : k))));
+          await updateDoc(d.ref, { allowedUids: nextUids, viewerKeys: nextKeys }).catch(() => null);
+          migratedCount++;
+        }
+      }
+
+      // Só apaga profiles/{oldUid} se não houver registros históricos dependentes do ID antigo
+      let blockers = 0;
+      for (const colName of ["payments", "scores", "unlocks"]) {
+        const s = await getDocs(query(collection(db, colName), where("uid", "==", oldUid))).catch(() => null);
+        if (s && !s.empty) blockers += s.size;
+      }
+      for (const docCol of ["levelingSubmissions", "levelingResults", "levelingPublished"]) {
+        const s = await getDoc(doc(db, docCol, oldUid)).catch(() => null);
+        if (s && s.exists()) blockers++;
+      }
+      if (blockers === 0) {
+        await deleteDoc(doc(db, "profiles", oldUid));
+      } else {
+        await updateDoc(doc(db, "profiles", oldUid), {
+          accountStatus: "inactive",
+          migratedToUid: newUid,
+          statusNote: `Migrado para UID ${newUid} (${newPrimaryEmail}); mantido por existir ${blockers} registro(s) histórico(s).`,
+          updatedAt: serverTimestamp()
+        }).catch(() => null);
+      }
+
+      let resetMsg = "";
+      if (sendReset) {
+        try {
+          await sendPasswordResetEmail(auth, newPrimaryEmail);
+          resetMsg = ` Link de senha enviado para ${newPrimaryEmail}!`;
+        } catch (mailErr) {
+          console.warn(mailErr);
+          resetMsg = " (Login criado, mas falhou o disparo do e-mail de senha agora.)";
+        }
+      }
+
+      await loadAll();
+      hideSwapPanel();
+      openEditModal(newUid);
+      showToast(`Login criado (${newPrimaryEmail})!${migratedCount ? ` ${migratedCount} vínculo(s) migrado(s).` : ""}${resetMsg}${blockers ? ` Atenção: ${blockers} registro(s) antigos mantidos em ${oldUid}.` : ""}`);
+    }
+
     function openEditModal(uid) {
       const s = allStudents.find((x) => x.uid === uid);
       if (!s) return;
       editingUid = uid;
+      const pre = isPreProfile(s);
+      edSecondaryList = normalizeSecondaryArray(s.secondaryEmails, s.email);
+      hideSwapPanel();
       $("edError").classList.add("hidden");
       $("edTitle").textContent = `${s.firstName || ""} ${s.lastName || ""}`.trim() || "Editar Aluno";
-      $("edSub").textContent = isPreProfile(s)
-        ? `ID provisório: ${uid} (sem login vinculado)`
+      $("edSub").textContent = pre
+        ? `ID provisório: ${uid} (ficha sem login vinculado)`
         : `UID: ${uid}`;
       $("edFirstName").value = s.firstName || "";
       $("edLastName").value = s.lastName || "";
       $("edEmail").value = s.email || "";
+      $("edEmail").disabled = !pre;
+      $("edAuthStateBadge").className = pre ? "badge badge-warn" : "badge badge-ok";
+      $("edAuthStateBadge").textContent = pre ? "Sem login (pre_)" : "Login ativo (Firebase Auth)";
+      $("edCreateLoginBtn").classList.toggle("hidden", !pre);
+      $("edPrimaryEmailHint").innerHTML = pre
+        ? "Como esta ficha ainda não tem login no Firebase Auth, você pode editar este e-mail livremente, promover um secundário ou clicar em <strong>Criar login com este e-mail</strong>."
+        : "Login vinculado ao Firebase Authentication. Para trocar o e-mail de login, adicione o novo endereço abaixo e clique em <strong>⇄ Mudar para principal</strong>.";
+      $("edNewSecEmail").value = "";
+      renderEdSecondaryList();
+
       $("edPhone").value = s.phone || "";
       $("edBirthDate").value = s.birthDate || "";
       setChecks("edInterest", Array.isArray(s.interests) ? s.interests : []);
@@ -1583,17 +2106,207 @@
       $("edReturnDate").value = s.returnDate || "";
       $("edStatusNote").value = s.statusNote || "";
       renderAvailGrid("edAvailContainer", "ed", s.availability || {});
-      $("edSendResetBtn").classList.toggle("hidden", isPreProfile(s) || !s.email);
+      $("edSendResetBtn").classList.toggle("hidden", pre || !s.email);
       $("editModal").classList.remove("hidden");
     }
 
     function closeEditModal() {
       $("editModal").classList.add("hidden");
+      hideSwapPanel();
+      edSecondaryList = [];
       editingUid = null;
     }
     $("btnCloseEdit").addEventListener("click", closeEditModal);
     $("btnCancelEdit").addEventListener("click", closeEditModal);
     $("editModal").addEventListener("click", (e) => { if (e.target === $("editModal")) closeEditModal(); });
+
+    // Adicionar e-mail secundário no modal de edição
+    function addPendingSecondaryFromInput() {
+      const raw = $("edNewSecEmail").value.trim();
+      if (!raw) return true;
+      const curPrimary = $("edEmail").value.trim().toLowerCase();
+      const parsed = parseSecondaryEmailsInput(raw, curPrimary);
+      if (parsed.invalid.length) {
+        $("edError").textContent = `E-mail secundário inválido: ${parsed.invalid.join(", ")}`;
+        $("edError").classList.remove("hidden");
+        return false;
+      }
+      const conflict = findEmailConflict(parsed.valid, editingUid);
+      if (conflict) {
+        $("edError").textContent = `O e-mail "${conflict.email}" já está vinculado a ${conflict.owner}.`;
+        $("edError").classList.remove("hidden");
+        return false;
+      }
+      if (!parsed.valid.length) {
+        $("edNewSecEmail").value = "";
+        return true;
+      }
+      edSecondaryList = normalizeSecondaryArray([...edSecondaryList, ...parsed.valid], curPrimary);
+      $("edNewSecEmail").value = "";
+      $("edError").classList.add("hidden");
+      renderEdSecondaryList();
+      return true;
+    }
+
+    $("btnAddSecEmail").addEventListener("click", addPendingSecondaryFromInput);
+    $("edNewSecEmail").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addPendingSecondaryFromInput();
+      }
+    });
+
+    $("edSecList").addEventListener("click", (e) => {
+      const remBtn = e.target.closest("[data-remove-sec]");
+      if (remBtn) {
+        const idx = Number(remBtn.dataset.removeSec);
+        const removed = edSecondaryList[idx];
+        edSecondaryList.splice(idx, 1);
+        if (pendingSwapEmail && removed === pendingSwapEmail) hideSwapPanel();
+        renderEdSecondaryList();
+        return;
+      }
+      const promBtn = e.target.closest("[data-promote-sec]");
+      if (promBtn) {
+        const idx = Number(promBtn.dataset.promoteSec);
+        const target = edSecondaryList[idx];
+        if (!target) return;
+        const conflict = findEmailConflict([target], editingUid);
+        if (conflict) {
+          $("edError").textContent = `Não é possível promover "${conflict.email}": já pertence a ${conflict.owner}.`;
+          $("edError").classList.remove("hidden");
+          return;
+        }
+        openSwapPanel(target);
+      }
+    });
+
+    // Botão "Criar login com este e-mail" para fichas pre_...
+    $("edCreateLoginBtn").addEventListener("click", async () => {
+      if (!editingUid) return;
+      const curStu = allStudents.find((x) => x.uid === editingUid);
+      if (!curStu || !isPreProfile(curStu)) return;
+      if (!addPendingSecondaryFromInput()) return;
+      const newPrimary = $("edEmail").value.trim().toLowerCase();
+      if (!isValidEmail(newPrimary)) {
+        $("edError").textContent = "Informe um e-mail principal válido antes de criar o login.";
+        $("edError").classList.remove("hidden");
+        return;
+      }
+      const sendReset = confirm(`Criar login no Firebase Authentication para "${newPrimary}"?\n\nClique OK para criar o login (e disparar o e-mail de criar/redefinir senha para o aluno) ou Cancelar para desistir.`);
+      if (!sendReset) return;
+      $("edCreateLoginBtn").disabled = true;
+      $("edError").classList.add("hidden");
+      try {
+        await migratePreProfileToAuth(editingUid, newPrimary, edSecondaryList, true);
+      } catch (err) {
+        console.error(err);
+        let msg = err?.message || "Erro ao criar login.";
+        if (err?.code === "auth/email-already-in-use") {
+          msg = `O e-mail "${newPrimary}" já tem um login no Firebase Authentication. Copie o UID dele em Authentication → Users e vincule na aba Cadastrar Aluno.`;
+        }
+        $("edError").textContent = msg;
+        $("edError").classList.remove("hidden");
+      } finally {
+        if ($("edCreateLoginBtn")) $("edCreateLoginBtn").disabled = false;
+      }
+    });
+
+    // Ações dentro do painel de troca (pre_... e Auth ativo)
+    $("edSwapPanel").addEventListener("click", async (e) => {
+      if (e.target.closest("#btnCancelSwap")) {
+        hideSwapPanel();
+        return;
+      }
+      if (e.target.closest("#btnCopyCloudCmd")) {
+        const txt = $("swapCloudCmd")?.value || "";
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("Comando copiado! Cole no Google Cloud Shell.");
+        } catch {
+          $("swapCloudCmd")?.select();
+          document.execCommand("copy");
+          showToast("Comando selecionado para cópia.");
+        }
+        return;
+      }
+      if (e.target.closest("#btnVerifyAndReset")) {
+        if (!editingUid || !pendingSwapEmail) return;
+        const btn = e.target.closest("#btnVerifyAndReset");
+        btn.disabled = true;
+        try {
+          const freshSnap = await getDoc(doc(db, "profiles", editingUid));
+          const freshData = freshSnap.exists() ? freshSnap.data() : {};
+          const freshEmail = String(freshData.email || "").trim().toLowerCase();
+          if (emailMatchKey(freshEmail) !== emailMatchKey(pendingSwapEmail)) {
+            alert(`O e-mail salvo em profiles ainda é "${freshEmail || "—"}". Confirme se o script rodou sem erros no Google Cloud Shell antes de enviar o reset.`);
+            return;
+          }
+          await loadAll();
+          let resetMsg = "";
+          try {
+            await sendPasswordResetEmail(auth, freshEmail);
+            resetMsg = ` Link de redefinição enviado para ${freshEmail}!`;
+          } catch (mailErr) {
+            console.warn(mailErr);
+            resetMsg = " (Troca confirmada, mas falhou o envio do e-mail de senha agora — use o botão 'Enviar link p/ definir senha'.)";
+          }
+          openEditModal(editingUid);
+          showToast(`E-mail principal atualizado para ${freshEmail}!${resetMsg}`);
+        } catch (err) {
+          console.error(err);
+          alert("Erro ao verificar atualização no Firestore.");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+        return;
+      }
+      if (e.target.closest("#btnConfirmSwapPre")) {
+        if (!editingUid || !pendingSwapEmail) return;
+        const curStu = allStudents.find((x) => x.uid === editingUid);
+        if (!curStu || !isPreProfile(curStu)) return;
+        const btn = e.target.closest("#btnConfirmSwapPre");
+        const oldPrimary = String(curStu.email || "").trim().toLowerCase();
+        const newPrimary = pendingSwapEmail;
+        const nextSecs = normalizeSecondaryArray([oldPrimary, ...edSecondaryList], newPrimary);
+        const createAuth = Boolean($("swapCreateAuth")?.checked);
+        const sendReset = Boolean($("swapSendReset")?.checked);
+
+        btn.disabled = true;
+        btn.textContent = createAuth ? "Criando login e migrando..." : "Atualizando...";
+        $("edError").classList.add("hidden");
+        try {
+          if (createAuth) {
+            await migratePreProfileToAuth(editingUid, newPrimary, nextSecs, sendReset);
+          } else {
+            await updateDoc(doc(db, "profiles", editingUid), {
+              email: newPrimary,
+              secondaryEmails: nextSecs,
+              updatedAt: serverTimestamp()
+            });
+            const accSnap = await getDoc(doc(db, "studentAccess", editingUid)).catch(() => null);
+            if (accSnap && accSnap.exists()) {
+              await setDoc(doc(db, "studentAccess", editingUid), { studentEmail: newPrimary, updatedAt: serverTimestamp() }, { merge: true }).catch(() => null);
+            }
+            const idx = allStudents.findIndex((s) => s.uid === editingUid);
+            if (idx >= 0) allStudents[idx] = { ...allStudents[idx], email: newPrimary, secondaryEmails: nextSecs };
+            renderTable();
+            openEditModal(editingUid);
+            showToast(`Principal alterado para ${newPrimary}! (${oldPrimary} movido para secundários)`);
+          }
+        } catch (err) {
+          console.error(err);
+          let msg = err?.message || "Erro ao trocar e-mail principal.";
+          if (err?.code === "auth/email-already-in-use") {
+            msg = `O e-mail "${newPrimary}" já tem um login no Firebase Authentication. Copie o UID dele em Authentication → Users e vincule na aba Cadastrar Aluno.`;
+          }
+          $("edError").textContent = msg;
+          $("edError").classList.remove("hidden");
+          btn.disabled = false;
+          btn.textContent = "Confirmar troca";
+        }
+      }
+    });
 
     $("edSendResetBtn").addEventListener("click", async () => {
       const email = $("edEmail").value.trim();
@@ -1614,10 +2327,34 @@
       e.preventDefault();
       if (!editingUid) return;
       $("edError").classList.add("hidden");
+      if (!addPendingSecondaryFromInput()) return;
+
       $("btnSaveEdit").disabled = true;
+      const curStu = allStudents.find((x) => x.uid === editingUid) || {};
+      const pre = isPreProfile(curStu);
+      const nextPrimaryEmail = pre ? $("edEmail").value.trim().toLowerCase() : String(curStu.email || "").trim().toLowerCase();
+
+      if (pre && !isValidEmail(nextPrimaryEmail)) {
+        $("edError").textContent = "Informe um e-mail principal válido.";
+        $("edError").classList.remove("hidden");
+        $("btnSaveEdit").disabled = false;
+        return;
+      }
+      const nextSecs = normalizeSecondaryArray(edSecondaryList, nextPrimaryEmail);
+      const conflictCandidates = pre ? [nextPrimaryEmail, ...nextSecs] : nextSecs;
+      const secConflict = findEmailConflict(conflictCandidates, editingUid);
+      if (secConflict) {
+        $("edError").textContent = `O e-mail "${secConflict.email}" já está vinculado a ${secConflict.owner}.`;
+        $("edError").classList.remove("hidden");
+        $("btnSaveEdit").disabled = false;
+        return;
+      }
+
       const missedVal = getRadio("edMissed");
       const cpwRaw = $("edClassesPerWeek").value;
       const updates = {
+        ...(pre ? { email: nextPrimaryEmail } : {}),
+        secondaryEmails: nextSecs,
         firstName: $("edFirstName").value.trim(),
         lastName: $("edLastName").value.trim(),
         phone: $("edPhone").value.trim(),
@@ -1641,6 +2378,12 @@
       };
       try {
         await updateDoc(doc(db, "profiles", editingUid), updates);
+        if (pre && nextPrimaryEmail !== String(curStu.email || "").trim().toLowerCase()) {
+          const accSnap = await getDoc(doc(db, "studentAccess", editingUid)).catch(() => null);
+          if (accSnap && accSnap.exists()) {
+            await setDoc(doc(db, "studentAccess", editingUid), { studentEmail: nextPrimaryEmail, updatedAt: serverTimestamp() }, { merge: true }).catch(() => null);
+          }
+        }
         const idx = allStudents.findIndex((s) => s.uid === editingUid);
         if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...updates };
         renderStats();
@@ -1662,6 +2405,7 @@
         s.firstName || "",
         s.lastName || "",
         s.email || "",
+        normalizeSecondaryArray(s.secondaryEmails, s.email).join(", "),
         s.phone || "",
         formatDateBR(s.birthDate),
         Array.isArray(s.interests) ? s.interests.join(", ") : "",
@@ -1718,7 +2462,7 @@
 
     // TEMPLATES
     const SAMPLE_ROW = [
-      "Maria", "Souza", "maria.souza@exemplo.com", "(21) 99999-1234", "15/08/1995",
+      "Maria", "Souza", "maria.souza@exemplo.com", "maria.alt@gmail.com", "(21) 99999-1234", "15/08/1995",
       "Profissional, Cultural", "Não", "Rua Exemplo, 100", "Apto 201",
       "Rio de Janeiro", "RJ", "22000-000", "2", "12 meses",
       "Seg: 19:00 | Qua: 19:00", "Ativo", "", "Aluna atual",
@@ -1990,7 +2734,12 @@
 
       const existingByEmail = {};
       allStudents.forEach((s) => {
-        if (s.email) existingByEmail[String(s.email).toLowerCase()] = s;
+        const primEm = String(s.email || "").toLowerCase();
+        if (primEm) existingByEmail[emailMatchKey(primEm)] = s;
+        normalizeSecondaryArray(s.secondaryEmails, primEm).forEach((secEm) => {
+          const sk = emailMatchKey(secEm);
+          if (!existingByEmail[sk]) existingByEmail[sk] = s;
+        });
       });
       const seenEmails = new Set();
       const defaultStatus = $("impDefaultStatus").value;
@@ -2014,10 +2763,12 @@
         const zipRaw = get("zip");
         const zip = (typeof zipRaw === "number") ? String(Math.trunc(zipRaw)) : cleanCell(zipRaw);
 
+        const secParsedImp = parseSecondaryEmailsInput(cleanCell(get("secondaryEmails")), email);
         const rowData = {
           firstName,
           lastName,
           email,
+          secondaryEmails: secParsedImp.valid,
           phone,
           birthDate: parseDateToISO(get("birthDate")),
           interests: parseInterests(get("interests")),
@@ -2049,14 +2800,17 @@
           note = "E-mail duplicado dentro da planilha";
         } else {
           seenEmails.add(email);
-          if (existingByEmail[email]) {
-            existingUid = existingByEmail[email].uid;
+          const exMatch = existingByEmail[emailMatchKey(email)];
+          if (exMatch) {
+            existingUid = exMatch.uid;
             if (onDup === "skip") {
               action = "skip";
               note = "Já existe no portal (ignorado)";
             } else {
               action = "update";
-              note = "Atualizará ficha existente";
+              note = emailMatchKey(exMatch.email || "") !== emailMatchKey(email)
+                ? `Atualizará ficha (via e-mail secundário de ${exMatch.firstName || "aluno"})`
+                : "Atualizará ficha existente";
             }
           } else if (!firstName) {
             action = "error";
@@ -2156,8 +2910,13 @@
               state: d.address.state || existing.address?.state || "",
               zip: d.address.zip || existing.address?.zip || ""
             };
+            const mergedSecondary = normalizeSecondaryArray(
+              [...(Array.isArray(existing.secondaryEmails) ? existing.secondaryEmails : []), ...(Array.isArray(d.secondaryEmails) ? d.secondaryEmails : [])],
+              existing.email || d.email
+            );
             const updates = {
               firstName: d.firstName || existing.firstName || "",
+              secondaryEmails: mergedSecondary,
               lastName: d.lastName || existing.lastName || "",
               phone: d.phone || existing.phone || "",
               birthDate: d.birthDate || existing.birthDate || "",
@@ -2195,6 +2954,7 @@
               firstName: d.firstName,
               lastName: d.lastName,
               email: d.email,
+              secondaryEmails: normalizeSecondaryArray(d.secondaryEmails, d.email),
               phone: d.phone,
               birthDate: d.birthDate,
               interests: d.interests,
