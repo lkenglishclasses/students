@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Avaliações &amp; Provas A/B/C (Professor)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: block; }
+    .brand-badge img, .lk-logo-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.07); display: block; }
+    .lk-logo-login { width: 82px; height: 82px; border-radius: 50%; overflow: hidden; margin: 0 auto 14px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.87rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; white-space: nowrap; font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { color: var(--ok-text); border-color: #a9dfc0; background: #f4fbf6; }
+    .btn-ok:hover { background: var(--ok-bg); }
+    .btn-danger { color: var(--bad-text); border-color: #f2bdbd; background: #fff9f9; }
+    .btn-danger:hover { background: var(--bad-bg); }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; }
+    .btn-xs { padding: 4px 9px; font-size: 0.74rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .lang-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap;
+    }
+    .lang-en { background: #e8eefb; color: #142c5c; border: 1px solid #cdd9f2; }
+    .lang-es { background: #fff1db; color: #9a4a00; border: 1px solid #f5d198; }
+    .lang-pt { background: #e6f7ed; color: #116938; border: 1px solid #b8e4c8; }
+
+    .shell {
+      max-width: 1340px; margin: 0 auto; padding: 24px 20px 64px;
+      display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 22px; align-items: start;
+    }
+    .shell > section, .sidebar, .card { min-width: 0; }
+    .sidebar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; box-shadow: var(--shadow); position: sticky; top: 90px;
+    }
+    .nav-btn {
+      width: 100%; text-align: left; border: none; background: transparent; color: var(--muted);
+      font-weight: 600; font-size: 0.91rem; padding: 10px 12px; border-radius: 12px;
+      cursor: pointer; display: flex; align-items: center; gap: 9px; margin-bottom: 4px;
+      text-decoration: none; font-family: inherit;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    .center-wrap { min-height: calc(100vh - 68px); display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .box-card { max-width: 430px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.02em; }
+    .kpi-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .tabs { display: inline-flex; flex-wrap: wrap; background: var(--surface-alt); border-radius: 999px; padding: 4px; gap: 3px; }
+    .tab-btn { border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.83rem; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+    .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(20, 44, 92, 0.08); }
+
+    .ver-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ver-btn { border: 1.5px solid var(--border); background: #fff; color: var(--text); font-weight: 800; font-size: 0.84rem; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+    .ver-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .input, select.input, textarea.input {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px;
+      font-size: 0.87rem; font-family: inherit; background: #fff; color: var(--text);
+    }
+    .input:focus, select.input:focus, textarea.input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1); }
+    .fl { display: block; font-size: 0.79rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+
+    .alert { padding: 11px 14px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 14px; border: 1px solid transparent; }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #a9dfc0; color: var(--ok-text); }
+
+    .exams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+    .exam-card {
+      border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: #fcfdff;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .exam-meta-line { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 6px; }
+    .pacing-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .pacing-chip { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: var(--surface-alt); color: var(--muted); }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 820px; }
+    table.data th { text-align: left; padding: 10px 8px; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    table.data td { padding: 10px 8px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+    table.data tr:last-child td { border-bottom: none; }
+
+    /* Editor blocks */
+    .ed-sec-box { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; background: #fafcff; }
+    .ed-item-card { border: 1px solid #e2e7f2; border-radius: 12px; padding: 11px 12px; background: #fff; margin-bottom: 8px; }
+    .ed-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ed-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ed-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .budget-bar {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+      padding: 11px 14px; border-radius: 12px; border: 1px solid #cdd9f2; background: #f4f7fe; margin-bottom: 14px;
+      font-size: 0.83rem; font-weight: 700; color: var(--primary);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 28, 52, 0.56);
+      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+    }
+    .modal-card {
+      width: 100%; max-width: 960px; max-height: 92vh; overflow-y: auto;
+      background: #fff; border-radius: var(--radius); padding: 22px 24px;
+      box-shadow: 0 18px 48px rgba(16, 28, 52, 0.25);
+    }
+    .modal-card.narrow { max-width: 620px; }
+
+    /* Sibling selector rows */
+    .stu-assign-row {
+      display: grid; grid-template-columns: 28px 1.6fr 1fr 120px; gap: 8px; align-items: center;
+      padding: 8px 9px; border-bottom: 1px solid #edf0f5; font-size: 0.82rem;
+    }
+    .stu-assign-row:last-child { border-bottom: none; }
+    .stu-assign-wrap { max-height: 310px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+
+    /* Grading rows */
+    .gr-item { border: 1px solid #e4e9f2; border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; background: #fcfdff; font-size: 0.84rem; }
+    .gr-item.is-ok { border-color: #b4e2c6; background: #f6fcf8; }
+    .gr-item.is-bad { border-color: #f2bdbd; background: #fff8f8; }
+    .gr-score-inp { width: 68px; text-align: center; padding: 4px 6px; border: 1px solid var(--border); border-radius: 8px; font-weight: 700; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff;
+      padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 0.89rem; z-index: 99;
+      box-shadow: 0 8px 24px rgba(20, 44, 92, 0.25);
+    }
+    .empty-msg { color: var(--muted); font-size: 0.88rem; padding: 12px 4px; }
+
+    @media (max-width: 960px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .brand { font-size: 0.94rem; }
+      .brand-badge { width: 40px; height: 40px; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
+      .sidebar { position: static; padding: 10px; }
+      .mobile-menu-toggle {
+        width: 100%; display: flex; align-items: center; justify-content: space-between;
+        border: 1px solid var(--border); background: var(--surface-alt); color: var(--primary);
+        border-radius: 12px; padding: 10px 13px; font-family: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+      }
+      .mobile-menu-lead { display: inline-flex; align-items: center; gap: 8px; }
+      .mobile-menu-right { display: inline-flex; align-items: center; gap: 6px; }
+      .mobile-menu-current { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .sidebar-nav { display: none; }
+      .sidebar.is-open .sidebar-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .exams-grid { grid-template-columns: 1fr; }
+      .ed-grid-2, .ed-grid-3, .ed-grid-4 { grid-template-columns: 1fr; }
+      .stu-assign-row { grid-template-columns: 24px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>Avaliações A/B/C — Professor</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./avaliacoes.html" target="_blank" rel="noopener noreferrer">Ver como aluno ↗</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;"><p>Verificando acesso do professor...</p></div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h2 style="color:var(--primary); margin-bottom:6px; text-align:center;">Área do Professor</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
+      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <form id="loginForm">
+        <label class="fl" for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
+        <label class="fl" for="loginPassword">Senha</label>
+        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="avalProfTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right"><span class="mobile-menu-current">🧾 Avaliações A/B/C</span></span>
+      </button>
+      <div id="avalProfTeacherNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+        <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
+        <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+        <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
+        <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+        <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+        <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+        <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
+        <button class="nav-btn active" type="button">🧾 Avaliações A/B/C</button>
+      </div>
+    </aside>
+
+    <section>
+      <div id="rulesAlert" class="alert alert-bad hidden"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Provas cadastradas</div>
+          <div id="kpiExams" class="kpi-value">0</div>
+          <div class="kpi-sub">3 versões A/B/C por prova</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Atribuições ativas</div>
+          <div id="kpiAssigned" class="kpi-value">0</div>
+          <div class="kpi-sub">Prontas + Em andamento</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aguardando correção</div>
+          <div id="kpiSubmitted" class="kpi-value">0</div>
+          <div class="kpi-sub">Enviadas pelos alunos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Corrigidas</div>
+          <div id="kpiGraded" class="kpi-value">0</div>
+          <div class="kpi-sub">Notas publicadas</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 style="color:var(--primary); font-size:1.3rem;">Gerador de Provas A/B/C (estilo TestGen — 2h)</h2>
+            <p style="color:var(--muted); font-size:0.86rem;">Crie 3 versões equivalentes com embaralhamento por aluno, trava anti-cola para irmãos, correção automática das objetivas, redação e PDF imprimível.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnSeedStarters" class="btn btn-sm btn-ok" type="button">⚡ Carregar Provas-Modelo (EN + ES)</button>
+            <button id="btnImportJson" class="btn btn-sm" type="button">Importar JSON</button>
+            <button id="btnNewExam" class="btn btn-primary btn-sm" type="button">+ Nova Prova (2h)</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" style="margin-bottom:16px;">
+          <button class="tab-btn active" data-tab="exams" type="button">📚 Provas (<span id="cntExams">0</span>)</button>
+          <button class="tab-btn" data-tab="editor" type="button">🧩 Editor A/B/C</button>
+          <button class="tab-btn" data-tab="assign" type="button">🎯 Atribuições &amp; Irmãos (<span id="cntAssign">0</span>)</button>
+          <button class="tab-btn" data-tab="grade" type="button">✅ Correção (<span id="cntGrade">0</span>)</button>
+        </div>
+
+        <!-- TAB 1: PROVAS -->
+        <section id="panelExams">
+          <div id="examsGrid" class="exams-grid"></div>
+        </section>
+
+        <!-- TAB 2: EDITOR A/B/C -->
+        <section id="panelEditor" class="hidden">
+          <div id="editorEmpty" class="alert alert-info">Selecione uma prova na aba <strong>Provas</strong> (botão <em>Editar A/B/C</em>) ou clique em <strong>+ Nova Prova (2h)</strong>.</div>
+          <div id="editorBody" class="hidden">
+            <div class="toolbar">
+              <div class="ver-tabs">
+                <button class="ver-btn active" data-ed-ver="A" type="button">Versão A</button>
+                <button class="ver-btn" data-ed-ver="B" type="button">Versão B</button>
+                <button class="ver-btn" data-ed-ver="C" type="button">Versão C</button>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button id="btnEdExportJson" class="btn btn-sm" type="button">Exportar JSON</button>
+                <button id="btnEdPrintCur" class="btn btn-sm" type="button">Imprimir / PDF</button>
+                <button id="btnEdSaveDraft" class="btn btn-sm" type="button">Salvar Rascunho</button>
+                <button id="btnEdPublish" class="btn btn-primary btn-sm" type="button">Salvar &amp; Publicar A/B/C</button>
+              </div>
+            </div>
+
+            <div class="ed-sec-box">
+              <div class="ed-grid-3" style="margin-bottom:8px;">
+                <div><label class="fl">Título da prova *</label><input id="edTitle" class="input" type="text" /></div>
+                <div><label class="fl">Idioma</label>
+                  <select id="edLang" class="input"><option value="en">Inglês (EN)</option><option value="es">Espanhol (ES)</option><option value="pt">Português (PT)</option></select>
+                </div>
+                <div><label class="fl">Nível CEFR</label><input id="edCefr" class="input" type="text" placeholder="Ex.: A1-A2 ou B1" /></div>
+              </div>
+              <div class="ed-grid-3">
+                <div><label class="fl">Livro(s) de referência</label><input id="edBook" class="input" type="text" /></div>
+                <div><label class="fl">Duração total (min)</label><input id="edDuration" class="input" type="number" min="30" max="240" value="120" /></div>
+                <div><label class="fl">Margem revisão (min)</label><input id="edMargin" class="input" type="number" min="0" max="45" value="10" /></div>
+              </div>
+              <div style="margin-top:8px;">
+                <label class="fl">Instruções gerais para o aluno</label>
+                <input id="edInstructions" class="input" type="text" />
+              </div>
+            </div>
+
+            <div id="edBudgetBar" class="budget-bar"></div>
+            <div id="edVersionContent"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ATRIBUIÇÕES & IRMÃOS -->
+        <section id="panelAssign" class="hidden">
+          <div class="toolbar">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input id="fltAsSearch" class="input" type="search" placeholder="Buscar aluno, prova ou grupo..." style="width:230px;" />
+              <select id="fltAsExam" class="input" style="width:auto; min-width:200px;"><option value="ALL">Todas as provas</option></select>
+              <select id="fltAsStatus" class="input" style="width:auto;">
+                <option value="ALL">Status: todos</option>
+                <option value="assigned">Pronta</option>
+                <option value="in_progress">Em andamento</option>
+                <option value="submitted">Enviada</option>
+                <option value="graded">Corrigida</option>
+              </select>
+            </div>
+            <button id="btnOpenAssignModal" class="btn btn-primary btn-sm" type="button">+ Distribuir Prova (A/B/C)</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Prova / Idioma</th>
+                  <th>Versão</th>
+                  <th>Família / Irmãos</th>
+                  <th>Status</th>
+                  <th>Nota</th>
+                  <th style="text-align:right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="assignBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 4: CORREÇÃO -->
+        <section id="panelGrade" class="hidden">
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Provas enviadas pelos alunos e já corrigidas. A correção automática confere objetivas usando o gabarito oficial (<code>assessmentKeys</code>) e você avalia a redação pela rubrica.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Enviada em</th>
+                  <th>Aluno</th>
+                  <th>Prova / Versão</th>
+                  <th>Tempo usado</th>
+                  <th>Palavras (Red.)</th>
+                  <th>Status / Nota</th>
+                  <th style="text-align:right;">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="gradeBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Distribuir Prova A/B/C com trava de irmãos -->
+  <div id="assignModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="toolbar">
+        <div>
+          <h2 style="color:var(--primary); font-size:1.22rem;">Distribuir Prova — Rodízio A/B/C + Trava de Irmãos</h2>
+          <p style="font-size:0.81rem; color:var(--muted);">Detectamos possíveis irmãos automaticamente pelo e-mail/CPF do pagador, telefone ou sobrenome. Edite a etiqueta de família se precisar.</p>
+        </div>
+        <button id="btnAssignClose" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+
+      <div class="ed-grid-3" style="margin-bottom:12px;">
+        <div>
+          <label class="fl" for="asExamSel">Prova publicada *</label>
+          <select id="asExamSel" class="input"></select>
+        </div>
+        <div>
+          <label class="fl" for="asDueDate">Prazo (opcional)</label>
+          <input id="asDueDate" class="input" type="date" />
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:end; gap:5px; font-size:0.8rem;">
+          <label style="cursor:pointer;"><input id="asShufQ" type="checkbox" checked /> Embaralhar ordem das questões</label>
+          <label style="cursor:pointer;"><input id="asShufO" type="checkbox" checked /> Embaralhar alternativas A–D</label>
+          <label style="cursor:pointer;"><input id="asShufM" type="checkbox" checked /> Embaralhar coluna B (Matching)</label>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <button id="btnAutoDistribute" class="btn btn-sm btn-ok" type="button">🔀 Sortear A / B / C sem repetir na mesma família</button>
+        <input id="asStuSearch" class="input" type="search" placeholder="Filtrar alunos..." style="width:220px; padding:6px 10px;" />
+      </div>
+
+      <div class="stu-assign-wrap" id="asStuList"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button id="btnAssignCancel" class="btn btn-sm" type="button">Cancelar</button>
+        <button id="btnConfirmAssign" class="btn btn-primary btn-sm" type="button">Atribuir selecionados</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Correção -->
+  <div id="gradeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="toolbar">
+        <div>
+          <h2 id="grModalTitle" style="color:var(--primary); font-size:1.22rem;">Correção</h2>
+          <p id="grModalSub" style="font-size:0.81rem; color:var(--muted);"></p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="btnRunAutoGrade" class="btn btn-sm btn-ok" type="button">⚡ Corrigir objetivas</button>
+          <button id="btnGradeClose" class="btn btn-sm" type="button">Fechar</button>
+        </div>
+      </div>
+
+      <div id="grScoreBar" class="budget-bar"></div>
+      <div id="grItemsContainer"></div>
+
+      <div class="ed-sec-box" style="margin-top:12px;">
+        <div class="ed-grid-2">
+          <div>
+            <label class="fl">Feedback da Redação / Composition (visível ao aluno)</label>
+            <textarea id="grCompFeedback" class="input" rows="2"></textarea>
+          </div>
+          <div>
+            <label class="fl">Comentário geral do professor (visível ao aluno)</label>
+            <textarea id="grGeneralFeedback" class="input" rows="2"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label class="fl">🔒 Anotação privada (aluno NÃO vê — salva apenas em <code>assessmentResults</code>)</label>
+          <input id="grPrivateNote" class="input" type="text" />
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+          <input id="grSendDiary" type="checkbox" checked />
+          Lançar também no Diário de Classe (<code>classLogs</code>) como <strong>Checkpoint (Rascunho)</strong>
+        </label>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button id="btnSaveGradeDraft" class="btn btn-sm" type="button">Salvar rascunho</button>
+        <button id="btnPublishGrade" class="btn btn-primary btn-sm" type="button">Publicar nota para o aluno</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Importar JSON -->
+  <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div class="toolbar">
+        <h2 style="color:var(--primary); font-size:1.18rem;">Importar Prova (JSON TestGen)</h2>
+        <button id="btnImpClose" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Cole o JSON exportado de outra prova (ou gerado aqui para novos blocos/livros) contendo <code>title</code>, <code>language</code>, <code>sectionsMeta</code> e <code>versions: { A, B, C }</code>.</p>
+      <textarea id="impJsonText" class="input" rows="8" placeholder='{"title":"...","language":"en","versions":{"A":...,"B":...,"C":...}}'></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button id="btnImpCancel" class="btn btn-sm" type="button">Cancelar</button>
+        <button id="btnImpConfirm" class="btn btn-primary btn-sm" type="button">Importar prova</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      getDoc,
+      doc,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const PORTAL_EVAL_URL = "https://students.lkenglishclasses.com.br/avaliacoes.html";
+    const LANG_LABELS = { en: "Inglês", es: "Espanhol", pt: "Português" };
+    const STARTER_EXAMS = [{"id": "seed-en-egu-u1-10", "title": "Checkpoint EN — Essential Grammar in Use (Units 1–10)", "language": "en", "cefrLevel": "A1-A2", "sourceBook": "Essential Grammar in Use 4th Ed. (Raymond Murphy) — Units 1–10", "durationMinutes": 120, "reviewMarginMinutes": 10, "instructions": "Read each instruction carefully. You have 2 hours (120 minutes) to complete all 6 parts, including final review. Your answers are saved automatically as you type.", "sectionsMeta": [{"key": "reading", "title": "Part 1 — Reading Comprehension", "minutes": 20, "points": 15}, {"key": "gap_fill", "title": "Part 2 — Fill in the Blanks (Grammar)", "minutes": 20, "points": 20}, {"key": "mcq", "title": "Part 3 — Multiple Choice & Choose the Correct Sentence", "minutes": 15, "points": 15}, {"key": "matching", "title": "Part 4 — Matching Sentence Halves", "minutes": 12, "points": 12}, {"key": "ok_or_fix", "title": "Part 5 — OK or Correct the Error", "minutes": 18, "points": 16}, {"key": "composition", "title": "Part 6 — Composition (Writing)", "minutes": 25, "points": 22}], "versions": {"A": {"reading": {"passageTitle": "Daniel's Busy Week in Dublin", "passageText": "Daniel is a graphic designer from Porto, but he lives in Dublin now. He works for a small marketing studio near the river, and he usually goes to the office by bike. On Mondays and Wednesdays, he stays at home because his team works online on those days.\n\nDaniel has got a busy routine, but he loves his city. He always wakes up at seven o'clock, drinks black coffee, and reads the news for twenty minutes. Right now, however, he isn't working at his desk. He is sitting in a quiet café with his sister, Ana. She is visiting him from Portugal this week, so Daniel is taking two days off. Yesterday they were at a famous library in the morning and in a park in the afternoon. They were very tired at night, but they were happy too.", "questions": [{"id": "a_r1", "type": "mcq", "prompt": "Where does Daniel come from?", "options": [{"id": "o0", "text": "Dublin"}, {"id": "o1", "text": "Porto"}, {"id": "o2", "text": "London"}, {"id": "o3", "text": "Madrid"}], "correctOptionId": "o1", "points": 2.5}, {"id": "a_r2", "type": "mcq", "prompt": "How does he normally go to the office?", "options": [{"id": "o0", "text": "By bus"}, {"id": "o1", "text": "On foot"}, {"id": "o2", "text": "By bike"}, {"id": "o3", "text": "By train"}], "correctOptionId": "o2", "points": 2.5}, {"id": "a_r3", "type": "mcq", "prompt": "What is Daniel doing right now?", "options": [{"id": "o0", "text": "Working at his desk"}, {"id": "o1", "text": "Riding his bike"}, {"id": "o2", "text": "Drinking coffee at home"}, {"id": "o3", "text": "Sitting in a café with his sister"}], "correctOptionId": "o3", "points": 2.5}, {"id": "a_r4", "type": "mcq", "prompt": "Why is Daniel taking two days off this week?", "options": [{"id": "o0", "text": "He is sick."}, {"id": "o1", "text": "His office is closed."}, {"id": "o2", "text": "His sister is visiting him."}, {"id": "o3", "text": "He is moving to a new flat."}], "correctOptionId": "o2", "points": 2.5}, {"id": "a_r5", "type": "tf", "prompt": "Daniel works from home on Mondays and Wednesdays.", "answer": true, "points": 2.5, "explain": ""}, {"id": "a_r6", "type": "tf", "prompt": "Yesterday morning, Daniel and Ana were in a park.", "answer": false, "points": 2.5, "explain": "They were at a famous library in the morning and in a park in the afternoon."}]}, "gap_fill": [{"id": "a_g1", "type": "gap_fill", "prompt": "Look outside! It _____ right now, so take your umbrella.", "cue": "rain", "accepted": ["is raining", "'s raining"], "points": 2.0}, {"id": "a_g2", "type": "gap_fill", "prompt": "My parents _____ in Recife. They moved there in 2018.", "cue": "live", "accepted": ["live"], "points": 2.0}, {"id": "a_g3", "type": "gap_fill", "prompt": "_____ your brother like Italian food?", "cue": "Do / Does", "accepted": ["does"], "points": 2.0}, {"id": "a_g4", "type": "gap_fill", "prompt": "Clara _____ a car, so she takes the subway to work every day.", "cue": "not / have", "accepted": ["doesn't have", "does not have", "hasn't got", "has not got"], "points": 2.0}, {"id": "a_g5", "type": "gap_fill", "prompt": "We _____ tired last night after the long flight.", "cue": "be — past", "accepted": ["were"], "points": 2.0}, {"id": "a_g6", "type": "gap_fill", "prompt": "_____ your cousins coming to dinner tonight?", "cue": "be — present", "accepted": ["are"], "points": 2.0}, {"id": "a_g7", "type": "gap_fill", "prompt": "Mark _____ TV at the moment. He is studying for his exam.", "cue": "not / watch", "accepted": ["isn't watching", "is not watching", "'s not watching"], "points": 2.0}, {"id": "a_g8", "type": "gap_fill", "prompt": "_____ you got a spare pen I can borrow?", "cue": "have got", "accepted": ["have"], "points": 2.0}, {"id": "a_g9", "type": "gap_fill", "prompt": "The museum _____ at 9 a.m. every Tuesday.", "cue": "open", "accepted": ["opens"], "points": 2.0}, {"id": "a_g10", "type": "gap_fill", "prompt": "Where _____ Julia yesterday afternoon? I called her twice.", "cue": "be — past", "accepted": ["was"], "points": 2.0}], "mcq": [{"id": "a_m1", "type": "mcq", "prompt": "Choose the correct question about someone's sister's job:", "tag": "", "options": [{"id": "o0", "text": "Where works your sister?"}, {"id": "o1", "text": "Where does your sister work?"}, {"id": "o2", "text": "Where your sister works?"}, {"id": "o3", "text": "Where do your sister work?"}], "correctOptionId": "o1", "points": 1.5}, {"id": "a_m2", "type": "mcq", "prompt": "Listen! Someone _____ at the front door.", "tag": "", "options": [{"id": "o0", "text": "knocks"}, {"id": "o1", "text": "knock"}, {"id": "o2", "text": "is knocking"}, {"id": "o3", "text": "are knocking"}], "correctOptionId": "o2", "points": 1.5}, {"id": "a_m3", "type": "mcq", "prompt": "Choose the correct short answer: 'Are you hungry?' — 'No, _____.'", "tag": "", "options": [{"id": "o0", "text": "I don't"}, {"id": "o1", "text": "I aren't"}, {"id": "o2", "text": "I'm not"}, {"id": "o3", "text": "I haven't"}], "correctOptionId": "o2", "points": 1.5}, {"id": "a_m4", "type": "mcq", "prompt": "He _____ coffee in the evening because he can't sleep.", "tag": "", "options": [{"id": "o0", "text": "never drinks"}, {"id": "o1", "text": "drinks never"}, {"id": "o2", "text": "is never drinking"}, {"id": "o3", "text": "never drink"}], "correctOptionId": "o0", "points": 1.5}, {"id": "a_m5", "type": "mcq", "prompt": "Which sentence about owning a bike is CORRECT?", "tag": "", "options": [{"id": "o0", "text": "She don't have got a bike."}, {"id": "o1", "text": "She hasn't a bike got."}, {"id": "o2", "text": "She doesn't have a bike."}, {"id": "o3", "text": "She isn't have a bike."}], "correctOptionId": "o2", "points": 1.5}, {"id": "a_m6", "type": "mcq", "prompt": "The weather _____ very nice yesterday, so we stayed indoors.", "tag": "", "options": [{"id": "o0", "text": "wasn't"}, {"id": "o1", "text": "weren't"}, {"id": "o2", "text": "isn't"}, {"id": "o3", "text": "didn't be"}], "correctOptionId": "o0", "points": 1.5}, {"id": "a_m7", "type": "mcq", "prompt": "What _____? You look worried.", "tag": "", "options": [{"id": "o0", "text": "do you think"}, {"id": "o1", "text": "are you thinking about"}, {"id": "o2", "text": "you are thinking"}, {"id": "o3", "text": "does you think"}], "correctOptionId": "o1", "points": 1.5}, {"id": "a_m8", "type": "mcq", "prompt": "Choose the correct question word: '_____ is your birthday?' — 'In October.'", "tag": "", "options": [{"id": "o0", "text": "Where"}, {"id": "o1", "text": "Who"}, {"id": "o2", "text": "When"}, {"id": "o3", "text": "How"}], "correctOptionId": "o2", "points": 1.5}, {"id": "a_m9", "type": "mcq", "prompt": "My uncle and aunt _____ two lovely dogs and a parrot.", "tag": "", "options": [{"id": "o0", "text": "has got"}, {"id": "o1", "text": "have got"}, {"id": "o2", "text": "are got"}, {"id": "o3", "text": "got have"}], "correctOptionId": "o1", "points": 1.5}, {"id": "a_m10", "type": "mcq", "prompt": "Choose the correct version of 'He go to the gym every day.':", "tag": "", "options": [{"id": "o0", "text": "He going to the gym every day."}, {"id": "o1", "text": "He is go to the gym every day."}, {"id": "o2", "text": "He goes to the gym every day."}, {"id": "o3", "text": "He does goes to the gym every day."}], "correctOptionId": "o2", "points": 1.5}], "matching": {"id": "a_match", "title": "Match each question or beginning (1–8) with its best ending.", "pairs": [{"id": "p0", "left": "Are your parents at home?", "right": "No, they're at work right now."}, {"id": "p1", "left": "What does Elena do?", "right": "She's an architect."}, {"id": "p2", "left": "Why are you wearing a coat?", "right": "Because it's freezing outside!"}, {"id": "p3", "left": "Have you got any siblings?", "right": "Yes, I've got one older brother."}, {"id": "p4", "left": "Were the tickets expensive?", "right": "Not really, they were quite cheap."}, {"id": "p5", "left": "How often do you play tennis?", "right": "Usually twice a week."}, {"id": "p6", "left": "Is Tom sleeping at the moment?", "right": "No, he's cooking dinner."}, {"id": "p7", "left": "Where was Sarah born?", "right": "In Curitiba, southern Brazil."}], "pointsEach": 1.5}, "ok_or_fix": [{"id": "a_o1", "type": "ok_or_fix", "prompt": "Water boils at 100 degrees Celsius.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "a_o2", "type": "ok_or_fix", "prompt": "She don't like waking up early on Sundays.", "isOk": false, "acceptedFixes": ["she doesn't like waking up early on sundays", "she does not like waking up early on sundays", "doesn't"], "wrongHint": "don't → doesn't", "points": 2.0}, {"id": "a_o3", "type": "ok_or_fix", "prompt": "Are you busy right now?", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "a_o4", "type": "ok_or_fix", "prompt": "I'm studying English usually in the morning.", "isOk": false, "acceptedFixes": ["i usually study english in the morning", "usually study"], "wrongHint": "Present Simple para rotina + posição do advérbio", "points": 2.0}, {"id": "a_o5", "type": "ok_or_fix", "prompt": "Have your brother got a driving licence?", "isOk": false, "acceptedFixes": ["has your brother got a driving licence", "has your brother got a driving license", "does your brother have a driving licence", "does your brother have a driving license", "has"], "wrongHint": "Have → Has (3ª pessoa)", "points": 2.0}, {"id": "a_o6", "type": "ok_or_fix", "prompt": "We weren't ready for the meeting yesterday.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "a_o7", "type": "ok_or_fix", "prompt": "Look! The children play in the garden now.", "isOk": false, "acceptedFixes": ["look! the children are playing in the garden now", "the children are playing in the garden now", "are playing"], "wrongHint": "play → are playing", "points": 2.0}, {"id": "a_o8", "type": "ok_or_fix", "prompt": "Do you know where the nearest bank is?", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}], "composition": {"title": "My Weekly Routine & This Week", "prompt": "Write a short composition (100–140 words) about yourself. Include:\n• Your normal weekly routine (work/study, hobbies, times — Present Simple + frequency adverbs);\n• What you have/haven't got in your home or daily life (have / have got);\n• What you are doing differently this week or right now (Present Continuous);\n• Where you were last weekend and how it was (was / were).", "minWords": 100, "maxWords": 140, "points": 22, "rubric": [{"label": "Grammar accuracy (Units 1–10)", "max": 8}, {"label": "Vocabulary & spelling", "max": 5}, {"label": "Organization & clarity", "max": 4}, {"label": "Task completion (all 4 points)", "max": 5}]}}, "B": {"reading": {"passageTitle": "Sofia's New Studio in Lisbon", "passageText": "Sofia is a ceramic artist, and she owns a tiny studio in the historic centre of Lisbon. Her studio isn't very big, but it has got tall windows and wonderful morning light. Every weekday, Sofia opens the door at nine o'clock and prepares clay, brushes, and fresh tea for her students. She teaches pottery classes on Tuesdays and Thursdays, and she sells her bowls and mugs online.\n\nThis week, Sofia isn't teaching her normal classes because she is preparing for a weekend art fair. At the moment, she is painting blue flowers on twelve plates and her assistant, Tiago, is packing boxes carefully. Last Friday, they were worried about the delivery van, because the driver was two hours late. Fortunately, everything was ready by six o'clock.", "questions": [{"id": "b_r1", "type": "mcq", "prompt": "What is Sofia's job?", "options": [{"id": "o0", "text": "A florist"}, {"id": "o1", "text": "A ceramic artist"}, {"id": "o2", "text": "A bakery owner"}, {"id": "o3", "text": "A tour guide"}], "correctOptionId": "o1", "points": 2.5}, {"id": "b_r2", "type": "mcq", "prompt": "When does she teach pottery classes?", "options": [{"id": "o0", "text": "Every weekday"}, {"id": "o1", "text": "Only on weekends"}, {"id": "o2", "text": "On Tuesdays and Thursdays"}, {"id": "o3", "text": "On Mondays and Fridays"}], "correctOptionId": "o2", "points": 2.5}, {"id": "b_r3", "type": "mcq", "prompt": "Why isn't Sofia teaching normal classes this week?", "options": [{"id": "o0", "text": "She is on holiday."}, {"id": "o1", "text": "The studio is under repair."}, {"id": "o2", "text": "She is preparing for an art fair."}, {"id": "o3", "text": "Tiago is ill."}], "correctOptionId": "o2", "points": 2.5}, {"id": "b_r4", "type": "mcq", "prompt": "What is Tiago doing right now?", "options": [{"id": "o0", "text": "Painting blue flowers"}, {"id": "o1", "text": "Making fresh tea"}, {"id": "o2", "text": "Driving a delivery van"}, {"id": "o3", "text": "Packing boxes"}], "correctOptionId": "o3", "points": 2.5}, {"id": "b_r5", "type": "tf", "prompt": "Sofia's studio has got big windows with good light in the morning.", "answer": true, "points": 2.5, "explain": ""}, {"id": "b_r6", "type": "tf", "prompt": "Last Friday, the delivery van arrived early.", "answer": false, "points": 2.5, "explain": "The driver was two hours late."}]}, "gap_fill": [{"id": "b_g1", "type": "gap_fill", "prompt": "Be quiet, please! The baby _____ in the next room.", "cue": "sleep", "accepted": ["is sleeping", "'s sleeping"], "points": 2.0}, {"id": "b_g2", "type": "gap_fill", "prompt": "Pedro _____ to work every morning by underground.", "cue": "go", "accepted": ["goes"], "points": 2.0}, {"id": "b_g3", "type": "gap_fill", "prompt": "_____ they live near the beach or in the city centre?", "cue": "Do / Does", "accepted": ["do"], "points": 2.0}, {"id": "b_g4", "type": "gap_fill", "prompt": "Lucas _____ a laptop at home, so he uses the library computer.", "cue": "not / have", "accepted": ["doesn't have", "does not have", "hasn't got", "has not got"], "points": 2.0}, {"id": "b_g5", "type": "gap_fill", "prompt": "I _____ at the airport at six o'clock this morning.", "cue": "be — past", "accepted": ["was"], "points": 2.0}, {"id": "b_g6", "type": "gap_fill", "prompt": "_____ your sister busy tomorrow? Let's call her.", "cue": "be — present", "accepted": ["is"], "points": 2.0}, {"id": "b_g7", "type": "gap_fill", "prompt": "Sorry, I _____ to the party tonight because I'm travelling.", "cue": "not / come — present cont.", "accepted": ["am not coming", "'m not coming"], "points": 2.0}, {"id": "b_g8", "type": "gap_fill", "prompt": "_____ Anna got blue eyes like her mother?", "cue": "have got", "accepted": ["has"], "points": 2.0}, {"id": "b_g9", "type": "gap_fill", "prompt": "The supermarket _____ until 10 p.m. on Fridays.", "cue": "stay open", "accepted": ["stays open"], "points": 2.0}, {"id": "b_g10", "type": "gap_fill", "prompt": "My friends _____ in Argentina last summer.", "cue": "be — past", "accepted": ["were"], "points": 2.0}], "mcq": [{"id": "b_m1", "type": "mcq", "prompt": "Choose the correct question about playing the piano:", "tag": "", "options": [{"id": "o0", "text": "Does he plays the piano?"}, {"id": "o1", "text": "Does he play the piano?"}, {"id": "o2", "text": "Is he play the piano?"}, {"id": "o3", "text": "Play he the piano?"}], "correctOptionId": "o1", "points": 1.5}, {"id": "b_m2", "type": "mcq", "prompt": "Right now, my parents _____ dinner in the kitchen.", "tag": "", "options": [{"id": "o0", "text": "cook"}, {"id": "o1", "text": "cooks"}, {"id": "o2", "text": "are cooking"}, {"id": "o3", "text": "is cooking"}], "correctOptionId": "o2", "points": 1.5}, {"id": "b_m3", "type": "mcq", "prompt": "Choose the correct short answer: 'Does Marta work on Saturdays?' — 'Yes, _____.'", "tag": "", "options": [{"id": "o0", "text": "she is"}, {"id": "o1", "text": "she works"}, {"id": "o2", "text": "she does"}, {"id": "o3", "text": "she has"}], "correctOptionId": "o2", "points": 1.5}, {"id": "b_m4", "type": "mcq", "prompt": "We _____ late for English class.", "tag": "", "options": [{"id": "o0", "text": "are rarely"}, {"id": "o1", "text": "rarely are"}, {"id": "o2", "text": "rarely do"}, {"id": "o3", "text": "are being rarely"}], "correctOptionId": "o0", "points": 1.5}, {"id": "b_m5", "type": "mcq", "prompt": "Which sentence about having cash is CORRECT?", "tag": "", "options": [{"id": "o0", "text": "I haven't got any cash."}, {"id": "o1", "text": "I don't got any cash."}, {"id": "o2", "text": "I haven't any cash got."}, {"id": "o3", "text": "I am not got any cash."}], "correctOptionId": "o0", "points": 1.5}, {"id": "b_m6", "type": "mcq", "prompt": "The children _____ very excited about the trip yesterday.", "tag": "", "options": [{"id": "o0", "text": "was"}, {"id": "o1", "text": "were"}, {"id": "o2", "text": "are"}, {"id": "o3", "text": "did be"}], "correctOptionId": "o1", "points": 1.5}, {"id": "b_m7", "type": "mcq", "prompt": "Can I borrow your dictionary? I _____ it right now.", "tag": "", "options": [{"id": "o0", "text": "am needing"}, {"id": "o1", "text": "needs"}, {"id": "o2", "text": "need"}, {"id": "o3", "text": "are needing"}], "correctOptionId": "o2", "points": 1.5}, {"id": "b_m8", "type": "mcq", "prompt": "Choose the correct question word: '_____ are you smiling?' — 'Because I passed the test!'", "tag": "", "options": [{"id": "o0", "text": "What"}, {"id": "o1", "text": "Where"}, {"id": "o2", "text": "Why"}, {"id": "o3", "text": "Who"}], "correctOptionId": "o2", "points": 1.5}, {"id": "b_m9", "type": "mcq", "prompt": "Mr Silva _____ a new manager for the sales team.", "tag": "", "options": [{"id": "o0", "text": "are"}, {"id": "o1", "text": "am"}, {"id": "o2", "text": "is"}, {"id": "o3", "text": "be"}], "correctOptionId": "o2", "points": 1.5}, {"id": "b_m10", "type": "mcq", "prompt": "Choose the correct version of 'She doesn't wears glasses.':", "tag": "", "options": [{"id": "o0", "text": "She doesn't wearing glasses."}, {"id": "o1", "text": "She don't wear glasses."}, {"id": "o2", "text": "She doesn't wear glasses."}, {"id": "o3", "text": "She isn't wear glasses."}], "correctOptionId": "o2", "points": 1.5}], "matching": {"id": "b_match", "title": "Match each question or beginning (1–8) with its best ending.", "pairs": [{"id": "p0", "left": "Is your flat near the station?", "right": "Yes, it's just five minutes away."}, {"id": "p1", "left": "When do the banks open?", "right": "At ten o'clock on weekdays."}, {"id": "p2", "left": "Why is Julia carrying an umbrella?", "right": "Because it's starting to rain."}, {"id": "p3", "left": "Has David got a dog?", "right": "No, he's got two cats."}, {"id": "p4", "left": "How was the concert last night?", "right": "It was fantastic!"}, {"id": "p5", "left": "What are you reading these days?", "right": "A great mystery novel."}, {"id": "p6", "left": "Do you drink green tea?", "right": "Not often — I prefer coffee."}, {"id": "p7", "left": "Who was with you at the cinema?", "right": "My cousin Felipe."}], "pointsEach": 1.5}, "ok_or_fix": [{"id": "b_o1", "type": "ok_or_fix", "prompt": "My sister works in a hospital downtown.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "b_o2", "type": "ok_or_fix", "prompt": "Are your friend coming to the party tonight?", "isOk": false, "acceptedFixes": ["is your friend coming to the party tonight", "is"], "wrongHint": "Are → Is", "points": 2.0}, {"id": "b_o3", "type": "ok_or_fix", "prompt": "They haven't got enough chairs for everyone.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "b_o4", "type": "ok_or_fix", "prompt": "I am knowing the answer to that question.", "isOk": false, "acceptedFixes": ["i know the answer to that question", "know"], "wrongHint": "know = stative verb (Present Simple)", "points": 2.0}, {"id": "b_o5", "type": "ok_or_fix", "prompt": "Where do your cousin live?", "isOk": false, "acceptedFixes": ["where does your cousin live", "does"], "wrongHint": "do → does", "points": 2.0}, {"id": "b_o6", "type": "ok_or_fix", "prompt": "It was really hot in Rio last Sunday.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "b_o7", "type": "ok_or_fix", "prompt": "She doesn't eats meat or fish.", "isOk": false, "acceptedFixes": ["she doesn't eat meat or fish", "doesn't eat", "does not eat"], "wrongHint": "eats → eat", "points": 2.0}, {"id": "b_o8", "type": "ok_or_fix", "prompt": "We're staying at a nice hotel near the park.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}], "composition": {"title": "A Place I Love & My Life Right Now", "prompt": "Write a short composition (100–140 words) describing your home or favourite neighbourhood place. Include:\n• General facts about it and what it has/hasn't got (am/is/are, have / have got);\n• What you normally do there (Present Simple + frequency adverbs);\n• What is happening in your life or routine differently right now (Present Continuous);\n• A short memory about a day there last week or month (was / were).", "minWords": 100, "maxWords": 140, "points": 22, "rubric": [{"label": "Grammar accuracy (Units 1–10)", "max": 8}, {"label": "Vocabulary & spelling", "max": 5}, {"label": "Organization & clarity", "max": 4}, {"label": "Task completion (all 4 points)", "max": 5}]}}, "C": {"reading": {"passageTitle": "Kenji's Morning Routine in Toronto", "passageText": "Kenji is a software engineer, and he lives in Toronto with his wife, Mei. They haven't got a car because public transport is reliable near their apartment. Every morning, Kenji gets up at six thirty, takes a quick shower, and makes breakfast for both of them. He doesn't eat heavy meals before nine o'clock; he usually has toast, fruit, and green tea.\n\nToday is different because it's a public holiday in Canada. Right now, Kenji and Mei aren't commuting to work. They are walking through a big park with their dog, Miso, and taking photos of the autumn trees. Yesterday evening, they were at Mei's parents' house for a family dinner. The food was delicious, and everyone was relaxed.", "questions": [{"id": "c_r1", "type": "mcq", "prompt": "Why don't Kenji and Mei have a car?", "options": [{"id": "o0", "text": "They don't know how to drive."}, {"id": "o1", "text": "Public transport is reliable near their home."}, {"id": "o2", "text": "Cars are forbidden in Toronto."}, {"id": "o3", "text": "They work at home every day."}], "correctOptionId": "o1", "points": 2.5}, {"id": "c_r2", "type": "mcq", "prompt": "What does Kenji usually have for breakfast?", "options": [{"id": "o0", "text": "Eggs and bacon"}, {"id": "o1", "text": "Coffee and cake"}, {"id": "o2", "text": "Toast, fruit, and green tea"}, {"id": "o3", "text": "Rice and fish"}], "correctOptionId": "o2", "points": 2.5}, {"id": "c_r3", "type": "mcq", "prompt": "Why is today different?", "options": [{"id": "o0", "text": "Kenji is working late."}, {"id": "o1", "text": "It is a public holiday."}, {"id": "o2", "text": "Mei is visiting Porto."}, {"id": "o3", "text": "Miso is sick."}], "correctOptionId": "o1", "points": 2.5}, {"id": "c_r4", "type": "mcq", "prompt": "What are they doing right now?", "options": [{"id": "o0", "text": "Having dinner with family"}, {"id": "o1", "text": "Commuting to work"}, {"id": "o2", "text": "Making breakfast"}, {"id": "o3", "text": "Walking in a park with their dog"}], "correctOptionId": "o3", "points": 2.5}, {"id": "c_r5", "type": "tf", "prompt": "Kenji makes breakfast for himself and his wife every morning.", "answer": true, "points": 2.5, "explain": ""}, {"id": "c_r6", "type": "tf", "prompt": "Yesterday evening, they were at a restaurant in the city centre.", "answer": false, "points": 2.5, "explain": "They were at Mei's parents' house for a family dinner."}]}, "gap_fill": [{"id": "c_g1", "type": "gap_fill", "prompt": "Hurry up! The train _____ the platform right now.", "cue": "leave", "accepted": ["is leaving", "'s leaving"], "points": 2.0}, {"id": "c_g2", "type": "gap_fill", "prompt": "Our English teacher _____ from Rio de Janeiro.", "cue": "come", "accepted": ["comes", "is"], "points": 2.0}, {"id": "c_g3", "type": "gap_fill", "prompt": "_____ you ready to order, or do you need more time?", "cue": "be — present", "accepted": ["are"], "points": 2.0}, {"id": "c_g4", "type": "gap_fill", "prompt": "My laptop _____ enough memory for this programme.", "cue": "not / have", "accepted": ["doesn't have", "does not have", "hasn't got", "has not got"], "points": 2.0}, {"id": "c_g5", "type": "gap_fill", "prompt": "The shops _____ closed yesterday because of the storm.", "cue": "be — past", "accepted": ["were"], "points": 2.0}, {"id": "c_g6", "type": "gap_fill", "prompt": "_____ your sister speak French fluently?", "cue": "Do / Does", "accepted": ["does"], "points": 2.0}, {"id": "c_g7", "type": "gap_fill", "prompt": "We _____ outside today; it's too windy and cold.", "cue": "not / eat", "accepted": ["aren't eating", "are not eating", "'re not eating"], "points": 2.0}, {"id": "c_g8", "type": "gap_fill", "prompt": "I'm sorry, I _____ any change in my wallet.", "cue": "not / have got", "accepted": ["haven't got", "have not got", "don't have", "do not have"], "points": 2.0}, {"id": "c_g9", "type": "gap_fill", "prompt": "Nina usually _____ her emails before lunch.", "cue": "check", "accepted": ["checks"], "points": 2.0}, {"id": "c_g10", "type": "gap_fill", "prompt": "Where _____ you yesterday evening? I looked for you everywhere.", "cue": "be — past", "accepted": ["were"], "points": 2.0}], "mcq": [{"id": "c_m1", "type": "mcq", "prompt": "Choose the correct question about the film schedule:", "tag": "", "options": [{"id": "o0", "text": "What time does the film start?"}, {"id": "o1", "text": "What time starts the film?"}, {"id": "o2", "text": "What time the film starts?"}, {"id": "o3", "text": "What time do the film start?"}], "correctOptionId": "o0", "points": 1.5}, {"id": "c_m2", "type": "mcq", "prompt": "Don't turn off the computer! I _____ an important email.", "tag": "", "options": [{"id": "o0", "text": "write"}, {"id": "o1", "text": "writes"}, {"id": "o2", "text": "am writing"}, {"id": "o3", "text": "are writing"}], "correctOptionId": "o2", "points": 1.5}, {"id": "c_m3", "type": "mcq", "prompt": "Choose the correct short answer: 'Were you at home last night?' — 'No, _____.'", "tag": "", "options": [{"id": "o0", "text": "I wasn't"}, {"id": "o1", "text": "I didn't"}, {"id": "o2", "text": "I'm not"}, {"id": "o3", "text": "I weren't"}], "correctOptionId": "o0", "points": 1.5}, {"id": "c_m4", "type": "mcq", "prompt": "He _____ to bed before midnight during the week.", "tag": "", "options": [{"id": "o0", "text": "always goes"}, {"id": "o1", "text": "goes always"}, {"id": "o2", "text": "is always go"}, {"id": "o3", "text": "go always"}], "correctOptionId": "o0", "points": 1.5}, {"id": "c_m5", "type": "mcq", "prompt": "Which polite question with 'have got' is CORRECT?", "tag": "", "options": [{"id": "o0", "text": "Do you have got a minute?"}, {"id": "o1", "text": "Have you got a minute?"}, {"id": "o2", "text": "Are you got a minute?"}, {"id": "o3", "text": "Does you have a minute?"}], "correctOptionId": "o1", "points": 1.5}, {"id": "c_m6", "type": "mcq", "prompt": "My phone _____ in my bag all afternoon.", "tag": "", "options": [{"id": "o0", "text": "were"}, {"id": "o1", "text": "was"}, {"id": "o2", "text": "are"}, {"id": "o3", "text": "been"}], "correctOptionId": "o1", "points": 1.5}, {"id": "c_m7", "type": "mcq", "prompt": "Wait a second — I _____ you clearly because of the noise.", "tag": "", "options": [{"id": "o0", "text": "am not hearing"}, {"id": "o1", "text": "don't hear"}, {"id": "o2", "text": "doesn't hear"}, {"id": "o3", "text": "aren't hearing"}], "correctOptionId": "o1", "points": 1.5}, {"id": "c_m8", "type": "mcq", "prompt": "Choose the correct question word: '_____ is that man near the reception?' — 'Our new director.'", "tag": "", "options": [{"id": "o0", "text": "What"}, {"id": "o1", "text": "When"}, {"id": "o2", "text": "Where"}, {"id": "o3", "text": "Who"}], "correctOptionId": "o3", "points": 1.5}, {"id": "c_m9", "type": "mcq", "prompt": "Both of my cousins _____ in Belo Horizonte.", "tag": "", "options": [{"id": "o0", "text": "lives"}, {"id": "o1", "text": "live"}, {"id": "o2", "text": "is living"}, {"id": "o3", "text": "living"}], "correctOptionId": "o1", "points": 1.5}, {"id": "c_m10", "type": "mcq", "prompt": "Choose the correct version of 'They isn't studying right now.':", "tag": "", "options": [{"id": "o0", "text": "They doesn't studying right now."}, {"id": "o1", "text": "They aren't studying right now."}, {"id": "o2", "text": "They not studying right now."}, {"id": "o3", "text": "They don't studying right now."}], "correctOptionId": "o1", "points": 1.5}], "matching": {"id": "c_match", "title": "Match each question or beginning (1–8) with its best ending.", "pairs": [{"id": "p0", "left": "Who is sitting next to Paulo?", "right": "That's his colleague, Carla."}, {"id": "p1", "left": "Does it snow in your town?", "right": "No, never — it's always warm."}, {"id": "p2", "left": "Why aren't you answering the phone?", "right": "Because I'm in an important meeting."}, {"id": "p3", "left": "How many bedrooms has the house got?", "right": "It's got three bedrooms and two bathrooms."}, {"id": "p4", "left": "Were the students tired after the test?", "right": "Yes, they were completely exhausted!"}, {"id": "p5", "left": "What are you doing this afternoon?", "right": "I'm visiting the science museum."}, {"id": "p6", "left": "Where does your father work?", "right": "At a bank near the central square."}, {"id": "p7", "left": "Was the restaurant full on Saturday?", "right": "No, luckily it was quiet."}], "pointsEach": 1.5}, "ok_or_fix": [{"id": "c_o1", "type": "ok_or_fix", "prompt": "My brother doesn't drink soda.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "c_o2", "type": "ok_or_fix", "prompt": "Listen! The neighbours is arguing again.", "isOk": false, "acceptedFixes": ["listen! the neighbours are arguing again", "the neighbours are arguing again", "are arguing", "are"], "wrongHint": "is → are", "points": 2.0}, {"id": "c_o3", "type": "ok_or_fix", "prompt": "Have we got enough milk for tomorrow?", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "c_o4", "type": "ok_or_fix", "prompt": "She wash her car every Saturday morning.", "isOk": false, "acceptedFixes": ["she washes her car every saturday morning", "washes"], "wrongHint": "wash → washes", "points": 2.0}, {"id": "c_o5", "type": "ok_or_fix", "prompt": "Were you busy yesterday? Yes, I were.", "isOk": false, "acceptedFixes": ["were you busy yesterday? yes, i was", "yes, i was", "was"], "wrongHint": "I were → I was", "points": 2.0}, {"id": "c_o6", "type": "ok_or_fix", "prompt": "I'm not watching the match; I prefer to read.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "c_o7", "type": "ok_or_fix", "prompt": "Where does your friends meet on Fridays?", "isOk": false, "acceptedFixes": ["where do your friends meet on fridays", "do"], "wrongHint": "does → do", "points": 2.0}, {"id": "c_o8", "type": "ok_or_fix", "prompt": "The windows are open because it's warm inside.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}], "composition": {"title": "A Holiday vs. A Normal Day", "prompt": "Write a short composition (100–140 words) comparing a normal weekday with today (or a holiday). Include:\n• Your normal weekday routine and preferences (Present Simple + frequency adverbs);\n• Things you have or haven't got with you / at home (have / have got);\n• What you are doing differently right now (Present Continuous);\n• Where you were yesterday evening and how you felt (was / were).", "minWords": 100, "maxWords": 140, "points": 22, "rubric": [{"label": "Grammar accuracy (Units 1–10)", "max": 8}, {"label": "Vocabulary & spelling", "max": 5}, {"label": "Organization & clarity", "max": 4}, {"label": "Task completion (all 4 points)", "max": 5}]}}}}, {"id": "seed-es-gramatica-b1", "title": "Evaluación ES — Gramática Española (Contrastiva + B1)", "language": "es", "cefrLevel": "A2-B1", "sourceBook": "Gramática de la Lengua Española (Larousse) + ESPAÑOL (gramática) ES/PT + Basic Spanish + Cuadernos B1", "durationMinutes": 120, "reviewMarginMinutes": 10, "instructions": "Lee cada instrucción con atención. Dispones de 2 horas (120 minutos) para completar las 6 partes, incluida la revisión final. Tus respuestas se guardan automáticamente.", "sectionsMeta": [{"key": "reading", "title": "Parte 1 — Comprensión Lectora", "minutes": 20, "points": 15}, {"key": "gap_fill", "title": "Parte 2 — Completar Huecos (Gramática)", "minutes": 20, "points": 20}, {"key": "mcq", "title": "Parte 3 — Opción Múltiple y Corrección", "minutes": 15, "points": 15}, {"key": "matching", "title": "Parte 4 — Relacionar Mitades de Frases", "minutes": 12, "points": 12}, {"key": "ok_or_fix", "title": "Parte 5 — ¿Correcta o Hay que Corregir?", "minutes": 18, "points": 16}, {"key": "composition", "title": "Parte 6 — Redacción (Composition)", "minutes": 25, "points": 22}], "versions": {"A": {"reading": {"passageTitle": "Una semana en Madrid con mis primos", "passageText": "El mes pasado hice un viaje inolvidable a Madrid para visitar a mis primos, Lucía y Mateo. Lo mejor de la ciudad es el ambiente tranquilo de sus parques por la mañana y la animación de sus plazas por la tarde. El primer día fuimos al Museo del Prado y, después de caminar mucho, nos sentamos a tomar un té y un pastel delicioso en una pequeña cafetería cerca del Retiro.\n\nLucía trabaja en una oficina moderna, pero pidió tres días libres para enseñarme el barrio. A ella le encanta la fotografía y saca fotos de cada puente y cada edificio antiguo. Todavía recuerdo el olor del café recién hecho por las mañanas. El domingo, como hacía mal tiempo, nos quedamos en casa jugando a las cartas y preparando una cena muy especial.", "questions": [{"id": "esa_r1", "type": "mcq", "prompt": "¿Por qué fue el narrador a Madrid?", "options": [{"id": "o0", "text": "Por una entrevista de trabajo"}, {"id": "o1", "text": "Para visitar a sus primos"}, {"id": "o2", "text": "Para estudiar en la universidad"}, {"id": "o3", "text": "Para comprar una casa"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esa_r2", "type": "mcq", "prompt": "En el texto, la palabra «oficina» significa:", "options": [{"id": "o0", "text": "Lugar donde se reparan coches (taller)"}, {"id": "o1", "text": "Local de trabajo administrativo (escritório)"}, {"id": "o2", "text": "Estadio de deportes"}, {"id": "o3", "text": "Escuela de idiomas"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esa_r3", "type": "mcq", "prompt": "En el texto, «pastel» se refiere a:", "options": [{"id": "o0", "text": "Un salgado frito brasileño"}, {"id": "o1", "text": "Un bolo / dulce"}, {"id": "o2", "text": "Una bebida caliente"}, {"id": "o3", "text": "Una fruta típica"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esa_r4", "type": "mcq", "prompt": "¿Qué hicieron el domingo?", "options": [{"id": "o0", "text": "Fueron al Museo del Prado"}, {"id": "o1", "text": "Pasearon por el Retiro"}, {"id": "o2", "text": "Se quedaron en casa porque hacía mal tiempo"}, {"id": "o3", "text": "Volvieron al aeropuerto"}], "correctOptionId": "o2", "points": 2.5}, {"id": "esa_r5", "type": "tf", "prompt": "«Un viaje» en español es masculino, aunque en portugués sea femenino.", "answer": true, "points": 2.5, "explain": ""}, {"id": "esa_r6", "type": "tf", "prompt": "Lucía tuvo que trabajar todos los días durante la visita.", "answer": false, "points": 2.5, "explain": "Pidió tres días libres para enseñarle el barrio."}]}, "gap_fill": [{"id": "esa_g1", "type": "gap_fill", "prompt": "El sábado pasado _____ al teatro con mis amigos.", "cue": "ir — pret. indefinido", "accepted": ["fuimos"], "points": 2.0}, {"id": "esa_g2", "type": "gap_fill", "prompt": "_____ mejor de esta película es la música original.", "cue": "artículo neutro vs. el", "accepted": ["lo"], "points": 2.0}, {"id": "esa_g3", "type": "gap_fill", "prompt": "Necesito beber _____ agua fría; hace muchísimo calor hoy.", "cue": "eufonía (fem. con a tónica)", "accepted": ["el", "un poco de"], "points": 2.0}, {"id": "esa_g4", "type": "gap_fill", "prompt": "Mañana por la tarde vamos _____ cine del centro.", "cue": "contracción a + el", "accepted": ["al"], "points": 2.0}, {"id": "esa_g5", "type": "gap_fill", "prompt": "Es un _____ libro para aprender español paso a paso.", "cue": "apócope de bueno", "accepted": ["buen"], "points": 2.0}, {"id": "esa_g6", "type": "gap_fill", "prompt": "A mi hermana le _____ mucho las novelas de misterio.", "cue": "verbo gustar", "accepted": ["gustan"], "points": 2.0}, {"id": "esa_g7", "type": "gap_fill", "prompt": "¿Sabes si _____ alguna farmacia abierta cerca de aquí?", "cue": "verbo haber (existencia)", "accepted": ["hay"], "points": 2.0}, {"id": "esa_g8", "type": "gap_fill", "prompt": "En esta aula _____ veinte alumnos de distintos países.", "cue": "verbo haber (existencia)", "accepted": ["hay"], "points": 2.0}, {"id": "esa_g9", "type": "gap_fill", "prompt": "El color rojo es muy bonito, pero prefiero _____ paisaje del norte.", "cue": "heterogenérico: el paisaje", "accepted": ["el"], "points": 2.0}, {"id": "esa_g10", "type": "gap_fill", "prompt": "Nunca olvides traer _____ leche cuando vayas al supermercado.", "cue": "heterogenérico: la leche", "accepted": ["la"], "points": 2.0}], "mcq": [{"id": "esa_m1", "type": "mcq", "prompt": "Elige la opción con el género CORRECTO (heterogenéricos):", "tag": "", "options": [{"id": "o0", "text": "la viaje / el leche"}, {"id": "o1", "text": "el viaje / la leche"}, {"id": "o2", "text": "la color / el sal"}, {"id": "o3", "text": "el sangre / la puente"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esa_m2", "type": "mcq", "prompt": "¿Cuál es el significado CORRECTO de «apellido»?", "tag": "", "options": [{"id": "o0", "text": "Apodo (apelido)"}, {"id": "o1", "text": "Sobrenome"}, {"id": "o2", "text": "Dirección"}, {"id": "o3", "text": "Firma"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esa_m3", "type": "mcq", "prompt": "Elige la frase con acentuación diacrítica CORRECTA:", "tag": "", "options": [{"id": "o0", "text": "El sabe que tú libro está aquí."}, {"id": "o1", "text": "Él sabe que tu libro está aquí."}, {"id": "o2", "text": "Él sabe que tú libro esta aquí."}, {"id": "o3", "text": "El sabe qué tu libro está aquí."}], "correctOptionId": "o1", "points": 1.5}, {"id": "esa_m4", "type": "mcq", "prompt": "Es la _____ vez que visito España.", "tag": "", "options": [{"id": "o0", "text": "primero"}, {"id": "o1", "text": "primera"}, {"id": "o2", "text": "primer"}, {"id": "o3", "text": "uno"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esa_m5", "type": "mcq", "prompt": "¿Qué opción muestra el uso CORRECTO de la apócope?", "tag": "", "options": [{"id": "o0", "text": "bueno hombre"}, {"id": "o1", "text": "Un buen hombre / Un gran libro"}, {"id": "o2", "text": "tercero piso"}, {"id": "o3", "text": "ciento libros"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esa_m6", "type": "mcq", "prompt": "Elige la contracción CORRECTA: «Venimos _____ concierto y vamos _____ museo.»", "tag": "", "options": [{"id": "o0", "text": "de el / a el"}, {"id": "o1", "text": "del / al"}, {"id": "o2", "text": "da / ao"}, {"id": "o3", "text": "dos / aos"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esa_m7", "type": "mcq", "prompt": "En español, «_____ problema es sencillo», pero «_____ agua está fría».", "tag": "", "options": [{"id": "o0", "text": "el / la"}, {"id": "o1", "text": "el / el"}, {"id": "o2", "text": "lo / la"}, {"id": "o3", "text": "lo / el"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esa_m8", "type": "mcq", "prompt": "Completa con ser/estar: «La sopa _____ muy rica hoy, y el restaurante _____ en el centro.»", "tag": "", "options": [{"id": "o0", "text": "es / es"}, {"id": "o1", "text": "está / es"}, {"id": "o2", "text": "está / está"}, {"id": "o3", "text": "es / está"}], "correctOptionId": "o2", "points": 1.5}, {"id": "esa_m9", "type": "mcq", "prompt": "La forma correcta para expresar «todavía» (ainda) en una frase es:", "tag": "", "options": [{"id": "o0", "text": "Todavía no he terminado el informe."}, {"id": "o1", "text": "Ella es una persona todavía y tímida."}, {"id": "o2", "text": "Compré una todavía roja."}, {"id": "o3", "text": "Me siento todavía de viaje."}], "correctOptionId": "o0", "points": 1.5}, {"id": "esa_m10", "type": "mcq", "prompt": "Elige la corrección de «Habían muchas personas en el evento.»:", "tag": "", "options": [{"id": "o0", "text": "Había muchas personas en el evento."}, {"id": "o1", "text": "Hayaron muchas personas en el evento."}, {"id": "o2", "text": "Estuvieron muchas personas había."}, {"id": "o3", "text": "Tienen muchas personas en el evento."}], "correctOptionId": "o0", "points": 1.5}], "matching": {"id": "esa_match", "title": "Relaciona cada comienzo (1–8) con su mitad correcta.", "pairs": [{"id": "p0", "left": "El próximo lunes", "right": "vamos al museo con la profesora."}, {"id": "p1", "left": "Lo más difícil del idioma", "right": "son los falsos amigos."}, {"id": "p2", "left": "Mi hermana está embarazada", "right": "y el bebé nacerá en junio."}, {"id": "p3", "left": "Como hace mal tiempo,", "right": "nos quedamos leyendo en casa."}, {"id": "p4", "left": "A nosotros nos encantan", "right": "las películas clásicas españolas."}, {"id": "p5", "left": "¿Cuál es tu apellido?", "right": "Martínez, igual que mi padre."}, {"id": "p6", "left": "La sal y la miel", "right": "son femeninas en español."}, {"id": "p7", "left": "En este edificio hay", "right": "más de cien oficinas."}], "pointsEach": 1.5}, "ok_or_fix": [{"id": "esa_o1", "type": "ok_or_fix", "prompt": "Lo importante es practicar todos los días.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esa_o2", "type": "ok_or_fix", "prompt": "Voy a el cine con mi hermano mañana.", "isOk": false, "acceptedFixes": ["voy al cine con mi hermano mañana", "al cine", "al"], "wrongHint": "a el → al", "points": 2.0}, {"id": "esa_o3", "type": "ok_or_fix", "prompt": "Ayer tuve una dolor muy fuerte en la cabeza.", "isOk": false, "acceptedFixes": ["ayer tuve un dolor muy fuerte en la cabeza", "un dolor muy fuerte", "un dolor", "un"], "wrongHint": "una dolor → un dolor", "points": 2.0}, {"id": "esa_o4", "type": "ok_or_fix", "prompt": "Necesito comprar la sal y la leche.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esa_o5", "type": "ok_or_fix", "prompt": "Este es mi primero viaje a Argentina.", "isOk": false, "acceptedFixes": ["este es mi primer viaje a argentina", "mi primer viaje", "primer viaje", "primer"], "wrongHint": "primero → primer", "points": 2.0}, {"id": "esa_o6", "type": "ok_or_fix", "prompt": "¿Sabes dónde está el águila que vimos ayer?", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esa_o7", "type": "ok_or_fix", "prompt": "A mí me gusta mucho los libros de historia.", "isOk": false, "acceptedFixes": ["a mí me gustan mucho los libros de historia", "me gustan", "gustan"], "wrongHint": "gusta → gustan", "points": 2.0}, {"id": "esa_o8", "type": "ok_or_fix", "prompt": "No tengo ningún problema con tu horario.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}], "composition": {"title": "Un viaje inolvidable o mi ciudad favorita", "prompt": "Escribe una redacción (120–170 palabras) en español sobre un viaje reciente o tu ciudad favorita. Incluye:\n• Al menos un ejemplo con artículo neutro «lo» (p. ej.: lo mejor, lo más bonito);\n• Uso correcto de «al» / «del» y al menos 2 palabras heterogenéricas (p. ej.: el viaje, el color, el paisaje, la leche, la costumbre);\n• Al menos 2 formas con apócope (buen, mal, gran, primer, tercer, algún, ningún, cien);\n• Contrastes de «ser» / «estar» / «haber» y una opinión con «gustar».", "minWords": 120, "maxWords": 170, "points": 22, "rubric": [{"label": "Precisión gramatical y acentuación", "max": 8}, {"label": "Vocabulario y cuidado con falsos amigos", "max": 5}, {"label": "Cohesión y organización textual", "max": 4}, {"label": "Cumplimiento de la consigna", "max": 5}]}}, "B": {"reading": {"passageTitle": "Trabajo remoto y nuevos proyectos en Bogotá", "passageText": "Hace seis meses que Camila trabaja desde casa para una empresa de tecnología en Bogotá. Al principio le costaba organizar el tiempo, pero ahora sigue un horario muy claro: por la mañana responde a los correos en su escritorio y por la tarde participa en reuniones por videollamada. Ella dice que el mayor logro del equipo fue lanzar la nueva aplicación antes del plazo previsto.\n\nLa comida en la zona donde vive Camila es exquisita, y todos los viernes cena en un pequeño restaurante cerca de la plaza principal. Además, tiene la costumbre de salir a caminar durante un rato después de cenar porque el paisaje nocturno de las montañas es precioso. La semana próxima viajará a Medellín para conocer a sus compañeros en persona.", "questions": [{"id": "esb_r1", "type": "mcq", "prompt": "¿Dónde está la empresa para la que trabaja Camila?", "options": [{"id": "o0", "text": "En Madrid"}, {"id": "o1", "text": "En Bogotá"}, {"id": "o2", "text": "En Medellín"}, {"id": "o3", "text": "En Buenos Aires"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esb_r2", "type": "mcq", "prompt": "En el texto, «exquisita» significa:", "options": [{"id": "o0", "text": "Extraña o fea"}, {"id": "o1", "text": "Carísima"}, {"id": "o2", "text": "Deliciosa / excelente"}, {"id": "o3", "text": "Muy picante"}], "correctOptionId": "o2", "points": 2.5}, {"id": "esb_r3", "type": "mcq", "prompt": "En el texto, «rato» se refiere a:", "options": [{"id": "o0", "text": "Un animal pequeño"}, {"id": "o1", "text": "Un momento / corto período de tiempo"}, {"id": "o2", "text": "Un error grave"}, {"id": "o3", "text": "Un restaurante"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esb_r4", "type": "mcq", "prompt": "¿Por qué viajará Camila a Medellín la próxima semana?", "options": [{"id": "o0", "text": "Para visitar a sus padres"}, {"id": "o1", "text": "Para cambiar de casa"}, {"id": "o2", "text": "Para conocer a sus compañeros en persona"}, {"id": "o3", "text": "Para hacer un examen"}], "correctOptionId": "o2", "points": 2.5}, {"id": "esb_r5", "type": "tf", "prompt": "La palabra «logro» significa conquista o éxito.", "answer": true, "points": 2.5, "explain": ""}, {"id": "esb_r6", "type": "tf", "prompt": "Camila todavía no consigue organizar su horario de trabajo.", "answer": false, "points": 2.5, "explain": "Ahora sigue un horario muy claro."}]}, "gap_fill": [{"id": "esb_g1", "type": "gap_fill", "prompt": "El tren _____ aeropuerto sale a las ocho menos cuarto.", "cue": "contracción de + el", "accepted": ["del"], "points": 2.0}, {"id": "esb_g2", "type": "gap_fill", "prompt": "Es una _____ oportunidad para practicar conversación.", "cue": "apócope de grande", "accepted": ["gran"], "points": 2.0}, {"id": "esb_g3", "type": "gap_fill", "prompt": "A nosotros _____ encanta escuchar música latina.", "cue": "pronombre con encantar", "accepted": ["nos"], "points": 2.0}, {"id": "esb_g4", "type": "gap_fill", "prompt": "_____ importante de esta reunión es definir las fechas.", "cue": "artículo neutro", "accepted": ["lo"], "points": 2.0}, {"id": "esb_g5", "type": "gap_fill", "prompt": "Esta tarde _____ tres informes pendientes sobre la mesa.", "cue": "verbo haber", "accepted": ["hay"], "points": 2.0}, {"id": "esb_g6", "type": "gap_fill", "prompt": "_____ aula de español está en el segundo piso.", "cue": "eufonía: fem. con a tónica", "accepted": ["el"], "points": 2.0}, {"id": "esb_g7", "type": "gap_fill", "prompt": "El puente es viejo, pero _____ sangre del héroe corre fuerte.", "cue": "heterogenérico: la sangre", "accepted": ["la"], "points": 2.0}, {"id": "esb_g8", "type": "gap_fill", "prompt": "Mi primo vive en el _____ piso del edificio verde.", "cue": "apócope de tercero", "accepted": ["tercer"], "points": 2.0}, {"id": "esb_g9", "type": "gap_fill", "prompt": "El verano pasado nosotros _____ en la costa durante dos semanas.", "cue": "estar — pret. indefinido", "accepted": ["estuvimos"], "points": 2.0}, {"id": "esb_g10", "type": "gap_fill", "prompt": "Cuando salgas, toma una taza de _____ caliente.", "cue": "acento diacrítico: té vs. te", "accepted": ["té"], "points": 2.0}], "mcq": [{"id": "esb_m1", "type": "mcq", "prompt": "Elige el par de falsos amigos correctamente traducido al portugués:", "tag": "", "options": [{"id": "o0", "text": "oficina = oficina mecânica"}, {"id": "o1", "text": "exquisito = esquisito"}, {"id": "o2", "text": "largo = comprido"}, {"id": "o3", "text": "embarazada = envergonhada"}], "correctOptionId": "o2", "points": 1.5}, {"id": "esb_m2", "type": "mcq", "prompt": "¿Cuál es la forma CORRECTA de género en español?", "tag": "", "options": [{"id": "o0", "text": "la puente"}, {"id": "o1", "text": "el costumbre"}, {"id": "o2", "text": "el color"}, {"id": "o3", "text": "el nariz"}], "correctOptionId": "o2", "points": 1.5}, {"id": "esb_m3", "type": "mcq", "prompt": "Elige la frase con tilde diacrítica CORRECTA:", "tag": "", "options": [{"id": "o0", "text": "Si, tú puedes contar con mi ayuda."}, {"id": "o1", "text": "Sí, tú puedes contar con mi ayuda."}, {"id": "o2", "text": "Sí, tu puedes contar con mí ayuda."}, {"id": "o3", "text": "Si, tu puedes contar con mí ayuda."}], "correctOptionId": "o1", "points": 1.5}, {"id": "esb_m4", "type": "mcq", "prompt": "Antes de un sustantivo femenino plural que empieza por «a» tónica se usa:", "tag": "", "options": [{"id": "o0", "text": "el aguas"}, {"id": "o1", "text": "las aguas"}, {"id": "o2", "text": "los aguas"}, {"id": "o3", "text": "un aguas"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esb_m5", "type": "mcq", "prompt": "Elige la frase correcta sobre «ser» y «estar»:", "tag": "", "options": [{"id": "o0", "text": "Madrid está la capital de España."}, {"id": "o1", "text": "La oficina es cerrada hoy."}, {"id": "o2", "text": "Mi padre es médico y hoy está en casa."}, {"id": "o3", "text": "El café es muy caliente ahora."}], "correctOptionId": "o2", "points": 1.5}, {"id": "esb_m6", "type": "mcq", "prompt": "Elige la forma apocopada CORRECTA:", "tag": "", "options": [{"id": "o0", "text": "Hace malo tiempo hoy."}, {"id": "o1", "text": "Tengo ciento años de historias."}, {"id": "o2", "text": "Cualquier persona puede participar."}, {"id": "o3", "text": "Es el tercero día del curso."}], "correctOptionId": "o2", "points": 1.5}, {"id": "esb_m7", "type": "mcq", "prompt": "En español, «_____ dije la verdad a María ayer»:", "tag": "", "options": [{"id": "o0", "text": "Le"}, {"id": "o1", "text": "Lo"}, {"id": "o2", "text": "Se le"}, {"id": "o3", "text": "A ella lo"}], "correctOptionId": "o0", "points": 1.5}, {"id": "esb_m8", "type": "mcq", "prompt": "«Si tienes hambre, _____ una manzana.» (imperativo afirmativo tú):", "tag": "", "options": [{"id": "o0", "text": "comes"}, {"id": "o1", "text": "come"}, {"id": "o2", "text": "coma"}, {"id": "o3", "text": "comiendo"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esb_m9", "type": "mcq", "prompt": "¿Cómo se traduce «a gente não sabe» al español natural?", "tag": "", "options": [{"id": "o0", "text": "La gente no saben"}, {"id": "o1", "text": "Uno no sabe"}, {"id": "o2", "text": "Nosotros no sabemos nunca"}, {"id": "o3", "text": "Ella no sabe"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esb_m10", "type": "mcq", "prompt": "Elige la versión correcta de «Me quiero más un café.»:", "tag": "", "options": [{"id": "o0", "text": "Quiero más un café."}, {"id": "o1", "text": "Quiero otro café / un café más."}, {"id": "o2", "text": "Me quiero otro más café."}, {"id": "o3", "text": "Deseo más un café solo."}], "correctOptionId": "o1", "points": 1.5}], "matching": {"id": "esb_match", "title": "Relaciona cada comienzo (1–8) con su mitad correcta.", "pairs": [{"id": "p0", "left": "Llegamos tarde", "right": "del aeropuerto por el tráfico."}, {"id": "p1", "left": "El borrador del correo", "right": "todavía necesita una revisión."}, {"id": "p2", "left": "En este barrio no hay", "right": "ningún supermercado abierto 24 horas."}, {"id": "p3", "left": "Todos los martes", "right": "tengo clase de español online."}, {"id": "p4", "left": "Un puente antiguo", "right": "cruza el río en el centro."}, {"id": "p5", "left": "La cena en ese restaurante", "right": "fue verdaderamente exquisita."}, {"id": "p6", "left": "A Marta le duelen", "right": "las piernas después de correr."}, {"id": "p7", "left": "Más de cien personas", "right": "asistieron a la conferencia."}], "pointsEach": 1.5}, "ok_or_fix": [{"id": "esb_o1", "type": "ok_or_fix", "prompt": "Todos los viernes salimos a cenar juntos.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esb_o2", "type": "ok_or_fix", "prompt": "El mejor de la película fue el final inesperado.", "isOk": false, "acceptedFixes": ["lo mejor de la película fue el final inesperado", "lo mejor"], "wrongHint": "el mejor → lo mejor", "points": 2.0}, {"id": "esb_o3", "type": "ok_or_fix", "prompt": "Cualquier duda, puedes enviarme un mensaje.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esb_o4", "type": "ok_or_fix", "prompt": "Necesito el receta para preparar el pastel.", "isOk": false, "acceptedFixes": ["necesito la receta para preparar el pastel", "la receta"], "wrongHint": "el receta → la receta", "points": 2.0}, {"id": "esb_o5", "type": "ok_or_fix", "prompt": "Hace buen tiempo para caminar en el parque.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esb_o6", "type": "ok_or_fix", "prompt": "Mi madre me llamó en el lunes pasado.", "isOk": false, "acceptedFixes": ["mi madre me llamó el lunes pasado", "el lunes pasado", "el lunes"], "wrongHint": "en el lunes → el lunes", "points": 2.0}, {"id": "esb_o7", "type": "ok_or_fix", "prompt": "A los estudiantes les gustó la clase de ayer.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esb_o8", "type": "ok_or_fix", "prompt": "No tengo ninguno libro en español en casa.", "isOk": false, "acceptedFixes": ["no tengo ningún libro en español en casa", "ningún libro", "ningún"], "wrongHint": "ninguno → ningún", "points": 2.0}], "composition": {"title": "Mi rutina de trabajo/estudio y planes futuros", "prompt": "Escribe una redacción (120–170 palabras) en español sobre tu rutina actual y tus planes para el próximo año. Incluye:\n• Al menos 1 oración con «lo» neutro y 1 con contracción obligatoria («al» o «del»);\n• Al menos 2 palabras heterogenéricas o falsos amigos usados correctamente (p. ej.: oficina, escritorio, costumbre, éxito, logro, todavía);\n• Al menos 2 adjetivos con apócope (gran, buen, primer, tercer, algún, ningún, cualquier);\n• Un párrafo final usando el futuro («voy a...» o futuro imperfecto).", "minWords": 120, "maxWords": 170, "points": 22, "rubric": [{"label": "Precisión gramatical y acentuación", "max": 8}, {"label": "Vocabulario y cuidado con falsos amigos", "max": 5}, {"label": "Cohesión y organización textual", "max": 4}, {"label": "Cumplimiento de la consigna", "max": 5}]}}, "C": {"reading": {"passageTitle": "Viaje cultural por Montevideo y Buenos Aires", "passageText": "El verano pasado, Javier y su pareja cruzaron el Río de la Plata para visitar Montevideo y Buenos Aires. Al llegar a la capital uruguaya, caminaron por la rambla mientras admiraban el color dorado del atardecer. El lunes visitaron un teatro histórico y probaron un postre exquisito con dulce de leche.\n\nEn Buenos Aires, lo que más les sorprendió fue la enorme variedad de librerías antiguas. Javier compró un diccionario y una novela, pero casi olvida su carpeta de documentos en la mesa de una cafetería. Por suerte, un camarero muy amable se la devolvió enseguida. Ahora ya están ahorrando dinero porque el próximo año volverán al sur para pasar dos semanas más.", "questions": [{"id": "esc_r1", "type": "mcq", "prompt": "¿Qué significa «pareja» en el texto?", "options": [{"id": "o0", "text": "Pared"}, {"id": "o1", "text": "Casal / compañero(a) sentimental"}, {"id": "o2", "text": "Plaza"}, {"id": "o3", "text": "Maleta"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esc_r2", "type": "mcq", "prompt": "¿Qué casi olvida Javier en la cafetería?", "options": [{"id": "o0", "text": "Su teléfono"}, {"id": "o1", "text": "Su carpeta de documentos"}, {"id": "o2", "text": "El diccionario"}, {"id": "o3", "text": "Las llaves"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esc_r3", "type": "mcq", "prompt": "¿Qué les sorprendió más en Buenos Aires?", "options": [{"id": "o0", "text": "El clima frío"}, {"id": "o1", "text": "La variedad de librerías antiguas"}, {"id": "o2", "text": "La comida rápida"}, {"id": "o3", "text": "El transporte público"}], "correctOptionId": "o1", "points": 2.5}, {"id": "esc_r4", "type": "mcq", "prompt": "¿Por qué están ahorrando dinero ahora?", "options": [{"id": "o0", "text": "Para comprar un coche"}, {"id": "o1", "text": "Para estudiar en España"}, {"id": "o2", "text": "Para volver al sur el próximo año"}, {"id": "o3", "text": "Para abrir una librería"}], "correctOptionId": "o2", "points": 2.5}, {"id": "esc_r5", "type": "tf", "prompt": "«Carpeta» en español significa pasta para guardar papeles o documentos.", "answer": true, "points": 2.5, "explain": ""}, {"id": "esc_r6", "type": "tf", "prompt": "Javier perdió sus documentos para siempre en la cafetería.", "answer": false, "points": 2.5, "explain": "Un camarero muy amable se la devolvió enseguida."}]}, "gap_fill": [{"id": "esc_g1", "type": "gap_fill", "prompt": "El martes pasado fui _____ dentista temprano.", "cue": "contracción a + el", "accepted": ["al"], "points": 2.0}, {"id": "esc_g2", "type": "gap_fill", "prompt": "Es la primera vez que pruebo _____ miel artesanal tan pura.", "cue": "heterogenérico: la miel", "accepted": ["la", "una"], "points": 2.0}, {"id": "esc_g3", "type": "gap_fill", "prompt": "_____ mejor que puedes hacer es descansar esta noche.", "cue": "artículo neutro", "accepted": ["lo"], "points": 2.0}, {"id": "esc_g4", "type": "gap_fill", "prompt": "Hace dos años que no veo a _____ prima Carmen.", "cue": "posesivo (sin tilde)", "accepted": ["mi"], "points": 2.0}, {"id": "esc_g5", "type": "gap_fill", "prompt": "Esta novela fue escrita por un _____ autor chileno.", "cue": "apócope de grande", "accepted": ["gran"], "points": 2.0}, {"id": "esc_g6", "type": "gap_fill", "prompt": "A Javier y a su esposa les _____ los mercados callejeros.", "cue": "verbo gustar", "accepted": ["gustan"], "points": 2.0}, {"id": "esc_g7", "type": "gap_fill", "prompt": "El próximo mes nosotros _____ a nuestros amigos en Chile.", "cue": "futuro", "accepted": ["visitaremos", "vamos a visitar"], "points": 2.0}, {"id": "esc_g8", "type": "gap_fill", "prompt": "En aquella esquina siempre _____ mucha gente por la mañana.", "cue": "verbo haber", "accepted": ["hay"], "points": 2.0}, {"id": "esc_g9", "type": "gap_fill", "prompt": "El color azul y _____ nariz roja son detalles fáciles de recordar.", "cue": "heterogenérico: la nariz", "accepted": ["la"], "points": 2.0}, {"id": "esc_g10", "type": "gap_fill", "prompt": "Yo no _____ si podré llegar antes de las seis.", "cue": "acento diacrítico: sé vs. se", "accepted": ["sé"], "points": 2.0}], "mcq": [{"id": "esc_m1", "type": "mcq", "prompt": "Elige la frase con palabra heterogenérica CORRECTA:", "tag": "", "options": [{"id": "o0", "text": "Me encanta el miel de romero."}, {"id": "o1", "text": "La origen del problema es antigua."}, {"id": "o2", "text": "El dolor desapareció después del descanso."}, {"id": "o3", "text": "La árbol del patio es enorme."}], "correctOptionId": "o2", "points": 1.5}, {"id": "esc_m2", "type": "mcq", "prompt": "¿Qué significa «sin embargo»?", "tag": "", "options": [{"id": "o0", "text": "Portanto"}, {"id": "o1", "text": "Sem embargo judicial"}, {"id": "o2", "text": "No entanto / porém"}, {"id": "o3", "text": "Em breve"}], "correctOptionId": "o2", "points": 1.5}, {"id": "esc_m3", "type": "mcq", "prompt": "Elige la oración con tilde diacrítica CORRECTA:", "tag": "", "options": [{"id": "o0", "text": "Él no sabe mas que tu."}, {"id": "o1", "text": "Él no sabe más que tú."}, {"id": "o2", "text": "El no sabe más qué tú."}, {"id": "o3", "text": "Él no sabé más que tu."}], "correctOptionId": "o1", "points": 1.5}, {"id": "esc_m4", "type": "mcq", "prompt": "«¿Me _____ una servilleta, por favor?» (usted — verbo dar):", "tag": "", "options": [{"id": "o0", "text": "das"}, {"id": "o1", "text": "dé"}, {"id": "o2", "text": "da"}, {"id": "o3", "text": "de"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esc_m5", "type": "mcq", "prompt": "Elige la equivalencia CORRECTA (falsos amigos ES → PT):", "tag": "", "options": [{"id": "o0", "text": "suceso = éxito"}, {"id": "o1", "text": "éxito = sucesso"}, {"id": "o2", "text": "estafa = estampa"}, {"id": "o3", "text": "firma = empresa"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esc_m6", "type": "mcq", "prompt": "El plural de «luz» y «vez» en español es:", "tag": "", "options": [{"id": "o0", "text": "luzes / vezes"}, {"id": "o1", "text": "luces / veces"}, {"id": "o2", "text": "luzs / vezs"}, {"id": "o3", "text": "lucies / vecies"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esc_m7", "type": "mcq", "prompt": "En español, las letras del alfabeto (a, be, ce, equis, hache...) son:", "tag": "", "options": [{"id": "o0", "text": "siempre masculinas"}, {"id": "o1", "text": "siempre femeninas"}, {"id": "o2", "text": "neutras"}, {"id": "o3", "text": "invariables sin artículo"}], "correctOptionId": "o1", "points": 1.5}, {"id": "esc_m8", "type": "mcq", "prompt": "Completa: «Es _____ primer día en la empresa y estoy muy contento.»", "tag": "", "options": [{"id": "o0", "text": "mi"}, {"id": "o1", "text": "mí"}, {"id": "o2", "text": "me"}, {"id": "o3", "text": "mío"}], "correctOptionId": "o0", "points": 1.5}, {"id": "esc_m9", "type": "mcq", "prompt": "«El niño está muy cansado.» — «_____ niño jugó todo el día en el parque.»", "tag": "", "options": [{"id": "o0", "text": "Aquel"}, {"id": "o1", "text": "Aquello"}, {"id": "o2", "text": "Ese lo"}, {"id": "o3", "text": "Este la"}], "correctOptionId": "o0", "points": 1.5}, {"id": "esc_m10", "type": "mcq", "prompt": "Elige la corrección de «Juan dijo que viene mañana» (en estilo indirecto en pasado):", "tag": "", "options": [{"id": "o0", "text": "Juan dijo que vendría mañana / al día siguiente."}, {"id": "o1", "text": "Juan dijo que vino ayer."}, {"id": "o2", "text": "Juan dijo que vendrá nunca."}, {"id": "o3", "text": "Juan dijo que viene siempre."}], "correctOptionId": "o0", "points": 1.5}], "matching": {"id": "esc_match", "title": "Relaciona cada comienzo (1–8) con su mitad correcta.", "pairs": [{"id": "p0", "left": "Al regresar del viaje,", "right": "preparamos una presentación con fotos."}, {"id": "p1", "left": "El policía nos indicó", "right": "dónde estaba la estación de metro."}, {"id": "p2", "left": "No es lo mismo «el coma»", "right": "que «la coma» de puntuación."}, {"id": "p3", "left": "Esta maleta está llena,", "right": "así que no cabe ningún abrigo más."}, {"id": "p4", "left": "Si estudias con constancia,", "right": "tendrás mucho éxito en el examen."}, {"id": "p5", "left": "En este taller reparan", "right": "bicicletas y motos antiguas."}, {"id": "p6", "left": "El próximo miércoles", "right": "tengo cita en la clínica."}, {"id": "p7", "left": "Las palabras terminadas en -aje", "right": "son masculinas en español."}], "pointsEach": 1.5}, "ok_or_fix": [{"id": "esc_o1", "type": "ok_or_fix", "prompt": "El paisaje desde la montaña es impresionante.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esc_o2", "type": "ok_or_fix", "prompt": "Tengo que ir en el banco antes de las cuatro.", "isOk": false, "acceptedFixes": ["tengo que ir al banco antes de las cuatro", "al banco", "al"], "wrongHint": "en el → al", "points": 2.0}, {"id": "esc_o3", "type": "ok_or_fix", "prompt": "Ella tiene unas costumbres muy interesantes.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esc_o4", "type": "ok_or_fix", "prompt": "Yo quiero un café con el leche caliente.", "isOk": false, "acceptedFixes": ["yo quiero un café con la leche caliente", "con leche caliente", "la leche", "leche"], "wrongHint": "el leche → la leche", "points": 2.0}, {"id": "esc_o5", "type": "ok_or_fix", "prompt": "Esta es una gran ciudad para vivir y estudiar.", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esc_o6", "type": "ok_or_fix", "prompt": "El agua fría es necesario después de correr.", "isOk": false, "acceptedFixes": ["el agua fría es necesaria después de correr", "es necesaria", "necesaria"], "wrongHint": "agua es femenina → necesaria", "points": 2.0}, {"id": "esc_o7", "type": "ok_or_fix", "prompt": "¿Me puedes dar tu número de teléfono?", "isOk": true, "acceptedFixes": [], "wrongHint": "", "points": 2.0}, {"id": "esc_o8", "type": "ok_or_fix", "prompt": "En el estadio había ciento personas esperando.", "isOk": false, "acceptedFixes": ["en el estadio había cien personas esperando", "cien personas", "cien"], "wrongHint": "ciento → cien antes de sustantivo", "points": 2.0}], "composition": {"title": "Una experiencia cultural o anécdota de viaje", "prompt": "Escribe una redacción (120–170 palabras) en español narrando una experiencia cultural, un paseo o una comida memorable. Incluye:\n• Tiempos del pasado (pretérito indefinido / imperfecto / perfecto);\n• Al menos 1 ejemplo de «lo» neutro y 1 de contracción obligatoria («al» o «del»);\n• Al menos 2 heterogenéricos o falsos amigos correctos (p. ej.: viaje, paisaje, puente, costumbre, pastel, carpeta, rato, exquisito);\n• Al menos 1 conector de contraste o conclusión (sin embargo, por suerte, además, por lo tanto).", "minWords": 120, "maxWords": 170, "points": 22, "rubric": [{"label": "Precisión gramatical y acentuación", "max": 8}, {"label": "Vocabulario y cuidado con falsos amigos", "max": 5}, {"label": "Cohesión y organización textual", "max": 4}, {"label": "Cumplimiento de la consigna", "max": 5}]}}}}];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let students = [];
+    let studentsMap = {};
+    let billingMap = {};
+    let exams = [];
+    let examsMap = {};
+    let assignments = [];
+    let resultsMap = {};
+    let activeTab = "exams";
+    let editingExam = null;
+    let editingVer = "A";
+    let gradingAssign = null;
+    let gradingKey = null;
+    let gradingState = null;
+    let assignDraftRows = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normAns(s) {
+      return String(s ?? "")
+        .replace(/[’‘`]/g, "'")
+        .replace(/[.!?,;:]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    function normPlain(s) {
+      return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function fmtScore(v) {
+      if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+      return v.toFixed(1).replace(".", ",");
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "—";
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso);
+    }
+
+    function slugify(str) {
+      return normPlain(str).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 36) || `exam-${Date.now()}`;
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function langPill(lang) {
+      const k = LANG_LABELS[lang] ? lang : "en";
+      return `<span class="lang-pill lang-${k}">${k.toUpperCase()}</span>`;
+    }
+
+    function calcVersionPoints(ver) {
+      if (!ver) return { read: 0, gap: 0, mcq: 0, match: 0, ok: 0, comp: 0, total: 0 };
+      const read = (ver.reading?.questions || []).reduce((a, q) => a + (Number(q.points) || 0), 0);
+      const gap = (ver.gap_fill || []).reduce((a, q) => a + (Number(q.points) || 0), 0);
+      const mcq = (ver.mcq || []).reduce((a, q) => a + (Number(q.points) || 0), 0);
+      const match = ((ver.matching?.pairs || []).length) * (Number(ver.matching?.pointsEach) || 0);
+      const ok = (ver.ok_or_fix || []).reduce((a, q) => a + (Number(q.points) || 0), 0);
+      const comp = Number(ver.composition?.points) || 0;
+      return { read, gap, mcq, match, ok, comp, total: Math.round((read + gap + mcq + match + ok + comp) * 10) / 10 };
+    }
+
+    // ---- Sanitize Version vs Key (Zero Answer Key Leak!) ----
+    function splitVersionAndKey(exam, variant) {
+      const v = exam.versions[variant];
+      const versionId = `${exam.id}_${variant}`;
+      const pts = calcVersionPoints(v);
+
+      const cleanReading = v.reading ? {
+        passageTitle: v.reading.passageTitle || "",
+        passageText: v.reading.passageText || "",
+        questions: (v.reading.questions || []).map((q) => q.type === "tf"
+          ? { id: q.id, type: "tf", prompt: q.prompt, points: Number(q.points) || 0 }
+          : { id: q.id, type: "mcq", prompt: q.prompt, options: q.options || [], points: Number(q.points) || 0 })
+      } : null;
+
+      const cleanGap = (v.gap_fill || []).map((q) => ({
+        id: q.id, type: "gap_fill", prompt: q.prompt, cue: q.cue || "", points: Number(q.points) || 0
+      }));
+
+      const cleanMcq = (v.mcq || []).map((q) => ({
+        id: q.id, type: "mcq", prompt: q.prompt, options: q.options || [], points: Number(q.points) || 0
+      }));
+
+      const cleanMatch = v.matching ? {
+        id: v.matching.id || "match_1",
+        title: v.matching.title || "",
+        pointsEach: Number(v.matching.pointsEach) || 1.5,
+        leftItems: (v.matching.pairs || []).map((p) => ({ id: p.id, text: p.left })),
+        rightItems: (v.matching.pairs || []).map((p) => ({ id: `r_${p.id}`, text: p.right }))
+      } : null;
+
+      const cleanOk = (v.ok_or_fix || []).map((q) => ({
+        id: q.id, type: "ok_or_fix", prompt: q.prompt, points: Number(q.points) || 0
+      }));
+
+      const cleanComp = v.composition ? {
+        title: v.composition.title || "",
+        prompt: v.composition.prompt || "",
+        minWords: Number(v.composition.minWords) || 100,
+        maxWords: Number(v.composition.maxWords) || 150,
+        points: Number(v.composition.points) || 22
+      } : null;
+
+      const versionDoc = {
+        examId: exam.id,
+        examTitle: exam.title,
+        variant,
+        language: exam.language || "en",
+        cefrLevel: exam.cefrLevel || "",
+        durationMinutes: Number(exam.durationMinutes) || 120,
+        totalPoints: pts.total,
+        instructions: exam.instructions || "",
+        sectionsMeta: exam.sectionsMeta || [],
+        reading: cleanReading,
+        gap_fill: cleanGap,
+        mcq: cleanMcq,
+        matching: cleanMatch,
+        ok_or_fix: cleanOk,
+        composition: cleanComp,
+        updatedAt: serverTimestamp()
+      };
+
+      const keyDoc = {
+        examId: exam.id,
+        variant,
+        reading: (v.reading?.questions || []).reduce((acc, q) => {
+          acc[q.id] = q.type === "tf"
+            ? { type: "tf", answer: Boolean(q.answer), explain: q.explain || "", points: Number(q.points) || 0, prompt: q.prompt }
+            : { type: "mcq", correctOptionId: q.correctOptionId, options: q.options || [], points: Number(q.points) || 0, prompt: q.prompt };
+          return acc;
+        }, {}),
+        gap_fill: (v.gap_fill || []).reduce((acc, q) => {
+          acc[q.id] = { accepted: q.accepted || [], cue: q.cue || "", points: Number(q.points) || 0, prompt: q.prompt };
+          return acc;
+        }, {}),
+        mcq: (v.mcq || []).reduce((acc, q) => {
+          acc[q.id] = { correctOptionId: q.correctOptionId, options: q.options || [], points: Number(q.points) || 0, prompt: q.prompt };
+          return acc;
+        }, {}),
+        matching: (v.matching?.pairs || []).reduce((acc, p) => {
+          acc[p.id] = { expectedRightId: `r_${p.id}`, left: p.left, right: p.right, points: Number(v.matching.pointsEach) || 1.5 };
+          return acc;
+        }, {}),
+        ok_or_fix: (v.ok_or_fix || []).reduce((acc, q) => {
+          acc[q.id] = { isOk: Boolean(q.isOk), acceptedFixes: q.acceptedFixes || [], wrongHint: q.wrongHint || "", points: Number(q.points) || 0, prompt: q.prompt };
+          return acc;
+        }, {}),
+        composition: {
+          points: Number(v.composition?.points) || 22,
+          minWords: Number(v.composition?.minWords) || 100,
+          maxWords: Number(v.composition?.maxWords) || 150,
+          rubric: v.composition?.rubric || []
+        },
+        updatedAt: serverTimestamp()
+      };
+
+      return { versionId, versionDoc, keyDoc };
+    }
+
+    async function publishExamVersions(exam) {
+      for (const variant of ["A", "B", "C"]) {
+        if (!exam.versions?.[variant]) continue;
+        const { versionId, versionDoc, keyDoc } = splitVersionAndKey(exam, variant);
+        await setDoc(doc(db, "assessmentVersions", versionId), versionDoc);
+        await setDoc(doc(db, "assessmentKeys", versionId), keyDoc);
+      }
+      exam.published = true;
+      exam.publishedAt = new Date().toISOString();
+      await setDoc(doc(db, "assessmentExams", exam.id), {
+        ...exam,
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    // ---- Load All Data ----
+    async function loadAllData() {
+      $("rulesAlert").classList.add("hidden");
+      const ruleErrs = [];
+      try {
+        const [profRes, bpRes, exRes, asRes, resRes] = await Promise.allSettled([
+          getDocs(collection(db, "profiles")),
+          getDocs(collection(db, "billingProfiles")),
+          getDocs(collection(db, "assessmentExams")),
+          getDocs(collection(db, "assessmentAssignments")),
+          getDocs(collection(db, "assessmentResults"))
+        ]);
+
+        students = [];
+        studentsMap = {};
+        if (profRes.status === "fulfilled") {
+          profRes.value.forEach((d) => {
+            const p = d.data() || {};
+            const email = String(p.email || "").trim().toLowerCase();
+            if (email === TEACHER_EMAIL) return;
+            const fullName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || email || d.id;
+            const obj = {
+              uid: d.id, fullName, firstName: p.firstName || "", lastName: p.lastName || "",
+              email, phone: String(p.phone || ""), accountStatus: p.accountStatus || "active"
+            };
+            students.push(obj);
+            studentsMap[d.id] = obj;
+          });
+          students.sort((a, b) => a.fullName.localeCompare(b.fullName, "pt-BR"));
+        }
+
+        billingMap = {};
+        if (bpRes.status === "fulfilled") bpRes.value.forEach((d) => { billingMap[d.id] = d.data() || {}; });
+
+        exams = [];
+        examsMap = {};
+        if (exRes.status === "fulfilled") {
+          exRes.value.forEach((d) => {
+            const obj = { id: d.id, ...d.data() };
+            exams.push(obj);
+            examsMap[d.id] = obj;
+          });
+          exams.sort((a, b) => String(a.language || "").localeCompare(String(b.language || "")) || String(a.title || "").localeCompare(String(b.title || ""), "pt-BR"));
+        } else {
+          ruleErrs.push("assessmentExams");
+        }
+
+        assignments = [];
+        if (asRes.status === "fulfilled") {
+          asRes.value.forEach((d) => assignments.push({ id: d.id, ...d.data() }));
+          assignments.sort((a, b) => String(b.submittedAt || b.createdAt || "").localeCompare(String(a.submittedAt || a.createdAt || "")));
+        } else {
+          ruleErrs.push("assessmentAssignments");
+        }
+
+        resultsMap = {};
+        if (resRes.status === "fulfilled") resRes.value.forEach((d) => { resultsMap[d.id] = d.data() || {}; });
+
+        if (ruleErrs.length) {
+          $("rulesAlert").innerHTML = `Publique o arquivo <strong>firestore-rules-completo.txt</strong> no Firebase Console (<code>exercicios-lk</code>) para liberar as coleções: <code>${esc(ruleErrs.join(", "))}</code>.`;
+          $("rulesAlert").classList.remove("hidden");
+        }
+
+        renderAll();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderAll() {
+      const assignedActive = assignments.filter((a) => a.status === "assigned" || a.status === "in_progress").length;
+      const submittedCnt = assignments.filter((a) => a.status === "submitted").length;
+      const gradedCnt = assignments.filter((a) => a.status === "graded").length;
+      $("kpiExams").textContent = String(exams.length);
+      $("kpiAssigned").textContent = String(assignedActive);
+      $("kpiSubmitted").textContent = String(submittedCnt);
+      $("kpiGraded").textContent = String(gradedCnt);
+      $("cntExams").textContent = String(exams.length);
+      $("cntAssign").textContent = String(assignments.length);
+      $("cntGrade").textContent = String(submittedCnt + gradedCnt);
+
+      $("panelExams").classList.toggle("hidden", activeTab !== "exams");
+      $("panelEditor").classList.toggle("hidden", activeTab !== "editor");
+      $("panelAssign").classList.toggle("hidden", activeTab !== "assign");
+      $("panelGrade").classList.toggle("hidden", activeTab !== "grade");
+
+      renderExamsGrid();
+      renderAssignTable();
+      renderGradeTable();
+      if (activeTab === "editor") renderEditor();
+    }
+
+    function renderExamsGrid() {
+      if (!exams.length) {
+        $("examsGrid").innerHTML = `<div class="alert alert-info" style="grid-column:1/-1;">Nenhuma prova criada ainda. Clique em <strong>⚡ Carregar Provas-Modelo (EN + ES)</strong> acima para importar já prontas as duas provas completas de 2h em 3 versões (A/B/C) baseadas nos livros do seu Google Drive!</div>`;
+        return;
+      }
+      $("examsGrid").innerHTML = exams.map((ex) => {
+        const ptsA = calcVersionPoints(ex.versions?.A);
+        const asCount = assignments.filter((a) => a.examId === ex.id).length;
+        const totMin = (ex.sectionsMeta || []).reduce((a, m) => a + (Number(m.minutes) || 0), 0) + (Number(ex.reviewMarginMinutes) || 0);
+        const pacing = (ex.sectionsMeta || []).map((m) => `<span class="pacing-chip">${esc(String(m.title || "").split("—")[0].trim())}: ${esc(m.minutes)}m/${esc(m.points)}pt</span>`).join("");
+        return `
+          <article class="exam-card">
+            <div>
+              <div class="exam-meta-line">
+                ${langPill(ex.language || "en")}
+                <span class="badge badge-neutral">${esc(ex.cefrLevel || "—")}</span>
+                <span class="badge ${ex.published ? "badge-ok" : "badge-warn"}">${ex.published ? "Publicada A/B/C" : "Rascunho"}</span>
+                <span class="badge badge-info">⏱ ${totMin} min · ${fmtScore(ptsA.total)} pts</span>
+              </div>
+              <h3 style="color:var(--primary); font-size:1.05rem; margin-bottom:4px;">${esc(ex.title)}</h3>
+              <p style="font-size:0.78rem; color:var(--muted);">📘 ${esc(ex.sourceBook || "Autoral")} · <strong>${asCount}</strong> aluno(s) atribuído(s)</p>
+              <div class="pacing-strip">${pacing}</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <button class="btn btn-xs btn-primary" data-edit-exam="${esc(ex.id)}" type="button">Editar A/B/C</button>
+              <button class="btn btn-xs btn-ok" data-assign-exam="${esc(ex.id)}" type="button">Atribuir</button>
+              <button class="btn btn-xs" data-print-exam="${esc(ex.id)}" data-print-ver="A" type="button">PDF A</button>
+              <button class="btn btn-xs" data-print-exam="${esc(ex.id)}" data-print-ver="B" type="button">PDF B</button>
+              <button class="btn btn-xs" data-print-exam="${esc(ex.id)}" data-print-ver="C" type="button">PDF C</button>
+              <button class="btn btn-xs" data-print-key="${esc(ex.id)}" type="button">Gabarito</button>
+              <button class="btn btn-xs" data-dup-exam="${esc(ex.id)}" type="button">Duplicar</button>
+              <button class="btn btn-xs btn-danger" data-del-exam="${esc(ex.id)}" type="button">Excluir</button>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    // ---- Editor A/B/C ----
+    function openExamEditor(examObj, variant = "A") {
+      editingExam = JSON.parse(JSON.stringify(examObj));
+      editingVer = variant;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "editor"));
+      activeTab = "editor";
+      renderAll();
+    }
+
+    function syncEditorMetaFromInputs() {
+      if (!editingExam) return;
+      editingExam.title = $("edTitle").value.trim() || "Nova Prova";
+      editingExam.language = $("edLang").value;
+      editingExam.cefrLevel = $("edCefr").value.trim();
+      editingExam.sourceBook = $("edBook").value.trim();
+      editingExam.durationMinutes = Math.max(30, parseInt($("edDuration").value, 10) || 120);
+      editingExam.reviewMarginMinutes = Math.max(0, parseInt($("edMargin").value, 10) || 0);
+      editingExam.instructions = $("edInstructions").value.trim();
+    }
+
+    function updateBudgetBar() {
+      if (!editingExam) return;
+      const v = editingExam.versions?.[editingVer];
+      const pts = calcVersionPoints(v);
+      const secMin = (editingExam.sectionsMeta || []).reduce((a, m) => a + (Number(m.minutes) || 0), 0);
+      const totMin = secMin + (Number(editingExam.reviewMarginMinutes) || 0);
+      const minWarn = totMin > 130 || totMin < 90 ? ` <span style="color:var(--warn-text);">⚠ ideal: 120 min</span>` : ` <span style="color:var(--ok-text);">✓ 2h00 ideal</span>`;
+      const ptWarn = Math.abs(pts.total - 100) > 0.2 ? ` <span style="color:var(--warn-text);">⚠ alvo: 100 pts</span>` : ` <span style="color:var(--ok-text);">✓ 100 pts</span>`;
+      $("edBudgetBar").innerHTML =
+        `<span>Versão <strong>${editingVer}</strong></span>` +
+        `<span>• Tempo: ${totMin} min (${secMin} + ${editingExam.reviewMarginMinutes || 0} rev.)${minWarn}</span>` +
+        `<span>• Total: ${fmtScore(pts.total)} pts${ptWarn}</span>` +
+        `<span style="font-weight:500; color:var(--muted);">P1 ${fmtScore(pts.read)} | P2 ${fmtScore(pts.gap)} | P3 ${fmtScore(pts.mcq)} | P4 ${fmtScore(pts.match)} | P5 ${fmtScore(pts.ok)} | P6 ${fmtScore(pts.comp)}</span>`;
+    }
+
+    function renderEditor() {
+      const hasEx = Boolean(editingExam);
+      $("editorEmpty").classList.toggle("hidden", hasEx);
+      $("editorBody").classList.toggle("hidden", !hasEx);
+      if (!hasEx) return;
+
+      document.querySelectorAll("[data-ed-ver]").forEach((b) => b.classList.toggle("active", b.dataset.edVer === editingVer));
+      $("edTitle").value = editingExam.title || "";
+      $("edLang").value = editingExam.language || "en";
+      $("edCefr").value = editingExam.cefrLevel || "";
+      $("edBook").value = editingExam.sourceBook || "";
+      $("edDuration").value = editingExam.durationMinutes || 120;
+      $("edMargin").value = editingExam.reviewMarginMinutes ?? 10;
+      $("edInstructions").value = editingExam.instructions || "";
+
+      if (!editingExam.versions[editingVer]) {
+        editingExam.versions[editingVer] = {
+          reading: { passageTitle: "", passageText: "", questions: [] },
+          gap_fill: [], mcq: [],
+          matching: { id: `${editingVer.toLowerCase()}_match`, title: "Match each beginning with its best ending.", pairs: [], pointsEach: 1.5 },
+          ok_or_fix: [],
+          composition: { title: "", prompt: "", minWords: 100, maxWords: 150, points: 22, rubric: [{ label: "Grammar", max: 8 }, { label: "Vocabulary", max: 5 }, { label: "Organization", max: 4 }, { label: "Task", max: 5 }] }
+        };
+      }
+      const v = editingExam.versions[editingVer];
+      const meta = (editingExam.sectionsMeta || []);
+      const metaOf = (k) => meta.find((m) => m.key === k) || { title: k, minutes: 15, points: 15 };
+
+      const readHtml = `
+        <div class="ed-sec-box">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <strong>${esc(metaOf("reading").title)} (${esc(metaOf("reading").minutes)} min)</strong>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-xs" type="button" data-add-item="r_mcq">+ Questão MCQ</button>
+              <button class="btn btn-xs" type="button" data-add-item="r_tf">+ Questão V/F</button>
+            </div>
+          </div>
+          <label class="fl">Título do texto</label>
+          <input class="input" data-ed-r="passageTitle" value="${esc(v.reading?.passageTitle || "")}" style="margin-bottom:8px;" />
+          <label class="fl">Texto para interpretação</label>
+          <textarea class="input" rows="4" data-ed-r="passageText" style="margin-bottom:10px;">${esc(v.reading?.passageText || "")}</textarea>
+          ${(v.reading?.questions || []).map((q, idx) => `
+            <div class="ed-item-card">
+              <div class="toolbar" style="margin-bottom:6px;">
+                <span class="badge badge-info">R${idx + 1} · ${q.type === "tf" ? "V/F" : "MCQ"}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span style="font-size:0.74rem;">Pts:</span>
+                  <input class="gr-score-inp" type="number" step="0.5" data-ed-qsec="reading" data-ed-qi="${idx}" data-ed-qf="points" value="${q.points}" />
+                  <button class="btn btn-xs btn-danger" type="button" data-del-item="reading" data-del-i="${idx}">✕</button>
+                </div>
+              </div>
+              <input class="input" data-ed-qsec="reading" data-ed-qi="${idx}" data-ed-qf="prompt" value="${esc(q.prompt)}" style="margin-bottom:6px;" />
+              ${q.type === "tf" ? `
+                <select class="input" style="max-width:180px;" data-ed-qsec="reading" data-ed-qi="${idx}" data-ed-qf="answer">
+                  <option value="true" ${q.answer ? "selected" : ""}>Verdadeiro (True)</option>
+                  <option value="false" ${!q.answer ? "selected" : ""}>Falso (False)</option>
+                </select>` : `
+                <div class="ed-grid-2">
+                  ${(q.options || []).map((o, oi) => `
+                    <div style="display:flex; gap:5px; align-items:center;">
+                      <input type="radio" name="ed_r_cor_${idx}" data-ed-cor-sec="reading" data-ed-cor-qi="${idx}" value="${esc(o.id)}" ${q.correctOptionId === o.id ? "checked" : ""} title="Marcar correta" />
+                      <input class="input" data-ed-opt-sec="reading" data-ed-opt-qi="${idx}" data-ed-opt-oi="${oi}" value="${esc(o.text)}" />
+                    </div>`).join("")}
+                </div>`}
+            </div>`).join("")}
+        </div>`;
+
+      const gapHtml = `
+        <div class="ed-sec-box">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <strong>${esc(metaOf("gap_fill").title)} (${(v.gap_fill || []).length} itens · ${esc(metaOf("gap_fill").minutes)} min)</strong>
+            <button class="btn btn-xs" type="button" data-add-item="gap_fill">+ Lacuna</button>
+          </div>
+          ${(v.gap_fill || []).map((q, idx) => `
+            <div class="ed-item-card">
+              <div class="ed-grid-3" style="align-items:center;">
+                <input class="input" style="grid-column:span 2;" data-ed-qsec="gap_fill" data-ed-qi="${idx}" data-ed-qf="prompt" value="${esc(q.prompt)}" placeholder="Use _____ para a lacuna" />
+                <div style="display:flex; gap:5px; align-items:center;">
+                  <input class="input" data-ed-qsec="gap_fill" data-ed-qi="${idx}" data-ed-qf="cue" value="${esc(q.cue || "")}" placeholder="Dica (ex.: rain)" />
+                  <input class="gr-score-inp" type="number" step="0.5" data-ed-qsec="gap_fill" data-ed-qi="${idx}" data-ed-qf="points" value="${q.points}" />
+                  <button class="btn btn-xs btn-danger" type="button" data-del-item="gap_fill" data-del-i="${idx}">✕</button>
+                </div>
+              </div>
+              <input class="input" style="margin-top:6px; font-size:0.8rem;" data-ed-qsec="gap_fill" data-ed-qi="${idx}" data-ed-qf="accepted" value="${esc((q.accepted || []).join(" | "))}" placeholder="Respostas aceitas separadas por | (ex.: isn't watching | is not watching)" />
+            </div>`).join("")}
+        </div>`;
+
+      const mcqHtml = `
+        <div class="ed-sec-box">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <strong>${esc(metaOf("mcq").title)} (${(v.mcq || []).length} itens · ${esc(metaOf("mcq").minutes)} min)</strong>
+            <button class="btn btn-xs" type="button" data-add-item="mcq">+ Múltipla Escolha</button>
+          </div>
+          ${(v.mcq || []).map((q, idx) => `
+            <div class="ed-item-card">
+              <div class="toolbar" style="margin-bottom:6px;">
+                <input class="input" style="flex:1; margin-right:8px;" data-ed-qsec="mcq" data-ed-qi="${idx}" data-ed-qf="prompt" value="${esc(q.prompt)}" />
+                <input class="gr-score-inp" type="number" step="0.5" data-ed-qsec="mcq" data-ed-qi="${idx}" data-ed-qf="points" value="${q.points}" />
+                <button class="btn btn-xs btn-danger" type="button" data-del-item="mcq" data-del-i="${idx}">✕</button>
+              </div>
+              <div class="ed-grid-2">
+                ${(q.options || []).map((o, oi) => `
+                  <div style="display:flex; gap:5px; align-items:center;">
+                    <input type="radio" name="ed_m_cor_${idx}" data-ed-cor-sec="mcq" data-ed-cor-qi="${idx}" value="${esc(o.id)}" ${q.correctOptionId === o.id ? "checked" : ""} />
+                    <input class="input" data-ed-opt-sec="mcq" data-ed-opt-qi="${idx}" data-ed-opt-oi="${oi}" value="${esc(o.text)}" />
+                  </div>`).join("")}
+              </div>
+            </div>`).join("")}
+        </div>`;
+
+      const matchHtml = `
+        <div class="ed-sec-box">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <strong>${esc(metaOf("matching").title)} (${(v.matching?.pairs || []).length} pares · ${esc(metaOf("matching").minutes)} min)</strong>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span style="font-size:0.76rem;">Pts/par:</span>
+              <input class="gr-score-inp" type="number" step="0.5" data-ed-match-pts="1" value="${v.matching?.pointsEach || 1.5}" />
+              <button class="btn btn-xs" type="button" data-add-item="matching">+ Par</button>
+            </div>
+          </div>
+          ${(v.matching?.pairs || []).map((p, idx) => `
+            <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-bottom:6px; align-items:center;">
+              <input class="input" data-ed-mpair="${idx}" data-ed-mf="left" value="${esc(p.left)}" placeholder="Metade A" />
+              <input class="input" data-ed-mpair="${idx}" data-ed-mf="right" value="${esc(p.right)}" placeholder="Metade B" />
+              <button class="btn btn-xs btn-danger" type="button" data-del-item="matching" data-del-i="${idx}">✕</button>
+            </div>`).join("")}
+        </div>`;
+
+      const okHtml = `
+        <div class="ed-sec-box">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <strong>${esc(metaOf("ok_or_fix").title)} (${(v.ok_or_fix || []).length} itens · ${esc(metaOf("ok_or_fix").minutes)} min)</strong>
+            <button class="btn btn-xs" type="button" data-add-item="ok_or_fix">+ Frase</button>
+          </div>
+          ${(v.ok_or_fix || []).map((q, idx) => `
+            <div class="ed-item-card">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
+                <input class="input" style="flex:1; min-width:220px;" data-ed-qsec="ok_or_fix" data-ed-qi="${idx}" data-ed-qf="prompt" value="${esc(q.prompt)}" />
+                <select class="input" style="width:130px;" data-ed-qsec="ok_or_fix" data-ed-qi="${idx}" data-ed-qf="isOk">
+                  <option value="true" ${q.isOk ? "selected" : ""}>✓ OK</option>
+                  <option value="false" ${!q.isOk ? "selected" : ""}>✎ Corrigir</option>
+                </select>
+                <input class="gr-score-inp" type="number" step="0.5" data-ed-qsec="ok_or_fix" data-ed-qi="${idx}" data-ed-qf="points" value="${q.points}" />
+                <button class="btn btn-xs btn-danger" type="button" data-del-item="ok_or_fix" data-del-i="${idx}">✕</button>
+              </div>
+              ${!q.isOk ? `<input class="input" style="font-size:0.8rem;" data-ed-qsec="ok_or_fix" data-ed-qi="${idx}" data-ed-qf="acceptedFixes" value="${esc((q.acceptedFixes || []).join(" | "))}" placeholder="Correções aceitas separadas por |" />` : ""}
+            </div>`).join("")}
+        </div>`;
+
+      const compHtml = `
+        <div class="ed-sec-box">
+          <div class="toolbar" style="margin-bottom:8px;">
+            <strong>${esc(metaOf("composition").title)} (${esc(metaOf("composition").minutes)} min)</strong>
+          </div>
+          <div class="ed-grid-4" style="margin-bottom:8px;">
+            <div style="grid-column:span 2;"><label class="fl">Tema / Título</label><input class="input" data-ed-comp="title" value="${esc(v.composition?.title || "")}" /></div>
+            <div><label class="fl">Mín. palavras</label><input class="input" type="number" data-ed-comp="minWords" value="${v.composition?.minWords || 100}" /></div>
+            <div><label class="fl">Pontos totais</label><input class="input" type="number" data-ed-comp="points" value="${v.composition?.points || 22}" /></div>
+          </div>
+          <label class="fl">Proposta e checklist de estruturas exigidas</label>
+          <textarea class="input" rows="4" data-ed-comp="prompt">${esc(v.composition?.prompt || "")}</textarea>
+        </div>`;
+
+      $("edVersionContent").innerHTML = readHtml + gapHtml + mcqHtml + matchHtml + okHtml + compHtml;
+      updateBudgetBar();
+    }
+
+    // ---- Assignments & Sibling Lock ----
+    function detectFamilyKey(uid) {
+      const s = studentsMap[uid] || {};
+      const bp = billingMap[uid] || {};
+      const pEmail = String(bp.payerEmail || "").trim().toLowerCase();
+      if (pEmail) return `pag:${pEmail}`;
+      const pCpf = String(bp.payerCpf || "").replace(/\D/g, "");
+      if (pCpf.length >= 11) return `cpf:${pCpf}`;
+      const phone = String(s.phone || "").replace(/\D/g, "");
+      if (phone.length >= 10) return `tel:${phone.slice(-10)}`;
+      const ln = normPlain(s.lastName || "");
+      if (ln.length >= 4) {
+        const sameLn = students.filter((o) => normPlain(o.lastName || "") === ln).length;
+        if (sameLn >= 2) return `fam:${ln}`;
+      }
+      return "";
+    }
+
+    function openAssignModal(preselectExamId = "") {
+      const pubExams = exams.filter((e) => e.published);
+      if (!pubExams.length) {
+        alert("Publique primeiro uma prova (clique em 'Editar A/B/C' → 'Salvar & Publicar A/B/C' ou carregue as provas-modelo).");
+        return;
+      }
+      $("asExamSel").innerHTML = pubExams.map((e) => `<option value="${esc(e.id)}">[${e.language.toUpperCase()}] ${esc(e.title)}</option>`).join("");
+      if (preselectExamId && pubExams.some((e) => e.id === preselectExamId)) $("asExamSel").value = preselectExamId;
+      $("asDueDate").value = "";
+      $("asStuSearch").value = "";
+
+      assignDraftRows = students
+        .filter((s) => s.accountStatus === "active" || s.accountStatus === "paused")
+        .map((s) => ({
+          uid: s.uid,
+          fullName: s.fullName,
+          email: s.email,
+          selected: false,
+          familyGroup: detectFamilyKey(s.uid),
+          variant: "A"
+        }));
+      renderAssignModalList();
+      $("assignModal").classList.remove("hidden");
+    }
+
+    function renderAssignModalList() {
+      const q = normPlain($("asStuSearch").value);
+      const filtered = assignDraftRows
+        .map((row, idx) => ({ row, idx }))
+        .filter(({ row }) => !q || normPlain(`${row.fullName} ${row.email} ${row.familyGroup}`).includes(q));
+      if (!filtered.length) {
+        $("asStuList").innerHTML = `<div class="empty-msg" style="padding:12px;">Nenhum aluno ativo encontrado.</div>`;
+        return;
+      }
+      $("asStuList").innerHTML = filtered.map(({ row, idx }) => `
+        <div class="stu-assign-row">
+          <input type="checkbox" data-as-sel="${idx}" ${row.selected ? "checked" : ""} />
+          <div>
+            <strong>${esc(row.fullName)}</strong>
+            <br><span style="font-size:0.72rem; color:var(--muted);">${esc(row.email)}</span>
+          </div>
+          <input class="input" style="padding:4px 8px; font-size:0.76rem;" data-as-fam="${idx}" value="${esc(row.familyGroup)}" placeholder="Grupo família (opcional)" />
+          <select class="input" style="padding:4px 6px; font-size:0.8rem; font-weight:700;" data-as-var="${idx}">
+            <option value="A" ${row.variant === "A" ? "selected" : ""}>Versão A</option>
+            <option value="B" ${row.variant === "B" ? "selected" : ""}>Versão B</option>
+            <option value="C" ${row.variant === "C" ? "selected" : ""}>Versão C</option>
+          </select>
+        </div>`).join("");
+    }
+
+    function autoDistributeVersions() {
+      const examId = $("asExamSel").value;
+      const selected = assignDraftRows.filter((r) => r.selected);
+      if (!selected.length) { alert("Marque pelo menos um aluno primeiro."); return; }
+
+      const VERS = ["A", "B", "C"];
+      // Track versions already used per family group for THIS exam (both existing DB & current batch)
+      const famUsed = {};
+      assignments.filter((a) => a.examId === examId && a.familyGroup).forEach((a) => {
+        if (!famUsed[a.familyGroup]) famUsed[a.familyGroup] = new Set();
+        famUsed[a.familyGroup].add(a.variant);
+      });
+
+      let rr = 0;
+      selected.forEach((row) => {
+        const priorStuVers = new Set(assignments.filter((a) => a.examId === examId && a.uid === row.uid).map((a) => a.variant));
+        const usedFam = row.familyGroup ? (famUsed[row.familyGroup] || new Set()) : new Set();
+
+        let pick = null;
+        for (let step = 0; step < 3; step++) {
+          const cand = VERS[(rr + step) % 3];
+          if (!usedFam.has(cand) && !priorStuVers.has(cand)) { pick = cand; break; }
+        }
+        if (!pick) {
+          for (let step = 0; step < 3; step++) {
+            const cand = VERS[(rr + step) % 3];
+            if (!usedFam.has(cand)) { pick = cand; break; }
+          }
+        }
+        if (!pick) pick = VERS[rr % 3];
+        row.variant = pick;
+        if (row.familyGroup) {
+          if (!famUsed[row.familyGroup]) famUsed[row.familyGroup] = new Set();
+          famUsed[row.familyGroup].add(pick);
+        }
+        rr = (VERS.indexOf(pick) + 1) % 3;
+      });
+      renderAssignModalList();
+      showToast("Versões A/B/C sorteadas sem repetir na mesma família!");
+    }
+
+    function renderAssignTable() {
+      const prevEx = $("fltAsExam").value || "ALL";
+      $("fltAsExam").innerHTML = `<option value="ALL">Todas as provas</option>` + exams.map((e) => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join("");
+      $("fltAsExam").value = (prevEx === "ALL" || examsMap[prevEx]) ? prevEx : "ALL";
+
+      const q = normPlain($("fltAsSearch").value);
+      const ef = $("fltAsExam").value;
+      const sf = $("fltAsStatus").value;
+      const list = assignments.filter((a) => {
+        if (ef !== "ALL" && a.examId !== ef) return false;
+        if (sf !== "ALL" && a.status !== sf) return false;
+        if (!q) return true;
+        return normPlain(`${a.studentName} ${a.studentEmail} ${a.examTitle} ${a.familyGroup || ""}`).includes(q);
+      });
+
+      if (!list.length) {
+        $("assignBody").innerHTML = `<tr><td colspan="7" class="empty-msg">Nenhuma atribuição encontrada.</td></tr>`;
+        return;
+      }
+
+      const stMap = {
+        assigned: ["Pronta", "badge-info"],
+        in_progress: ["Em andamento", "badge-warn"],
+        submitted: ["Enviada", "badge-bad"],
+        graded: ["Corrigida", "badge-ok"]
+      };
+      $("assignBody").innerHTML = list.map((a) => {
+        const [lbl, cls] = stMap[a.status] || [a.status, "badge-neutral"];
+        const res = resultsMap[a.id];
+        return `
+          <tr>
+            <td><strong>${esc(a.studentName || studentsMap[a.uid]?.fullName || a.uid)}</strong><br><span style="font-size:0.74rem; color:var(--muted);">${esc(a.studentEmail || "")}</span></td>
+            <td>${langPill(a.language || "en")} <strong>${esc(a.examTitle || a.examId)}</strong>${a.dueDate ? `<br><span style="font-size:0.73rem; color:var(--muted);">Prazo: ${esc(formatDateBR(a.dueDate))}</span>` : ""}</td>
+            <td><span class="badge badge-info">Versão ${esc(a.variant)}</span></td>
+            <td>${a.familyGroup ? `<span class="badge badge-neutral">${esc(a.familyGroup)}</span>` : "—"}</td>
+            <td><span class="badge ${cls}">${lbl}</span></td>
+            <td>${typeof a.finalScore === "number" ? `<strong>${fmtScore(a.finalScore)} / 100</strong>` : (res && typeof res.totalScore === "number" ? `${fmtScore(res.totalScore)} (rasc.)` : "—")}</td>
+            <td style="text-align:right; white-space:nowrap;">
+              <button class="btn btn-xs" data-wa-assign="${esc(a.id)}" type="button">WhatsApp</button>
+              ${a.status === "submitted" || a.status === "graded" ? `<button class="btn btn-xs btn-primary" data-grade-id="${esc(a.id)}" type="button">${a.status === "graded" ? "Revisar" : "Corrigir"}</button>` : ""}
+              <button class="btn btn-xs btn-danger" data-del-assign="${esc(a.id)}" type="button">✕</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderGradeTable() {
+      const list = assignments.filter((a) => a.status === "submitted" || a.status === "graded");
+      if (!list.length) {
+        $("gradeBody").innerHTML = `<tr><td colspan="7" class="empty-msg">Nenhuma prova enviada para correção ainda.</td></tr>`;
+        return;
+      }
+      $("gradeBody").innerHTML = list.map((a) => {
+        const mins = a.elapsedSeconds ? `${Math.round(a.elapsedSeconds / 60)} min` : "—";
+        const scoreTxt = a.status === "graded" && typeof a.finalScore === "number"
+          ? `<span class="badge badge-ok">Publicada: ${fmtScore(a.finalScore)}/100</span>`
+          : `<span class="badge badge-warn">Aguardando correção</span>`;
+        return `
+          <tr>
+            <td>${esc(formatDateBR(a.submittedAt || ""))}</td>
+            <td><strong>${esc(a.studentName || a.uid)}</strong></td>
+            <td>${langPill(a.language || "en")} ${esc(a.examTitle || "")} · <strong>V.${esc(a.variant)}</strong></td>
+            <td>${esc(mins)}</td>
+            <td>${esc(a.wordCount ?? "—")}</td>
+            <td>${scoreTxt}</td>
+            <td style="text-align:right;">
+              <button class="btn btn-xs btn-primary" data-grade-id="${esc(a.id)}" type="button">${a.status === "graded" ? "Editar nota" : "Corrigir"}</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    // ---- Auto-Grading & Grading Modal ----
+    async function openGradeModal(assignId) {
+      const a = assignments.find((x) => x.id === assignId);
+      if (!a) return;
+      try {
+        const kSnap = await getDoc(doc(db, "assessmentKeys", a.versionId));
+        if (!kSnap.exists()) { alert("Gabarito (assessmentKeys) não encontrado para esta versão."); return; }
+        gradingAssign = a;
+        gradingKey = kSnap.data();
+        const prev = resultsMap[a.id];
+        gradingState = prev && prev.itemScores ? JSON.parse(JSON.stringify(prev)) : {
+          itemScores: { reading: {}, gap_fill: {}, mcq: {}, matching: {}, ok_or_fix: {} },
+          rubricScores: (gradingKey.composition?.rubric || []).map(() => 0),
+          compositionFeedback: "",
+          generalFeedback: "",
+          privateNote: ""
+        };
+        if (!gradingState.rubricScores || gradingState.rubricScores.length !== (gradingKey.composition?.rubric || []).length) {
+          gradingState.rubricScores = (gradingKey.composition?.rubric || []).map(() => 0);
+        }
+
+        $("grModalTitle").textContent = `Correção — ${a.studentName || a.uid}`;
+        $("grModalSub").textContent = `${a.examTitle} · Versão ${a.variant} · Tempo: ${a.elapsedSeconds ? Math.round(a.elapsedSeconds / 60) : "—"} min · Redação: ${a.wordCount || 0} palavras`;
+        $("grCompFeedback").value = gradingState.compositionFeedback || "";
+        $("grGeneralFeedback").value = gradingState.generalFeedback || "";
+        $("grPrivateNote").value = gradingState.privateNote || "";
+        $("grSendDiary").checked = !prev?.sentToDiary;
+
+        if (!prev) runAutoGradeLogic();
+        renderGradeModalBody();
+        $("gradeModal").classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao abrir gabarito da prova.");
+      }
+    }
+
+    function runAutoGradeLogic() {
+      const ans = gradingAssign.answers || {};
+      const k = gradingKey;
+      const sc = { reading: {}, gap_fill: {}, mcq: {}, matching: {}, ok_or_fix: {} };
+
+      Object.entries(k.reading || {}).forEach(([id, info]) => {
+        const sAns = ans.reading?.[id];
+        const ok = info.type === "tf" ? sAns === info.answer : sAns === info.correctOptionId;
+        sc.reading[id] = ok ? Number(info.points) || 0 : 0;
+      });
+      Object.entries(k.gap_fill || {}).forEach(([id, info]) => {
+        const sAns = normAns(ans.gap_fill?.[id] || "");
+        const acc = (info.accepted || []).map(normAns);
+        sc.gap_fill[id] = sAns && acc.includes(sAns) ? Number(info.points) || 0 : 0;
+      });
+      Object.entries(k.mcq || {}).forEach(([id, info]) => {
+        sc.mcq[id] = ans.mcq?.[id] === info.correctOptionId ? Number(info.points) || 0 : 0;
+      });
+      Object.entries(k.matching || {}).forEach(([id, info]) => {
+        sc.matching[id] = ans.matching?.[id] === info.expectedRightId ? Number(info.points) || 0 : 0;
+      });
+      Object.entries(k.ok_or_fix || {}).forEach(([id, info]) => {
+        const obj = ans.ok_or_fix?.[id] || {};
+        if (info.isOk) {
+          sc.ok_or_fix[id] = obj.choice === "ok" ? Number(info.points) || 0 : 0;
+        } else if (obj.choice === "fix") {
+          const sFix = normAns(obj.fix || "");
+          const acc = (info.acceptedFixes || []).map(normAns);
+          sc.ok_or_fix[id] = sFix && acc.includes(sFix) ? Number(info.points) || 0 : 0;
+        } else {
+          sc.ok_or_fix[id] = 0;
+        }
+      });
+
+      gradingState.itemScores = sc;
+    }
+
+    function calcGradingTotals() {
+      const k = gradingKey;
+      const sc = gradingState.itemScores;
+      const sumSec = (key) => ({
+        score: Math.round(Object.entries(k[key] || {}).reduce((a, [id]) => a + (Number(sc[key]?.[id]) || 0), 0) * 10) / 10,
+        max: Math.round(Object.values(k[key] || {}).reduce((a, info) => a + (Number(info.points) || 0), 0) * 10) / 10
+      });
+      const read = sumSec("reading");
+      const gap = sumSec("gap_fill");
+      const mcq = sumSec("mcq");
+      const match = sumSec("matching");
+      const ok = sumSec("ok_or_fix");
+      const compMax = Number(k.composition?.points) || 22;
+      const compScore = Math.round((gradingState.rubricScores || []).reduce((a, v) => a + (Number(v) || 0), 0) * 10) / 10;
+      const total = Math.round((read.score + gap.score + mcq.score + match.score + ok.score + compScore) * 10) / 10;
+      const maxTotal = Math.round((read.max + gap.max + mcq.max + match.max + ok.max + compMax) * 10) / 10;
+      const grade10 = maxTotal > 0 ? Math.round((total / maxTotal) * 100) / 10 : 0;
+      return {
+        read, gap, mcq, match, ok,
+        comp: { score: compScore, max: compMax },
+        total, maxTotal, grade10
+      };
+    }
+
+    function updateGradeScoreBar() {
+      const t = calcGradingTotals();
+      $("grScoreBar").innerHTML =
+        `<span>Total: <strong>${fmtScore(t.total)} / ${fmtScore(t.maxTotal)} pts</strong></span>` +
+        `<span style="color:var(--ok-text);">Nota (0–10): <strong>${fmtScore(t.grade10)}</strong></span>` +
+        `<span style="font-weight:500; color:var(--muted);">P1 ${fmtScore(t.read.score)}/${t.read.max} · P2 ${fmtScore(t.gap.score)}/${t.gap.max} · P3 ${fmtScore(t.mcq.score)}/${t.mcq.max} · P4 ${fmtScore(t.match.score)}/${t.match.max} · P5 ${fmtScore(t.ok.score)}/${t.ok.max} · P6 ${fmtScore(t.comp.score)}/${t.comp.max}</span>`;
+    }
+
+    function renderGradeModalBody() {
+      const a = gradingAssign;
+      const ans = a.answers || {};
+      const k = gradingKey;
+      const sc = gradingState.itemScores;
+      const blocks = [];
+
+      const optText = (opts, oid) => (opts || []).find((o) => o.id === oid)?.text || "(em branco)";
+
+      // Reading
+      const rHtml = Object.entries(k.reading || {}).map(([id, info], idx) => {
+        const cur = Number(sc.reading?.[id]) || 0;
+        const ok = cur >= info.points;
+        const stuDisp = info.type === "tf" ? (ans.reading?.[id] === undefined ? "(em branco)" : (ans.reading[id] ? "True / V" : "False / F")) : optText(info.options, ans.reading?.[id]);
+        const keyDisp = info.type === "tf" ? (info.answer ? "True / V" : "False / F") : optText(info.options, info.correctOptionId);
+        return `<div class="gr-item ${ok ? "is-ok" : "is-bad"}"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>R${idx + 1}.</strong> ${esc(info.prompt)}<br>Aluno: <strong>${esc(stuDisp)}</strong> · Gabarito: <em>${esc(keyDisp)}</em></div><div style="white-space:nowrap;"><input class="gr-score-inp" type="number" step="0.5" min="0" max="${info.points}" data-gr-sec="reading" data-gr-id="${id}" value="${cur}" /> / ${info.points}</div></div></div>`;
+      }).join("");
+      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">Parte 1 — Interpretação</h3>${rHtml}</div>`);
+
+      // Gap-fill
+      const gHtml = Object.entries(k.gap_fill || {}).map(([id, info], idx) => {
+        const cur = Number(sc.gap_fill?.[id]) || 0;
+        return `<div class="gr-item ${cur >= info.points ? "is-ok" : "is-bad"}"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>G${idx + 1}.</strong> ${esc(info.prompt)}<br>Aluno: <strong>${esc(ans.gap_fill?.[id] || "(em branco)")}</strong> · Aceitas: <em>${esc((info.accepted || []).join(" | "))}</em></div><div style="white-space:nowrap;"><input class="gr-score-inp" type="number" step="0.5" min="0" max="${info.points}" data-gr-sec="gap_fill" data-gr-id="${id}" value="${cur}" /> / ${info.points}</div></div></div>`;
+      }).join("");
+      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">Parte 2 — Completar Lacunas</h3>${gHtml}</div>`);
+
+      // MCQ
+      const mHtml = Object.entries(k.mcq || {}).map(([id, info], idx) => {
+        const cur = Number(sc.mcq?.[id]) || 0;
+        return `<div class="gr-item ${cur >= info.points ? "is-ok" : "is-bad"}"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>M${idx + 1}.</strong> ${esc(info.prompt)}<br>Aluno: <strong>${esc(optText(info.options, ans.mcq?.[id]))}</strong> · Gabarito: <em>${esc(optText(info.options, info.correctOptionId))}</em></div><div style="white-space:nowrap;"><input class="gr-score-inp" type="number" step="0.5" min="0" max="${info.points}" data-gr-sec="mcq" data-gr-id="${id}" value="${cur}" /> / ${info.points}</div></div></div>`;
+      }).join("");
+      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">Parte 3 — Múltipla Escolha</h3>${mHtml}</div>`);
+
+      // Matching
+      const matchRights = {};
+      Object.entries(k.matching || {}).forEach(([, info]) => { matchRights[info.expectedRightId] = info.right; });
+      const maHtml = Object.entries(k.matching || {}).map(([id, info], idx) => {
+        const cur = Number(sc.matching?.[id]) || 0;
+        const sR = matchRights[ans.matching?.[id]] || "(em branco)";
+        return `<div class="gr-item ${cur >= info.points ? "is-ok" : "is-bad"}"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>P${idx + 1}.</strong> ${esc(info.left)}<br>Aluno: <strong>${esc(sR)}</strong> · Gabarito: <em>${esc(info.right)}</em></div><div style="white-space:nowrap;"><input class="gr-score-inp" type="number" step="0.5" min="0" max="${info.points}" data-gr-sec="matching" data-gr-id="${id}" value="${cur}" /> / ${info.points}</div></div></div>`;
+      }).join("");
+      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">Parte 4 — Matching</h3>${maHtml}</div>`);
+
+      // OK or fix
+      const oHtml = Object.entries(k.ok_or_fix || {}).map(([id, info], idx) => {
+        const cur = Number(sc.ok_or_fix?.[id]) || 0;
+        const sObj = ans.ok_or_fix?.[id] || {};
+        const sTxt = sObj.choice === "ok" ? "OK" : (sObj.choice === "fix" ? `Corrigir → "${sObj.fix || ""}"` : "(em branco)");
+        const kTxt = info.isOk ? "OK (sem erro)" : `Corrigir → ${info.wrongHint || (info.acceptedFixes || []).join(" | ")}`;
+        return `<div class="gr-item ${cur >= info.points ? "is-ok" : "is-bad"}"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>O${idx + 1}.</strong> ${esc(info.prompt)}<br>Aluno: <strong>${esc(sTxt)}</strong> · Gabarito: <em>${esc(kTxt)}</em></div><div style="white-space:nowrap;"><input class="gr-score-inp" type="number" step="0.5" min="0" max="${info.points}" data-gr-sec="ok_or_fix" data-gr-id="${id}" value="${cur}" /> / ${info.points}</div></div></div>`;
+      }).join("");
+      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">Parte 5 — OK ou Corrigir</h3>${oHtml}</div>`);
+
+      // Composition + Rubric
+      const rubricRows = (k.composition?.rubric || []).map((r, ri) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; font-size:0.84rem;">
+          <span>${esc(r.label)}</span>
+          <div><input class="gr-score-inp" type="number" step="0.5" min="0" max="${r.max}" data-gr-rub="${ri}" value="${gradingState.rubricScores[ri] ?? 0}" /> / ${r.max} pts</div>
+        </div>`).join("");
+      blocks.push(`
+        <div class="ed-sec-box">
+          <h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:6px;">Parte 6 — Redação / Composition (${a.wordCount || 0} palavras · alvo ${k.composition?.minWords || 100}–${k.composition?.maxWords || 150})</h3>
+          <div style="background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; white-space:pre-wrap; font-size:0.9rem;">${esc(ans.composition || "(Redação em branco)")}</div>
+          ${rubricRows}
+        </div>`);
+
+      $("grItemsContainer").innerHTML = blocks.join("");
+      updateGradeScoreBar();
+    }
+
+    async function saveGrading(publish) {
+      if (!gradingAssign || !gradingKey) return;
+      const t = calcGradingTotals();
+      const compFeedback = $("grCompFeedback").value.trim();
+      const genFeedback = $("grGeneralFeedback").value.trim();
+      const privNote = $("grPrivateNote").value.trim();
+      const nowIso = new Date().toISOString();
+
+      const resPayload = {
+        uid: gradingAssign.uid,
+        examId: gradingAssign.examId,
+        variant: gradingAssign.variant,
+        itemScores: gradingState.itemScores,
+        rubricScores: gradingState.rubricScores,
+        compositionFeedback: compFeedback,
+        generalFeedback: genFeedback,
+        privateNote: privNote,
+        totalScore: t.total,
+        maxScore: t.maxTotal,
+        grade10: t.grade10,
+        sentToDiary: Boolean(gradingState.sentToDiary),
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, "assessmentResults", gradingAssign.id), resPayload, { merge: true });
+        resultsMap[gradingAssign.id] = resPayload;
+
+        if (publish) {
+          const sectionScores = [
+            { label: "Parte 1 — Interpretação de Texto", score: t.read.score, max: t.read.max },
+            { label: "Parte 2 — Completar Lacunas", score: t.gap.score, max: t.gap.max },
+            { label: "Parte 3 — Múltipla Escolha", score: t.mcq.score, max: t.mcq.max },
+            { label: "Parte 4 — Conectar Metades", score: t.match.score, max: t.match.max },
+            { label: "Parte 5 — OK ou Corrigir", score: t.ok.score, max: t.ok.max },
+            { label: "Parte 6 — Redação / Composition", score: t.comp.score, max: t.comp.max }
+          ];
+          await setDoc(doc(db, "assessmentPublished", gradingAssign.id), {
+            uid: gradingAssign.uid,
+            examId: gradingAssign.examId,
+            examTitle: gradingAssign.examTitle,
+            variant: gradingAssign.variant,
+            language: gradingAssign.language || "en",
+            sectionScores,
+            totalScore: t.total,
+            maxScore: t.maxTotal,
+            grade10: t.grade10,
+            compositionFeedback: compFeedback,
+            generalFeedback: genFeedback,
+            publishedAt: nowIso
+          });
+          await setDoc(doc(db, "assessmentAssignments", gradingAssign.id), {
+            status: "graded",
+            finalScore: t.total,
+            grade10: t.grade10,
+            gradedAt: nowIso
+          }, { merge: true });
+
+          if ($("grSendDiary").checked && !gradingState.sentToDiary) {
+            const read10 = t.read.max > 0 ? Math.round((t.read.score / t.read.max) * 100) / 10 : null;
+            const gramMax = t.gap.max + t.mcq.max + t.match.max + t.ok.max;
+            const gramScore = t.gap.score + t.mcq.score + t.match.score + t.ok.score;
+            const ex10 = gramMax > 0 ? Math.round((gramScore / gramMax) * 100) / 10 : null;
+            const dIso = nowIso.slice(0, 10);
+            await addDoc(collection(db, "classLogs"), {
+              uid: gradingAssign.uid,
+              studentName: gradingAssign.studentName || "",
+              studentEmail: gradingAssign.studentEmail || "",
+              language: gradingAssign.language || "en",
+              cefrLevel: gradingAssign.cefrLevel || "",
+              date: dIso,
+              time: "",
+              durationMinutes: Number(gradingAssign.durationMinutes) || 120,
+              competence: dIso.slice(0, 7),
+              attendance: "present",
+              lessonType: "checkpoint",
+              unitNumber: null,
+              unitLabel: `${gradingAssign.examTitle} (V.${gradingAssign.variant})`,
+              series: "", materialId: "", materialTitle: "", materialUrl: "",
+              topic: `Checkpoint 2h — ${fmtScore(t.total)}/${t.maxTotal} pts`,
+              scoreReading: read10,
+              scoreSpeakingPron: null,
+              scoreExercises: ex10,
+              exercisesCorrect: null, exercisesTotal: null,
+              classAverage: t.grade10,
+              studentSummary: genFeedback || `Avaliação ${gradingAssign.examTitle} (Versão ${gradingAssign.variant}): ${fmtScore(t.total)}/${t.maxTotal} pts.`,
+              homeworkNote: "",
+              publishedToStudent: false,
+              externalKey: `checkpoint|${gradingAssign.id}`,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            await setDoc(doc(db, "assessmentResults", gradingAssign.id), { sentToDiary: true }, { merge: true });
+          }
+        }
+
+        $("gradeModal").classList.add("hidden");
+        await loadAllData();
+        showToast(publish ? `Nota publicada (${fmtScore(t.grade10)}/10)!` : "Rascunho de correção salvo.");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar correção.");
+      }
+    }
+
+    // ---- Printable PDF Generator (Versions A/B/C & Answer Key) ----
+    function openPrintWindow(exam, variantOrKey) {
+      const w = window.open("", "_blank");
+      if (!w) { alert("Permita pop-ups no navegador para abrir a visualização de impressão/PDF."); return; }
+      const css = `body{font-family:Arial,Helvetica,sans-serif;color:#182230;max-width:820px;margin:24px auto;padding:0 18px;font-size:12.5px;line-height:1.45;}h1{font-size:18px;color:#142c5c;margin:0 0 4px;}h2{font-size:14px;color:#142c5c;border-bottom:1.5px solid #142c5c;padding-bottom:3px;margin:18px 0 8px;}.meta{display:flex;justify-content:space-between;border:1px solid #cbd5e8;padding:8px 12px;border-radius:6px;margin:10px 0 14px;font-size:11.5px;}.passage{background:#f7f9fe;border-left:3px solid #142c5c;padding:10px 13px;white-space:pre-line;margin-bottom:10px;}.q{margin-bottom:7px;page-break-inside:avoid;}.opts{margin:3px 0 0 18px;}.lines{border-bottom:1px solid #999;height:24px;margin:4px 0;}table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px;}th,td{border:1px solid #cbd5e8;padding:5px 7px;text-align:left;vertical-align:top;}th{background:#edf1f9;}@media print{.noprint{display:none;}}`;
+
+      let htmlBody = "";
+      if (variantOrKey === "KEY") {
+        htmlBody = `<h1>GABARITO OFICIAL — ${esc(exam.title)}</h1><p>${esc(exam.sourceBook || "")} · Uso exclusivo do professor</p>`;
+        ["A", "B", "C"].forEach((vk) => {
+          const v = exam.versions?.[vk];
+          if (!v) return;
+          const optTxt = (opts, oid) => (opts || []).find((o) => o.id === oid)?.text || "";
+          htmlBody += `<h2>VERSÃO ${vk}</h2><table><tr><th>Parte</th><th>Respostas</th></tr>`;
+          htmlBody += `<tr><td><strong>P1 Leitura</strong></td><td>${(v.reading?.questions || []).map((q, i) => `${i + 1}) ${q.type === "tf" ? (q.answer ? "V/True" : "F/False") : esc(optTxt(q.options, q.correctOptionId))}`).join("<br>")}</td></tr>`;
+          htmlBody += `<tr><td><strong>P2 Lacunas</strong></td><td>${(v.gap_fill || []).map((q, i) => `${i + 1}) ${esc((q.accepted || []).join(" / "))}`).join("<br>")}</td></tr>`;
+          htmlBody += `<tr><td><strong>P3 MCQ</strong></td><td>${(v.mcq || []).map((q, i) => `${i + 1}) ${esc(optTxt(q.options, q.correctOptionId))}`).join("<br>")}</td></tr>`;
+          htmlBody += `<tr><td><strong>P4 Matching</strong></td><td>${(v.matching?.pairs || []).map((p, i) => `${i + 1}) ${esc(p.left)} → <strong>${esc(p.right)}</strong>`).join("<br>")}</td></tr>`;
+          htmlBody += `<tr><td><strong>P5 OK/Fix</strong></td><td>${(v.ok_or_fix || []).map((q, i) => `${i + 1}) ${q.isOk ? "OK" : `CORRIGIR (${esc(q.wrongHint || (q.acceptedFixes || [])[0] || "")})`}`).join("<br>")}</td></tr>`;
+          htmlBody += `<tr><td><strong>P6 Redação</strong></td><td>${(v.composition?.rubric || []).map((r) => `${esc(r.label)}: ${r.max} pts`).join(" · ")} (Total: ${v.composition?.points || 22} pts)</td></tr></table>`;
+        });
+      } else {
+        const v = exam.versions?.[variantOrKey];
+        const mOf = (k) => (exam.sectionsMeta || []).find((m) => m.key === k) || { title: k, minutes: 15, points: 15 };
+        htmlBody = `
+          <div class="noprint" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:7px 14px;background:#142c5c;color:#fff;border:none;border-radius:999px;cursor:pointer;">Imprimir / Salvar em PDF</button></div>
+          <h1>LK English Classes — ${esc(exam.title)} (VERSÃO ${variantOrKey})</h1>
+          <div style="font-size:11.5px;color:#555;">${esc(exam.cefrLevel || "")} · Duração: ${exam.durationMinutes || 120} min (2h00) · Total: 100 pts</div>
+          <div class="meta"><span>Nome: _______________________________</span><span>Data: ____/____/______</span><span>Nota: _______ / 100</span></div>
+          <h2>${esc(mOf("reading").title)} (${mOf("reading").minutes} min · ${mOf("reading").points} pts)</h2>
+          <div class="passage"><strong>${esc(v.reading?.passageTitle || "")}</strong>\n\n${esc(v.reading?.passageText || "")}</div>
+          ${(v.reading?.questions || []).map((q, i) => `<div class="q"><strong>${i + 1}.</strong> ${esc(q.prompt)}${q.type === "tf" ? " &nbsp; ( &nbsp; ) True/V &nbsp; ( &nbsp; ) False/F" : `<div class="opts">${(q.options || []).map((o, oi) => `<div>( &nbsp; ) ${String.fromCharCode(65 + oi)}) ${esc(o.text)}</div>`).join("")}</div>`}</div>`).join("")}
+          <h2>${esc(mOf("gap_fill").title)} (${mOf("gap_fill").minutes} min · ${mOf("gap_fill").points} pts)</h2>
+          ${(v.gap_fill || []).map((q, i) => `<div class="q"><strong>${i + 1}.</strong> ${esc(q.prompt)} ${q.cue ? `<em>(${esc(q.cue)})</em>` : ""}</div>`).join("")}
+          <h2>${esc(mOf("mcq").title)} (${mOf("mcq").minutes} min · ${mOf("mcq").points} pts)</h2>
+          ${(v.mcq || []).map((q, i) => `<div class="q"><strong>${i + 1}.</strong> ${esc(q.prompt)}<div class="opts">${(q.options || []).map((o, oi) => `<div>( &nbsp; ) ${String.fromCharCode(65 + oi)}) ${esc(o.text)}</div>`).join("")}</div></div>`).join("")}
+          <h2>${esc(mOf("matching").title)} (${mOf("matching").minutes} min · ${mOf("matching").points} pts)</h2>
+          <table><tr><th>Coluna A</th><th style="width:40px;">Resp.</th><th>Coluna B (embaralhada)</th></tr>
+          ${(v.matching?.pairs || []).map((p, i, arr) => {
+            const rot = arr[(i * 3 + 2) % arr.length];
+            return `<tr><td><strong>${i + 1}.</strong> ${esc(p.left)}</td><td>( &nbsp; )</td><td><strong>${String.fromCharCode(97 + i)})</strong> ${esc(rot.right)}</td></tr>`;
+          }).join("")}</table>
+          <h2>${esc(mOf("ok_or_fix").title)} (${mOf("ok_or_fix").minutes} min · ${mOf("ok_or_fix").points} pts)</h2>
+          ${(v.ok_or_fix || []).map((q, i) => `<div class="q"><strong>${i + 1}.</strong> ${esc(q.prompt)}<br>( &nbsp; ) OK &nbsp; ( &nbsp; ) Corrigir: ___________________________________________________</div>`).join("")}
+          <h2 style="page-break-before:always;">${esc(mOf("composition").title)} (${mOf("composition").minutes} min · ${mOf("composition").points} pts)</h2>
+          <p><strong>${esc(v.composition?.title || "")}</strong></p>
+          <p style="white-space:pre-line;">${esc(v.composition?.prompt || "")}</p>
+          ${Array.from({ length: 14 }, () => `<div class="lines"></div>`).join("")}`;
+      }
+      w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(exam.title)}</title><style>${css}</style></head><body>${htmlBody}</body></html>`);
+      w.document.close();
+    }
+
+    // ---- Events ----
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeTab = b.dataset.tab;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll("[data-ed-ver]").forEach((b) => {
+      b.addEventListener("click", () => {
+        syncEditorMetaFromInputs();
+        editingVer = b.dataset.edVer;
+        renderEditor();
+      });
+    });
+
+    $("btnSeedStarters").addEventListener("click", async () => {
+      if (!confirm("Importar as 2 provas-modelo completas (EN Essential Grammar in Use Units 1–10 + ES Gramática Española Contrastiva/B1), cada uma com 3 versões distintas A/B/C, 100 pts e 120 min?")) return;
+      $("btnSeedStarters").disabled = true;
+      try {
+        for (const raw of STARTER_EXAMS) {
+          const copy = JSON.parse(JSON.stringify(raw));
+          await publishExamVersions(copy);
+        }
+        await loadAllData();
+        showToast("2 provas-modelo (6 versões A/B/C) carregadas e publicadas!");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao publicar provas-modelo. Confira se as novas Regras do Firestore foram publicadas.");
+      } finally {
+        $("btnSeedStarters").disabled = false;
+      }
+    });
+
+    $("btnNewExam").addEventListener("click", () => {
+      const id = `prova-${Date.now().toString(36)}`;
+      openExamEditor({
+        id,
+        title: "Nova Avaliação (2h)",
+        language: "en",
+        cefrLevel: "A2-B1",
+        sourceBook: "",
+        durationMinutes: 120,
+        reviewMarginMinutes: 10,
+        instructions: "Leia cada instrução com atenção. Você tem 2 horas (120 min) para concluir todas as 6 partes.",
+        sectionsMeta: [
+          { key: "reading", title: "Part 1 — Reading Comprehension", minutes: 20, points: 15 },
+          { key: "gap_fill", title: "Part 2 — Fill in the Blanks", minutes: 20, points: 20 },
+          { key: "mcq", title: "Part 3 — Multiple Choice", minutes: 15, points: 15 },
+          { key: "matching", title: "Part 4 — Matching Halves", minutes: 12, points: 12 },
+          { key: "ok_or_fix", title: "Part 5 — OK or Correct", minutes: 18, points: 16 },
+          { key: "composition", title: "Part 6 — Composition", minutes: 25, points: 22 }
+        ],
+        published: false,
+        versions: { A: null, B: null, C: null }
+      }, "A");
+    });
+
+    $("examsGrid").addEventListener("click", async (e) => {
+      const ed = e.target.closest("[data-edit-exam]");
+      if (ed && examsMap[ed.dataset.editExam]) { openExamEditor(examsMap[ed.dataset.editExam], "A"); return; }
+      const asg = e.target.closest("[data-assign-exam]");
+      if (asg) { openAssignModal(asg.dataset.assignExam); return; }
+      const pr = e.target.closest("[data-print-exam]");
+      if (pr && examsMap[pr.dataset.printExam]) { openPrintWindow(examsMap[pr.dataset.printExam], pr.dataset.printVer); return; }
+      const pk = e.target.closest("[data-print-key]");
+      if (pk && examsMap[pk.dataset.printKey]) { openPrintWindow(examsMap[pk.dataset.printKey], "KEY"); return; }
+      const dup = e.target.closest("[data-dup-exam]");
+      if (dup && examsMap[dup.dataset.dupExam]) {
+        const clone = JSON.parse(JSON.stringify(examsMap[dup.dataset.dupExam]));
+        clone.id = `${slugify(clone.title)}-${Date.now().toString(36).slice(-4)}`;
+        clone.title = `${clone.title} (Cópia)`;
+        clone.published = false;
+        await setDoc(doc(db, "assessmentExams", clone.id), { ...clone, updatedAt: serverTimestamp() });
+        await loadAllData();
+        showToast("Prova duplicada como rascunho!");
+        return;
+      }
+      const del = e.target.closest("[data-del-exam]");
+      if (del && examsMap[del.dataset.delExam]) {
+        if (!confirm(`Excluir permanentemente a prova "${examsMap[del.dataset.delExam].title}" e suas versões publicadas A/B/C?`)) return;
+        const eid = del.dataset.delExam;
+        await deleteDoc(doc(db, "assessmentExams", eid)).catch(() => null);
+        for (const vk of ["A", "B", "C"]) {
+          await deleteDoc(doc(db, "assessmentVersions", `${eid}_${vk}`)).catch(() => null);
+          await deleteDoc(doc(db, "assessmentKeys", `${eid}_${vk}`)).catch(() => null);
+        }
+        await loadAllData();
+        showToast("Prova excluída.");
+      }
+    });
+
+    // Editor mutations
+    $("edVersionContent").addEventListener("input", (e) => {
+      if (!editingExam) return;
+      const v = editingExam.versions[editingVer];
+      const el = e.target;
+      if (el.dataset.edR) { v.reading[el.dataset.edR] = el.value; return; }
+      if (el.dataset.edComp) {
+        v.composition[el.dataset.edComp] = el.type === "number" ? Number(el.value) || 0 : el.value;
+        updateBudgetBar(); return;
+      }
+      if (el.dataset.edMatchPts) { v.matching.pointsEach = Number(el.value) || 0; updateBudgetBar(); return; }
+      if (el.dataset.edMpair !== undefined) {
+        v.matching.pairs[Number(el.dataset.edMpair)][el.dataset.edMf] = el.value; return;
+      }
+      if (el.dataset.edOptSec) {
+        const list = el.dataset.edOptSec === "reading" ? v.reading.questions : v[el.dataset.edOptSec];
+        list[Number(el.dataset.edOptQi)].options[Number(el.dataset.edOptOi)].text = el.value; return;
+      }
+      if (el.dataset.edQsec) {
+        const list = el.dataset.edQsec === "reading" ? v.reading.questions : v[el.dataset.edQsec];
+        const q = list[Number(el.dataset.edQi)];
+        const f = el.dataset.edQf;
+        if (f === "points") { q.points = Number(el.value) || 0; updateBudgetBar(); }
+        else if (f === "accepted" || f === "acceptedFixes") { q[f] = el.value.split("|").map((s) => s.trim()).filter(Boolean); }
+        else q[f] = el.value;
+      }
+    });
+
+    $("edVersionContent").addEventListener("change", (e) => {
+      if (!editingExam) return;
+      const v = editingExam.versions[editingVer];
+      const el = e.target;
+      if (el.dataset.edCorSec) {
+        const list = el.dataset.edCorSec === "reading" ? v.reading.questions : v[el.dataset.edCorSec];
+        list[Number(el.dataset.edCorQi)].correctOptionId = el.value; return;
+      }
+      if (el.dataset.edQsec && (el.dataset.edQf === "answer" || el.dataset.edQf === "isOk")) {
+        const list = el.dataset.edQsec === "reading" ? v.reading.questions : v[el.dataset.edQsec];
+        list[Number(el.dataset.edQi)][el.dataset.edQf] = el.value === "true";
+        renderEditor();
+      }
+    });
+
+    $("edVersionContent").addEventListener("click", (e) => {
+      if (!editingExam) return;
+      const v = editingExam.versions[editingVer];
+      const add = e.target.closest("[data-add-item]");
+      if (add) {
+        const k = add.dataset.addItem;
+        const uid = `${editingVer.toLowerCase()}_${Date.now().toString(36).slice(-4)}`;
+        if (k === "r_mcq") v.reading.questions.push({ id: `r_${uid}`, type: "mcq", prompt: "New question?", options: [{ id: "o0", text: "A" }, { id: "o1", text: "B" }, { id: "o2", text: "C" }, { id: "o3", text: "D" }], correctOptionId: "o0", points: 2.5 });
+        if (k === "r_tf") v.reading.questions.push({ id: `r_${uid}`, type: "tf", prompt: "Statement.", answer: true, points: 2.5 });
+        if (k === "gap_fill") v.gap_fill.push({ id: `g_${uid}`, type: "gap_fill", prompt: "Sentence _____.", cue: "", accepted: [""], points: 2 });
+        if (k === "mcq") v.mcq.push({ id: `m_${uid}`, type: "mcq", prompt: "Question?", options: [{ id: "o0", text: "A" }, { id: "o1", text: "B" }, { id: "o2", text: "C" }, { id: "o3", text: "D" }], correctOptionId: "o0", points: 1.5 });
+        if (k === "matching") v.matching.pairs.push({ id: `p_${uid}`, left: "Half A", right: "Half B" });
+        if (k === "ok_or_fix") v.ok_or_fix.push({ id: `o_${uid}`, type: "ok_or_fix", prompt: "Sentence.", isOk: true, acceptedFixes: [], points: 2 });
+        renderEditor(); return;
+      }
+      const del = e.target.closest("[data-del-item]");
+      if (del) {
+        const s = del.dataset.delItem;
+        const i = Number(del.dataset.delI);
+        if (s === "reading") v.reading.questions.splice(i, 1);
+        else if (s === "matching") v.matching.pairs.splice(i, 1);
+        else v[s].splice(i, 1);
+        renderEditor();
+      }
+    });
+
+    ["edTitle", "edDuration", "edMargin"].forEach((id) => $(id).addEventListener("input", () => { syncEditorMetaFromInputs(); updateBudgetBar(); }));
+
+    $("btnEdSaveDraft").addEventListener("click", async () => {
+      if (!editingExam) return;
+      syncEditorMetaFromInputs();
+      await setDoc(doc(db, "assessmentExams", editingExam.id), { ...editingExam, updatedAt: serverTimestamp() });
+      await loadAllData();
+      showToast("Rascunho salvo!");
+    });
+    $("btnEdPublish").addEventListener("click", async () => {
+      if (!editingExam) return;
+      syncEditorMetaFromInputs();
+      await publishExamVersions(editingExam);
+      await loadAllData();
+      showToast("Versões A, B e C publicadas com gabarito protegido!");
+    });
+    $("btnEdPrintCur").addEventListener("click", () => { if (editingExam) openPrintWindow(editingExam, editingVer); });
+    $("btnEdExportJson").addEventListener("click", () => {
+      if (!editingExam) return;
+      syncEditorMetaFromInputs();
+      const blob = new Blob([JSON.stringify(editingExam, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `${editingExam.id}.json`; a.click(); URL.revokeObjectURL(url);
+    });
+
+    // Import JSON modal
+    $("btnImportJson").addEventListener("click", () => { $("impJsonText").value = ""; $("importModal").classList.remove("hidden"); });
+    $("btnImpClose").addEventListener("click", () => $("importModal").classList.add("hidden"));
+    $("btnImpCancel").addEventListener("click", () => $("importModal").classList.add("hidden"));
+    $("btnImpConfirm").addEventListener("click", async () => {
+      try {
+        const obj = JSON.parse($("impJsonText").value);
+        if (!obj || !obj.title || !obj.versions || !obj.versions.A) throw new Error("JSON inválido (precisa de title e versions.A).");
+        if (!obj.id) obj.id = `${slugify(obj.title)}-${Date.now().toString(36).slice(-4)}`;
+        obj.published = false;
+        await setDoc(doc(db, "assessmentExams", obj.id), { ...obj, updatedAt: serverTimestamp() });
+        $("importModal").classList.add("hidden");
+        await loadAllData();
+        openExamEditor(obj, "A");
+        showToast("Prova importada! Revise e publique A/B/C.");
+      } catch (err) {
+        alert("Erro ao importar JSON: " + err.message);
+      }
+    });
+
+    // Assign modal listeners
+    $("btnOpenAssignModal").addEventListener("click", () => openAssignModal(""));
+    $("btnAssignClose").addEventListener("click", () => $("assignModal").classList.add("hidden"));
+    $("btnAssignCancel").addEventListener("click", () => $("assignModal").classList.add("hidden"));
+    $("asStuSearch").addEventListener("input", renderAssignModalList);
+    $("btnAutoDistribute").addEventListener("click", autoDistributeVersions);
+
+    $("asStuList").addEventListener("change", (e) => {
+      const el = e.target;
+      if (el.dataset.asSel !== undefined) assignDraftRows[Number(el.dataset.asSel)].selected = el.checked;
+      if (el.dataset.asVar !== undefined) assignDraftRows[Number(el.dataset.asVar)].variant = el.value;
+    });
+    $("asStuList").addEventListener("input", (e) => {
+      if (e.target.dataset.asFam !== undefined) assignDraftRows[Number(e.target.dataset.asFam)].familyGroup = e.target.value.trim();
+    });
+
+    $("btnConfirmAssign").addEventListener("click", async () => {
+      const exam = examsMap[$("asExamSel").value];
+      const targets = assignDraftRows.filter((r) => r.selected);
+      if (!exam || !targets.length) { alert("Selecione a prova e ao menos um aluno."); return; }
+
+      $("btnConfirmAssign").disabled = true;
+      let ok = 0;
+      for (const r of targets) {
+        const versionId = `${exam.id}_${r.variant}`;
+        const assignmentId = `${versionId}__${r.uid}`;
+        const pts = calcVersionPoints(exam.versions?.[r.variant]);
+        await setDoc(doc(db, "assessmentAssignments", assignmentId), {
+          uid: r.uid,
+          studentName: r.fullName,
+          studentEmail: r.email,
+          examId: exam.id,
+          examTitle: exam.title,
+          language: exam.language || "en",
+          cefrLevel: exam.cefrLevel || "",
+          variant: r.variant,
+          versionId,
+          familyGroup: r.familyGroup || "",
+          durationMinutes: Number(exam.durationMinutes) || 120,
+          totalPoints: pts.total,
+          sectionsMeta: exam.sectionsMeta || [],
+          dueDate: $("asDueDate").value || "",
+          shuffleQuestions: $("asShufQ").checked,
+          shuffleOptions: $("asShufO").checked,
+          shuffleMatching: $("asShufM").checked,
+          status: "assigned",
+          createdAt: new Date().toISOString()
+        });
+        ok++;
+      }
+      $("btnConfirmAssign").disabled = false;
+      $("assignModal").classList.add("hidden");
+      await loadAllData();
+      showToast(`${ok} avaliação(ões) atribuída(s)!`);
+    });
+
+    // Assignment & Grading table clicks
+    ["fltAsSearch", "fltAsExam", "fltAsStatus"].forEach((id) => $(id).addEventListener(id === "fltAsSearch" ? "input" : "change", renderAssignTable));
+
+    document.addEventListener("click", async (e) => {
+      const grBtn = e.target.closest("[data-grade-id]");
+      if (grBtn) { openGradeModal(grBtn.dataset.gradeId); return; }
+      const delAs = e.target.closest("[data-del-assign]");
+      if (delAs) {
+        if (!confirm("Remover esta atribuição de avaliação?")) return;
+        const id = delAs.dataset.delAssign;
+        await deleteDoc(doc(db, "assessmentAssignments", id)).catch(() => null);
+        await loadAllData();
+        showToast("Atribuição removida.");
+        return;
+      }
+      const waAs = e.target.closest("[data-wa-assign]");
+      if (waAs) {
+        const a = assignments.find((x) => x.id === waAs.dataset.waAssign);
+        if (!a) return;
+        const first = (a.studentName || "aluno(a)").split(" ")[0];
+        const msg = `Oi, ${first}! Sua avaliação "${a.examTitle}" (Versão ${a.variant}, 2h00) já está liberada no portal:\n${PORTAL_EVAL_URL}${a.dueDate ? `\nPrazo: ${formatDateBR(a.dueDate)}` : ""}`;
+        try { await navigator.clipboard.writeText(msg); showToast("Convite copiado para WhatsApp!"); } catch { prompt("Copie:", msg); }
+      }
+    });
+
+    // Grading modal events
+    $("btnGradeClose").addEventListener("click", () => $("gradeModal").classList.add("hidden"));
+    $("btnRunAutoGrade").addEventListener("click", () => { runAutoGradeLogic(); renderGradeModalBody(); showToast("Questões objetivas recalculadas!"); });
+    $("btnSaveGradeDraft").addEventListener("click", () => saveGrading(false));
+    $("btnPublishGrade").addEventListener("click", () => saveGrading(true));
+    $("grItemsContainer").addEventListener("input", (e) => {
+      if (e.target.dataset.grSec) {
+        gradingState.itemScores[e.target.dataset.grSec][e.target.dataset.grId] = Number(e.target.value) || 0;
+        updateGradeScoreBar();
+      }
+      if (e.target.dataset.grRub !== undefined) {
+        gradingState.rubricScores[Number(e.target.dataset.grRub)] = Number(e.target.value) || 0;
+        updateGradeScoreBar();
+      }
+    });
+
+    // Auth
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try { await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value); }
+      catch { $("loginError").textContent = "Credenciais inválidas."; $("loginError").classList.remove("hidden"); }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) { setOnlyView("viewLogin"); return; }
+      if ((user.email || "").toLowerCase() !== TEACHER_EMAIL) {
+        alert("Acesso restrito ao professor.");
+        window.location.href = "./avaliacoes.html";
+        return;
+      }
+      setOnlyView("viewApp");
+      await loadAllData();
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      sidebars.forEach((sb) => {
+        const tg = sb.querySelector(".mobile-menu-toggle");
+        const nav = sb.querySelector(".sidebar-nav");
+        if (!tg || !nav) return;
+        tg.addEventListener("click", () => {
+          const open = !sb.classList.contains("is-open");
+          sb.classList.toggle("is-open", open);
+          tg.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
