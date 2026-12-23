@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Minhas Avaliações</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+
+      --cefr-a1: #4ab3a3;
+      --cefr-a2: #1b9973;
+      --cefr-b1: #f5c00b;
+      --cefr-b2: #ee7812;
+      --cefr-c1: #c61d60;
+      --cefr-c2: #6a429a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 66px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok-bg); border-color: #a9dfc0; color: var(--ok-text); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; }
+    .btn-xs { padding: 4px 10px; font-size: 0.76rem; }
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .lang-en { background: #e8eefb; color: #142c5c; }
+    .lang-es { background: #fff1db; color: #9a4a00; }
+    .lang-pt { background: #e6f7ed; color: #116938; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.89rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #a9dfc0; color: var(--ok-text); }
+
+    .center-wrap {
+      min-height: calc(100vh - 66px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .box-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 26px;
+    }
+    .wrap { max-width: 1080px; margin: 22px auto 72px; padding: 0 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .input, select.input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .input:focus, select.input:focus, textarea.input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .fl { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+
+    /* Home assignments grid */
+    .assign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .assign-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(20, 44, 92, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .assign-card.is-graded { border-color: #b4e2c6; background: #fafefc; }
+    .assign-card.is-progress { border-color: #a9c1ef; background: #f8fbff; }
+    .pacing-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .pacing-chip {
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    /* Sticky exam bar */
+    .exam-sticky {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(20, 44, 92, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--info-bg);
+      color: var(--primary);
+      border: 1px solid #c5d4f0;
+    }
+    .timer-pill.warn { background: var(--warn-bg); color: var(--warn-text); border-color: #edd278; }
+    .timer-pill.urgent { background: var(--bad-bg); color: var(--bad-text); border-color: #f2bdbd; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .jump-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .jump-pill:hover { background: var(--info-bg); color: var(--primary); }
+
+    /* Exam sections */
+    .exam-section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 155px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title { font-size: 1.16rem; font-weight: 800; color: var(--primary); }
+    .sec-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .passage-box {
+      background: #fafbfe;
+      border: 1px solid #d5dff2;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+    .passage-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .q-block {
+      border: 1px solid #e6ebf4;
+      border-radius: 13px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-prompt {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .q-cue {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--info-text);
+      background: var(--info-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .q-pts {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .opts-list { display: flex; flex-direction: column; gap: 7px; }
+    .opt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 0.91rem;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .opt-row:hover { background: var(--surface-alt); }
+    .opt-row:has(input:checked) { border-color: var(--primary); background: var(--info-bg); font-weight: 600; }
+    .opt-row input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
+    .opt-letter { font-weight: 800; color: var(--primary); min-width: 18px; }
+
+    .tf-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .tf-btn:has(input:checked) { border-color: var(--primary); background: var(--info-bg); color: var(--primary); }
+    .tf-btn input { accent-color: var(--primary); }
+
+    .blank-mark {
+      display: inline-block;
+      min-width: 68px;
+      border-bottom: 2px dashed var(--primary);
+      text-align: center;
+      color: var(--primary);
+      font-weight: 800;
+      padding: 0 4px;
+    }
+
+    /* Matching halves */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .match-bank {
+      background: #f5f8fe;
+      border: 1px solid #d5dff2;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .match-bank-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 5px 14px;
+      margin-top: 6px;
+    }
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      padding: 9px 11px;
+      border: 1px solid #e6ebf4;
+      border-radius: 11px;
+      margin-bottom: 8px;
+      background: #fcfdff;
+    }
+
+    /* OK or fix */
+    .okfix-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .okfix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .okfix-pill.is-ok:has(input:checked) { border-color: var(--ok-text); background: var(--ok-bg); color: var(--ok-text); }
+    .okfix-pill.is-fix:has(input:checked) { border-color: var(--warn-text); background: var(--warn-bg); color: var(--warn-text); }
+
+    /* Composition */
+    .comp-prompt {
+      background: #fffaf0;
+      border: 1px solid #eed278;
+      border-left: 4px solid #d49b00;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      white-space: pre-line;
+      font-size: 0.92rem;
+    }
+    .word-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    /* Result modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 28, 52, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 18px 48px rgba(16, 28, 52, 0.25);
+    }
+    .score-hero {
+      background: linear-gradient(135deg, #142c5c 0%, #1e4289 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .score-big { font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 14px; }
+    .res-table th, .res-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #edf0f5; }
+    .res-table th { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.89rem;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(20, 44, 92, 0.25);
+    }
+
+    @media (max-width: 760px) {
+      .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .exam-sticky { top: 0; }
+      .match-row { grid-template-columns: 1fr; }
+      .match-grid { grid-template-columns: 1fr; }
+      .exam-section-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
+      <a id="topMaterialsLink" class="btn btn-sm" href="./materiais.html">Materiais</a>
+      <a id="topDiaryLink" class="btn btn-sm" href="./diario.html">Meu Diário</a>
+      <a id="topAgendaLink" class="btn btn-sm" href="./agenda.html">Agenda</a>
+      <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p>Carregando suas avaliações...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <h1 style="font-size:1.35rem; color:var(--primary); margin-bottom:6px; text-align:center;">Minhas Avaliações</h1>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Entre com seu e-mail e senha para realizar seus checkpoints e consultar suas notas.</p>
+      <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
+      <form id="loginForm">
+        <label class="fl" for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" required style="margin-bottom:12px;" />
+        <label class="fl" for="loginPassword">Senha</label>
+        <input id="loginPassword" class="input" type="password" required style="margin-bottom:16px;" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewTeacherNotice" class="center-wrap hidden">
+    <div class="box-card">
+      <h1 style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Área do Professor</h1>
+      <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">Você está conectado como professor. Acesse o painel de avaliações para criar provas A/B/C, distribuir com trava de irmãos e corrigir.</p>
+      <a class="btn btn-primary" style="width:100%;" href="./avaliacoes-professor.html">Abrir Avaliações (Professor)</a>
+    </div>
+  </main>
+
+  <main id="viewBlocked" class="center-wrap hidden">
+    <div class="box-card">
+      <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+      <h1 id="blockedTitle" style="font-size:1.3rem; color:var(--primary); margin-bottom:8px;">Avaliações indisponíveis</h1>
+      <p id="blockedText" style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;"></p>
+      <div id="blockedActions" class="btn-stack"></div>
+    </div>
+  </main>
+
+  <!-- HOME: Lista de avaliações atribuídas -->
+  <main id="viewHome" class="wrap hidden">
+    <div id="pausedBanner" class="alert alert-warn hidden"></div>
+    <div id="homeError" class="alert alert-bad hidden"></div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h1 style="font-size:1.42rem; color:var(--primary); margin-bottom:2px;">Minhas Avaliações &amp; Checkpoints</h1>
+          <p style="color:var(--muted); font-size:0.9rem;">Cada prova tem duração prevista de <strong>2 horas (120 min)</strong>, com questões personalizadas para você e salvamento automático.</p>
+        </div>
+        <button id="btnRefreshHome" class="btn btn-sm" type="button">Atualizar</button>
+      </div>
+    </div>
+
+    <div id="assignList" class="assign-grid"></div>
+  </main>
+
+  <!-- EXAM: Realização da prova -->
+  <main id="viewExam" class="wrap hidden">
+    <div class="exam-sticky">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="exTimer" class="timer-pill">02:00:00</span>
+        <span id="exProgress" class="badge badge-info" style="font-size:0.78rem; padding:5px 11px;">0 / 0 respondidas</span>
+        <span id="exSaveStatus" style="font-size:0.77rem; color:var(--muted); font-weight:600;">Salvamento automático ativo</span>
+      </div>
+      <div class="jump-nav" id="exJumpNav"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnSaveNow" class="btn btn-sm" type="button">Salvar</button>
+        <button id="btnBackHome" class="btn btn-sm" type="button">Sair e continuar depois</button>
+        <button id="btnSubmitExam" class="btn btn-primary btn-sm" type="button">Finalizar e Enviar</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:18px 22px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
+        <span id="exLangBadge" class="lang-pill lang-en">EN</span>
+        <span id="exVersionBadge" class="badge badge-info">Versão A</span>
+        <span id="exCefrBadge" class="badge badge-neutral">A1-A2</span>
+        <span id="exDurBadge" class="badge badge-neutral">120 min · 100 pts</span>
+      </div>
+      <h1 id="exTitle" style="font-size:1.36rem; color:var(--primary); margin-bottom:6px;">—</h1>
+      <p id="exInstructions" style="font-size:0.9rem; color:var(--muted);"></p>
+    </div>
+
+    <div id="exSectionsContainer"></div>
+
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <span style="font-size:0.86rem; color:var(--muted);">Revise suas respostas com calma antes de enviar. Após o envio, não será possível editar.</span>
+      <button id="btnSubmitExamBottom" class="btn btn-primary" type="button">Finalizar e Enviar Prova</button>
+    </div>
+  </main>
+
+  <!-- Modal Resultado Publicado -->
+  <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <h2 style="color:var(--primary); font-size:1.25rem;">Resultado da Avaliação</h2>
+        <button id="btnResClose" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <div id="resultContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      getDocs,
+      doc,
+      getDoc,
+      updateDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const LANG_LABELS = { en: "Inglês", es: "Espanhol", pt: "Português" };
+    const STATUS_META = {
+      assigned:    { label: "Pronta para iniciar", cls: "badge-info" },
+      in_progress: { label: "Em andamento",        cls: "badge-warn" },
+      submitted:   { label: "Enviada — aguardando correção", cls: "badge-neutral" },
+      graded:      { label: "Corrigida",           cls: "badge-ok" }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let assignments = [];
+    let publishedMap = {};
+    let activeAssign = null;
+    let activeVersion = null;
+    let answers = {};
+    let timerInterval = null;
+    let autosaveInterval = null;
+    let saveDebounce = null;
+    let isDirty = false;
+    let isSubmitting = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function fmtScore(v) {
+      if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+      return v.toFixed(1).replace(".", ",");
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return "";
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso);
+    }
+
+    function countWords(txt) {
+      const t = String(txt || "").trim();
+      if (!t) return 0;
+      return t.split(/\s+/).filter(Boolean).length;
+    }
+
+    // Deterministic seeded PRNG so refreshing never reshuffles a student's exam!
+    function hashSeed(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6D2B79F5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function seededShuffle(arr, seedStr) {
+      const copy = [...arr];
+      const rnd = mulberry32(hashSeed(seedStr));
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setLinkDisabled(el, disabled) {
+      if (!el) return;
+      el.style.pointerEvents = disabled ? "none" : "auto";
+      el.style.opacity = disabled ? "0.45" : "1";
+      el.setAttribute("aria-disabled", disabled ? "true" : "false");
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewTeacherNotice", "viewBlocked", "viewHome", "viewExam"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    function showBlocked(badgeHtml, title, text, actionsHtml = "") {
+      $("blockedBadgeWrap").innerHTML = badgeHtml;
+      $("blockedTitle").textContent = title;
+      $("blockedText").textContent = text;
+      $("blockedActions").innerHTML = actionsHtml || `<a class="btn btn-primary" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>`;
+      setOnlyView("viewBlocked");
+    }
+
+    function stopTimers() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if (autosaveInterval) { clearInterval(autosaveInterval); autosaveInterval = null; }
+      if (saveDebounce) { clearTimeout(saveDebounce); saveDebounce = null; }
+    }
+
+    function getRemainingSeconds(assign) {
+      const totalSec = (Number(assign.durationMinutes) || 120) * 60;
+      if (!assign.startedAt) return totalSec;
+      const startMs = Date.parse(assign.startedAt);
+      if (!Number.isFinite(startMs)) return totalSec;
+      const elapsed = Math.floor((Date.now() - startMs) / 1000);
+      return Math.max(0, totalSec - Math.max(0, elapsed));
+    }
+
+    function formatClock(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function langPill(lang) {
+      const k = LANG_LABELS[lang] ? lang : "en";
+      return `<span class="lang-pill lang-${k}">${esc(k.toUpperCase())} · ${esc(LANG_LABELS[k])}</span>`;
+    }
+
+    // ---- Load Home ----
+    async function loadHome() {
+      stopTimers();
+      activeAssign = null;
+      activeVersion = null;
+      $("homeError").classList.add("hidden");
+      try {
+        const [asSnap, pubSnap] = await Promise.allSettled([
+          getDocs(query(collection(db, "assessmentAssignments"), where("uid", "==", currentUser.uid))),
+          getDocs(query(collection(db, "assessmentPublished"), where("uid", "==", currentUser.uid)))
+        ]);
+        if (asSnap.status === "rejected") throw asSnap.reason;
+
+        assignments = asSnap.value.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => String(b.createdAt || b.dueDate || "").localeCompare(String(a.createdAt || a.dueDate || "")));
+
+        publishedMap = {};
+        if (pubSnap.status === "fulfilled") {
+          pubSnap.value.forEach((d) => { publishedMap[d.id] = d.data() || {}; });
+        }
+        renderHome();
+      } catch (err) {
+        console.error(err);
+        $("homeError").textContent = "Não foi possível carregar suas avaliações agora. Verifique sua conexão ou avise o professor.";
+        $("homeError").classList.remove("hidden");
+        $("assignList").innerHTML = "";
+      }
+    }
+
+    function renderHome() {
+      if (!assignments.length) {
+        $("assignList").innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">Nenhuma avaliação atribuída a você no momento. Quando o professor liberar um checkpoint, ele aparecerá aqui.</div>`;
+        return;
+      }
+
+      $("assignList").innerHTML = assignments.map((a) => {
+        const st = a.status || "assigned";
+        const sm = STATUS_META[st] || STATUS_META.assigned;
+        const pub = publishedMap[a.id];
+        const cardCls = st === "graded" ? "is-graded" : (st === "in_progress" ? "is-progress" : "");
+        const remTxt = st === "in_progress" ? `Restam ${formatClock(getRemainingSeconds(a))}` : `${a.durationMinutes || 120} min`;
+        const metaChips = (Array.isArray(a.sectionsMeta) ? a.sectionsMeta : []).map((m) =>
+          `<span class="pacing-chip">${esc(String(m.title || "").split("—")[0].trim())}: ${esc(m.minutes)}m</span>`
+        ).join("");
+
+        let actionHtml = "";
+        if (st === "assigned") {
+          actionHtml = `<button class="btn btn-primary" style="width:100%;" data-start-id="${esc(a.id)}" type="button">Iniciar Avaliação (${esc(a.durationMinutes || 120)} min)</button>`;
+        } else if (st === "in_progress") {
+          actionHtml = `<button class="btn btn-primary" style="width:100%;" data-start-id="${esc(a.id)}" type="button">Continuar Avaliação (${remTxt})</button>`;
+        } else if (st === "submitted") {
+          actionHtml = `<span class="badge badge-neutral" style="width:100%; justify-content:center; padding:9px;">Enviada — aguardando correção do professor</span>`;
+        } else if (st === "graded" && pub) {
+          actionHtml = `<button class="btn btn-ok" style="width:100%;" data-view-res="${esc(a.id)}" type="button">Ver Resultado: ${fmtScore(pub.totalScore)} / 100 (${fmtScore(pub.grade10)} / 10)</button>`;
+        } else {
+          actionHtml = `<span class="badge badge-ok" style="width:100%; justify-content:center; padding:9px;">Corrigida</span>`;
+        }
+
+        return `
+          <article class="assign-card ${cardCls}">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:8px;">
+                ${langPill(a.language || "en")}
+                ${a.cefrLevel ? `<span class="badge badge-neutral">${esc(a.cefrLevel)}</span>` : ""}
+                <span class="badge badge-info">Versão ${esc(a.variant || "A")}</span>
+                <span class="badge ${sm.cls}">${sm.label}</span>
+              </div>
+              <h2 style="font-size:1.1rem; color:var(--primary); margin-bottom:5px;">${esc(a.examTitle || "Avaliação")}</h2>
+              <p style="font-size:0.83rem; color:var(--muted);">
+                ⏱ ${esc(remTxt)} · <strong>${esc(a.totalPoints || 100)} pts</strong>
+                ${a.dueDate ? ` · Prazo: <strong>${esc(formatDateBR(a.dueDate))}</strong>` : ""}
+              </p>
+              ${metaChips ? `<div class="pacing-mini">${metaChips}</div>` : ""}
+            </div>
+            <div>${actionHtml}</div>
+          </article>`;
+      }).join("");
+    }
+
+    // ---- Start / Resume Exam ----
+    async function startOrResumeExam(assignId) {
+      const assign = assignments.find((x) => x.id === assignId);
+      if (!assign) return;
+
+      if (assign.status === "assigned") {
+        const dur = Number(assign.durationMinutes) || 120;
+        if (!confirm(`Iniciar "${assign.examTitle}" (Versão ${assign.variant}) agora?\n\nO cronômetro de ${dur} minutos começa a contar imediatamente e continua mesmo se você fechar ou recarregar a página.\nSuas respostas serão salvas automaticamente.`)) return;
+      }
+
+      setOnlyView("viewLoading");
+      try {
+        const verSnap = await getDoc(doc(db, "assessmentVersions", assign.versionId));
+        if (!verSnap.exists()) {
+          alert("A versão da prova não foi encontrada. Avise o professor.");
+          setOnlyView("viewHome");
+          return;
+        }
+        activeVersion = verSnap.data();
+        activeAssign = { ...assign };
+        answers = (assign.answers && typeof assign.answers === "object")
+          ? JSON.parse(JSON.stringify(assign.answers))
+          : { reading: {}, gap_fill: {}, mcq: {}, matching: {}, ok_or_fix: {}, composition: "" };
+        if (!answers.reading) answers.reading = {};
+        if (!answers.gap_fill) answers.gap_fill = {};
+        if (!answers.mcq) answers.mcq = {};
+        if (!answers.matching) answers.matching = {};
+        if (!answers.ok_or_fix) answers.ok_or_fix = {};
+        if (typeof answers.composition !== "string") answers.composition = "";
+
+        if (activeAssign.status === "assigned") {
+          const startedIso = new Date().toISOString();
+          const seed = `${currentUser.uid}::${activeAssign.id}`;
+          await updateDoc(doc(db, "assessmentAssignments", activeAssign.id), {
+            status: "in_progress",
+            startedAt: startedIso,
+            seed,
+            updatedAt: startedIso
+          });
+          activeAssign.status = "in_progress";
+          activeAssign.startedAt = startedIso;
+          activeAssign.seed = seed;
+        }
+
+        renderExam();
+        setOnlyView("viewExam");
+        startTimers();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao abrir a prova. Tente novamente ou avise o professor.");
+        setOnlyView("viewHome");
+      }
+    }
+
+    function renderBlankText(str) {
+      return esc(str).replace(/_{3,}/g, `<span class="blank-mark">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`);
+    }
+
+    function getSeedBase() {
+      return activeAssign.seed || `${currentUser.uid}::${activeAssign.id}`;
+    }
+
+    function renderExam() {
+      const v = activeVersion;
+      const a = activeAssign;
+      const isEs = (v.language || a.language) === "es";
+      const isPt = (v.language || a.language) === "pt";
+      const shufQ = a.shuffleQuestions !== false;
+      const shufO = a.shuffleOptions !== false;
+      const shufM = a.shuffleMatching !== false;
+      const seed = getSeedBase();
+
+      const langBadge = $("exLangBadge");
+      langBadge.className = `lang-pill lang-${esc(v.language || "en")}`;
+      langBadge.textContent = `${String(v.language || "en").toUpperCase()} · ${LANG_LABELS[v.language || "en"] || "Inglês"}`;
+      $("exVersionBadge").textContent = `Versão ${a.variant || "A"}`;
+      $("exCefrBadge").textContent = v.cefrLevel || a.cefrLevel || "—";
+      $("exDurBadge").textContent = `${v.durationMinutes || 120} min · ${v.totalPoints || 100} pts`;
+      $("exTitle").textContent = v.examTitle || a.examTitle || "Avaliação";
+      $("exInstructions").textContent = v.instructions || "";
+
+      const metaMap = {};
+      (v.sectionsMeta || []).forEach((m) => { metaMap[m.key] = m; });
+      const parts = [];
+      const jumps = [];
+
+      // Part 1: Reading
+      if (v.reading && v.reading.passageText) {
+        const meta = metaMap.reading || { title: "Part 1 — Reading", minutes: 20, points: 15 };
+        jumps.push({ id: "sec_reading", label: "P1" });
+        const rQs = shufQ ? seededShuffle(v.reading.questions || [], `${seed}::reading`) : (v.reading.questions || []);
+        const qHtml = rQs.map((q, idx) => {
+          if (q.type === "tf") {
+            const curVal = answers.reading[q.id];
+            const tLbl = isEs ? "Verdadero" : (isPt ? "Verdadeiro" : "True");
+            const fLbl = isEs ? "Falso" : (isPt ? "Falso" : "False");
+            return `
+              <div class="q-block">
+                <div class="q-prompt"><span class="q-num">${idx + 1}</span><span>${esc(q.prompt)}</span><span class="q-pts">${fmtScore(q.points)} pts</span></div>
+                <div class="tf-row">
+                  <label class="tf-btn"><input type="radio" name="r_${esc(q.id)}" data-ans-sec="reading" data-ans-id="${esc(q.id)}" value="true" ${curVal === true ? "checked" : ""} /> ${tLbl}</label>
+                  <label class="tf-btn"><input type="radio" name="r_${esc(q.id)}" data-ans-sec="reading" data-ans-id="${esc(q.id)}" value="false" ${curVal === false ? "checked" : ""} /> ${fLbl}</label>
+                </div>
+              </div>`;
+          }
+          const opts = shufO ? seededShuffle(q.options || [], `${seed}::r_${q.id}`) : (q.options || []);
+          const curOpt = answers.reading[q.id] || "";
+          return `
+            <div class="q-block">
+              <div class="q-prompt"><span class="q-num">${idx + 1}</span><span>${esc(q.prompt)}</span><span class="q-pts">${fmtScore(q.points)} pts</span></div>
+              <div class="opts-list">
+                ${opts.map((o, oi) => `
+                  <label class="opt-row">
+                    <input type="radio" name="r_${esc(q.id)}" data-ans-sec="reading" data-ans-id="${esc(q.id)}" value="${esc(o.id)}" ${curOpt === o.id ? "checked" : ""} />
+                    <span class="opt-letter">${String.fromCharCode(65 + oi)})</span>
+                    <span>${esc(o.text)}</span>
+                  </label>`).join("")}
+              </div>
+            </div>`;
+        }).join("");
+
+        parts.push(`
+          <section id="sec_reading" class="exam-section-card">
+            <div class="sec-head">
+              <h2 class="sec-title">${esc(meta.title)}</h2>
+              <div class="sec-meta"><span class="badge badge-info">⏱ ~${esc(meta.minutes)} min</span><span class="badge badge-neutral">${esc(meta.points)} pts</span></div>
+            </div>
+            <div class="passage-box">
+              <div class="passage-title">${esc(v.reading.passageTitle || "")}</div>
+              <div>${esc(v.reading.passageText)}</div>
+            </div>
+            ${qHtml}
+          </section>`);
+      }
+
+      // Part 2: Gap-fill
+      if (Array.isArray(v.gap_fill) && v.gap_fill.length) {
+        const meta = metaMap.gap_fill || { title: "Part 2 — Gap-fill", minutes: 20, points: 20 };
+        jumps.push({ id: "sec_gap", label: "P2" });
+        const gQs = shufQ ? seededShuffle(v.gap_fill, `${seed}::gap_fill`) : v.gap_fill;
+        parts.push(`
+          <section id="sec_gap" class="exam-section-card">
+            <div class="sec-head">
+              <h2 class="sec-title">${esc(meta.title)}</h2>
+              <div class="sec-meta"><span class="badge badge-info">⏱ ~${esc(meta.minutes)} min</span><span class="badge badge-neutral">${esc(meta.points)} pts</span></div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">${isEs ? "Escribe únicamente la palabra o expresión que completa el hueco." : "Type only the word or expression that completes the blank."}</p>
+            ${gQs.map((q, idx) => `
+              <div class="q-block">
+                <div class="q-prompt">
+                  <span class="q-num">${idx + 1}</span>
+                  <span>${renderBlankText(q.prompt)}</span>
+                  ${q.cue ? `<span class="q-cue">${esc(q.cue)}</span>` : ""}
+                  <span class="q-pts">${fmtScore(q.points)} pts</span>
+                </div>
+                <input class="input" type="text" data-ans-sec="gap_fill" data-ans-id="${esc(q.id)}" value="${esc(answers.gap_fill[q.id] || "")}" placeholder="${isEs ? "Escribe tu respuesta..." : "Type your answer..."}" autocomplete="off" spellcheck="false" />
+              </div>`).join("")}
+          </section>`);
+      }
+
+      // Part 3: MCQ
+      if (Array.isArray(v.mcq) && v.mcq.length) {
+        const meta = metaMap.mcq || { title: "Part 3 — Multiple Choice", minutes: 15, points: 15 };
+        jumps.push({ id: "sec_mcq", label: "P3" });
+        const mQs = shufQ ? seededShuffle(v.mcq, `${seed}::mcq`) : v.mcq;
+        parts.push(`
+          <section id="sec_mcq" class="exam-section-card">
+            <div class="sec-head">
+              <h2 class="sec-title">${esc(meta.title)}</h2>
+              <div class="sec-meta"><span class="badge badge-info">⏱ ~${esc(meta.minutes)} min</span><span class="badge badge-neutral">${esc(meta.points)} pts</span></div>
+            </div>
+            ${mQs.map((q, idx) => {
+              const opts = shufO ? seededShuffle(q.options || [], `${seed}::m_${q.id}`) : (q.options || []);
+              const curOpt = answers.mcq[q.id] || "";
+              return `
+                <div class="q-block">
+                  <div class="q-prompt"><span class="q-num">${idx + 1}</span><span>${esc(q.prompt)}</span><span class="q-pts">${fmtScore(q.points)} pts</span></div>
+                  <div class="opts-list">
+                    ${opts.map((o, oi) => `
+                      <label class="opt-row">
+                        <input type="radio" name="m_${esc(q.id)}" data-ans-sec="mcq" data-ans-id="${esc(q.id)}" value="${esc(o.id)}" ${curOpt === o.id ? "checked" : ""} />
+                        <span class="opt-letter">${String.fromCharCode(65 + oi)})</span>
+                        <span>${esc(o.text)}</span>
+                      </label>`).join("")}
+                  </div>
+                </div>`;
+            }).join("")}
+          </section>`);
+      }
+
+      // Part 4: Matching Halves
+      if (v.matching && Array.isArray(v.matching.leftItems) && v.matching.leftItems.length) {
+        const meta = metaMap.matching || { title: "Part 4 — Matching Halves", minutes: 12, points: 12 };
+        jumps.push({ id: "sec_match", label: "P4" });
+        const lefts = shufQ ? seededShuffle(v.matching.leftItems, `${seed}::match_l`) : v.matching.leftItems;
+        const rights = shufM ? seededShuffle(v.matching.rightItems, `${seed}::match_r`) : v.matching.rightItems;
+        const bankHtml = rights.map((r, ri) => `<div><strong>${String.fromCharCode(97 + ri)})</strong> ${esc(r.text)}</div>`).join("");
+        const rowsHtml = lefts.map((l, li) => {
+          const curR = answers.matching[l.id] || "";
+          const opts = `<option value="">${isEs ? "— Elegir —" : "— Select —"}</option>` + rights.map((r, ri) =>
+            `<option value="${esc(r.id)}" ${curR === r.id ? "selected" : ""}>${String.fromCharCode(97 + ri)}) ${esc(r.text)}</option>`
+          ).join("");
+          return `
+            <div class="match-row">
+              <div style="font-size:0.92rem; font-weight:600;"><span class="q-num" style="margin-right:6px;">${li + 1}</span>${esc(l.text)}</div>
+              <select class="input" data-ans-sec="matching" data-ans-id="${esc(l.id)}" style="font-size:0.86rem;">${opts}</select>
+            </div>`;
+        }).join("");
+
+        parts.push(`
+          <section id="sec_match" class="exam-section-card">
+            <div class="sec-head">
+              <h2 class="sec-title">${esc(meta.title)}</h2>
+              <div class="sec-meta"><span class="badge badge-info">⏱ ~${esc(meta.minutes)} min</span><span class="badge badge-neutral">${esc(meta.points)} pts</span></div>
+            </div>
+            <p style="font-size:0.87rem; color:var(--muted); margin-bottom:10px;">${esc(v.matching.title || "")}</p>
+            <div class="match-bank">
+              <strong style="font-size:0.78rem; text-transform:uppercase; color:var(--primary);">${isEs ? "Opciones disponibles:" : "Available endings:"}</strong>
+              <div class="match-bank-list">${bankHtml}</div>
+            </div>
+            ${rowsHtml}
+          </section>`);
+      }
+
+      // Part 5: OK or Correct the Error
+      if (Array.isArray(v.ok_or_fix) && v.ok_or_fix.length) {
+        const meta = metaMap.ok_or_fix || { title: "Part 5 — OK or Correct", minutes: 18, points: 16 };
+        jumps.push({ id: "sec_ok", label: "P5" });
+        const oQs = shufQ ? seededShuffle(v.ok_or_fix, `${seed}::ok_or_fix`) : v.ok_or_fix;
+        parts.push(`
+          <section id="sec_ok" class="exam-section-card">
+            <div class="sec-head">
+              <h2 class="sec-title">${esc(meta.title)}</h2>
+              <div class="sec-meta"><span class="badge badge-info">⏱ ~${esc(meta.minutes)} min</span><span class="badge badge-neutral">${esc(meta.points)} pts</span></div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+              ${isEs
+                ? "Indica si la frase está <strong>OK (correcta)</strong> o si necesita corrección. Si tiene error, escribe la frase corregida (o la parte corregida)."
+                : "Decide if the sentence is <strong>OK (correct)</strong> or needs correction. If there is an error, type the corrected sentence (or corrected part)."}
+            </p>
+            ${oQs.map((q, idx) => {
+              const cur = answers.ok_or_fix[q.id] || { choice: "", fix: "" };
+              return `
+                <div class="q-block">
+                  <div class="q-prompt"><span class="q-num">${idx + 1}</span><span>"${esc(q.prompt)}"</span><span class="q-pts">${fmtScore(q.points)} pts</span></div>
+                  <div class="okfix-actions">
+                    <label class="okfix-pill is-ok">
+                      <input type="radio" name="ok_${esc(q.id)}" data-ok-choice="${esc(q.id)}" value="ok" ${cur.choice === "ok" ? "checked" : ""} />
+                      ✓ OK (${isEs ? "correcta" : "correct"})
+                    </label>
+                    <label class="okfix-pill is-fix">
+                      <input type="radio" name="ok_${esc(q.id)}" data-ok-choice="${esc(q.id)}" value="fix" ${cur.choice === "fix" ? "checked" : ""} />
+                      ✎ ${isEs ? "Corregir" : "Correct the error"}
+                    </label>
+                  </div>
+                  <div id="fixwrap_${esc(q.id)}" class="${cur.choice === "fix" ? "" : "hidden"}">
+                    <input class="input" type="text" data-ok-fix="${esc(q.id)}" value="${esc(cur.fix || "")}" placeholder="${isEs ? "Escribe la frase corregida..." : "Type the corrected sentence..."}" />
+                  </div>
+                </div>`;
+            }).join("")}
+          </section>`);
+      }
+
+      // Part 6: Composition (ALWAYS LAST!)
+      if (v.composition) {
+        const meta = metaMap.composition || { title: "Part 6 — Composition", minutes: 25, points: 22 };
+        jumps.push({ id: "sec_comp", label: "P6 · Redação" });
+        parts.push(`
+          <section id="sec_comp" class="exam-section-card">
+            <div class="sec-head">
+              <h2 class="sec-title">${esc(meta.title)}</h2>
+              <div class="sec-meta"><span class="badge badge-info">⏱ ~${esc(meta.minutes)} min</span><span class="badge badge-neutral">${esc(meta.points)} pts</span></div>
+            </div>
+            <h3 style="font-size:1.03rem; color:var(--primary); margin-bottom:8px;">${esc(v.composition.title || "")}</h3>
+            <div class="comp-prompt">${esc(v.composition.prompt || "")}</div>
+            <textarea id="compTextarea" class="input" rows="10" placeholder="${isEs ? "Escribe tu redacción aquí..." : "Write your composition here..."}">${esc(answers.composition || "")}</textarea>
+            <div class="word-bar">
+              <span id="compWordCount">0 palavras</span>
+              <span style="color:var(--muted);">Faixa recomendada: ${esc(v.composition.minWords || 100)}–${esc(v.composition.maxWords || 150)} palavras</span>
+            </div>
+          </section>`);
+      }
+
+      $("exJumpNav").innerHTML = jumps.map((j) => `<a class="jump-pill" href="#${j.id}">${esc(j.label)}</a>`).join("");
+      $("exSectionsContainer").innerHTML = parts.join("");
+      updateProgressUI();
+      updateWordCounter();
+    }
+
+    function countAnswered() {
+      const v = activeVersion;
+      if (!v) return { done: 0, total: 0 };
+      let total = 0, done = 0;
+      (v.reading?.questions || []).forEach((q) => {
+        total++;
+        if (answers.reading[q.id] !== undefined && answers.reading[q.id] !== "") done++;
+      });
+      (v.gap_fill || []).forEach((q) => {
+        total++;
+        if (String(answers.gap_fill[q.id] || "").trim()) done++;
+      });
+      (v.mcq || []).forEach((q) => {
+        total++;
+        if (answers.mcq[q.id]) done++;
+      });
+      (v.matching?.leftItems || []).forEach((l) => {
+        total++;
+        if (answers.matching[l.id]) done++;
+      });
+      (v.ok_or_fix || []).forEach((q) => {
+        total++;
+        const c = answers.ok_or_fix[q.id];
+        if (c && (c.choice === "ok" || (c.choice === "fix" && String(c.fix || "").trim()))) done++;
+      });
+      if (v.composition) {
+        total++;
+        if (countWords(answers.composition) >= 10) done++;
+      }
+      return { done, total };
+    }
+
+    function updateProgressUI() {
+      const { done, total } = countAnswered();
+      $("exProgress").textContent = `${done} / ${total} respondidas`;
+    }
+
+    function updateWordCounter() {
+      const el = $("compWordCount");
+      if (!el || !activeVersion?.composition) return;
+      const wc = countWords(answers.composition);
+      const minW = Number(activeVersion.composition.minWords) || 80;
+      const maxW = Number(activeVersion.composition.maxWords) || 180;
+      el.textContent = `${wc} palavra(s)`;
+      if (wc === 0) el.style.color = "var(--muted)";
+      else if (wc < minW) el.style.color = "var(--warn-text)";
+      else if (wc <= maxW + 25) el.style.color = "var(--ok-text)";
+      else el.style.color = "var(--warn-text)";
+    }
+
+    async function saveProgress(silent = true) {
+      if (!activeAssign || !activeVersion || isSubmitting) return;
+      const startMs = Date.parse(activeAssign.startedAt || "") || Date.now();
+      const elapsedSeconds = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+      const nowIso = new Date().toISOString();
+      $("exSaveStatus").textContent = "Salvando...";
+      try {
+        await updateDoc(doc(db, "assessmentAssignments", activeAssign.id), {
+          status: "in_progress",
+          answers,
+          elapsedSeconds,
+          wordCount: countWords(answers.composition),
+          updatedAt: nowIso
+        });
+        isDirty = false;
+        activeAssign.answers = JSON.parse(JSON.stringify(answers));
+        const hm = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        $("exSaveStatus").textContent = `Salvo às ${hm}`;
+        if (!silent) showToast("Progresso salvo!");
+      } catch (err) {
+        console.error(err);
+        $("exSaveStatus").textContent = "Falha ao salvar (verifique conexão)";
+      }
+    }
+
+    function scheduleAutoSave() {
+      isDirty = true;
+      $("exSaveStatus").textContent = "Alterações pendentes...";
+      clearTimeout(saveDebounce);
+      saveDebounce = setTimeout(() => saveProgress(true), 1600);
+    }
+
+    function tickTimer() {
+      if (!activeAssign) return;
+      const rem = getRemainingSeconds(activeAssign);
+      const pill = $("exTimer");
+      pill.textContent = `⏱ ${formatClock(rem)}`;
+      pill.classList.toggle("warn", rem <= 900 && rem > 300);
+      pill.classList.toggle("urgent", rem <= 300);
+      if (rem === 0 && !isSubmitting) {
+        stopTimers();
+        alert("O tempo de 2 horas terminou! Suas respostas serão enviadas agora.");
+        submitExam(true);
+      }
+    }
+
+    function startTimers() {
+      stopTimers();
+      tickTimer();
+      timerInterval = setInterval(tickTimer, 1000);
+      autosaveInterval = setInterval(() => {
+        if (isDirty) saveProgress(true);
+      }, 25000);
+    }
+
+    async function submitExam(autoTimeout = false) {
+      if (!activeAssign || !activeVersion || isSubmitting) return;
+      const { done, total } = countAnswered();
+      if (!autoTimeout) {
+        const missing = total - done;
+        const msg = missing > 0
+          ? `Você respondeu ${done} de ${total} itens (${missing} em branco/incompleto).\n\nDeseja FINALIZAR e enviar a prova agora? Após o envio não é possível alterar.`
+          : `Você respondeu todos os ${total} itens! Deseja FINALIZAR e enviar a prova agora?`;
+        if (!confirm(msg)) return;
+      }
+
+      isSubmitting = true;
+      $("btnSubmitExam").disabled = true;
+      $("btnSubmitExamBottom").disabled = true;
+      stopTimers();
+
+      const startMs = Date.parse(activeAssign.startedAt || "") || Date.now();
+      const elapsedSeconds = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+      const nowIso = new Date().toISOString();
+      try {
+        await updateDoc(doc(db, "assessmentAssignments", activeAssign.id), {
+          status: "submitted",
+          answers,
+          elapsedSeconds,
+          wordCount: countWords(answers.composition),
+          submittedAt: nowIso,
+          updatedAt: nowIso
+        });
+        showToast("Prova enviada com sucesso! O professor fará a correção.");
+        setOnlyView("viewHome");
+        await loadHome();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao enviar prova. Verifique sua internet e clique em Finalizar novamente.");
+        startTimers();
+      } finally {
+        isSubmitting = false;
+        $("btnSubmitExam").disabled = false;
+        $("btnSubmitExamBottom").disabled = false;
+      }
+    }
+
+    function openResultModal(assignId) {
+      const a = assignments.find((x) => x.id === assignId);
+      const p = publishedMap[assignId];
+      if (!a || !p) return;
+      const secs = Array.isArray(p.sectionScores) ? p.sectionScores : [];
+      const rows = secs.map((s) => `
+        <tr>
+          <td><strong>${esc(s.label)}</strong></td>
+          <td style="text-align:right; font-weight:700;">${fmtScore(s.score)} / ${fmtScore(s.max)}</td>
+        </tr>`).join("");
+
+      $("resultContent").innerHTML = `
+        <div class="score-hero">
+          <div>
+            <div style="font-size:0.8rem; opacity:0.85;">${esc(a.examTitle || "")} · Versão ${esc(a.variant || "A")}</div>
+            <div style="font-size:1.05rem; font-weight:700; margin-top:2px;">Nota Oficial Publicada</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="score-big">${fmtScore(p.grade10)} <span style="font-size:1.05rem; font-weight:500;">/ 10</span></div>
+            <div style="font-size:0.82rem; opacity:0.9;">${fmtScore(p.totalScore)} / ${fmtScore(p.maxScore || 100)} pts</div>
+          </div>
+        </div>
+        <table class="res-table">
+          <thead><tr><th>Parte / Critério</th><th style="text-align:right;">Pontuação</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        ${p.compositionFeedback ? `<div class="alert alert-info"><strong>Feedback da Redação / Composition:</strong><br>${esc(p.compositionFeedback)}</div>` : ""}
+        ${p.generalFeedback ? `<div class="alert alert-ok"><strong>Comentário do professor:</strong><br>${esc(p.generalFeedback)}</div>` : ""}
+        <div style="font-size:0.78rem; color:var(--muted);">Publicado em ${esc(formatDateBR(p.publishedAt || ""))}</div>`;
+      $("resultModal").classList.remove("hidden");
+    }
+
+    // ---- Events ----
+    $("btnRefreshHome").addEventListener("click", loadHome);
+    $("btnSaveNow").addEventListener("click", () => saveProgress(false));
+    $("btnBackHome").addEventListener("click", async () => {
+      if (isDirty) await saveProgress(true);
+      setOnlyView("viewHome");
+      await loadHome();
+    });
+    $("btnSubmitExam").addEventListener("click", () => submitExam(false));
+    $("btnSubmitExamBottom").addEventListener("click", () => submitExam(false));
+    $("btnResClose").addEventListener("click", () => $("resultModal").classList.add("hidden"));
+    $("resultModal").addEventListener("click", (e) => { if (e.target === $("resultModal")) $("resultModal").classList.add("hidden"); });
+
+    $("assignList").addEventListener("click", (e) => {
+      const sBtn = e.target.closest("[data-start-id]");
+      if (sBtn) { startOrResumeExam(sBtn.dataset.startId); return; }
+      const rBtn = e.target.closest("[data-view-res]");
+      if (rBtn) openResultModal(rBtn.dataset.viewRes);
+    });
+
+    $("exSectionsContainer").addEventListener("change", (e) => {
+      const el = e.target;
+      if (el.dataset.ansSec && el.dataset.ansId) {
+        const sec = el.dataset.ansSec;
+        const id = el.dataset.ansId;
+        if (sec === "reading" && el.type === "radio" && (el.value === "true" || el.value === "false")) {
+          answers.reading[id] = el.value === "true";
+        } else {
+          answers[sec][id] = el.value;
+        }
+        updateProgressUI();
+        scheduleAutoSave();
+        return;
+      }
+      if (el.dataset.okChoice) {
+        const qid = el.dataset.okChoice;
+        if (!answers.ok_or_fix[qid]) answers.ok_or_fix[qid] = { choice: "", fix: "" };
+        answers.ok_or_fix[qid].choice = el.value;
+        const wrap = $(`fixwrap_${qid}`);
+        if (wrap) wrap.classList.toggle("hidden", el.value !== "fix");
+        updateProgressUI();
+        scheduleAutoSave();
+      }
+    });
+
+    $("exSectionsContainer").addEventListener("input", (e) => {
+      const el = e.target;
+      if (el.id === "compTextarea") {
+        answers.composition = el.value;
+        updateWordCounter();
+        updateProgressUI();
+        scheduleAutoSave();
+        return;
+      }
+      if (el.dataset.ansSec === "gap_fill" && el.dataset.ansId) {
+        answers.gap_fill[el.dataset.ansId] = el.value;
+        updateProgressUI();
+        scheduleAutoSave();
+        return;
+      }
+      if (el.dataset.okFix) {
+        const qid = el.dataset.okFix;
+        if (!answers.ok_or_fix[qid]) answers.ok_or_fix[qid] = { choice: "fix", fix: "" };
+        answers.ok_or_fix[qid].fix = el.value;
+        updateProgressUI();
+        scheduleAutoSave();
+      }
+    });
+
+    window.addEventListener("beforeunload", (e) => {
+      if (activeAssign && activeAssign.status === "in_progress" && isDirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    $("btnLogout").addEventListener("click", () => { stopTimers(); signOut(auth); });
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        stopTimers();
+        setLinkDisabled($("topMaterialsLink"), false);
+        setLinkDisabled($("topDiaryLink"), false);
+        setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topExercisesLink"), false);
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
+        setOnlyView("viewTeacherNotice");
+        return;
+      }
+
+      $("pausedBanner").classList.add("hidden");
+      let profData = null;
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", user.uid));
+        if (!pSnap.exists()) {
+          ["topMaterialsLink", "topDiaryLink", "topAgendaLink", "topExercisesLink"].forEach((id) => setLinkDisabled($(id), true));
+          showBlocked(`<span class="badge badge-warn">Cadastro incompleto</span>`, "Conclua seu cadastro primeiro", "Finalize seus dados no Meu Portal para acessar suas avaliações.");
+          return;
+        }
+        profData = pSnap.data();
+      } catch (err) {
+        console.error(err);
+        showBlocked(`<span class="badge badge-bad">Erro de leitura</span>`, "Não foi possível verificar seu cadastro", "Tente recarregar a página.");
+        return;
+      }
+
+      const st = profData.accountStatus || "active";
+      if (st === "pending" || st === "placement" || st === "inactive") {
+        ["topMaterialsLink", "topDiaryLink", "topAgendaLink", "topExercisesLink"].forEach((id) => setLinkDisabled($(id), true));
+        const txt = st === "placement" ? "Finalize o Placement Test antes de acessar os checkpoints." : "Seu acesso às avaliações será liberado quando sua matrícula estiver ativa.";
+        showBlocked(`<span class="badge badge-warn">${st === "placement" ? "Placement liberado" : "Indisponível"}</span>`, "Avaliações indisponíveis", txt);
+        return;
+      }
+      ["topMaterialsLink", "topDiaryLink", "topAgendaLink", "topExercisesLink"].forEach((id) => setLinkDisabled($(id), false));
+      if (st === "paused") {
+        $("pausedBanner").innerHTML = `<strong>Matrícula congelada / pausada.</strong> Suas avaliações anteriores e resultados continuam visíveis para consulta.`;
+        $("pausedBanner").classList.remove("hidden");
+      }
+      setOnlyView("viewHome");
+      await loadHome();
+    });
+  </script>
+</body>
+</html>
