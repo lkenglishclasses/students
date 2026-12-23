@@ -150,6 +150,49 @@
     .cefr-B2 { background: var(--cefr-b2); color: #ffffff; }
     .cefr-C1 { background: var(--cefr-c1); color: #ffffff; }
     .cefr-C2 { background: var(--cefr-c2); color: #ffffff; }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .series-lab { background: #e1f4f1; color: #15665a; border: 1px solid #b5dfd8; }
+    .series-basic { background: #e3f5ed; color: #11664a; border: 1px solid #b4decb; }
+    .series-spin { background: #fff4d1; color: #6e5200; border: 1px solid #eed278; }
+    .series-intermediate { background: #fff0e2; color: #9c4a00; border: 1px solid #f4cc9e; }
+    .series-advanced { background: #fbe6ef; color: #981348; border: 1px solid #ecb7cd; }
+    .series-video { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
+    .badge-video { background: #fdeee8; color: #a33214; border: 1px solid #f5cbbf; }
+
+    .sub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: -6px 0 16px;
+    }
+    .filter-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+
 
     .center-wrap {
       min-height: calc(100vh - 66px);
@@ -417,7 +460,7 @@
       <div class="hero-head">
         <div>
           <h1 style="font-size:1.4rem; color:var(--primary); margin-bottom:3px;">Biblioteca de Materiais</h1>
-          <p style="color:var(--muted); font-size:0.9rem;">Seus materiais liberados abrem diretamente no Google Drive.</p>
+          <p style="color:var(--muted); font-size:0.9rem;">Seus materiais liberados (Google Drive, YouTube e links externos), organizados por nível e série.</p>
         </div>
         <div id="myLevelBox"></div>
       </div>
@@ -429,8 +472,20 @@
           <button class="tab-btn" data-tab="reading" type="button">Textos e Leitura (<span id="cntReading">0</span>)</button>
         </div>
         <div style="min-width:230px; flex:1; max-width:340px;">
-          <input id="searchInput" class="input" type="search" placeholder="Buscar título ou tema..." />
+          <input id="searchInput" class="input" type="search" placeholder="Buscar título, série ou tema..." />
         </div>
+      </div>
+
+      <div id="subFiltersBar" class="sub-filters hidden">
+        <label id="seriesFilterWrap" class="hidden" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; color:var(--muted); font-weight:700;">
+          <span>Série:</span>
+          <select id="seriesFilter" class="filter-select" aria-label="Filtrar por série"></select>
+        </label>
+        <label id="formatFilterWrap" class="hidden" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; color:var(--muted); font-weight:700;">
+          <span>Formato:</span>
+          <select id="formatFilter" class="filter-select" aria-label="Filtrar por formato"></select>
+        </label>
+        <button id="btnClearFilters" class="btn btn-sm hidden" type="button" style="padding:4px 10px; font-size:0.75rem;">Limpar filtros</button>
       </div>
 
       <div id="materialsContainer"></div>
@@ -473,6 +528,14 @@
       C1: "Advanced",
       C2: "Mastery"
     };
+    const SERIES_META = {
+      "LAB":                { cls: "series-lab",          label: "LAB" },
+      "Basic":              { cls: "series-basic",        label: "Basic" },
+      "SPIN":               { cls: "series-spin",         label: "SPIN" },
+      "Intermediate":       { cls: "series-intermediate", label: "Intermediate" },
+      "Advanced":           { cls: "series-advanced",     label: "Advanced" },
+      "Vídeo / Tema livre": { cls: "series-video",        label: "Vídeo / Tema livre" }
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -483,6 +546,8 @@
     let myFolderUrl = "";
     let myFolderNote = "";
     let activeTab = resolveInitialTab();
+    let activeSeriesFilter = "ALL";
+    let activeFormatFilter = "ALL";
 
     const $ = (id) => document.getElementById(id);
 
@@ -554,9 +619,90 @@
       });
     }
 
+    function isGoogleDriveUrl(url) {
+      try {
+        const h = new URL(url).hostname.toLowerCase();
+        return h === "drive.google.com" || h === "docs.google.com";
+      } catch {
+        return false;
+      }
+    }
+
+    function isYouTubeUrl(url) {
+      try {
+        const h = new URL(url).hostname.toLowerCase();
+        return h === "youtu.be" || h.endsWith("youtube.com");
+      } catch {
+        return false;
+      }
+    }
+
+    function seriesBadge(series) {
+      const s = String(series || "").trim();
+      if (!s) return "";
+      const meta = SERIES_META[s];
+      if (!meta) return `<span class="badge badge-neutral">${esc(s)}</span>`;
+      return `<span class="series-pill ${esc(meta.cls)}">${esc(meta.label)}</span>`;
+    }
+
+    function formatBadge(fmt) {
+      const f = String(fmt || "PDF").trim() || "PDF";
+      if (f === "Vídeo") return `<span class="badge badge-video">🎬 Vídeo</span>`;
+      return `<span class="badge badge-neutral">${esc(f)}</span>`;
+    }
+
+    function actionButtonLabel(href, fmt) {
+      const f = String(fmt || "").trim();
+      if (isYouTubeUrl(href)) return "Assistir no YouTube ↗";
+      if (isGoogleDriveUrl(href)) {
+        return f === "Vídeo" ? "Assistir no Google Drive ↗" : "Abrir no Google Drive ↗";
+      }
+      if (f === "Vídeo") return "Assistir vídeo ↗";
+      return "Abrir material ↗";
+    }
+
     function cefrBadge(code, withName = false) {
       if (!CEFR_MAP[code]) return "";
       return `<span class="cefr-pill cefr-${esc(code)}">${esc(code)}${withName ? " — " + esc(CEFR_MAP[code]) : ""}</span>`;
+    }
+
+    function syncSubFilters(tabItems) {
+      const seriesOrder = Object.keys(SERIES_META);
+      const seriesPresent = Array.from(new Set(tabItems.map((m) => String(m.series || "").trim()).filter(Boolean)))
+        .sort((a, b) => {
+          const ia = seriesOrder.indexOf(a);
+          const ib = seriesOrder.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.localeCompare(b, "pt-BR");
+        });
+      const formatsPresent = Array.from(new Set(tabItems.map((m) => String(m.format || "PDF").trim() || "PDF")))
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+      if (activeSeriesFilter !== "ALL" && !seriesPresent.includes(activeSeriesFilter)) activeSeriesFilter = "ALL";
+      if (activeFormatFilter !== "ALL" && !formatsPresent.includes(activeFormatFilter)) activeFormatFilter = "ALL";
+
+      const showSeries = seriesPresent.length > 0;
+      const showFormat = formatsPresent.length > 1 || formatsPresent.includes("Vídeo");
+      const hasActive = activeSeriesFilter !== "ALL" || activeFormatFilter !== "ALL";
+
+      $("seriesFilterWrap").classList.toggle("hidden", !showSeries);
+      if (showSeries) {
+        $("seriesFilter").innerHTML = `<option value="ALL">Todas</option>` + seriesPresent.map((s) =>
+          `<option value="${esc(s)}" ${activeSeriesFilter === s ? "selected" : ""}>${esc(s)}</option>`
+        ).join("");
+      }
+
+      $("formatFilterWrap").classList.toggle("hidden", !showFormat);
+      if (showFormat) {
+        $("formatFilter").innerHTML = `<option value="ALL">Todos</option>` + formatsPresent.map((f) =>
+          `<option value="${esc(f)}" ${activeFormatFilter === f ? "selected" : ""}>${f === "Vídeo" ? "🎬 Vídeo" : esc(f)}</option>`
+        ).join("");
+      }
+
+      $("btnClearFilters").classList.toggle("hidden", !hasActive);
+      $("subFiltersBar").classList.toggle("hidden", !showSeries && !showFormat);
     }
 
     function syncTabButtons() {
@@ -570,17 +716,21 @@
       $("cntConv").textContent = String(items.filter((m) => m.category === "conversation").length);
       $("cntReading").textContent = String(items.filter((m) => m.category === "reading").length);
 
+      const tabItems = items.filter((m) => m.category === activeTab);
+      syncSubFilters(tabItems);
+
       const q = norm($("searchInput").value);
-      const list = items.filter((m) => {
-        if (m.category !== activeTab) return false;
+      const list = tabItems.filter((m) => {
+        if (activeSeriesFilter !== "ALL" && String(m.series || "").trim() !== activeSeriesFilter) return false;
+        if (activeFormatFilter !== "ALL" && (String(m.format || "PDF").trim() || "PDF") !== activeFormatFilter) return false;
         if (!q) return true;
-        return norm([m.title, m.topic, m.description, m.format].join(" ")).includes(q);
+        return norm([m.title, m.topic, m.description, m.format, m.series].join(" ")).includes(q);
       });
 
       if (!list.length) {
         let msg = "";
-        if (q) {
-          msg = "Nenhum material encontrado nesta aba para a busca digitada.";
+        if (q || activeSeriesFilter !== "ALL" || activeFormatFilter !== "ALL") {
+          msg = "Nenhum material encontrado nesta aba para os filtros selecionados.";
         } else if (myFolderUrl) {
           msg = "Nenhum material compartilhado nesta aba no momento — seus arquivos individuais já estão disponíveis na sua pasta pessoal acima.";
         } else if (!items.length && !myLevel) {
@@ -606,7 +756,8 @@
             <div>
               <div class="mat-top">
                 ${lvlBadges}
-                <span class="badge badge-neutral">${esc(m.format || "PDF")}</span>
+                ${m.series ? seriesBadge(m.series) : ""}
+                ${formatBadge(m.format)}
                 ${m.topic ? `<span class="badge badge-neutral">${esc(m.topic)}</span>` : ""}
               </div>
               <h2 class="mat-title">${esc(m.title)}</h2>
@@ -614,7 +765,7 @@
             </div>
             <div>
               ${href
-                ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Abrir no Google Drive ↗</a>`
+                ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${actionButtonLabel(href, m.format)}</a>`
                 : `<span class="badge badge-neutral">Link indisponível</span>`}
             </div>
           </article>`;
@@ -696,6 +847,19 @@
       });
     });
 
+    $("seriesFilter").addEventListener("change", () => {
+      activeSeriesFilter = $("seriesFilter").value;
+      renderMaterials();
+    });
+    $("formatFilter").addEventListener("change", () => {
+      activeFormatFilter = $("formatFilter").value;
+      renderMaterials();
+    });
+    $("btnClearFilters").addEventListener("click", () => {
+      activeSeriesFilter = "ALL";
+      activeFormatFilter = "ALL";
+      renderMaterials();
+    });
     $("searchInput").addEventListener("input", renderMaterials);
     $("btnLogout").addEventListener("click", () => signOut(auth));
 
@@ -715,6 +879,8 @@
       if (!user) {
         myFolderUrl = "";
         myFolderNote = "";
+        activeSeriesFilter = "ALL";
+        activeFormatFilter = "ALL";
         $("personalFolderCard").classList.add("hidden");
         setLinkDisabled($("topAgendaLink"), false);
         setLinkDisabled($("topDiaryLink"), false);
