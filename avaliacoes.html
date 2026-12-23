@@ -217,6 +217,52 @@
     }
     .assign-card.is-graded { border-color: #b4e2c6; background: #fafefc; }
     .assign-card.is-progress { border-color: #a9c1ef; background: #f8fbff; }
+    .cp-roadmap-card {
+      background: linear-gradient(135deg, #f5f8fe 0%, #ffffff 100%);
+      border: 1.5px solid #cbd8f3;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .cp-bar-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #e3e9f5;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .cp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #142c5c 0%, #1b9973 100%);
+      transition: width 0.3s ease;
+    }
+    .cp-nodes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .cp-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .cp-node.is-reached { background: var(--warn-bg); border-color: #edd278; color: var(--warn-text); }
+    .cp-node.is-done { background: var(--ok-bg); border-color: #a9dfc0; color: var(--ok-text); }
+    .cp-node.is-next { background: var(--info-bg); border-color: #b7caee; color: var(--primary); }
+    .assign-card.is-hold { border-style: dashed; border-color: #c8b6ee; background: #fbf9ff; }
+    .badge-hold { background: #f3eefe; color: #5b319c; border: 1px solid #d5c5f5; }
+
     .pacing-mini {
       display: flex;
       flex-wrap: wrap;
@@ -621,6 +667,8 @@
       </div>
     </div>
 
+    <div id="checkpointRoadmap" class="cp-roadmap-card hidden"></div>
+
     <div id="assignList" class="assign-grid"></div>
   </main>
 
@@ -702,8 +750,11 @@
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
     const LANG_LABELS = { en: "Inglês", es: "Espanhol", pt: "Português" };
+    const CHECKPOINT_STEP = 10;
+    const MAX_UNIT = 145;
     const STATUS_META = {
-      assigned:    { label: "Pronta para iniciar", cls: "badge-info" },
+      awaiting_approval: { label: "Aguardando liberação do prof.", cls: "badge-hold" },
+      assigned:    { label: "Liberada pelo professor", cls: "badge-info" },
       in_progress: { label: "Em andamento",        cls: "badge-warn" },
       submitted:   { label: "Enviada — aguardando correção", cls: "badge-neutral" },
       graded:      { label: "Corrigida",           cls: "badge-ok" }
@@ -716,6 +767,7 @@
     let currentUser = null;
     let assignments = [];
     let publishedMap = {};
+    let myAccess = null;
     let activeAssign = null;
     let activeVersion = null;
     let answers = {};
@@ -843,9 +895,10 @@
       activeVersion = null;
       $("homeError").classList.add("hidden");
       try {
-        const [asSnap, pubSnap] = await Promise.allSettled([
+        const [asSnap, pubSnap, accSnap] = await Promise.allSettled([
           getDocs(query(collection(db, "assessmentAssignments"), where("uid", "==", currentUser.uid))),
-          getDocs(query(collection(db, "assessmentPublished"), where("uid", "==", currentUser.uid)))
+          getDocs(query(collection(db, "assessmentPublished"), where("uid", "==", currentUser.uid))),
+          getDoc(doc(db, "studentAccess", currentUser.uid))
         ]);
         if (asSnap.status === "rejected") throw asSnap.reason;
 
@@ -856,6 +909,7 @@
         if (pubSnap.status === "fulfilled") {
           pubSnap.value.forEach((d) => { publishedMap[d.id] = d.data() || {}; });
         }
+        myAccess = (accSnap.status === "fulfilled" && accSnap.value.exists()) ? (accSnap.value.data() || {}) : null;
         renderHome();
       } catch (err) {
         console.error(err);
@@ -865,24 +919,89 @@
       }
     }
 
+    function renderCheckpointRoadmap() {
+      const box = $("checkpointRoadmap");
+      if (!myAccess) {
+        box.classList.add("hidden");
+        return;
+      }
+      const start = Math.max(1, Math.min(MAX_UNIT, Number(myAccess.startUnit) || 1));
+      const maxU = Math.max(start, Math.min(MAX_UNIT, Number(myAccess.maxUnitAllowed) || start));
+      const highestReached = maxU >= MAX_UNIT ? MAX_UNIT : Math.floor(maxU / CHECKPOINT_STEP) * CHECKPOINT_STEP;
+      const bStart = maxU >= 141 ? 141 : Math.floor((maxU - 1) / CHECKPOINT_STEP) * CHECKPOINT_STEP + 1;
+      const bEnd = maxU >= 141 ? MAX_UNIT : bStart + CHECKPOINT_STEP - 1;
+      const span = bEnd - bStart + 1;
+      const doneInBlock = Math.max(0, Math.min(span, maxU - bStart + 1));
+      const remaining = Math.max(0, bEnd - maxU);
+      const pct = Math.round((doneInBlock / span) * 100);
+
+      const enAsgs = assignments.filter((a) => (a.language || "en") === "en");
+      const hasOpenEn = enAsgs.some((a) => (a.status === "assigned" || a.status === "in_progress") && a.teacherApproved !== false);
+      const hasHoldEn = enAsgs.some((a) => a.status === "awaiting_approval" || a.teacherApproved === false);
+
+      let statusBadge = "";
+      let statusLine = "";
+      if (hasOpenEn) {
+        statusBadge = `<span class="badge badge-ok">✓ Avaliação liberada pelo professor</span>`;
+        statusLine = `Seu checkpoint foi aprovado e liberado abaixo. Clique em <strong>Iniciar Avaliação</strong> quando tiver 2 horas tranquilas.`;
+      } else if (hasHoldEn) {
+        statusBadge = `<span class="badge badge-hold">⏳ Aguardando aprovação do professor</span>`;
+        statusLine = `Sua avaliação de checkpoint está reservada e aparecerá para início assim que o professor aprovar a liberação.`;
+      } else if (highestReached >= CHECKPOINT_STEP) {
+        statusBadge = `<span class="badge badge-warn">Checkpoint U${highestReached} alcançado</span>`;
+        statusLine = `Você chegou ao marco de 10 unidades (<strong>Unit ${highestReached}</strong>). A prova só é liberada após aprovação e liberação do professor.`;
+      } else {
+        statusBadge = `<span class="badge badge-info">Próximo checkpoint: Unit ${bEnd}</span>`;
+        statusLine = `Faltam <strong>${remaining} unidade(s)</strong> para chegar ao primeiro checkpoint (<strong>Units ${bStart}–${bEnd}</strong>). Todas as avaliações exigem aprovação do professor.`;
+      }
+
+      const nodes = [];
+      const firstNode = Math.max(10, Math.floor((Math.max(1, maxU - 10)) / 10) * 10);
+      for (let m = firstNode; m <= Math.min(MAX_UNIT, Math.max(40, bEnd + 20)); m += 10) {
+        const milestone = m > 140 ? 145 : m;
+        const gradedForM = enAsgs.some((a) => a.status === "graded" && Number(a.minUnitRequiredSnapshot || 0) === milestone);
+        const cls = gradedForM ? "is-done" : (maxU >= milestone ? "is-reached" : (milestone === bEnd ? "is-next" : ""));
+        const icon = gradedForM ? "✓" : (maxU >= milestone ? "★" : "🔒");
+        nodes.push(`<span class="cp-node ${cls}">${icon} U${milestone}</span>`);
+        if (milestone === 145) break;
+      }
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-size:0.74rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em;">Checkpoints a cada 10 unidades · Portal U${start}–U${maxU}</div>
+            <h2 style="font-size:1.12rem; color:var(--primary); margin-top:2px;">Bloco atual: Units ${bStart}–${bEnd} (${doneInBlock}/${span})</h2>
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="cp-bar-track"><div class="cp-bar-fill" style="width:${pct}%;"></div></div>
+        <p style="font-size:0.86rem; color:var(--muted);">${statusLine}</p>
+        <div class="cp-nodes">${nodes.join("")}</div>`;
+      box.classList.remove("hidden");
+    }
+
     function renderHome() {
+      renderCheckpointRoadmap();
       if (!assignments.length) {
         $("assignList").innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">Nenhuma avaliação atribuída a você no momento. Quando o professor liberar um checkpoint, ele aparecerá aqui.</div>`;
         return;
       }
 
       $("assignList").innerHTML = assignments.map((a) => {
-        const st = a.status || "assigned";
+        const isHeld = a.status === "awaiting_approval" || a.teacherApproved === false;
+        const st = isHeld ? "awaiting_approval" : (a.status || "assigned");
         const sm = STATUS_META[st] || STATUS_META.assigned;
         const pub = publishedMap[a.id];
-        const cardCls = st === "graded" ? "is-graded" : (st === "in_progress" ? "is-progress" : "");
+        const cardCls = isHeld ? "is-hold" : (st === "graded" ? "is-graded" : (st === "in_progress" ? "is-progress" : ""));
         const remTxt = st === "in_progress" ? `Restam ${formatClock(getRemainingSeconds(a))}` : `${a.durationMinutes || 120} min`;
         const metaChips = (Array.isArray(a.sectionsMeta) ? a.sectionsMeta : []).map((m) =>
           `<span class="pacing-chip">${esc(String(m.title || "").split("—")[0].trim())}: ${esc(m.minutes)}m</span>`
         ).join("");
 
         let actionHtml = "";
-        if (st === "assigned") {
+        if (isHeld) {
+          actionHtml = `<span class="badge badge-hold" style="width:100%; justify-content:center; padding:9px;">⏳ Bloqueada — aguardando aprovação e liberação do professor</span>`;
+        } else if (st === "assigned") {
           actionHtml = `<button class="btn btn-primary" style="width:100%;" data-start-id="${esc(a.id)}" type="button">Iniciar Avaliação (${esc(a.durationMinutes || 120)} min)</button>`;
         } else if (st === "in_progress") {
           actionHtml = `<button class="btn btn-primary" style="width:100%;" data-start-id="${esc(a.id)}" type="button">Continuar Avaliação (${remTxt})</button>`;
@@ -900,7 +1019,7 @@
               <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:8px;">
                 ${langPill(a.language || "en")}
                 ${a.cefrLevel ? `<span class="badge badge-neutral">${esc(a.cefrLevel)}</span>` : ""}
-                <span class="badge badge-info">Versão ${esc(a.variant || "A")}</span>
+                ${!isHeld ? `<span class="badge badge-info">Versão ${esc(a.variant || "A")}</span>` : ""}
                 <span class="badge ${sm.cls}">${sm.label}</span>
               </div>
               <h2 style="font-size:1.1rem; color:var(--primary); margin-bottom:5px;">${esc(a.examTitle || "Avaliação")}</h2>
@@ -919,6 +1038,10 @@
     async function startOrResumeExam(assignId) {
       const assign = assignments.find((x) => x.id === assignId);
       if (!assign) return;
+      if (assign.teacherApproved === false || assign.status === "awaiting_approval") {
+        alert("Esta avaliação ainda aguarda aprovação e liberação do professor.");
+        return;
+      }
 
       if (assign.status === "assigned") {
         const dur = Number(assign.durationMinutes) || 120;
