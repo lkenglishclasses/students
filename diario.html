@@ -384,6 +384,7 @@
       <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
       <a id="topMaterialsLink" class="btn btn-sm" href="./materiais.html">Materiais</a>
       <a id="topAgendaLink" class="btn btn-sm" href="./agenda.html">Agenda</a>
+      <a id="topEvalLink" class="btn btn-sm" href="./avaliacoes.html">Avaliações</a>
       <a id="topExercisesLink" class="btn btn-sm" href="./index.html">Exercícios</a>
       <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
     </div>
@@ -893,6 +894,7 @@
       if (!user) {
         setLinkDisabled($("topMaterialsLink"), false);
         setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topEvalLink"), false);
         setLinkDisabled($("topExercisesLink"), false);
         setOnlyView("viewLogin");
         return;
@@ -900,6 +902,7 @@
       if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
         setLinkDisabled($("topMaterialsLink"), false);
         setLinkDisabled($("topAgendaLink"), false);
+        setLinkDisabled($("topEvalLink"), false);
         setLinkDisabled($("topExercisesLink"), false);
         setOnlyView("viewTeacherNotice");
         return;
@@ -912,6 +915,7 @@
         if (!pSnap.exists()) {
           setLinkDisabled($("topMaterialsLink"), true);
           setLinkDisabled($("topAgendaLink"), true);
+          setLinkDisabled($("topEvalLink"), true);
           setLinkDisabled($("topExercisesLink"), true);
           showBlocked(
             `<span class="badge badge-warn">Cadastro incompleto</span>`,
@@ -935,6 +939,7 @@
       if (st === "pending") {
         setLinkDisabled($("topMaterialsLink"), true);
         setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topEvalLink"), true);
         setLinkDisabled($("topExercisesLink"), true);
         showBlocked(
           `<span class="badge badge-warn">Aguardando aprovação</span>`,
@@ -946,6 +951,7 @@
       if (st === "placement") {
         setLinkDisabled($("topMaterialsLink"), true);
         setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topEvalLink"), true);
         setLinkDisabled($("topExercisesLink"), true);
         showBlocked(
           `<span class="badge badge-info">Placement Test liberado</span>`,
@@ -959,6 +965,7 @@
       if (st === "inactive") {
         setLinkDisabled($("topMaterialsLink"), true);
         setLinkDisabled($("topAgendaLink"), true);
+        setLinkDisabled($("topEvalLink"), true);
         setLinkDisabled($("topExercisesLink"), true);
         showBlocked(
           `<span class="badge badge-bad">Acesso suspenso</span>`,
@@ -970,6 +977,7 @@
 
       setLinkDisabled($("topMaterialsLink"), false);
       setLinkDisabled($("topAgendaLink"), false);
+      setLinkDisabled($("topEvalLink"), false);
       setLinkDisabled($("topExercisesLink"), false);
 
       if (st === "paused") {
