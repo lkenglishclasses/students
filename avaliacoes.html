@@ -1060,9 +1060,10 @@
         activeAssign = { ...assign };
         answers = (assign.answers && typeof assign.answers === "object")
           ? JSON.parse(JSON.stringify(assign.answers))
-          : { reading: {}, gap_fill: {}, mcq: {}, matching: {}, ok_or_fix: {}, composition: "" };
+          : { reading: {}, gap_fill: {}, full_answers: {}, mcq: {}, matching: {}, ok_or_fix: {}, composition: "" };
         if (!answers.reading) answers.reading = {};
         if (!answers.gap_fill) answers.gap_fill = {};
+        if (!answers.full_answers) answers.full_answers = {};
         if (!answers.mcq) answers.mcq = {};
         if (!answers.matching) answers.matching = {};
         if (!answers.ok_or_fix) answers.ok_or_fix = {};
@@ -1198,10 +1199,39 @@
           </section>`);
       }
 
-      // Part 3: MCQ
+      // Part: Full Answers (open complete sentences)
+      if (Array.isArray(v.full_answers) && v.full_answers.length) {
+        const meta = metaMap.full_answers || { title: "Part 3 — Full Answers", minutes: 25, points: 18 };
+        jumps.push({ id: "sec_full", label: `P${parts.length + 1}` });
+        const fQs = shufQ ? seededShuffle(v.full_answers, `${seed}::full_answers`) : v.full_answers;
+        parts.push(`
+          <section id="sec_full" class="exam-section-card">
+            <div class="sec-head">
+              <h2 class="sec-title">${esc(meta.title)}</h2>
+              <div class="sec-meta"><span class="badge badge-info">⏱ ~${esc(meta.minutes)} min</span><span class="badge badge-neutral">${esc(meta.points)} pts</span></div>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+              ${isEs
+                ? "Responde cada pregunta con una <strong>oración completa</strong> (sujeto + verbo + complemento)."
+                : "Answer each question with a <strong>COMPLETE sentence</strong> (subject + verb + extra details)."}
+            </p>
+            ${fQs.map((q, idx) => `
+              <div class="q-block">
+                <div class="q-prompt">
+                  <span class="q-num">${idx + 1}</span>
+                  <span>${esc(q.prompt)}</span>
+                  ${q.cue ? `<span class="q-cue">${esc(q.cue)}</span>` : ""}
+                  <span class="q-pts">${fmtScore(q.points)} pts</span>
+                </div>
+                <textarea class="input" rows="2" data-ans-sec="full_answers" data-ans-id="${esc(q.id)}" placeholder="${isEs ? "Escribe tu respuesta completa..." : "Write a complete sentence..."}">${esc(answers.full_answers[q.id] || "")}</textarea>
+              </div>`).join("")}
+          </section>`);
+      }
+
+      // Part: MCQ
       if (Array.isArray(v.mcq) && v.mcq.length) {
         const meta = metaMap.mcq || { title: "Part 3 — Multiple Choice", minutes: 15, points: 15 };
-        jumps.push({ id: "sec_mcq", label: "P3" });
+        jumps.push({ id: "sec_mcq", label: `P${parts.length + 1}` });
         const mQs = shufQ ? seededShuffle(v.mcq, `${seed}::mcq`) : v.mcq;
         parts.push(`
           <section id="sec_mcq" class="exam-section-card">
@@ -1231,14 +1261,14 @@
       // Part 4: Matching Halves
       if (v.matching && Array.isArray(v.matching.leftItems) && v.matching.leftItems.length) {
         const meta = metaMap.matching || { title: "Part 4 — Matching Halves", minutes: 12, points: 12 };
-        jumps.push({ id: "sec_match", label: "P4" });
+        jumps.push({ id: "sec_match", label: `P${parts.length + 1}` });
         const lefts = shufQ ? seededShuffle(v.matching.leftItems, `${seed}::match_l`) : v.matching.leftItems;
         const rights = shufM ? seededShuffle(v.matching.rightItems, `${seed}::match_r`) : v.matching.rightItems;
-        const bankHtml = rights.map((r, ri) => `<div><strong>${String.fromCharCode(97 + ri)})</strong> ${esc(r.text)}</div>`).join("");
+        const bankHtml = rights.map((r, ri) => `<div><strong>${String.fromCharCode(65 + ri)})</strong> ${esc(r.text)}</div>`).join("");
         const rowsHtml = lefts.map((l, li) => {
           const curR = answers.matching[l.id] || "";
           const opts = `<option value="">${isEs ? "— Elegir —" : "— Select —"}</option>` + rights.map((r, ri) =>
-            `<option value="${esc(r.id)}" ${curR === r.id ? "selected" : ""}>${String.fromCharCode(97 + ri)}) ${esc(r.text)}</option>`
+            `<option value="${esc(r.id)}" ${curR === r.id ? "selected" : ""}>${String.fromCharCode(65 + ri)}) ${esc(r.text)}</option>`
           ).join("");
           return `
             <div class="match-row">
@@ -1265,7 +1295,7 @@
       // Part 5: OK or Correct the Error
       if (Array.isArray(v.ok_or_fix) && v.ok_or_fix.length) {
         const meta = metaMap.ok_or_fix || { title: "Part 5 — OK or Correct", minutes: 18, points: 16 };
-        jumps.push({ id: "sec_ok", label: "P5" });
+        jumps.push({ id: "sec_ok", label: `P${parts.length + 1}` });
         const oQs = shufQ ? seededShuffle(v.ok_or_fix, `${seed}::ok_or_fix`) : v.ok_or_fix;
         parts.push(`
           <section id="sec_ok" class="exam-section-card">
@@ -1303,8 +1333,8 @@
 
       // Part 6: Composition (ALWAYS LAST!)
       if (v.composition) {
-        const meta = metaMap.composition || { title: "Part 6 — Composition", minutes: 25, points: 22 };
-        jumps.push({ id: "sec_comp", label: "P6 · Redação" });
+        const meta = metaMap.composition || { title: `Part ${parts.length + 1} — Composition`, minutes: 30, points: 24 };
+        jumps.push({ id: "sec_comp", label: `P${parts.length + 1} · Redação` });
         parts.push(`
           <section id="sec_comp" class="exam-section-card">
             <div class="sec-head">
@@ -1338,6 +1368,10 @@
       (v.gap_fill || []).forEach((q) => {
         total++;
         if (String(answers.gap_fill[q.id] || "").trim()) done++;
+      });
+      (v.full_answers || []).forEach((q) => {
+        total++;
+        if (String(answers.full_answers[q.id] || "").trim()) done++;
       });
       (v.mcq || []).forEach((q) => {
         total++;
@@ -1560,8 +1594,8 @@
         scheduleAutoSave();
         return;
       }
-      if (el.dataset.ansSec === "gap_fill" && el.dataset.ansId) {
-        answers.gap_fill[el.dataset.ansId] = el.value;
+      if ((el.dataset.ansSec === "gap_fill" || el.dataset.ansSec === "full_answers") && el.dataset.ansId) {
+        answers[el.dataset.ansSec][el.dataset.ansId] = el.value;
         updateProgressUI();
         scheduleAutoSave();
         return;
