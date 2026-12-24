@@ -34,6 +34,8 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     .hidden { display: none !important; }
@@ -42,11 +44,13 @@
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      width: 100%;
       height: 68px;
       padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -195,6 +199,9 @@
       gap: 26px;
       align-items: start;
     }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
     .sidebar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -225,6 +232,8 @@
     .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
     .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
     .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
 
     /* Cards & Grids */
     .grid-stats {
@@ -352,7 +361,7 @@
     }
 
     /* Table */
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data {
       width: 100%;
       border-collapse: collapse;
@@ -439,16 +448,91 @@
     }
 
     @media (max-width: 860px) {
-      .shell { grid-template-columns: 1fr; gap: 16px; }
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 0.96rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 48px; }
       .sidebar {
         position: static;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        display: block;
         padding: 10px;
       }
-      .nav-btn { width: auto; margin-bottom: 0; padding: 9px 13px; font-size: 0.85rem; }
-      .nav-divider { display: none; }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
       .grid-stats, .inv-meta-grid { grid-template-columns: 1fr; }
       .inv-amount-box { text-align: left; }
       .user-chip { display: none; }
@@ -521,16 +605,41 @@
   <!-- Student Portal Shell -->
   <main id="viewStudent" class="shell hidden">
     <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="finStudentNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">💰 Financeiro</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="finStudentNav" class="sidebar-nav">
       <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
       <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
       <button class="nav-btn active" type="button">💰 Financeiro</button>
+      <a class="nav-btn side-study-link" href="./agenda.html">📅 Agenda</a>
       <div class="nav-divider"></div>
       <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
+      <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
+      <a class="nav-btn side-study-link" href="./avaliacoes.html">🧾 Avaliações</a>
       <a class="nav-btn side-leveling-link" href="./nivelamento.html">📝 Leveling Test</a>
       <div class="nav-divider"></div>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
       <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+      </div>
     </aside>
 
     <section>
@@ -1332,6 +1441,72 @@
         );
       }
     });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
