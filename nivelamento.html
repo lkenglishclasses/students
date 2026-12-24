@@ -34,17 +34,21 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
     }
     .hidden { display: none !important; }
 
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      width: 100%;
       height: 68px;
       padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -432,6 +436,154 @@
     @media (max-width: 600px) {
       .res-grid { grid-template-columns: 1fr; }
     }
+    /* App Shell & Collapsible Sidebar */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+    .student-box {
+      max-width: 560px;
+    }
+    .student-box h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
+    .student-box p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
+    @media (max-width: 860px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 0.96rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 72px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+      .lk-timer {
+        top: auto;
+        bottom: 16px;
+        right: 14px;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+      }
+    }
+    @media print {
+      .topbar, .sidebar, .btn-row { display: none !important; }
+      .shell { display: block; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -441,7 +593,7 @@
       <span>LK English Classes</span>
     </a>
     <div class="topbar-right">
-      <a class="btn btn-sm" href="./portal.html">Meu Portal</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
       <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
     </div>
   </header>
@@ -480,28 +632,68 @@
     </div>
   </main>
 
-  <main id="viewBlocked" class="center-wrap hidden">
-    <div class="box-card">
-      <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
-      <h1 id="blockedTitle">Nivelamento indisponível</h1>
-      <p id="blockedText"></p>
-      <a class="btn btn-primary" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>
-    </div>
-  </main>
-
-  <main id="viewSubmitted" class="center-wrap hidden">
-    <div class="box-card">
-      <h1>Teste enviado com sucesso ✓</h1>
-      <div class="alert alert-ok" style="margin-bottom:14px;">
-        <strong>Envio único registrado!</strong> Seu Placement Test foi recebido e está em revisão pelo professor.
+  <main id="viewStudent" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="nivStudentNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📝 Leveling Test</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="nivStudentNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
+        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
+        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+        <a id="sideAgendaLink" class="nav-btn side-study-link" href="./agenda.html">📅 Agenda</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
+        <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
+        <a class="nav-btn side-study-link" href="./avaliacoes.html">🧾 Avaliações</a>
+        <button class="nav-btn active" type="button">📝 Leveling Test</button>
+        <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
+        <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+        <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
       </div>
-      <p>Assim que o professor concluir a correção manual e liberar o diagnóstico, seu resultado aparecerá diretamente nesta página.</p>
-      <p id="submittedMeta" style="font-size:0.84rem; margin-bottom:20px;"></p>
-      <a class="btn btn-primary" style="width:100%;" href="./portal.html">Voltar ao Meu Portal</a>
-    </div>
-  </main>
+    </aside>
 
-  <main id="viewResult" class="wrap hidden">
+    <section>
+      <div id="viewBlocked" class="hidden">
+        <div class="card student-box">
+          <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+          <h1 id="blockedTitle">Nivelamento indisponível</h1>
+          <p id="blockedText"></p>
+          <a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a>
+        </div>
+      </div>
+
+      <div id="viewSubmitted" class="hidden">
+        <div class="card student-box">
+          <h1>Teste enviado com sucesso ✓</h1>
+          <div class="alert alert-ok" style="margin-bottom:14px;">
+            <strong>Envio único registrado!</strong> Seu Placement Test foi recebido e está em revisão pelo professor.
+          </div>
+          <p>Assim que o professor concluir a correção manual e liberar o diagnóstico, seu resultado aparecerá diretamente nesta página.</p>
+          <p id="submittedMeta" style="font-size:0.84rem; margin-bottom:20px;"></p>
+          <a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a>
+        </div>
+      </div>
+
+      <div id="viewResult" class="hidden">
     <div id="pausedBannerResult" class="alert alert-warn hidden"></div>
     <div class="card">
       <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
@@ -546,8 +738,8 @@
         <a id="btnBackPortalRes" class="btn btn-primary" href="./portal.html">Voltar ao Meu Portal</a>
       </div>
     </div>
-  </main>
-  <main id="viewTest" class="wrap hidden">
+      </div>
+      <div id="viewTest" class="hidden">
     <div id="pausedBannerTest" class="alert alert-warn hidden"></div>
     <div class="card" style="padding:20px 24px;">
       <div class="progress-head">
@@ -572,6 +764,8 @@
       <button id="btnNext" class="btn btn-primary" type="button">Próxima etapa →</button>
       <button id="btnFinish" class="btn btn-primary hidden" type="button">Finalizar e Enviar</button>
     </div>
+      </div>
+    </section>
   </main>
 <div id="testTimer" class="lk-timer hidden" title="Tempo decorrido no Placement Test" aria-live="off">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1076,8 +1270,36 @@ let timerInterval = null;
       }
     }
 
+    function setLinkDisabled(el, disabled) {
+      if (!el) return;
+      el.style.pointerEvents = disabled ? "none" : "auto";
+      el.style.opacity = disabled ? "0.45" : "1";
+      el.setAttribute("aria-disabled", disabled ? "true" : "false");
+      el.tabIndex = disabled ? -1 : 0;
+    }
+
+    function syncStudentNav(profile, isFinanceHidden = true) {
+      const finLink = $("sideFinanceLink");
+      if (!profile) {
+        document.querySelectorAll(".side-study-link").forEach((el) => setLinkDisabled(el, true));
+        if (finLink) finLink.classList.add("hidden");
+        return;
+      }
+      const st = profile.accountStatus || "active";
+      const disableStudy = st === "pending" || st === "placement" || st === "inactive";
+      document.querySelectorAll(".side-study-link").forEach((el) => setLinkDisabled(el, disableStudy));
+      if (finLink) {
+        finLink.classList.toggle("hidden", Boolean(isFinanceHidden || disableStudy));
+      }
+    }
+
     function setOnlyView(id) {
-      ["viewLoading", "viewLogin", "viewTeacherNotice", "viewBlocked", "viewSubmitted", "viewResult", "viewTest"].forEach((v) => {
+      const inStudent = ["viewBlocked", "viewSubmitted", "viewResult", "viewTest"].includes(id);
+      ["viewLoading", "viewLogin", "viewTeacherNotice"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+      $("viewStudent").classList.toggle("hidden", !inStudent);
+      ["viewBlocked", "viewSubmitted", "viewResult", "viewTest"].forEach((v) => {
         $(v).classList.toggle("hidden", v !== id);
       });
       if (id !== "viewTest") stopTimer();
@@ -1362,6 +1584,7 @@ let timerInterval = null;
         return;
       }
       currentProfile = null;
+      syncStudentNav(null, true);
       try {
         const pSnap = await getDoc(doc(db, "profiles", user.uid));
         if (!pSnap.exists()) {
@@ -1384,6 +1607,18 @@ let timerInterval = null;
       }
 
       const st = currentProfile.accountStatus || "active";
+      let isFinanceHidden = true;
+      if (st === "active" || st === "paused") {
+        isFinanceHidden = false;
+        try {
+          const bpSnap = await getDoc(doc(db, "billingProfiles", user.uid));
+          if (bpSnap.exists() && bpSnap.data()?.hideFromStudent === true) isFinanceHidden = true;
+        } catch (err) {
+          if (err?.code === "permission-denied") isFinanceHidden = true;
+        }
+      }
+      syncStudentNav(currentProfile, isFinanceHidden);
+
       if (st === "pending") {
         showBlocked(
           `<span class="badge badge-warn">Aguardando aprovação</span>`,
@@ -1430,6 +1665,72 @@ let timerInterval = null;
       setOnlyView("viewTest");
       startTimer(user.uid);
     });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
