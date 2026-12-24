@@ -151,6 +151,11 @@
     .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
     .badge-info { background: var(--info-bg); color: var(--info-text); }
     .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-vip {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f5d061;
+    }
 
     /* Auth */
     .auth-wrap {
@@ -664,6 +669,18 @@
         <a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Painel</a>
       </div>
 
+      <!-- Aluno VIP / gratuidade -->
+      <div id="vipBox" class="card hidden">
+        <div style="margin-bottom:10px;"><span class="badge badge-vip">★VIP • Gratuidade</span></div>
+        <h2>Matrícula VIP — isento de cobrança</h2>
+        <p class="card-sub">Sua matrícula possui condição especial de gratuidade. Não há mensalidades em aberto, vencimentos nem necessidade de envio de comprovantes.</p>
+        <div id="vipScheduleInfo" class="alert alert-info hidden" style="margin-bottom:16px;"></div>
+        <div class="actions-row" style="margin-top:0;">
+          <a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Painel</a>
+          <a class="btn btn-sm" href="./agenda.html">Ver Minha Agenda</a>
+        </div>
+      </div>
+
       <!-- Conteúdo financeiro normal -->
       <div id="financeContent" class="hidden">
         <div class="grid-stats">
@@ -1097,15 +1114,36 @@
     function renderBlocked(badgeHtml, title, text) {
       $("financeContent").classList.add("hidden");
       $("hiddenBox").classList.add("hidden");
+      $("vipBox").classList.add("hidden");
       $("blockedBadgeWrap").innerHTML = badgeHtml;
       $("blockedTitle").textContent = title;
       $("blockedText").textContent = text;
       $("blockedBox").classList.remove("hidden");
     }
 
+    function renderVipView() {
+      $("financeContent").classList.add("hidden");
+      $("blockedBox").classList.add("hidden");
+      $("hiddenBox").classList.add("hidden");
+      const infoEl = $("vipScheduleInfo");
+      if (billingProfile?.weekdays?.length) {
+        const dTxt = billingProfile.weekdays.map((d) => WEEKDAY_LABELS[d] || d).join(", ");
+        infoEl.innerHTML = `<strong>Seus horários fixos:</strong> ${billingProfile.weekdays.length}x / sem. • ${formatDuration(billingProfile.durationMinutes)} (${esc(dTxt)}).`;
+        infoEl.classList.remove("hidden");
+      } else if (currentProfile?.classesPerWeek) {
+        infoEl.innerHTML = `<strong>Frequência registrada:</strong> ${esc(currentProfile.classesPerWeek)}x / sem.`;
+        infoEl.classList.remove("hidden");
+      } else {
+        infoEl.classList.add("hidden");
+        infoEl.innerHTML = "";
+      }
+      $("vipBox").classList.remove("hidden");
+    }
+
     function renderFinanceView() {
       $("blockedBox").classList.add("hidden");
       $("hiddenBox").classList.add("hidden");
+      $("vipBox").classList.add("hidden");
       $("financeContent").classList.remove("hidden");
 
       const overdueList = payments.filter((x) => effectiveStatus(x) === "overdue");
@@ -1306,13 +1344,19 @@
         if (billingProfile?.hideFromStudent === true) {
           $("financeContent").classList.add("hidden");
           $("blockedBox").classList.add("hidden");
+          $("vipBox").classList.add("hidden");
           $("hiddenBox").classList.remove("hidden");
+          return;
+        }
+        if (billingProfile?.isVip === true) {
+          renderVipView();
           return;
         }
       } catch (err) {
         if (err?.code === "permission-denied") {
           $("financeContent").classList.add("hidden");
           $("blockedBox").classList.add("hidden");
+          $("vipBox").classList.add("hidden");
           $("hiddenBox").classList.remove("hidden");
           return;
         }
