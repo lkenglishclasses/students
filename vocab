@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Vocabulário Visual &amp; Pronúncia</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --en-bg: #edf2fb;
+      --en-text: #193b7a;
+      --en-border: #c5d4f0;
+      --es-bg: #fff1db;
+      --es-text: #9a4a00;
+      --es-border: #f4cf91;
+      --pr-bg: #e6f7f5;
+      --pr-text: #0f6b63;
+      --pr-border: #9bd8d1;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.03rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+      background: var(--en-bg);
+    }
+    .brand-badge img, .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      background: var(--en-bg);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-es { background: #b45309; border-color: #b45309; color: #fff; }
+    .btn-es:hover { background: #92400e; }
+    .btn-pr { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .btn-pr:hover { background: #115e59; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .btn-toggle-on { background: #142c5c; border-color: #142c5c; color: #fff; }
+    .btn-toggle-on:hover { background: #1c3d7d; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-en { background: var(--en-bg); color: var(--en-text); border: 1px solid var(--en-border); }
+    .badge-es { background: var(--es-bg); color: var(--es-text); border: 1px solid var(--es-border); }
+    .badge-pr { background: var(--pr-bg); color: var(--pr-text); border: 1px solid var(--pr-border); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .box-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 26px;
+    }
+    .box-card h1 { font-size: 1.35rem; color: var(--primary); margin-bottom: 6px; }
+    .box-card p { color: var(--muted); font-size: 0.91rem; margin-bottom: 16px; }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 242px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card { min-width: 0; }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-vocab {
+      background: linear-gradient(135deg, #edf2fb 0%, #e6f7f5 52%, #fff8eb 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .kpi-mini {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .kpi-mini-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-mini-val { font-size: 1.18rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+    .tabs-bar {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .input, select.input {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.89rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .input:focus, select.input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .field { margin-bottom: 13px; }
+    .fl { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+
+    .section-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 13px;
+    }
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 17px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, transform 0.08s;
+      min-width: 0;
+    }
+    .item-card.is-live:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .item-card.is-en { border-top: 3px solid #193b7a; }
+    .item-card.is-es { border-top: 3px solid #c26509; }
+    .item-card.is-pr { border-top: 3px solid #0f766e; }
+    .item-card.is-soon { background: #f9fafc; opacity: 0.88; }
+    .item-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .item-card-title { font-size: 0.99rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .item-card-sub { font-size: 0.82rem; color: var(--muted); flex: 1; }
+    .item-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+    /* Interactive Lesson Toolbar */
+    .lesson-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 14px 0 18px;
+    }
+    .toolbar-sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+
+    /* Visual Board Split Layout */
+    .board-block {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      background: #fcfdff;
+      margin-bottom: 18px;
+    }
+    .board-title { font-size: 1.02rem; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
+    .board-hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .board-split {
+      display: grid;
+      grid-template-columns: minmax(320px, 500px) 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .board-split.wide-svg {
+      grid-template-columns: 1fr;
+    }
+    .svg-stage {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .svg-stage svg { width: 100%; height: auto; max-width: 500px; display: block; }
+    .svg-stage.is-wide svg { max-width: 680px; }
+
+    .svg-pin { cursor: pointer; transition: transform 0.12s; }
+    .svg-pin circle.pin-bg {
+      fill: #142c5c;
+      stroke: #ffffff;
+      stroke-width: 2;
+      transition: fill 0.15s, r 0.15s;
+    }
+    .svg-pin.is-es circle.pin-bg { fill: #b45309; }
+    .svg-pin:hover circle.pin-bg, .svg-pin.is-active circle.pin-bg {
+      fill: #0f766e;
+      stroke: #fef08a;
+      stroke-width: 3;
+    }
+    .svg-pin.is-mastered circle.pin-bg { fill: #15803d; }
+    .svg-pin text {
+      fill: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .svg-label-txt {
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: #182230;
+      cursor: pointer;
+    }
+    .svg-label-txt.is-hidden { opacity: 0; }
+    .svg-label-txt.is-revealed { opacity: 1; fill: #0f766e; }
+
+    .word-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 9px;
+    }
+    .w-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .w-card:hover { border-color: var(--primary); }
+    .w-card.is-active { border-color: #0f766e; background: var(--pr-bg); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18); }
+    .w-card.is-mastered { border-color: #86efac; background: #f2fbf5; }
+    .w-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .w-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .w-num.is-es { background: #b45309; }
+    .w-word { font-size: 0.94rem; font-weight: 800; color: var(--primary); }
+    .w-mask {
+      display: inline-block;
+      background: #dde4f0;
+      color: #64748b;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .w-ipa { font-size: 0.75rem; color: #0f6b63; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .w-pt { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .w-ex { font-size: 0.79rem; color: var(--text); font-style: italic; margin-top: 2px; }
+    .w-note { font-size: 0.75rem; color: var(--es-text); background: #fff8eb; padding: 3px 7px; border-radius: 6px; margin-top: 2px; }
+    .w-actions { display: flex; gap: 4px; align-items: center; }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--primary);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .icon-btn:hover { background: #dce7fa; }
+    .icon-btn.is-done { background: #15803d; border-color: #15803d; color: #fff; }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 9px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .swatch:hover { border-color: var(--primary); }
+    .swatch-dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); flex-shrink: 0; }
+
+    /* Visual Icon Cards (Senses & Emotions) */
+    .visual-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .v-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.08s;
+    }
+    .v-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .v-card.is-mastered { border-color: #86efac; background: #f2fbf5; }
+    .v-icon-wrap { width: 68px; height: 68px; }
+
+    /* Flashcard Mode */
+    .fc-stage { max-width: 520px; margin: 12px auto 0; text-align: center; }
+    .fc-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 26px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .fc-card:hover { border-color: var(--primary); }
+    .fc-card.is-flipped { background: #f5f9ff; border-color: #0f766e; }
+    .fc-big { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+    .fc-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    /* Pronunciation Lab */
+    .pr-group {
+      border: 1px solid var(--pr-border);
+      background: #fbfefe;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .pr-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .pr-pair {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pr-pair-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--pr-border);
+      background: var(--pr-bg);
+      color: var(--pr-text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pr-chip:hover { background: #cdeee9; }
+    .pr-chip span.ipa { font-weight: 500; font-size: 0.76rem; font-family: ui-monospace, Menlo, Consolas, monospace; opacity: 0.9; }
+
+    .syl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .syl-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .syl-card.is-right { border-color: #86efac; background: #f2fbf5; }
+    .syl-card.is-wrong { border-color: #fca5a5; background: #fff6f6; }
+    .syl-btns { display: flex; justify-content: center; gap: 5px; margin-top: 7px; }
+    .syl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 4px 11px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .syl-btn:hover { background: #dce7fa; }
+
+    /* Trap / Sentences / Accent bar / Quiz */
+    .trap-box {
+      background: #fffdf5;
+      border: 1px solid var(--es-border);
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.87rem;
+      margin-bottom: 14px;
+    }
+    .trap-box ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .sent-box {
+      background: var(--en-bg);
+      border: 1px solid var(--en-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .sent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(25, 59, 122, 0.12);
+    }
+    .sent-row:last-child { border-bottom: none; }
+
+    .accent-bar {
+      position: sticky;
+      top: 68px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .acc-btn {
+      border: 1px solid #c5d4f0;
+      background: #f5f8ff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .acc-btn:hover { background: #dce7fa; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 11px;
+      background: #fcfdff;
+    }
+    .q-card.is-right { border-color: #98dbb5; background: #f2fbf5; }
+    .q-card.is-wrong { border-color: #f0b1b1; background: #fff6f6; }
+    .q-prompt { font-size: 0.94rem; font-weight: 600; color: var(--text); margin-bottom: 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
+    .q-num { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+    .q-cue { font-size: 0.75rem; font-weight: 700; color: var(--es-text); background: var(--es-bg); padding: 2px 8px; border-radius: 999px; }
+    .radio-grid { display: flex; flex-direction: column; gap: 7px; }
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .radio-opt:hover { background: var(--surface-alt); }
+    .radio-opt:has(input:checked) { border-color: var(--primary); background: var(--en-bg); font-weight: 600; }
+    .radio-opt input { accent-color: var(--primary); flex-shrink: 0; }
+    .q-feedback { margin-top: 8px; padding: 8px 12px; border-radius: 9px; font-size: 0.84rem; }
+    .qf-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .qf-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .qf-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    .alert { padding: 12px 15px; border-radius: 12px; font-size: 0.88rem; margin-bottom: 14px; border: 1px solid transparent; }
+    .alert-info { background: var(--en-bg); border-color: var(--en-border); color: var(--en-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #a9dfc0; color: var(--ok-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+      z-index: 99;
+    }
+
+    @media (max-width: 960px) {
+      .board-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 0.94rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 38px; height: 38px; }
+      .topbar-right { gap: 6px; }
+      .topbar .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 16px 14px 56px; }
+      .sidebar { position: static; padding: 10px; }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+      }
+      .mobile-menu-lead, .mobile-menu-right { display: inline-flex; align-items: center; gap: 6px; }
+      .mobile-menu-current { font-size: 0.8rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev { transform: rotate(180deg); }
+      .sidebar-nav { display: none; }
+      .sidebar.is-open .sidebar-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      .card { padding: 16px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .accent-bar { top: 66px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes · Vocabulário &amp; Pronúncia</span>
+    </a>
+    <div class="topbar-right">
+      <button id="btnExportJson" class="btn btn-sm hidden" type="button">⬇ Estrutura JSON</button>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p style="margin:0;">Carregando módulo visual e laboratório de pronúncia...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div style="text-align:center; display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+        <span class="badge badge-en">EN · English</span>
+        <span class="badge badge-es">ES · Español</span>
+        <span class="badge badge-pr">🎙️ Pronúncia</span>
+      </div>
+      <h1 style="text-align:center;">Vocabulário Visual &amp; Pronúncia</h1>
+      <p style="text-align:center;">Entre com o mesmo e-mail e senha do Portal para acessar as pranchas ilustradas, flashcards, áudio e pares mínimos.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" style="width:100%;" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" style="width:100%;" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+      <div style="text-align:center; margin-top:12px;">
+        <button id="btnGuestPreview" class="btn btn-sm" type="button">Visualizar Pacote 1 (modo demo local)</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="vocabNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">🖼️ Vocabulário &amp; Pronúncia</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="vocabNav" class="sidebar-nav"></div>
+    </aside>
+
+    <section>
+      <div id="demoBanner" class="alert alert-info hidden">
+        <strong>Modo demonstração local ativo.</strong> O progresso é salvo apenas neste navegador. Entre com sua conta do Portal para vincular à matrícula.
+      </div>
+
+      <!-- HOME / CATALOG -->
+      <div id="viewHome">
+        <div class="hero-vocab">
+          <div class="hero-top">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+                <span class="badge badge-en">EN · English</span>
+                <span class="badge badge-es">ES · Español</span>
+                <span class="badge badge-pr">PR · Pronúncia</span>
+                <span class="badge badge-ok">Pacote 1 Ativo</span>
+              </div>
+              <h1 style="font-size:1.38rem; color:var(--primary); margin-bottom:3px;">Módulo Ilimitado: Vocabulário Visual &amp; Pronúncia</h1>
+              <p style="font-size:0.89rem; color:var(--muted);">Estrutura modular <code>{idioma}-T{tema}-L{lição}</code> e trilha paralela <code>{idioma}-PR{grupo}-L{lição}</code> alimentada pelos seus livros do Google Drive.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnQuickEnT01" class="btn btn-primary btn-sm" type="button">Abrir EN T01 →</button>
+              <button id="btnQuickEsT01" class="btn btn-es btn-sm" type="button">Abrir ES T01 →</button>
+            </div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Aulas publicadas</div><div id="kpiPublished" class="kpi-mini-val">8</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Macro-temas no mapa</div><div id="kpiThemes" class="kpi-mini-val">14+</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Trilhas de pronúncia</div><div id="kpiPron" class="kpi-mini-val">11</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Palavras dominadas</div><div id="kpiMastered" class="kpi-mini-val">0</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div class="tabs-bar" id="homeTabs">
+              <button class="tab-btn active" data-htab="pack" type="button">🖼️ Pacote 1 (8 aulas)</button>
+              <button class="tab-btn" data-htab="themes" type="button">🗺️ Mapa T01–T14+</button>
+              <button class="tab-btn" data-htab="pron" type="button">🎙️ Trilha de Pronúncia</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <select id="filterLang" class="input" style="padding:7px 10px; font-size:0.84rem;">
+                <option value="all">Idioma: Todos</option>
+                <option value="en">Inglês (EN)</option>
+                <option value="es">Espanhol (ES)</option>
+              </select>
+              <input id="searchCatalog" class="input" type="search" placeholder="Buscar tema, som ou livro..." style="padding:7px 11px; font-size:0.84rem; min-width:190px;" />
+            </div>
+          </div>
+          <div id="homeContent"></div>
+        </div>
+      </div>
+
+      <!-- LESSON VIEW (VOCAB OR PRON) -->
+      <div id="viewLesson" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button id="btnBackHome" class="btn btn-sm" type="button">← Voltar ao catálogo</button>
+          <div id="lessonCrossLinks" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+
+        <div class="card">
+          <div id="lessonMetaBadges" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;"></div>
+          <h1 id="lessonTitle" style="font-size:1.35rem; color:var(--primary); margin-bottom:3px;">—</h1>
+          <p id="lessonSubtitle" style="font-size:0.89rem; color:var(--muted);"></p>
+
+          <div class="lesson-toolbar">
+            <button id="btnToggleLabels" class="btn btn-sm" type="button">🙈 Ocultar rótulos</button>
+            <button id="btnTogglePt" class="btn btn-sm" type="button">🇧🇷 PT visível</button>
+            <div class="toolbar-sep"></div>
+            <label style="font-size:0.8rem; font-weight:700; color:var(--muted);" for="selVoice">Sotaque:</label>
+            <select id="selVoice" class="input" style="padding:5px 9px; font-size:0.82rem;"></select>
+            <button id="btnToggleSlow" class="btn btn-sm" type="button">🔊 Normal (0.95×)</button>
+            <div id="voiceWarn" style="font-size:0.75rem; color:var(--warn-text);"></div>
+          </div>
+
+          <div class="tabs-bar" id="lessonSubTabs" style="margin-bottom:16px;"></div>
+          <div id="lessonBody"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const VALID_LANG_CODES = ["en", "es", "it"];
+
+    // -----------------------------------------------------------------------
+    // UNLIMITED MODULAR DATA REGISTRY
+    // Para adicionar novas aulas, basta incluir objetos em VOCAB_LESSONS
+    // usando IDs "{en|es|it}-T{tema}-L{n}" ou "{en|es|it}-PR{grupo}-L{n}".
+    // -----------------------------------------------------------------------
+    const VOCAB_THEMES = [{"id": "T01", "title": "Pessoas, Corpo & Sentidos", "cefr": "A1–B2", "desc": "Corpo humano, rosto, cabelo, família, sogros (in-laws), 5 sentidos, emoções e caráter.", "sources": ["Actividades_DBIPPI.pdf", "22105-ket-vocabulary-list.pdf", "English Vocabulary in Use (Redman)", "1500 Vocabulary Words", "McCarthy Upper-int.", "Curso Espanhol Basico.pdf", "Gramática y Práctica (U2, U27, U91, U94)"], "linkedPron": ["en-PR01-L01", "es-PR01-L01"], "plannedSlots": "L01 Corpo & Rosto · L02 Família & In-Laws · L03 Sentidos & Emoções · L04+ McCarthy U35/U68–72 (B2)"}, {"id": "T02", "title": "Aparência, Roupas & Beleza", "cefr": "A1–B2", "desc": "Roupas masc./fem./infantil, calçados, acessórios, salão de beleza e descrição física.", "sources": ["DK Visual Dictionary", "1500 Vocabulary Words", "McCarthy Upper-int. U33–34/U47", "Curso Espanhol Basico.pdf"], "linkedPron": ["en-PR02-L01", "es-PR03-L01"], "plannedSlots": "L01 Roupas básicas · L02 Acessórios & Salão · L03 Estilo & Tecidos (B2)"}, {"id": "T03", "title": "Casa, Mobília & Ferramentas", "cefr": "A1–B2", "desc": "Tipos de casa, cômodos, cozinha, quarto, sala, jardim e pequenos reparos.", "sources": ["KET", "Actividades_DBIPPI.pdf (garden)", "1500 Vocabulary Words", "McCarthy Upper-int. U36–37", "Curso Espanhol Basico.pdf"], "linkedPron": ["en-PR01-L01", "en-PR02-L01"], "plannedSlots": "L01 Cômodos & Jardim · L02 Quarto, Sala & Objetos · L03 Problemas domésticos (B2)"}, {"id": "T04", "title": "Comida, Feira & Recipientes", "cefr": "A1–B2", "desc": "Frutas, legumes, carnes, laticínios, temperos, containers/quantities e modo de preparo.", "sources": ["Vegetables Fruits Vocabulary.pdf", "DK Visual Dictionary", "1500 Vocabulary Words", "Redman", "McCarthy U43/U66"], "linkedPron": ["en-PR02-L02", "es-PR01-L01"], "plannedSlots": "L01 Frutas & Legumes · L02 Recipientes & Cozinha · L03 Texturas & Sabores (B2)"}, {"id": "T05", "title": "Comer Fora & Hospitalidade", "cefr": "A2–B1", "desc": "Café, bar, restaurante, fast food, cardápio, gorjeta, reservas e hotel.", "sources": ["DK Visual Dictionary", "Como Dizer Tudo (Lições 43–45)", "Frases básicas en español"], "linkedPron": ["en-PR04-L01", "es-PR04-L01"], "plannedSlots": "L01 Restaurante & Café · L02 Pedidos & Reclamações · L03 Hotel & Check-in"}, {"id": "T06", "title": "Cidade, Direções & Transporte", "cefr": "A2–B2", "desc": "Ruas, sinais de trânsito, carro, metrô, trem, avião, aeroporto e turismo.", "sources": ["KET", "DK Visual Dictionary", "1500 Vocabulary Words", "McCarthy U45/U49–50", "Frases básicas en español"], "linkedPron": ["en-PR04-L01", "es-PR02-L01"], "plannedSlots": "L01 Lugares da cidade & Direções · L02 Transportes & Aeroporto · L03 Turismo (B2)"}, {"id": "T07", "title": "Saúde, Clínica & Bem-estar", "cefr": "A2–B2", "desc": "Sintomas, doenças, lesões, consultório, farmácia, hospital, dentista e primeiros socorros.", "sources": ["DK Visual Dictionary", "KET", "Como Dizer Tudo (Sickness)", "McCarthy U48", "Gramática y Práctica U27/U59"], "linkedPron": ["en-PR02-L02", "es-PR02-L01"], "plannedSlots": "L01 Sintomas & Consulta · L02 Farmácia & Emergências · L03 Bem-estar (B2)"}, {"id": "T08", "title": "Compras, Dinheiro & Serviços", "cefr": "A2–B2", "desc": "Supermercado, lojas, banco, correio, pagamentos, preços e atendimento.", "sources": ["DK Visual Dictionary", "Como Dizer Tudo", "McCarthy U56", "IELTS Shopping Vocabulary"], "linkedPron": ["en-PR03-L01", "es-PR03-L01"], "plannedSlots": "L01 Lojas & Pagamentos · L02 Banco & Correio · L03 Finanças pessoais (B2)"}, {"id": "T09", "title": "Estudo, Escola & Mídia", "cefr": "A2–C1", "desc": "Sala de aula, disciplinas, documentos, imprensa, internet e tecnologia.", "sources": ["KET", "DK Visual Dictionary", "McCarthy U39/U52–53", "Check Your English TOEFL/IELTS"], "linkedPron": ["en-PR03-L03", "es-PR02-L01"], "plannedSlots": "L01 Escola & Materiais · L02 Tecnologia & Mídia · L03 Ciência & Pesquisa (B2–C1)"}, {"id": "T10", "title": "Trabalho, Carreira & Business", "cefr": "A2–C1", "desc": "Profissões, escritório, departamentos, reuniões, apresentações, ligações e gráficos.", "sources": ["DK Visual Dictionary", "Business Vocabulary in Use (Elem.–Int.)", "McCarthy U40", "Curso Espanhol Basico.pdf"], "linkedPron": ["en-PR03-L03", "en-PR05-L01"], "plannedSlots": "L01 Profissões & Escritório · L02 Reuniões & Telefone · L03 Gráficos & Negociações"}, {"id": "T11", "title": "Esportes, Artes & Lazer", "cefr": "A2–B2", "desc": "Esportes, academia, teatro, música, cinema, praia, camping, fotografia e jogos.", "sources": ["KET", "DK Visual Dictionary", "1500 Vocabulary Words", "McCarthy U41–42"], "linkedPron": ["en-PR02-L05", "es-PR01-L01"], "plannedSlots": "L01 Esportes & Academia · L02 Artes, Música & Cinema · L03 Praia & Camping"}, {"id": "T12", "title": "Natureza, Clima & Mundo", "cefr": "A2–B2", "desc": "Clima, paisagens, espaço, animais, plantas, meio ambiente e sustentabilidade.", "sources": ["DK Visual Dictionary", "1500 Vocabulary Words", "McCarthy U32/U38/U44/U46/U73"], "linkedPron": ["en-PR01-L01", "es-PR01-L01"], "plannedSlots": "L01 Clima & Paisagens · L02 Animais & Plantas · L03 Meio ambiente (B2)"}, {"id": "T13", "title": "Referência, Números & Noções", "cefr": "A1–B2", "desc": "Horas, calendário, medidas, formas, texturas, peso, movimento e velocidade.", "sources": ["KET", "DK Visual Dictionary", "McCarthy U31/U51/U57–65", "Gramática y Práctica U7/U17–18"], "linkedPron": ["en-PR03-L03", "es-PR02-L01"], "plannedSlots": "L01 Horas, Datas & Medidas · L02 Formas & Texturas · L03 Movimento & Velocidade"}, {"id": "T14", "title": "Armadilhas, Idiomas & Variedades", "cefr": "A2–C2", "desc": "Falsos cognatos, homônimos, collocations, phrasal verbs, idioms, GB×US e ES×LATAM.", "sources": ["Tecla SAP Falsos Cognatos", "Actividades_DBIPPI.pdf", "McCarthy U18–19/U74–100", "Expressoes-Espanhol"], "linkedPron": ["en-PR02-L03", "en-PR06-L01", "es-PR05-L01"], "plannedSlots": "L01 Falsos Cognatos · L02 GB × US / ES × LATAM · L03 Collocations & Idioms"}];
+    const PRON_TRACKS = [{"id": "EN-PR01", "lang": "en", "title": "Sons & Pares Mínimos", "cefr": "A1–B1", "desc": "Vogais curtas × longas (/ɪ/×/i:/), /æ/×/ɛ/, /θ ð/, /tʃ/×/ʃ/ e contagem de sílabas."}, {"id": "EN-PR02", "lang": "en", "title": "Grafia, Letras Mudas & Armadilhas", "cefr": "A2–C1", "desc": "Silent letters (knee, wrist, thumb), palavras mais mal pronunciadas, homônimos e estrangeirismos."}, {"id": "EN-PR03", "lang": "en", "title": "Sílabas, Clusters & Word Stress", "cefr": "A2–C1", "desc": "Cortar epêntese brasileira, -ed/-s, stress shift por sufixo e compostos."}, {"id": "EN-PR04", "lang": "en", "title": "Fala Conectada & Ritmo", "cefr": "B1–C1", "desc": "Linking, weak forms, contrações, elisão e ritmo stress-timed."}, {"id": "EN-PR05", "lang": "en", "title": "Entonação, Ênfase & Conversa", "cefr": "B2–C2", "desc": "Speech units, prominence, question tags, cortesia e apresentações formais."}, {"id": "EN-PR06", "lang": "en", "title": "Variedades & Sotaques", "cefr": "B2–C2", "desc": "British (RP) × American English e inglês internacional (EIL)."}, {"id": "ES-PR01", "lang": "es", "title": "Consoantes & Sons Críticos PT→ES", "cefr": "A1–A2", "desc": "b/v suave, h muda, j/g(e,i) fortes, ñ, ll/y, r/rr e z/c/s."}, {"id": "ES-PR02", "lang": "es", "title": "Vogais Fechadas, Hiatos & Ritmo", "cefr": "A1–B1", "desc": "As 5 vogais puras, ditongos × hiatos (-ia × -ía) e plurais esdrúxulos."}, {"id": "ES-PR03", "lang": "es", "title": "Tonicidade Verbal & Clíticos", "cefr": "A2–B2", "desc": "Passados (hablo × habló), imperativos com 1–2 pronomes (dime × dímelo) e -mente."}, {"id": "ES-PR04", "lang": "es", "title": "Fala Conectada & Entonação", "cefr": "B1–C1", "desc": "Sinalefa, mudanças y→e / o→u, perguntas diretas/indiretas e ênfase."}, {"id": "ES-PR05", "lang": "es", "title": "Variedades do Espanhol", "cefr": "B2–C1", "desc": "Voseo rioplatense e panorama de sotaques Espanha × América Latina."}];
+    const VOCAB_LESSONS = [{"id": "en-T01-L01", "kind": "vocab", "lang": "en", "theme": "T01", "lesson": 1, "title": "My Body & My Face", "subtitle": "Corpo humano, rosto e cores de cabelo — 2 pranchas visuais clicáveis", "cefr": "A1–A2", "tags": ["visual", "pronuncia", "gb-us"], "sources": ["Actividades_DBIPPI.pdf (My body / My face)", "22105-ket-vocabulary-list.pdf", "English Vocabulary in Use (Redman)"], "linkedPron": ["en-PR01-L01"], "linkedLessons": ["es-T01-L01", "en-T01-L02"], "boards": [{"id": "en-body", "svgKey": "body", "title": "Board 1 — My Body (O corpo humano)", "hint": "Clique em qualquer número na figura para destacar o item e ouvir a pronúncia.", "items": [{"n": 1, "word": "head", "ipa": "/hed/", "pt": "cabeça", "pos": "n.", "ex": "My head hurts after reading all day.", "note": "Vogal curta /e/ (como em bed), nunca /i:/."}, {"n": 2, "word": "shoulder", "ipa": "/ˈʃoʊldər/", "pt": "ombro", "pos": "n.", "ex": "She carried the bag on her left shoulder.", "note": "O «ou» soa /oʊ/, não /u/."}, {"n": 3, "word": "arm", "ipa": "/ɑːrm/", "pt": "braço", "pos": "n.", "ex": "He raised his right arm to answer.", "note": "Atenção ao plural: arms."}, {"n": 4, "word": "elbow", "ipa": "/ˈelboʊ/", "pt": "cotovelo", "pos": "n.", "ex": "Keep your elbows off the table.", "note": "Tônica na primeira sílaba: EL-bow."}, {"n": 5, "word": "belly / stomach", "speak": "stomach", "ipa": "/ˈstʌmək/", "pt": "barriga / estômago", "pos": "n.", "ex": "I have a stomachache today.", "note": "«ch» em stomach soa /k/, nunca /tʃ/!"}, {"n": 6, "word": "knee", "ipa": "/niː/", "pt": "joelho", "pos": "n.", "ex": "I hurt my knee playing soccer.", "note": "O «k» inicial é mudo!"}, {"n": 7, "word": "ankle", "ipa": "/ˈæŋkəl/", "pt": "tornozelo", "pos": "n.", "ex": "She twisted her ankle on the stairs.", "note": "Termina com /kəl/ suave, sem vogal extra no final."}, {"n": 8, "word": "neck", "ipa": "/nek/", "pt": "pescoço", "pos": "n.", "ex": "Wear a scarf to protect your neck.", "note": "Rima com check e back (sem vogal /i/ no final)."}, {"n": 9, "word": "chest", "ipa": "/tʃest/", "pt": "peito / tórax", "pos": "n.", "ex": "Take a deep breath into your chest.", "note": "Começa com /tʃ/ (como «tch»)."}, {"n": 10, "word": "back", "ipa": "/bæk/", "pt": "costas", "pos": "n.", "ex": "My back feels sore from sitting.", "note": "Costas fica no singular em inglês: my back."}, {"n": 11, "word": "hand", "ipa": "/hænd/", "pt": "mão", "pos": "n.", "ex": "Wash your hands before dinner.", "note": "«h» aspirado leve (/h/), não mudo."}, {"n": 12, "word": "finger", "ipa": "/ˈfɪŋɡər/", "pt": "dedo da mão", "pos": "n.", "ex": "She wears a silver ring on her finger.", "note": "Dedo do pé é toe, nunca *foot finger."}, {"n": 13, "word": "leg", "ipa": "/leɡ/", "pt": "perna", "pos": "n.", "ex": "My legs are tired after running.", "note": "Expressão idiomática: Break a leg! (Boa sorte!)"}, {"n": 14, "word": "foot (pl. feet)", "speak": "foot, feet", "ipa": "/fʊt/ · /fiːt/", "pt": "pé (pl. pés)", "pos": "n.", "ex": "Both my feet are cold.", "note": "Plural irregular sem «s»: foot → feet!"}, {"n": 15, "word": "toe", "ipa": "/toʊ/", "pt": "dedo do pé", "pos": "n.", "ex": "I hit my little toe on the chair.", "note": "Pronúncia /toʊ/, igual a «go» com t."}]}, {"id": "en-face", "svgKey": "face", "title": "Board 2 — My Face & Hair (O rosto e o cabelo)", "hint": "Clique nos números para ouvir e compare cabelo louro, ruivo, grisalho e escuro abaixo.", "items": [{"n": 1, "word": "hair", "ipa": "/her/", "pt": "cabelo", "pos": "n. (incont.)", "ex": "She has long dark hair.", "note": "Geralmente incontável: *hairs só para fios soltos."}, {"n": 2, "word": "forehead", "ipa": "/ˈfɔːrhed/", "pt": "testa", "pos": "n.", "ex": "He wiped the sweat from his forehead.", "note": "Também se ouve /ˈfɒrɪd/ no UK."}, {"n": 3, "word": "eyebrow", "ipa": "/ˈaɪbraʊ/", "pt": "sobrancelha", "pos": "n.", "ex": "She raised an eyebrow in surprise.", "note": "Junta eye + brow."}, {"n": 4, "word": "eye", "ipa": "/aɪ/", "pt": "olho", "pos": "n.", "ex": "He has bright green eyes.", "note": "Soa exatamente como o pronome I."}, {"n": 5, "word": "cheek", "ipa": "/tʃiːk/", "pt": "bochecha", "pos": "n.", "ex": "She kissed the baby on the cheek.", "note": "Vogal longa /i:/ — contraste com chick /ɪ/."}, {"n": 6, "word": "eyelid", "ipa": "/ˈaɪlɪd/", "pt": "pálpebra", "pos": "n.", "ex": "My eyelids feel heavy tonight.", "note": "Cílios = eyelashes."}, {"n": 7, "word": "ear", "ipa": "/ɪr/", "pt": "orelha / ouvido", "pos": "n.", "ex": "I whispered a secret in her ear.", "note": "Serve tanto para orelha externa quanto ouvido."}, {"n": 8, "word": "nose", "ipa": "/noʊz/", "pt": "nariz", "pos": "n.", "ex": "My nose is blocked because of a cold.", "note": "Termina com som /z/ vibrado, não /s/."}, {"n": 9, "word": "mouth", "ipa": "/maʊθ/", "pt": "boca", "pos": "n.", "ex": "Please open your mouth, says the dentist.", "note": "Termina com /θ/ (língua entre os dentes), não /s/ ou /f/!"}, {"n": 10, "word": "lip", "ipa": "/lɪp/", "pt": "lábio", "pos": "n.", "ex": "My lips are dry in winter.", "note": "Vogal curta /ɪ/ — contraste com leap /i:/."}, {"n": 11, "word": "tooth (pl. teeth)", "speak": "tooth, teeth", "ipa": "/tuːθ/ · /tiːθ/", "pt": "dente (pl. dentes)", "pos": "n.", "ex": "Brush your teeth twice a day.", "note": "Plural irregular sem «s»: tooth → teeth!"}, {"n": 12, "word": "chin", "ipa": "/tʃɪn/", "pt": "queixo", "pos": "n.", "ex": "He rested his chin on his hand.", "note": "Contraste com shin /ʃɪn/ (canela)."}], "swatches": [{"color": "#e5be6a", "label": "blonde / fair hair", "pt": "cabelo loiro"}, {"color": "#b4532a", "label": "red hair", "pt": "cabelo ruivo"}, {"color": "#9ca3af", "label": "grey (UK) / gray (US) hair", "pt": "cabelo grisalho"}, {"color": "#2f241f", "label": "dark / brown hair", "pt": "cabelo escuro / castanho"}]}], "traps": ["<strong>Plurais irregulares:</strong> <em>foot → feet</em> e <em>tooth → teeth</em> (jamais <em>*foots</em> ou <em>*tooths</em>).", "<strong>Incontável &amp; singular:</strong> <em>hair</em> (cabelo) e <em>back</em> (costas) ficam normalmente no singular: <em>She has curly hair</em> / <em>My back hurts</em>.", "<strong>Dedo da mão × do pé:</strong> em inglês sempre separe <em>finger</em> (mão) e <em>toe</em> (pé).", "<strong>GB × US:</strong> <em>grey hair</em> (UK) × <em>gray hair</em> (US); <em>football</em> (UK) × <em>soccer</em> (US)."], "sentences": [{"text": "I fell on the stairs and hurt my knee and ankle.", "pt": "Caí na escada e machuquei o joelho e o tornozelo."}, {"text": "Remember to brush your teeth and wash your hands before eating.", "pt": "Lembre-se de escovar os dentes e lavar as mãos antes de comer."}, {"text": "My sister has blue eyes and long blonde hair.", "pt": "Minha irmã tem olhos azuis e cabelo loiro comprido."}], "quiz": [{"type": "mcq", "prompt": "Qual é o plural correto de «foot» e «tooth»?", "options": ["foots / tooths", "feet / teeth", "feets / teeths", "foot / tooth"], "answer": "feet / teeth", "tip": "Ambos são plurais irregulares com troca de vogal: foot → feet, tooth → teeth."}, {"type": "mcq", "prompt": "Qual palavra significa «dedo do pé»?", "options": ["finger", "toe", "heel", "ankle"], "answer": "toe", "tip": "«Finger» é só para os dedos da mão; «toe» é dedo do pé."}, {"type": "fill", "prompt": "Traduza «joelho» (lembre da letra muda inicial!): _____", "accepted": ["knee"], "cue": "1 palavra em inglês", "tip": "O «k» em «knee» é mudo: /niː/."}, {"type": "mcq", "prompt": "Como se diz «pálpebra» em inglês?", "options": ["eyebrow", "eyelash", "eyelid", "cheek"], "answer": "eyelid", "tip": "«Eyebrow» = sobrancelha; «eyelash» = cílio; «eyelid» = pálpebra."}, {"type": "fill", "prompt": "Escreva «cotovelo» em inglês: _____", "accepted": ["elbow"], "cue": "1 palavra em inglês", "tip": "EL-bow /ˈelboʊ/."}, {"type": "mcq", "prompt": "Qual frase está mais natural em inglês?", "options": ["My backs hurt today.", "She has long hairs.", "My back hurts today.", "I have two foots."], "answer": "My back hurts today.", "tip": "«Back» (costas) vai no singular e «hair» é incontável."}, {"type": "fill", "prompt": "Complete: «She wears a ring on her left _____.» (dedo da mão)", "accepted": ["finger"], "cue": "1 palavra em inglês", "tip": "Dedo da mão = finger."}, {"type": "mcq", "prompt": "Qual é a forma correta em inglês americano para «cabelo grisalho»?", "options": ["gray hair", "grey hairs", "silver hairs", "blond hairs"], "answer": "gray hair", "tip": "US prefere a grafia «gray» (UK: «grey»), sempre com «hair» no singular."}]}, {"id": "en-T01-L02", "kind": "vocab", "lang": "en", "theme": "T01", "lesson": 2, "title": "Family, Friends & In-Laws", "subtitle": "Árvore genealógica, sogros/cunhados e o falso cognato «parents»", "cefr": "A1–B1", "tags": ["visual", "falsos-cognatos", "gb-us"], "sources": ["22105-ket-vocabulary-list.pdf (Family & Friends)", "1500 Vocabulary Words (Family & The In-Laws)", "Actividades_DBIPPI.pdf"], "linkedPron": ["en-PR01-L01"], "linkedLessons": ["es-T01-L02", "en-T01-L03"], "boards": [{"id": "en-family", "svgKey": "family", "title": "Board 3 — Family Tree (Árvore Genealógica)", "hint": "Clique nos círculos numerados para ouvir cada parentesco (você está marcado em dourado no centro!).", "items": [{"n": 1, "word": "grandfather / grandpa", "speak": "grandfather", "ipa": "/ˈɡrænfɑːðər/", "pt": "avô", "pos": "n.", "ex": "My grandfather tells great stories.", "note": "Carinhoso: grandpa / grandad."}, {"n": 2, "word": "grandmother / grandma", "speak": "grandmother", "ipa": "/ˈɡrænmʌðər/", "pt": "avó", "pos": "n.", "ex": "We visit grandma every Sunday.", "note": "Carinhoso: grandma / granny (UK)."}, {"n": 3, "word": "father / dad", "speak": "father", "ipa": "/ˈfɑːðər/", "pt": "pai", "pos": "n.", "ex": "My father works in an office.", "note": "O «th» soa /ð/ vibrado!"}, {"n": 4, "word": "mother / mum / mom", "speak": "mother", "ipa": "/ˈmʌðər/", "pt": "mãe", "pos": "n.", "ex": "My mom is a great cook.", "note": "UK: mum / mummy · US: mom / mommy."}, {"n": 5, "word": "uncle", "ipa": "/ˈʌŋkəl/", "pt": "tio", "pos": "n.", "ex": "My uncle lives in Toronto.", "note": "Vogal inicial /ʌ/ (como em cup/sun)."}, {"n": 6, "word": "aunt", "ipa": "/ænt/ · UK /ɑːnt/", "pt": "tia", "pos": "n.", "ex": "My aunt baked a lemon cake.", "note": "No US soa quase igual a «ant» (formiga)."}, {"n": 7, "word": "brother", "ipa": "/ˈbrʌðər/", "pt": "irmão", "pos": "n.", "ex": "My older brother plays the guitar.", "note": "Som /ð/ no meio e vogal /ʌ/ (não /o/)."}, {"n": 8, "word": "sister", "ipa": "/ˈsɪstər/", "pt": "irmã", "pos": "n.", "ex": "I have one sister and no brothers.", "note": "Irmãos em geral (masc. + fem.): siblings."}, {"n": 9, "word": "husband / wife", "speak": "husband, wife", "ipa": "/ˈhʌzbənd/ · /waɪf/", "pt": "marido / esposa", "pos": "n.", "ex": "Her husband is from Madrid.", "note": "Casal = couple · cônjuge = spouse."}, {"n": 10, "word": "cousin", "ipa": "/ˈkʌzən/", "pt": "primo / prima", "pos": "n.", "ex": "My cousin is visiting us this weekend.", "note": "Não tem gênero em inglês: serve para primo e prima."}, {"n": 11, "word": "father-in-law", "ipa": "/ˈfɑːðər ɪn lɔː/", "pt": "sogro", "pos": "n.", "ex": "My father-in-law loves fishing.", "note": "Os sogros = parents-in-law."}, {"n": 12, "word": "mother-in-law", "ipa": "/ˈmʌðər ɪn lɔː/", "pt": "sogra", "pos": "n.", "ex": "I had lunch with my mother-in-law.", "note": "Tudo com «-in-law» é parente por casamento."}, {"n": 13, "word": "brother / sister-in-law", "speak": "brother-in-law", "ipa": "/ˈbrʌðər ɪn lɔː/", "pt": "cunhado / cunhada", "pos": "n.", "ex": "My sister-in-law is an architect.", "note": "Genro = son-in-law · Nora = daughter-in-law."}, {"n": 14, "word": "son", "ipa": "/sʌn/", "pt": "filho", "pos": "n.", "ex": "Their son just started college.", "note": "Pronúncia idêntica a «sun» (sol)!"}, {"n": 15, "word": "daughter", "ipa": "/ˈdɔːtər/", "pt": "filha", "pos": "n.", "ex": "Her daughter speaks Spanish fluently.", "note": "O «gh» em daughter é mudo!"}, {"n": 16, "word": "grandchild (pl. -children)", "speak": "grandchildren", "ipa": "/ˈɡræntʃɪldrən/", "pt": "neto(a) / netos", "pos": "n.", "ex": "They have four grandchildren.", "note": "Grandson (neto) · granddaughter (neta)."}]}], "traps": ["<strong>FALSO COGNATO #1:</strong> <em>parents</em> = <strong>pais</strong> (pai e mãe), NUNCA parentes! Parentes = <strong>relatives</strong>.", "<strong>Irmãos (misto):</strong> em vez de dizer *brothers para homem e mulher, use <strong>siblings</strong>.", "<strong>Família estendida / «-in-law»:</strong> <em>son-in-law</em> (genro), <em>daughter-in-law</em> (nora), <em>parents-in-law</em> (sogros). Padrasto/madrasta = <em>stepfather / stepmother</em>.", "<strong>«Cousin» e «nephew / niece»:</strong> <em>cousin</em> vale para ambos os gêneros; sobrinho = <em>nephew</em>, sobrinha = <em>niece</em>."], "sentences": [{"text": "All my relatives are coming to celebrate my grandparents' anniversary.", "pt": "Todos os meus parentes virão comemorar o aniversário de casamento dos meus avós."}, {"text": "Do you have any siblings? — Yes, one brother and two sisters.", "pt": "Você tem irmãos? — Sim, um irmão e duas irmãs."}, {"text": "My parents live nearby, and my parents-in-law live in another state.", "pt": "Meus pais moram perto, e meus sogros moram em outro estado."}], "quiz": [{"type": "mcq", "prompt": "Qual é a tradução correta de «parents» em inglês?", "options": ["parentes", "pais (pai e mãe)", "vizinhos", "primos"], "answer": "pais (pai e mãe)", "tip": "«Parents» é falso cognato: significa pais. Parentes em inglês é «relatives»."}, {"type": "fill", "prompt": "Como se diz «parentes» em inglês? _____", "accepted": ["relatives", "relative"], "cue": "1 palavra em inglês", "tip": "«Relatives» = parentes em geral."}, {"type": "mcq", "prompt": "Qual palavra descreve «sogra»?", "options": ["stepmother", "mother-in-law", "grandmother", "godmother"], "answer": "mother-in-law", "tip": "«-in-law» indica família por casamento; «step-» é madrasta/padrasto; «god-» é madrinha/padrinho."}, {"type": "fill", "prompt": "Traduza «sobrinha» em inglês: _____", "accepted": ["niece"], "cue": "1 palavra em inglês", "tip": "Sobrinho = nephew · Sobrinha = niece."}, {"type": "mcq", "prompt": "Como se diz «irmãos» em sentido neutro (homem e mulher juntos)?", "options": ["brothers", "cousins", "siblings", "parents"], "answer": "siblings", "tip": "Use «siblings» para incluir irmãos e irmãs juntos."}, {"type": "fill", "prompt": "A filha da sua tia é sua _____ (em inglês).", "accepted": ["cousin"], "cue": "1 palavra em inglês", "tip": "«Cousin» serve para primo e prima."}, {"type": "mcq", "prompt": "Qual par é homófono (mesma pronúncia) em inglês?", "options": ["daughter / doctor", "son / sun", "aunt / out", "wife / life"], "answer": "son / sun", "tip": "«Son» (filho) e «sun» (sol) pronunciam-se exatamente /sʌn/."}, {"type": "fill", "prompt": "Escreva «filha» em inglês (lembre do «gh» mudo): _____", "accepted": ["daughter"], "cue": "1 palavra em inglês", "tip": "D-a-u-g-h-t-e-r /ˈdɔːtər/."}]}, {"id": "en-T01-L03", "kind": "vocab", "lang": "en", "theme": "T01", "lesson": 3, "title": "Senses, Feelings & Emotions", "subtitle": "Os 5 sentidos, emoções do dia a dia e collocations (Redman & McCarthy)", "cefr": "A2–B1", "tags": ["visual", "collocations", "pronuncia"], "sources": ["English Vocabulary in Use (Redman)", "English Vocabulary in Use Upper-int. (McCarthy U68–72)"], "linkedPron": ["en-PR01-L01"], "linkedLessons": ["es-T01-L03", "en-T01-L01"], "boards": [{"id": "en-senses", "svgKey": "cards", "title": "Card Deck 1 — The Five Senses (Os 5 sentidos)", "hint": "Clique em cada cartão para ouvir a pronúncia e ver o verbo correspondente.", "cards": [{"icon": "eye", "n": 1, "word": "sight (see / look / watch)", "speak": "sight. see, look, watch", "ipa": "/saɪt/", "pt": "visão (ver / olhar / assistir)", "ex": "Eagle eyesight is amazing.", "note": "See (involuntário) · look at (direcionar) · watch (em movimento)."}, {"icon": "ear", "n": 2, "word": "hearing (hear / listen to)", "speak": "hearing. hear, listen to", "ipa": "/ˈhɪərɪŋ/", "pt": "audição (ouvir / escutar)", "ex": "Listen carefully to the track.", "note": "O «t» em listen é mudo!"}, {"icon": "nose", "n": 3, "word": "smell (smell of)", "speak": "smell", "ipa": "/smel/", "pt": "olfato (cheirar a)", "ex": "The kitchen smells of fresh bread.", "note": "Cheira a = smells of / smells like."}, {"icon": "mouth", "n": 4, "word": "taste (taste like)", "speak": "taste", "ipa": "/teɪst/", "pt": "paladar (ter gosto de)", "ex": "This lemonade tastes really sour.", "note": "Sabe bem = tastes good (adj., não advérbio!)."}, {"icon": "hand", "n": 5, "word": "touch (feel)", "speak": "touch, feel", "ipa": "/tʌtʃ/", "pt": "tato (tocar / sentir)", "ex": "This scarf feels very soft.", "note": "Touch termina em /tʃ/; feel = sensação ao toque ou emoção."}]}, {"id": "en-emotions", "svgKey": "cards", "title": "Card Deck 2 — Core Feelings & Emotions (Emoções)", "hint": "Clique para ouvir. Atenção ao par «-ed» (como você se sente) × «-ing» (o que causa).", "cards": [{"icon": "happy", "n": 1, "word": "happy / cheerful", "speak": "happy, cheerful", "ipa": "/ˈhæpi/", "pt": "feliz / alegre", "ex": "She sounded cheerful on the phone.", "note": "Oposto: unhappy / sad."}, {"icon": "sad", "n": 2, "word": "sad / upset", "speak": "sad, upset", "ipa": "/sæd/ · /ʌpˈset/", "pt": "triste / chateado(a)", "ex": "He felt upset about the delay.", "note": "Vogal /æ/ aberta em sad."}, {"icon": "angry", "n": 3, "word": "angry / furious", "speak": "angry, furious", "ipa": "/ˈæŋɡri/", "pt": "bravo(a) / furioso(a)", "ex": "Don't get angry over small things.", "note": "Ficar bravo = get angry (US: mad)."}, {"icon": "scared", "n": 4, "word": "scared / afraid of", "speak": "scared, afraid of", "ipa": "/skerd/", "pt": "assustado(a) / com medo de", "ex": "I'm not afraid of flying.", "note": "Preposição obrigatória: afraid OF."}, {"icon": "surprised", "n": 5, "word": "surprised / amazed", "speak": "surprised, amazed", "ipa": "/sərˈpraɪzd/", "pt": "surpreso(a) / admirado(a)", "ex": "We were surprised by the gift.", "note": "Use -ed para a pessoa; -ing para a notícia."}, {"icon": "tired", "n": 6, "word": "tired / exhausted", "speak": "tired, exhausted", "ipa": "/ˈtaɪərd/", "pt": "cansado(a) / exausto(a)", "ex": "I'm exhausted after that hike.", "note": "O «h» em exhausted é mudo!"}, {"icon": "bored", "n": 7, "word": "bored (vs. boring)", "speak": "bored, boring", "ipa": "/bɔːrd/", "pt": "entediado(a)", "ex": "The kids got bored during the trip.", "note": "I'm bored (eu estou) × It's boring (é chato)."}, {"icon": "worried", "n": 8, "word": "worried / anxious", "speak": "worried, anxious", "ipa": "/ˈwɜːrid/", "pt": "preocupado(a) / ansioso(a)", "ex": "She's worried about the exam.", "note": "A vogal de worry soa /ɜː/ (não /o/)."}]}], "traps": ["<strong>-ed × -ing:</strong> <em>I'm <strong>bored</strong></em> (estou entediado) × <em>The movie is <strong>boring</strong></em> (o filme é entediante). O mesmo vale para <em>tired/tiring</em> e <em>worried/worrying</em>.", "<strong>Listen (t mudo) + TO:</strong> sempre <em>listen <strong>to</strong> music</em> (nunca *listen music!).", "<strong>Verbos de sentido + adjetivo:</strong> diga <em>That smells <strong>good</strong></em> / <em>You look <strong>tired</strong></em> (não advérbio *well para sabor/cheiro)."], "sentences": [{"text": "I'm a bit worried about the presentation, so I'm listening to calm music.", "pt": "Estou um pouco preocupado com a apresentação, então estou ouvindo música calma."}, {"text": "This coffee tastes delicious and smells amazing!", "pt": "Este café tem um gosto delicioso e um cheiro incrível!"}, {"text": "Everyone was surprised when she announced the trip.", "pt": "Todos ficaram surpresos quando ela anunciou a viagem."}], "quiz": [{"type": "mcq", "prompt": "Qual frase usa corretamente «bored / boring»?", "options": ["I am very boring today.", "This long class is bored.", "I'm bored because the movie is boring.", "She feels boring now."], "answer": "I'm bored because the movie is boring.", "tip": "«-ed» descreve a emoção sentida; «-ing» descreve o que provoca a emoção."}, {"type": "mcq", "prompt": "Qual letra é muda na palavra «listen»?", "options": ["l", "s", "t", "n"], "answer": "t", "tip": "Pronuncia-se /ˈlɪsən/ — o «t» nunca soa."}, {"type": "fill", "prompt": "Complete com a preposição: «She is afraid _____ spiders.»", "accepted": ["of"], "cue": "1 preposição", "tip": "Expressão fixa: afraid of / scared of."}, {"type": "fill", "prompt": "Complete com o verbo do paladar: «This soup _____ amazing!» (3.ª sg.)", "accepted": ["tastes"], "cue": "1 verbo (presente)", "tip": "Ter gosto de = taste (+ adjetivo)."}, {"type": "mcq", "prompt": "Qual preposição acompanha «listen» antes de «music»?", "options": ["at", "to", "for", "of"], "answer": "to", "tip": "Sempre «listen to» + objeto."}, {"type": "fill", "prompt": "Como se diz «exausto(a)» (mais forte que «tired»)? _____", "accepted": ["exhausted"], "cue": "1 adjetivo", "tip": "Ex-HAUS-ted (o «h» é mudo)."}]}, {"id": "es-T01-L01", "kind": "vocab", "lang": "es", "theme": "T01", "lesson": 1, "title": "El cuerpo humano y la cara", "subtitle": "Corpo, rosto e cores de cabelo — atenção a gênero, «gafas» e sem possessivo!", "cefr": "A1–A2", "tags": ["visual", "heterogenericos", "pronuncia", "es-latam"], "sources": ["Curso Espanhol Basico.pdf", "Gramática y Práctica (U2, U27, U94)"], "linkedPron": ["es-PR01-L01"], "linkedLessons": ["en-T01-L01", "es-T01-L02"], "boards": [{"id": "es-body", "svgKey": "body", "title": "Lámina 1 — El cuerpo humano", "hint": "Clique nos números para ouvir com o artigo correto (el / la) e anotar os heterogenéricos.", "items": [{"n": 1, "word": "la cabeza", "ipa": "/kaˈβe.θa ~ sa/", "pt": "a cabeça", "pos": "f.", "ex": "Me duele la cabeza desde ayer.", "note": "Não use «mi» com «me duele»: me duele la cabeza."}, {"n": 2, "word": "el hombro", "ipa": "/ˈom.bɾo/", "pt": "o ombro", "pos": "m.", "ex": "Llevo la mochila en el hombro.", "note": "O «h» inicial é totalmente mudo!"}, {"n": 3, "word": "el brazo", "ipa": "/ˈbɾa.θo ~ so/", "pt": "o braço", "pos": "m.", "ex": "Levantó el brazo para preguntar.", "note": "Escreve-se com «z», nunca «ç»."}, {"n": 4, "word": "el codo", "ipa": "/ˈko.ðo/", "pt": "o cotovelo", "pos": "m.", "ex": "Apoyó el codo sobre la mesa.", "note": "Falso cognato visual: lembra «código», mas é cotovelo."}, {"n": 5, "word": "la barriga / el estómago", "speak": "la barriga, el estómago", "ipa": "/baˈri.ɣa/", "pt": "a barriga / o estômago", "pos": "f. / m.", "ex": "Me duele el estómago después de comer.", "note": "«rr» vibrante forte em barriga; tilde esdrújula em estómago."}, {"n": 6, "word": "la rodilla", "ipa": "/roˈði.ʎa ~ ʝa/", "pt": "o joelho", "pos": "f.", "ex": "Me duele la rodilla izquierda.", "note": "Atenção ao gênero: feminino (la rodilla)!"}, {"n": 7, "word": "el tobillo", "ipa": "/toˈβi.ʎo ~ ʝo/", "pt": "o tornozelo", "pos": "m.", "ex": "Se torció el tobillo corriendo.", "note": "Som de «b» suave (nunca /v/ marcado) e «ll» palatal."}, {"n": 8, "word": "el cuello", "ipa": "/ˈkwe.ʎo ~ ʝo/", "pt": "o pescoço", "pos": "m.", "ex": "Hace frío; ponte una bufanda en el cuello.", "note": "Não confunda com «gola» — serve para os dois."}, {"n": 9, "word": "el pecho", "ipa": "/ˈpe.tʃo/", "pt": "o peito", "pos": "m.", "ex": "Respira hondo y abre el pecho.", "note": "«ch» soa /tʃ/ firme."}, {"n": 10, "word": "la espalda", "ipa": "/esˈpal.da/", "pt": "as costas", "pos": "f. sg.", "ex": "Me duele la espalda de estar sentado.", "note": "Atenção: em ES é SINGULAR (la espalda), nunca *las espaldas!"}, {"n": 11, "word": "la mano", "ipa": "/ˈma.no/", "pt": "a mão", "pos": "f.", "ex": "Siempre me lavo las manos antes de cenar.", "note": "Termina em -o, mas é feminino: la mano / las manos."}, {"n": 12, "word": "el dedo (la uña)", "speak": "el dedo, la uña", "ipa": "/ˈde.ðo/", "pt": "o dedo (a unha)", "pos": "m. / f.", "ex": "Tiene las uñas cortas y limpias.", "note": "Em ES «dedo» serve para mão e pé (dedo del pie)."}, {"n": 13, "word": "la pierna", "ipa": "/ˈpjeɾ.na/", "pt": "a perna", "pos": "f.", "ex": "Me duelen las piernas después del partido.", "note": "Ditongo obrigatório «ie»: pierna."}, {"n": 14, "word": "el pie", "ipa": "/pje/", "pt": "o pé", "pos": "m.", "ex": "Fuimos a pie hasta la estación.", "note": "Sem tilde! Plural: los pies."}, {"n": 15, "word": "el dedo del pie", "ipa": "/ˈde.ðo ðel ˈpje/", "pt": "o dedo do pé", "pos": "m.", "ex": "Me golpeé el dedo del pie con la silla.", "note": "Contração obrigatória: de + el = del."}]}, {"id": "es-face", "svgKey": "face", "title": "Lámina 2 — La cara y el pelo", "hint": "Atenção especial ao gênero de «la nariz» e «la sonrisa» e ao som forte de «j» em ojo/ceja/oreja.", "items": [{"n": 1, "word": "el pelo / el cabello", "speak": "el pelo, el cabello", "ipa": "/ˈpe.lo/", "pt": "o cabelo", "pos": "m.", "ex": "Tiene el pelo largo y rizado.", "note": "Na Espanha usa-se mais «pelo»; na América também «cabello»."}, {"n": 2, "word": "la frente", "ipa": "/ˈfɾen.te/", "pt": "a testa", "pos": "f.", "ex": "Tiene fiebre; tócale la frente.", "note": "«la frente» = testa; «el frente» = parte frontal / frente de guerra."}, {"n": 3, "word": "la ceja", "ipa": "/ˈθe.xa ~ ˈse.xa/", "pt": "a sobrancelha", "pos": "f.", "ex": "Levantó las cejas con sorpresa.", "note": "«j» forte na garganta (/x/)."}, {"n": 4, "word": "el ojo", "ipa": "/ˈo.xo/", "pt": "o olho", "pos": "m.", "ex": "Tiene los ojos verdes y lleva gafas.", "note": "Lembre: «óculos» = las gafas (ES) / los anteojos (LATAM)."}, {"n": 5, "word": "la mejilla", "ipa": "/meˈxi.ʎa ~ ʝa/", "pt": "a bochecha", "pos": "f.", "ex": "Tiene las mejillas rojas por el frío.", "note": "«j» forte + «ll» palatal. Em LATAM também «cachete»."}, {"n": 6, "word": "el párpado", "ipa": "/ˈpaɾ.pa.ðo/", "pt": "a pálpebra", "pos": "m.", "ex": "Me pesan los párpados de sueño.", "note": "Esdrújula com tilde obrigatória: párpado."}, {"n": 7, "word": "la oreja (el oído)", "speak": "la oreja, el oído", "ipa": "/oˈɾe.xa/", "pt": "a orelha (o ouvido)", "pos": "f. / m.", "ex": "Me duele el oído derecho.", "note": "«oreja» = parte externa; «oído» = interno / audição (hiato com tilde!)."}, {"n": 8, "word": "la nariz", "ipa": "/naˈɾiθ ~ naˈɾis/", "pt": "o nariz", "pos": "f.", "ex": "Se puso rojo de la nariz por el frío.", "note": "HETEROGENÉRICO! Em ES é feminino: la nariz (plural: las narices)."}, {"n": 9, "word": "la boca", "ipa": "/ˈbo.ka/", "pt": "a boca", "pos": "f.", "ex": "Abre la boca, por favor.", "note": "Vogal «o» pura e fechada."}, {"n": 10, "word": "el labio", "ipa": "/ˈla.βjo/", "pt": "o lábio", "pos": "m.", "ex": "En invierno se me secan los labios.", "note": "SEM tilde! (Diptongo átono -io)."}, {"n": 11, "word": "el diente", "ipa": "/ˈdjen.te/", "pt": "o dente", "pos": "m.", "ex": "Me cepillo los dientes tres veces al día.", "note": "Ditongo «ie» e sem possessivo *mis dientes."}, {"n": 12, "word": "la barbilla / el mentón", "speak": "la barbilla, el mentón", "ipa": "/baɾˈβi.ʎa/", "pt": "o queixo", "pos": "f. / m.", "ex": "Se tocó la barbilla pensando.", "note": "ES prefere «barbilla»; LATAM usa muito «mentón» ou «pera»."}], "swatches": [{"color": "#e5be6a", "label": "pelo rubio", "pt": "cabelo loiro"}, {"color": "#b4532a", "label": "pelirrojo / -a", "pt": "ruivo(a)"}, {"color": "#9ca3af", "label": "pelo canoso / gris", "pt": "cabelo grisalho"}, {"color": "#2f241f", "label": "pelo castaño / moreno", "pt": "castanho / escuro"}]}], "traps": ["<strong>Heterogenéricos obrigatórios:</strong> <em>la nariz</em> (o nariz), <em>la sangre</em> (o sangue), <em>la sonrisa</em> (o sorriso), <em>la rodilla</em> (o joelho), <em>la mano</em> (a mão).", "<strong>Sem possessivo (U94):</strong> diga <em>Me lavo <strong>las</strong> manos</em> / <em>Me cepillo <strong>los</strong> dientes</em> / <em>Me duele <strong>la</strong> espalda</em> — nunca *mis manos / *mi espalda!", "<strong>Singular × plural:</strong> costas em espanhol é singular: <em>la espalda</em>.", "<strong>Espanha × América:</strong> <em>las gafas</em> (ES) = <em>los anteojos / los lentes</em> (LATAM); <em>la barbilla</em> (ES) = <em>el mentón</em> (LATAM)."], "sentences": [{"text": "Me duelen las piernas y la espalda después de caminar todo el día.", "pt": "Estou com dor nas pernas e nas costas depois de caminhar o dia todo."}, {"text": "Mi abuela tiene el pelo canoso, los ojos azules y lleva gafas.", "pt": "Minha avó tem cabelo grisalho, olhos azuis e usa óculos."}, {"text": "Antes de dormir siempre me cepillo los dientes y me lavo la cara.", "pt": "Antes de dormir sempre escovo os dentes e lavo o rosto."}], "quiz": [{"type": "mcq", "prompt": "Qual frase está correta quanto ao gênero e ao possessivo?", "options": ["Me duele el nariz y mi espalda.", "Me duele la nariz y la espalda.", "Me duelen la nariz y mis espaldas.", "Me lavo mis manos."], "answer": "Me duele la nariz y la espalda.", "tip": "«Nariz» é feminino, «espalda» é singular e não se usa possessivo redundante com «me duele»."}, {"type": "fill", "prompt": "Escreva «cotovelo» em espanhol (sem artigo): _____", "accepted": ["codo", "el codo"], "cue": "1 palavra", "tip": "El codo = o cotovelo."}, {"type": "fill", "prompt": "Escreva «as costas» em espanhol (artigo + substantivo singular): _____", "accepted": ["la espalda"], "cue": "artigo + substantivo", "tip": "Em espanhol usa-se sempre no singular: la espalda."}, {"type": "mcq", "prompt": "Como se diz «meu ouvido interno / audição» (com hiato)?", "options": ["la oreja", "el oído", "el labio", "el párpado"], "answer": "el oído", "tip": "«Oído» leva tilde no hiato í-o; «oreja» é a parte externa."}, {"type": "fill", "prompt": "Complete sem possessivo (U94): «Me cepillo _____ dientes.»", "accepted": ["los"], "cue": "artigo definido", "tip": "Com partes do corpo e reflexivo/OI, usa-se artigo definido: los dientes."}, {"type": "mcq", "prompt": "Qual destas palavras leva acento gráfico obrigatório?", "options": ["el labio", "el pie", "el párpado", "la ceja"], "answer": "el párpado", "tip": "«Párpado» é esdrújula; «labio» tem ditongo átono e «pie» é monossílabo."}]}, {"id": "es-T01-L02", "kind": "vocab", "lang": "es", "theme": "T01", "lesson": 2, "title": "La familia, relaciones y carácter", "subtitle": "Árvore genealógica, parentesco político (suegros/cuñados) e descrição pessoal", "cefr": "A1–A2", "tags": ["visual", "heterogenericos", "es-latam"], "sources": ["Curso Espanhol Basico.pdf (A Família / Características físicas)", "Gramática y Práctica (U3, U5, U15)"], "linkedPron": ["es-PR01-L01"], "linkedLessons": ["en-T01-L02", "es-T01-L03"], "boards": [{"id": "es-family", "svgKey": "family", "title": "Lámina 3 — Árbol genealógico", "hint": "Clique nos números para ouvir. Repare na grafia de «yerno», «nuera», «cuñado» e «suegro».", "items": [{"n": 1, "word": "el abuelo", "ipa": "/aˈβwe.lo/", "pt": "o avô", "pos": "m.", "ex": "Mi abuelo tiene setenta y ocho años.", "note": "Bisavô = bisabuelo · Tataravô = tatarabuelo."}, {"n": 2, "word": "la abuela", "ipa": "/aˈβwe.la/", "pt": "a avó", "pos": "f.", "ex": "Mi abuela cocina estupendo.", "note": "Avós (misto) = los abuelos."}, {"n": 3, "word": "el padre / papá", "speak": "el padre, papá", "ipa": "/ˈpa.ðɾe/", "pt": "o pai / papai", "pos": "m.", "ex": "Mi padre es español de Madrid.", "note": "«papá» leva tilde no final! (papa sem tilde = batata)."}, {"n": 4, "word": "la madre / mamá", "speak": "la madre, mamá", "ipa": "/ˈma.ðɾe/", "pt": "a mãe / mamãe", "pos": "f.", "ex": "Mi mamá es médica.", "note": "«mamá» leva tilde no final!"}, {"n": 5, "word": "el tío", "ipa": "/ˈti.o/", "pt": "o tio", "pos": "m.", "ex": "Mi tío lleva bigote.", "note": "Hiato acentual í-o! Na Espanha, «tío» também é gíria informal (= cara)."}, {"n": 6, "word": "la tía", "ipa": "/ˈti.a/", "pt": "a tia", "pos": "f.", "ex": "Mi tía tiene los ojos azules.", "note": "Hiato acentual í-a! Nunca sem tilde."}, {"n": 7, "word": "el hermano", "ipa": "/eɾˈma.no/", "pt": "o irmão", "pos": "m.", "ex": "Soy el hermano mayor.", "note": "«h» mudo!"}, {"n": 8, "word": "la hermana", "ipa": "/eɾˈma.na/", "pt": "a irmã", "pos": "f.", "ex": "Mi hermana es alta y morena.", "note": "Irmãos = los hermanos."}, {"n": 9, "word": "el esposo / la esposa (la pareja)", "speak": "el esposo, la esposa, la pareja", "ipa": "/esˈpo.so/", "pt": "o marido / a esposa (o casal)", "pos": "m. / f.", "ex": "Mi pareja y yo vivimos cerca.", "note": "Também «el marido» e «la mujer»."}, {"n": 10, "word": "el primo / la prima", "speak": "el primo, la prima", "ipa": "/ˈpɾi.mo/", "pt": "o primo / a prima", "pos": "m. / f.", "ex": "Mis primos viven en Córdoba.", "note": "Sempre «mi primo» (NUNCA *el mi primo!)."}, {"n": 11, "word": "el suegro", "ipa": "/ˈswe.ɣɾo/", "pt": "o sogro", "pos": "m.", "ex": "Mi suegro es muy simpático.", "note": "Ditongo obrigatório «ue»: suegro (nunca *sogro)."}, {"n": 12, "word": "la suegra", "ipa": "/ˈswe.ɣɾa/", "pt": "a sogra", "pos": "f.", "ex": "Cené con mi suegra ayer.", "note": "Os sogros = los suegros."}, {"n": 13, "word": "el cuñado / la cuñada", "speak": "el cuñado, la cuñada", "ipa": "/kuˈɲa.ðo/", "pt": "o cunhado / a cunhada", "pos": "m. / f.", "ex": "Mi cuñada estudia arquitectura.", "note": "«ñ» = /ɲ/. Genro = yerno · Nora = nuera."}, {"n": 14, "word": "el hijo", "ipa": "/ˈi.xo/", "pt": "o filho", "pos": "m.", "ex": "Es su hijo menor.", "note": "«h» mudo + «j» forte (/x/)!"}, {"n": 15, "word": "la hija", "ipa": "/ˈi.xa/", "pt": "a filha", "pos": "f.", "ex": "Mi madre e hija trabajan juntas.", "note": "Com «y» vira «e»: madre e hija (U31)."}, {"n": 16, "word": "el nieto / la nieta", "speak": "el nieto, la nieta", "ipa": "/ˈnje.to/", "pt": "o neto / a neta", "pos": "m. / f.", "ex": "Los nietos visitan a los abuelos.", "note": "Ditongo obrigatório «ie»: nieto."}]}], "traps": ["<strong>Posesivos sem artigo (U15):</strong> diga <em><strong>mi</strong> madre</em>, <em><strong>tu</strong> hermana</em>, <em><strong>su</strong> primo</em> (nunca *la mi madre).", "<strong>Tilde obrigatória em parentescos:</strong> <em>el tío, la tía, papá, mamá</em>. (Atenção: <em>papa</em> sem tilde = batata!).", "<strong>Vocabulário extra do livro:</strong> <em>padrastro / madrastra</em> (padrasto/madrasta), <em>hijastro / hijastra</em> (enteado/a), <em>padrino / madrina</em>, <em>ahijado/a</em>, <em>yerno</em> (genro) e <em>nuera</em> (nora).", "<strong>Gíria da Espanha:</strong> na Espanha, <em>tío / tía</em> também serve para chamar amigos de modo informal (<em>¿Qué tal, tío?</em>)."], "sentences": [{"text": "¿Cómo es tu hermano? — Es alto, delgado, lleva gafas y es muy listo.", "pt": "Como é seu irmão? — É alto, magro, usa óculos e é muito esperto."}, {"text": "Ayer conocí a mis suegros y a mi cuñada por primera vez.", "pt": "Ontem conheci meus sogros e minha cunhada pela primeira vez."}, {"text": "Mi padre e hijo siempre ven el partido juntos los domingos.", "pt": "Meu pai e meu filho sempre assistem ao jogo juntos aos domingos."}], "quiz": [{"type": "mcq", "prompt": "Como se escreve «genro» e «nora» em espanhol?", "options": ["genro / nora", "yerno / nuera", "suegro / suegra", "cuñado / hijastra"], "answer": "yerno / nuera", "tip": "Yerno (genro) e nuera (nora) — com «y» e ditongo «ue»."}, {"type": "fill", "prompt": "Escreva «sogro» em espanhol (sem artigo, lembre do ditongo): _____", "accepted": ["suegro", "el suegro"], "cue": "1 palavra", "tip": "Sogro → suegro (ditongo ue)."}, {"type": "fill", "prompt": "Complete aplicando a regra y → e (U31): «Padre _____ hijo trabajan juntos.»", "accepted": ["e"], "cue": "y / e", "tip": "Antes de «hijo» (som vocálico /i/), «y» vira «e»."}, {"type": "mcq", "prompt": "Qual opção está correta em espanhol?", "options": ["La mi tía vive en Lima.", "Mi tia vive en Lima.", "Mi tía vive en Lima.", "Mí tía vive en Lima."], "answer": "Mi tía vive en Lima.", "tip": "Possessivo átono sem artigo e sem tilde («mi») + hiato com tilde («tía»)."}, {"type": "fill", "prompt": "Escreva «neto» em espanhol (ditongo ie, sem artigo): _____", "accepted": ["nieto", "el nieto"], "cue": "1 palavra", "tip": "Neto → nieto / nieta."}, {"type": "mcq", "prompt": "Qual é a diferença entre «papá» e «papa»?", "options": ["Nenhuma.", "«papá» = pai; «papa» = batata (na América).", "«papa» = pai.", "«papá» só existe no plural."], "answer": "«papá» = pai; «papa» = batata (na América).", "tip": "A tilde em «papá» é obrigatória para distinguir de «la papa» (batata)."}]}, {"id": "es-T01-L03", "kind": "vocab", "lang": "es", "theme": "T01", "lesson": 3, "title": "Los cinco sentidos y las emociones", "subtitle": "5 sentidos, emoções com «estar» / «tener» e o contraste de «sentir» (U91)", "cefr": "A2–B1", "tags": ["visual", "collocations", "pronuncia"], "sources": ["Gramática y Práctica (U27, U59, U91)", "Curso Espanhol Basico.pdf"], "linkedPron": ["es-PR01-L01"], "linkedLessons": ["en-T01-L03", "es-T01-L01"], "boards": [{"id": "es-senses", "svgKey": "cards", "title": "Tarjetas 1 — Los cinco sentidos", "hint": "Clique para ouvir. Atenção a «oler a» e «saber a» (nunca *de*!).", "cards": [{"icon": "eye", "n": 1, "word": "la vista (ver / mirar)", "speak": "la vista. ver, mirar", "ipa": "/la ˈβis.ta/", "pt": "a visão (ver / olhar)", "ex": "Vi a Laura salir del teatro.", "note": "Com pessoa definida use «a» pessoal (U71)."}, {"icon": "ear", "n": 2, "word": "el oído (oír / escuchar)", "speak": "el oído. oír, escuchar", "ipa": "/oˈi.ðo/", "pt": "a audição (ouvir / escutar)", "ex": "Oigo música desde el patio.", "note": "Oír (involuntário) × escuchar (com atenção)."}, {"icon": "nose", "n": 3, "word": "el olfato (oler a)", "speak": "el olfato. oler a", "ipa": "/olˈfa.to/", "pt": "o olfato (cheirar a)", "ex": "Esta panadería huele a café recién hecho.", "note": "Oler ditonga: huelo, hueles, huele + «a»!"}, {"icon": "mouth", "n": 4, "word": "el gusto (saber a)", "speak": "el gusto. saber a", "ipa": "/ˈɡus.to/", "pt": "o paladar (ter gosto de)", "ex": "El postre sabe a limón y miel.", "note": "Ter gosto de = saber a (nunca *de*)."}, {"icon": "hand", "n": 5, "word": "el tacto (tocar / sentir)", "speak": "el tacto. tocar, sentir", "ipa": "/ˈtak.to/", "pt": "o tato (tocar / sentir)", "ex": "Esta lana se siente muy suave.", "note": "Siento que hace frío (ind.) × Siento que te vayas (subj. U91)."}]}, {"id": "es-emotions", "svgKey": "cards", "title": "Tarjetas 2 — Emociones y estados (estar / tener)", "hint": "Clique para ouvir. Em espanhol usamos «estar» + adjetivo e «tener» + substantivo!", "cards": [{"icon": "happy", "n": 1, "word": "feliz / contento(a)", "speak": "estoy feliz, estoy contento", "ipa": "/feˈliθ ~ feˈlis/", "pt": "feliz / contente", "ex": "Hoy estoy muy contento con el resultado.", "note": "«feliz» é invariável em gênero (nunca *feliza)."}, {"icon": "sad", "n": 2, "word": "triste", "speak": "estoy triste", "ipa": "/ˈtɾis.te/", "pt": "triste", "ex": "Se puso muy triste al oír la noticia.", "note": "Reação passageira de mudança = ponerse triste (U81)."}, {"icon": "angry", "n": 3, "word": "enfadado(a) / enojado(a)", "speak": "enfadado, enojado", "ipa": "/en.faˈða.ðo/", "pt": "bravo(a) / zangado(a)", "ex": "No te enfades por un malentendido.", "note": "ES usa mais «enfadado»; LATAM usa muito «enojado»."}, {"icon": "scared", "n": 4, "word": "asustado(a) / tener miedo", "speak": "asustado, tener miedo", "ipa": "/a.susˈta.ðo/", "pt": "assustado(a) / ter medo", "ex": "Tengo miedo de llegar tarde.", "note": "Substantivo usa «tener»: tener miedo / calor / hambre."}, {"icon": "surprised", "n": 5, "word": "sorprendido(a)", "speak": "estoy sorprendido", "ipa": "/soɾ.pɾenˈdi.ðo/", "pt": "surpreso(a)", "ex": "Me quedé sorprendido con tu llamada.", "note": "Resultado súbito = quedarse sorprendido (U82)."}, {"icon": "tired", "n": 6, "word": "cansado(a) / agotado(a)", "speak": "estoy cansado, agotado", "ipa": "/kanˈsa.ðo/", "pt": "cansado(a) / esgotado(a)", "ex": "Estoy agotado tras el viaje.", "note": "Sempre com «estar»."}, {"icon": "bored", "n": 7, "word": "aburrido(a) (estar vs. ser)", "speak": "estoy aburrido", "ipa": "/a.βuˈri.ðo/", "pt": "entediado(a) × chato(a)", "ex": "Hoy estoy aburrido; esa clase es aburrida.", "note": "Estar aburrido (entediado) × ser aburrido (chato!)."}, {"icon": "worried", "n": 8, "word": "preocupado(a) por", "speak": "preocupado por", "ipa": "/pɾe.o.kuˈpa.ðo/", "pt": "preocupado(a) com", "ex": "Estoy preocupado por el examen.", "note": "Preposição obrigatória: preocupado POR (nunca *con*!)."}]}], "traps": ["<strong>Preposições dos sentidos (U68):</strong> <em>huele <strong>a</strong> café</em> (cheira a) e <em>sabe <strong>a</strong> limón</em> (tem gosto de) — sempre com <strong>a</strong>.", "<strong>Preposição de «preocuparse»:</strong> diga <em>preocupado <strong>por</strong></em> (e nunca *con*!).", "<strong>Ser × Estar em «aburrido»:</strong> <em>estar aburrido</em> = estar entediado · <em>ser aburrido</em> = ser uma pessoa/coisa chata!", "<strong>Espanha × América:</strong> <em>estar enfadado</em> (ES) × <em>estar enojado</em> (LATAM)."], "sentences": [{"text": "Estoy muy feliz, pero un poco preocupado por la reunión de mañana.", "pt": "Estou muito feliz, mas um pouco preocupado com a reunião de amanhã."}, {"text": "Esta sopa huele a ajo y sabe a casa de mi abuela.", "pt": "Esta sopa cheira a alho e tem gosto de casa da minha avó."}, {"text": "Siento que hace frío hoy, y siento mucho que estés enfermo.", "pt": "Sinto que está frio hoje, e lamento muito que você esteja doente."}], "quiz": [{"type": "fill", "prompt": "Complete com a preposição correta: «Este zumo sabe _____ naranja.»", "accepted": ["a"], "cue": "a / de / por", "tip": "«Sabe a» e «huele a» sempre usam a preposição «a»."}, {"type": "fill", "prompt": "Complete com a preposição: «Estoy preocupado _____ mi abuelo.»", "accepted": ["por"], "cue": "con / por / de", "tip": "Em espanhol diz-se preocuparse / preocupado POR."}, {"type": "mcq", "prompt": "Qual frase significa «Eu estou entediado hoje»?", "options": ["Yo soy aburrido hoy.", "Yo estoy aburrido hoy.", "Yo tengo aburrido hoy.", "Yo estoy aburriendo hoy."], "answer": "Yo estoy aburrido hoy.", "tip": "«Ser aburrido» = ser chato; «estar aburrido» = estar entediado."}, {"type": "mcq", "prompt": "Qual verbo de mudança/resultado completa «Se _____ muy nervioso antes del examen»?", "options": ["volvió", "puso", "hizo", "convirtió"], "answer": "puso", "tip": "Mudança rápida/passageira de estado de ânimo usa «ponerse» (U81)."}, {"type": "fill", "prompt": "Complete com o verbo «oler» (presente, 3.ª sg.): «La casa _____ a pan caliente.»", "accepted": ["huele"], "cue": "oler, él/ella", "tip": "Oler ditonga o→ue e ganha «h» inicial: huele."}, {"type": "mcq", "prompt": "Qual frase usa o subjuntivo corretamente após «sentir» (= lamentar, U91)?", "options": ["Siento que no puedes venir.", "Siento que no puedas venir.", "Siento que no podrás venir.", "Siento a que vengas."], "answer": "Siento que no puedas venir.", "tip": "Com valor de pesar/lamento, «sentir que» exige subjuntivo."}]}, {"id": "en-PR01-L01", "kind": "pron", "lang": "en", "theme": "EN-PR01", "lesson": 1, "title": "Sons Críticos, Pares Mínimos & Sílabas (T01)", "subtitle": "/ɪ/ × /i:/, /æ/ × /e/, /θ ð/, letras mudas e contagem de sílabas com palavras de Corpo & Família", "cefr": "A1–B1", "tags": ["pronuncia", "pares-minimos", "silabas"], "sources": ["Pronunciation Games.pdf (Mark Hancock — A1/B1)", "ENGLISH PRONUNCIATION IN USE ADVANCED.pdf"], "linkedLessons": ["en-T01-L01", "en-T01-L02", "en-T01-L03"], "pronGroups": [{"title": "1. Vogal curta /ɪ/ × vogal longa /i:/ (o clássico de brasileiros!)", "desc": "No português temos apenas um /i/. Em inglês, a duração e o relaxamento da língua mudam completamente o significado.", "pairs": [{"a": "fit", "aIpa": "/fɪt/", "b": "feet", "bIpa": "/fiːt/", "note": "em forma × pés"}, {"a": "live", "aIpa": "/lɪv/", "b": "leave", "bIpa": "/liːv/", "note": "morar × sair/deixar"}, {"a": "lip", "aIpa": "/lɪp/", "b": "leap", "bIpa": "/liːp/", "note": "lábio × salto"}, {"a": "chick", "aIpa": "/tʃɪk/", "b": "cheek", "bIpa": "/tʃiːk/", "note": "pintinho × bochecha"}, {"a": "shin", "aIpa": "/ʃɪn/", "b": "chin", "bIpa": "/tʃɪn/", "note": "canela (/ʃ/) × queixo (/tʃ/)"}]}, {"title": "2. Som /θ/ (surdo) e /ð/ (vibrado) — nunca troque por /t/, /f/, /d/ ou /z/!", "desc": "Encoste suavemente a ponta da língua nos dentes superiores e deixe o ar passar.", "pairs": [{"a": "mouth", "aIpa": "/maʊθ/", "b": "mouse", "bIpa": "/maʊs/", "note": "boca (/θ/) × rato (/s/)"}, {"a": "teeth", "aIpa": "/tiːθ/", "b": "tease", "bIpa": "/tiːz/", "note": "dentes (/θ/) × provocar (/z/)"}, {"a": "three", "aIpa": "/θriː/", "b": "tree", "bIpa": "/triː/", "note": "três (/θ/) × árvore (/t/)"}, {"a": "mother", "aIpa": "/ˈmʌðər/", "b": "brother", "bIpa": "/ˈbrʌðər/", "note": "ambos com /ð/ vibrado"}, {"a": "father", "aIpa": "/ˈfɑːðər/", "b": "breathe", "bIpa": "/briːð/", "note": "pai × respirar (/ð/)"}]}, {"title": "3. Vogal aberta /æ/ × /e/ e contagem de sílabas (Making Tracks)", "desc": "Em «hand» abra bem a mandíbula (/æ/). E conte sílabas pelo SOM da vogal, não pelas letras escritas!", "pairs": [{"a": "head", "aIpa": "/hed/", "b": "had", "bIpa": "/hæd/", "note": "cabeça (1 sílaba) × tinha (/æ/)"}, {"a": "men", "aIpa": "/men/", "b": "man", "bIpa": "/mæn/", "note": "homens (/e/) × homem (/æ/)"}, {"a": "bed", "aIpa": "/bed/", "b": "bad", "bIpa": "/bæd/", "note": "cama (/e/) × mau (/æ/)"}, {"a": "stomach", "aIpa": "/ˈstʌmək/", "b": "exhausted", "bIpa": "/ɪɡˈzɔːstɪd/", "note": "ch=/k/ · h mudo"}, {"a": "knee", "aIpa": "/niː/", "b": "daughter", "bIpa": "/ˈdɔːtər/", "note": "k mudo · gh mudo"}]}], "syllableGame": [{"word": "head", "syl": 1}, {"word": "eye", "syl": 1}, {"word": "mouth", "syl": 1}, {"word": "hand", "syl": 1}, {"word": "knee", "syl": 1}, {"word": "feet", "syl": 1}, {"word": "mother", "syl": 2}, {"word": "shoulder", "syl": 2}, {"word": "finger", "syl": 2}, {"word": "ankle", "syl": 2}, {"word": "daughter", "syl": 2}, {"word": "family", "syl": 3}, {"word": "grandfather", "syl": 3}, {"word": "remember", "syl": 3}], "traps": ["<strong>Corte a vogal fantasma (epêntese):</strong> diga <em>neck</em> (1 sílaba, NÃO <em>*néqui</em>) e <em>leg</em> (1 sílaba, NÃO <em>*légui</em>).", "<strong>Letras mudas de T01:</strong> <em>knee</em> (k mudo), <em>wrist</em> (w mudo), <em>thumb</em> (b mudo), <em>listen</em> (t mudo), <em>daughter</em> (gh mudo), <em>exhausted</em> (h mudo).", "<strong>Dica rápida para áudio:</strong> use o botão <strong>0.68× Lenta</strong> para notar o comprimento de <em>feet / cheek / leap</em>."], "quiz": [{"type": "listen_mcq", "listenWord": "feet", "prompt": "Ouça a palavra e escolha qual você ouviu:", "options": ["fit", "feet", "fat", "fate"], "answer": "feet", "tip": "«Feet» tem vogal longa /iː/."}, {"type": "listen_mcq", "listenWord": "mouth", "prompt": "Ouça a palavra e escolha qual você ouviu:", "options": ["mouse", "mouth", "most", "month"], "answer": "mouth", "tip": "«Mouth» termina com /θ/ (soprado entre os dentes)."}, {"type": "listen_mcq", "listenWord": "chin", "prompt": "Ouça a palavra e escolha qual você ouviu:", "options": ["shin", "chin", "skin", "seen"], "answer": "chin", "tip": "«Chin» (queixo) começa com o som explosivo /tʃ/."}, {"type": "mcq", "prompt": "Quantas sílabas (sons vocálicos) tem a palavra «mouth»?", "options": ["1", "2", "3", "4"], "answer": "1", "tip": "Apesar de ter «o» e «u», forma um único ditongo /aʊ/ → 1 sílaba!"}, {"type": "mcq", "prompt": "Em qual palavra a letra «ch» soa como /k/?", "options": ["cheek", "chest", "chin", "stomach"], "answer": "stomach", "tip": "«Stomach» pronuncia-se /ˈstʌmək/ (ch = /k/)."}, {"type": "mcq", "prompt": "Quantas sílabas tem «mother» e «daughter»?", "options": ["1 cada", "2 cada", "3 cada", "2 e 3"], "answer": "2 cada", "tip": "MO-ther (2) e DAUGH-ter (2)."}]}, {"id": "es-PR01-L01", "kind": "pron", "lang": "es", "theme": "ES-PR01", "lesson": 1, "title": "Consoantes & Vogais Puras PT→ES (T01)", "subtitle": "b/v, h muda, j/g(e,i), ñ, ll/y, r/rr e as 5 vogais sempre fechadas", "cefr": "A1–A2", "tags": ["pronuncia", "vogais-fechadas", "consoantes"], "sources": ["Gramática y Práctica (U1, U22–U24)", "Anotações de aula PT↔ES"], "linkedLessons": ["es-T01-L01", "es-T01-L02", "es-T01-L03"], "pronGroups": [{"title": "1. «h» muda e «b/v» com som único suave", "desc": "No espanhol, «h» nunca tem som (não aspire como em inglês!) e «b» e «v» soam praticamente iguais.", "pairs": [{"a": "el hombro", "aIpa": "/ˈom.bɾo/", "b": "el hermano", "bIpa": "/eɾˈma.no/", "note": "«h» totalmente mudo nos dois"}, {"a": "el hijo", "aIpa": "/ˈi.xo/", "b": "la hija", "bIpa": "/ˈi.xa/", "note": "«h» mudo + «j» forte na garganta"}, {"a": "la boca", "aIpa": "/ˈbo.ka/", "b": "la vista", "bIpa": "/ˈbis.ta/", "note": "b e v suaves bilabiais"}, {"a": "el abuelo", "aIpa": "/aˈβwe.lo/", "b": "la novia", "bIpa": "/ˈno.βja/", "note": "nunca vibre o «v» forte como no PT"}]}, {"title": "2. «j / g(e,i)» fortes e «ñ / ll / y» palatais", "desc": "O «j» em espanhol é sempre forte na garganta (/x/). Já «ñ» equivale ao «nh» e «ll/y» soam como /ʝ ~ ʎ/ (ou /ʃ/ no Rio da Prata).", "pairs": [{"a": "el ojo", "aIpa": "/ˈo.xo/", "b": "la ceja", "bIpa": "/ˈse.xa/", "note": "ambos com /x/ gutural firme"}, {"a": "la oreja", "aIpa": "/oˈɾe.xa/", "b": "la mejilla", "bIpa": "/meˈxi.ʝa/", "note": "nunca pronuncie «j» como no PT «janela»!"}, {"a": "el cuñado", "aIpa": "/kuˈɲa.ðo/", "b": "la uña", "bIpa": "/ˈu.ɲa/", "note": "«ñ» = /ɲ/ (nh)"}, {"a": "la rodilla", "aIpa": "/roˈði.ʝa/", "b": "el tobillo", "bIpa": "/toˈβi.ʝo/", "note": "«ll» palatal suave + vogal -a/-o pura"}]}, {"title": "3. As 5 vogais puras e «r / rr»", "desc": "Em espanhol, «e» e «o» finais NÃO viram /i/ nem /u/ como no português (*lechi, *tio → /ˈle.tʃe/, /ˈti.o/).", "pairs": [{"a": "el pelo", "aIpa": "/ˈpe.lo/", "b": "la barriga", "bIpa": "/baˈri.ɣa/", "note": "«r» simples × «rr» vibrante"}, {"a": "el rostro", "aIpa": "/ˈros.tɾo/", "b": "pelirrojo", "bIpa": "/pe.liˈro.xo/", "note": "«r» inicial sempre vibrante forte!"}, {"a": "los dientes", "aIpa": "/ˈdjen.tes/", "b": "el dedo", "bIpa": "/ˈde.ðo/", "note": "«d» suave e «e/o» fechados (sem reduzir)"}, {"a": "la nariz", "aIpa": "/naˈɾis/", "b": "el oído", "bIpa": "/oˈi.ðo/", "note": "hiato o-í-do bem separado!"}]}], "syllableGame": [{"word": "el pie", "syl": 2}, {"word": "ceja", "syl": 2}, {"word": "pelo", "syl": 2}, {"word": "boca", "syl": 2}, {"word": "labio", "syl": 2}, {"word": "ojo", "syl": 2}, {"word": "oído", "syl": 3}, {"word": "rodilla", "syl": 3}, {"word": "barbilla", "syl": 3}, {"word": "hermano", "syl": 3}, {"word": "abuelo", "syl": 3}, {"word": "párpado", "syl": 3}], "traps": ["<strong>Zero redução vocálica:</strong> pronuncie <em>el ojo</em> (/ˈo.xo/), NÃO <em>*o ôju</em>; <em>el diente</em> (/ˈdjen.te/), NÃO <em>*u dêntchi</em>!", "<strong>Nunca pronuncie «t» e «d» como «tch/dj»:</strong> em <em>tía, diente, tobillo, oído</em>, o «t» e «d» são secos/suaves (sem chiado!).", "<strong>Não pronuncie «z» como /z/ do português:</strong> em <em>cabeza, brazo, nariz, feliz</em>, o «z» soa /s/ (América) ou /θ/ (Espanha)."], "quiz": [{"type": "listen_mcq", "listenWord": "la mejilla", "prompt": "Ouça a palavra em espanhol e identifique qual é:", "options": ["la rodilla", "la mejilla", "la barbilla", "la oreja"], "answer": "la mejilla", "tip": "«Mejilla» (bochecha) combina /x/ forte e «ll» palatal."}, {"type": "listen_mcq", "listenWord": "el hombro", "prompt": "Ouça a palavra em espanhol e identifique qual é:", "options": ["el hombre", "el hombro", "el oído", "el ojo"], "answer": "el hombro", "tip": "O «h» em «el hombro» é mudo e termina em «o» puro."}, {"type": "mcq", "prompt": "Quantas sílabas tem «el oído» (somente «oído»)?", "options": ["1", "2", "3", "4"], "answer": "3", "tip": "O-í-do: o hiato acentual separa as vogais em 3 sílabas!"}, {"type": "mcq", "prompt": "Qual palavra NÃO tem «r» vibrante forte (tipo «rr»)?", "options": ["la rodilla", "la barriga", "pelirrojo", "la oreja"], "answer": "la oreja", "tip": "«R» simples entre vogais (oreja, nariz, cara) é brando/tap; inicial (rodilla) e «rr» (barriga, pelirrojo) são vibrantes fortes."}, {"type": "mcq", "prompt": "Qual erro um brasileiro mais comete ao ler «los dientes»?", "options": ["Dizer *dêntchis (palatalizando o «t» e trocando «e» por «i»).", "Fazer «l» claro.", "Dizer «d» suave.", "Pronunciar o «s» final."], "answer": "Dizer *dêntchis (palatalizando o «t» e trocando «e» por «i»).", "tip": "Mantenha «t» seco e vogal «e» fechada: /ˈdjen.tes/."}]}];
+
+    // -----------------------------------------------------------------------
+    // CLEAN FLAT-VECTOR SVG BOARDS (100% offline, zero broken links!)
+    // -----------------------------------------------------------------------
+    function buildBodySvg(items, isEs, opts) {
+      const coords = {
+        1:  { tx: 180, ty: 52,  px: 44,  py: 46,  side: "L" },  // head
+        2:  { tx: 145, ty: 108, px: 44,  py: 100, side: "L" },  // shoulder
+        3:  { tx: 112, ty: 162, px: 44,  py: 154, side: "L" },  // arm
+        4:  { tx: 100, ty: 205, px: 44,  py: 208, side: "L" },  // elbow
+        5:  { tx: 175, ty: 208, px: 44,  py: 262, side: "L" },  // belly/stomach
+        6:  { tx: 156, ty: 312, px: 44,  py: 316, side: "L" },  // knee
+        7:  { tx: 154, ty: 382, px: 44,  py: 376, side: "L" },  // ankle
+        8:  { tx: 184, ty: 88,  px: 316, py: 66,  side: "R" },  // neck
+        9:  { tx: 192, ty: 140, px: 316, py: 118, side: "R" },  // chest
+        10: { tx: 222, ty: 172, px: 316, py: 170, side: "R" },  // back
+        11: { tx: 274, ty: 226, px: 316, py: 222, side: "R" },  // hand
+        12: { tx: 284, ty: 246, px: 316, py: 272, side: "R" },  // finger
+        13: { tx: 205, ty: 294, px: 316, py: 318, side: "R" },  // leg
+        14: { tx: 208, ty: 396, px: 316, py: 366, side: "R" },  // foot
+        15: { tx: 226, ty: 408, px: 316, py: 408, side: "R" }   // toe
+      };
+      const figure = `
+        <rect x="-92" y="0" width="544" height="432" rx="16" fill="#f8fafc"/>
+        <!-- head & hair -->
+        <ellipse cx="180" cy="54" rx="28" ry="33" fill="#f3c6a5" stroke="#c9936d" stroke-width="1.8"/>
+        <path d="M153 46 C153 18, 207 18, 207 46 C201 34, 160 32, 153 46 Z" fill="#4b352a"/>
+        <circle cx="170" cy="52" r="2.2" fill="#2c201b"/><circle cx="190" cy="52" r="2.2" fill="#2c201b"/>
+        <path d="M173 68 Q180 74 187 68" fill="none" stroke="#9e5a42" stroke-width="2" stroke-linecap="round"/>
+        <!-- neck -->
+        <rect x="169" y="83" width="22" height="22" rx="6" fill="#ebb894"/>
+        <!-- arms -->
+        <path d="M135 112 L94 218 L112 224 L148 138 Z" fill="#f3c6a5" stroke="#c9936d" stroke-width="1.4"/>
+        <path d="M225 112 L266 218 L248 224 L212 138 Z" fill="#f3c6a5" stroke="#c9936d" stroke-width="1.4"/>
+        <!-- hands + fingers -->
+        <ellipse cx="96" cy="230" rx="10" ry="13" transform="rotate(14 96 230)" fill="#f3c6a5" stroke="#c9936d" stroke-width="1.4"/>
+        <path d="M88 238 L85 247 M93 241 L92 251 M99 241 L99 251 M104 238 L106 247" stroke="#c9936d" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="264" cy="230" rx="10" ry="13" transform="rotate(-14 264 230)" fill="#f3c6a5" stroke="#c9936d" stroke-width="1.4"/>
+        <path d="M256 238 L254 247 M261 241 L261 251 M267 241 L268 251 M272 238 L275 247" stroke="#c9936d" stroke-width="2" stroke-linecap="round"/>
+        <!-- legs & ankles -->
+        <rect x="148" y="255" width="25" height="136" rx="11" fill="#f3c6a5" stroke="#c9936d" stroke-width="1.4"/>
+        <rect x="187" y="255" width="25" height="136" rx="11" fill="#f3c6a5" stroke="#c9936d" stroke-width="1.4"/>
+        <!-- feet & toes -->
+        <path d="M148 386 L172 386 L172 406 C172 412, 134 414, 134 404 C134 396, 145 393, 148 386 Z" fill="#ebb894" stroke="#c9936d" stroke-width="1.4"/>
+        <path d="M188 386 L212 386 C215 393, 226 396, 226 404 C226 414, 188 412, 188 406 Z" fill="#ebb894" stroke="#c9936d" stroke-width="1.4"/>
+        <!-- torso shirt -->
+        <path d="M142 102 Q180 96 218 102 L240 132 L222 150 L214 140 L217 224 L143 224 L146 140 L138 150 L120 132 Z" fill="${isEs ? "#d97706" : "#1d4ed8"}" opacity="0.88" stroke="${isEs ? "#9a4a00" : "#142c5c"}" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- subtle back indicator dashed ring -->
+        <circle cx="222" cy="172" r="7" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 2"/>
+        <!-- shorts -->
+        <path d="M143 224 L217 224 L222 278 L184 278 L180 250 L176 278 L138 278 Z" fill="#334155" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- knees -->
+        <ellipse cx="160.5" cy="312" rx="8" ry="5" fill="none" stroke="#c9936d" stroke-width="1.3"/>
+        <ellipse cx="199.5" cy="312" rx="8" ry="5" fill="none" stroke="#c9936d" stroke-width="1.3"/>`;
+      return buildPinOverlay("-92 0 544 432", figure, items, coords, isEs, opts);
+    }
+
+    function buildFaceSvg(items, isEs, opts) {
+      const coords = {
+        1:  { tx: 145, ty: 56,  px: 44,  py: 48,  side: "L" },  // hair
+        2:  { tx: 162, ty: 98,  px: 44,  py: 98,  side: "L" },  // forehead
+        3:  { tx: 146, ty: 130, px: 44,  py: 146, side: "L" },  // eyebrow
+        4:  { tx: 148, ty: 152, px: 44,  py: 196, side: "L" },  // eye
+        5:  { tx: 136, ty: 198, px: 44,  py: 248, side: "L" },  // cheek
+        6:  { tx: 212, ty: 142, px: 316, py: 66,  side: "R" },  // eyelid
+        7:  { tx: 256, ty: 164, px: 316, py: 118, side: "R" },  // ear
+        8:  { tx: 186, ty: 178, px: 316, py: 166, side: "R" },  // nose
+        9:  { tx: 196, ty: 214, px: 316, py: 210, side: "R" },  // mouth
+        10: { tx: 188, ty: 230, px: 316, py: 248, side: "R" },  // lip
+        11: { tx: 180, ty: 218, px: 316, py: 284, side: "R" },  // tooth
+        12: { tx: 180, ty: 266, px: 180, py: 298, side: "C" }   // chin
+      };
+      const portrait = `
+        <rect x="-92" y="0" width="544" height="328" rx="16" fill="#f8fafc"/>
+        <!-- neck & shoulders -->
+        <rect x="148" y="252" width="64" height="44" rx="16" fill="#e5af8a"/>
+        <!-- ears -->
+        <ellipse cx="102" cy="166" rx="14" ry="24" fill="#ebb894" stroke="#c9936d" stroke-width="1.8"/>
+        <ellipse cx="258" cy="166" rx="14" ry="24" fill="#ebb894" stroke="#c9936d" stroke-width="1.8"/>
+        <!-- face -->
+        <path d="M108 134 C106 68, 254 68, 252 134 C252 214, 224 270, 180 272 C136 270, 108 214, 108 134 Z" fill="#f4cbb0" stroke="#c9936d" stroke-width="2"/>
+        <!-- hair -->
+        <path d="M100 144 C94 58, 138 30, 182 32 C230 34, 266 64, 260 144 C248 106, 226 84, 180 86 C138 88, 114 106, 100 144 Z" fill="#4b352a" stroke="#36241b" stroke-width="1.4"/>
+        <!-- eyebrows -->
+        <path d="M128 132 Q146 122 164 130" fill="none" stroke="#4b352a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M196 130 Q214 122 232 132" fill="none" stroke="#4b352a" stroke-width="5" stroke-linecap="round"/>
+        <!-- eyelids & eyes -->
+        <path d="M129 149 Q146 138 163 149" fill="none" stroke="#b98360" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M197 149 Q214 138 231 149" fill="none" stroke="#b98360" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="146" cy="154" rx="16" ry="10" fill="#fff" stroke="#3b2d26" stroke-width="1.8"/>
+        <ellipse cx="214" cy="154" rx="16" ry="10" fill="#fff" stroke="#3b2d26" stroke-width="1.8"/>
+        <circle cx="146" cy="154" r="6.5" fill="#2e6f5b"/><circle cx="146" cy="154" r="3" fill="#182230"/><circle cx="149" cy="151" r="1.8" fill="#fff"/>
+        <circle cx="214" cy="154" r="6.5" fill="#2e6f5b"/><circle cx="214" cy="154" r="3" fill="#182230"/><circle cx="217" cy="151" r="1.8" fill="#fff"/>
+        <!-- cheeks -->
+        <ellipse cx="132" cy="196" rx="15" ry="9" fill="#ef8a7a" opacity="0.35"/>
+        <ellipse cx="228" cy="196" rx="15" ry="9" fill="#ef8a7a" opacity="0.35"/>
+        <!-- nose -->
+        <path d="M180 156 L176 184 Q180 192 189 185" fill="none" stroke="#c0845d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- mouth, lips & teeth -->
+        <path d="M150 212 Q180 242 210 212 Q180 218 150 212 Z" fill="#c95b5b" stroke="#963c3c" stroke-width="1.6"/>
+        <path d="M156 213 Q180 218 204 213 L200 222 Q180 226 160 222 Z" fill="#ffffff"/>
+        <path d="M158 228 Q180 240 202 228" fill="none" stroke="#b94c4c" stroke-width="3" stroke-linecap="round" opacity="0.65"/>`;
+      return buildPinOverlay("-92 0 544 328", portrait, items, coords, isEs, opts);
+    }
+
+    function buildFamilySvg(items, isEs, opts) {
+      const nodes = [
+        { n: 1,  x: 92,  y: 52,  bg: "#dbeafe", lbl: "👴", tag: isEs ? "Abuelo" : "Grandpa" },
+        { n: 2,  x: 196, y: 52,  bg: "#fce7f3", lbl: "👵", tag: isEs ? "Abuela" : "Grandma" },
+        { n: 11, x: 404, y: 52,  bg: "#fef3c7", lbl: "👴", tag: isEs ? "Suegro" : "Father-in-law" },
+        { n: 12, x: 508, y: 52,  bg: "#fde68a", lbl: "👵", tag: isEs ? "Suegra" : "Mother-in-law" },
+        { n: 5,  x: 56,  y: 148, bg: "#e0f2fe", lbl: "👨", tag: isEs ? "Tío" : "Uncle" },
+        { n: 6,  x: 136, y: 148, bg: "#fae8ff", lbl: "👩", tag: isEs ? "Tía" : "Aunt" },
+        { n: 3,  x: 226, y: 148, bg: "#dbeafe", lbl: "👨", tag: isEs ? "Padre" : "Father" },
+        { n: 4,  x: 314, y: 148, bg: "#fce7f3", lbl: "👩", tag: isEs ? "Madre" : "Mother" },
+        { n: 13, x: 486, y: 148, bg: "#fef3c7", lbl: "🧑", tag: isEs ? "Cuñado/a" : "In-law" },
+        { n: 10, x: 96,  y: 238, bg: "#e2e8f0", lbl: "🧑", tag: isEs ? "Primo/a" : "Cousin" },
+        { n: 7,  x: 192, y: 238, bg: "#e0e7ff", lbl: "👦", tag: isEs ? "Hermano" : "Brother" },
+        { n: 8,  x: 274, y: 238, bg: "#fce7f3", lbl: "👧", tag: isEs ? "Hermana" : "Sister" },
+        { n: 9,  x: 454, y: 238, bg: "#ccfbf1", lbl: "💍", tag: isEs ? "Esposo/a" : "Spouse" },
+        { n: 14, x: 344, y: 318, bg: "#dbeafe", lbl: "👦", tag: isEs ? "Hijo" : "Son" },
+        { n: 15, x: 424, y: 318, bg: "#fce7f3", lbl: "👧", tag: isEs ? "Hija" : "Daughter" },
+        { n: 16, x: 516, y: 318, bg: "#f1f5f9", lbl: "👶", tag: isEs ? "Nieto/a" : "Grandchild" }
+      ];
+      const lines = `
+        <rect x="0" y="0" width="580" height="372" rx="16" fill="#f8fafc"/>
+        <line x1="92" y1="52" x2="196" y2="52" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="144" y1="52" x2="144" y2="96" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="56" y1="96" x2="226" y2="96" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="56" y1="96" x2="56" y2="148" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="226" y1="96" x2="226" y2="148" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="56" y1="148" x2="136" y2="148" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="96" y1="148" x2="96" y2="238" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="226" y1="148" x2="314" y2="148" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="270" y1="148" x2="270" y2="192" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="192" y1="192" x2="366" y2="192" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="192" y1="192" x2="192" y2="238" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="274" y1="192" x2="274" y2="238" stroke="#94a3b8" stroke-width="2.2"/>
+        <line x1="366" y1="192" x2="366" y2="238" stroke="#d97706" stroke-width="2.5"/>
+        <line x1="404" y1="52" x2="508" y2="52" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <line x1="456" y1="52" x2="456" y2="192" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="456" y1="104" x2="486" y2="104" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="486" y1="104" x2="486" y2="148" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="454" y1="192" x2="454" y2="238" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="366" y1="238" x2="454" y2="238" stroke="#0f766e" stroke-width="3"/>
+        <line x1="410" y1="238" x2="410" y2="280" stroke="#0f766e" stroke-width="2.2"/>
+        <line x1="344" y1="280" x2="424" y2="280" stroke="#0f766e" stroke-width="2.2"/>
+        <line x1="344" y1="280" x2="344" y2="318" stroke="#0f766e" stroke-width="2.2"/>
+        <line x1="424" y1="280" x2="424" y2="318" stroke="#0f766e" stroke-width="2.2"/>
+        <line x1="424" y1="318" x2="516" y2="318" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="18" y="356" font-size="10" fill="#64748b" font-weight="700">——— ${isEs ? "Familia de origen / hijos" : "Blood family / children"}   ·   - - - ${isEs ? "Familia política (suegros/cuñados)" : "In-laws"}</text>
+      `;
+      const meNode = `
+        <g transform="translate(366,238)">
+          <circle r="24" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+          <text y="-1" font-size="15" text-anchor="middle" dominant-baseline="central">⭐</text>
+          <text y="33" font-size="10" font-weight="800" fill="#9a4a00" text-anchor="middle">${isEs ? "YO" : "ME"}</text>
+        </g>`;
+
+      const pinNodes = nodes.map(nd => {
+        const pinKey = `${opts.boardId}:${nd.n}`;
+        const mKey = `${opts.lessonId}:${pinKey}`;
+        const activeCls = opts.activePin === pinKey ? " is-active" : "";
+        const mCls = opts.mastered.has(mKey) ? " is-mastered" : "";
+        const esCls = isEs ? " is-es" : "";
+        const showLbl = !opts.hideLabels || opts.revealed.has(pinKey);
+        return `
+          <g class="svg-pin${esCls}${activeCls}${mCls}" data-pin-key="${esc(pinKey)}" data-pin-num="${nd.n}" transform="translate(${nd.x},${nd.y})">
+            <circle r="21" fill="${nd.bg}" stroke="#cbd5e1" stroke-width="1.6"/>
+            <text y="1" font-size="16" style="font-weight:400;">${nd.lbl}</text>
+            <g transform="translate(15,-16)">
+              <circle class="pin-bg" r="10"/>
+              <text font-size="10">${nd.n}</text>
+            </g>
+            <text y="30" class="svg-label-txt ${showLbl ? "" : "is-hidden"}" text-anchor="middle">${esc(nd.tag)}</text>
+          </g>`;
+      }).join("");
+      return `<svg viewBox="0 0 580 372" role="img" aria-label="Family tree">${lines}${meNode}${pinNodes}</svg>`;
+    }
+
+    function buildPinOverlay(viewBox, bgSvg, items, coords, isEs, opts) {
+      const pinsHtml = items.map(it => {
+        const c = coords[it.n];
+        if (!c) return "";
+        const pinKey = `${opts.boardId}:${it.n}`;
+        const mKey = `${opts.lessonId}:${pinKey}`;
+        const activeCls = opts.activePin === pinKey ? " is-active" : "";
+        const mCls = opts.mastered.has(mKey) ? " is-mastered" : "";
+        const esCls = isEs ? " is-es" : "";
+        const showLbl = !opts.hideLabels || opts.revealed.has(pinKey);
+        // Place labels on OUTER margin of pins so they NEVER collide with figure!
+        const anchor = c.side === "L" ? "end" : (c.side === "R" ? "start" : "middle");
+        const lx = c.side === "L" ? c.px - 15 : (c.side === "R" ? c.px + 15 : c.px);
+        const ly = c.side === "C" ? c.py + 21 : c.py + 3.5;
+        const shortWord = it.word.split(" / ")[0].replace(/ \(pl\.[^)]+\)/, "").replace(/ \(la [^)]+\)/, "");
+        return `
+          <line x1="${c.px}" y1="${c.py}" x2="${c.tx}" y2="${c.ty}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+          <circle cx="${c.tx}" cy="${c.ty}" r="3.2" fill="${isEs ? "#b45309" : "#142c5c"}"/>
+          <g class="svg-pin${esCls}${activeCls}${mCls}" data-pin-key="${esc(pinKey)}" data-pin-num="${it.n}" transform="translate(${c.px},${c.py})">
+            <circle class="pin-bg" r="11"/>
+            <text>${it.n}</text>
+          </g>
+          ${showLbl ? `<text x="${lx}" y="${ly}" text-anchor="${anchor}" class="svg-label-txt ${opts.revealed.has(pinKey) ? "is-revealed" : ""}" data-pin-key="${esc(pinKey)}" data-pin-num="${it.n}">${esc(shortWord)}</text>` : ""}`;
+      }).join("");
+      return `<svg viewBox="${viewBox}" role="img" aria-label="Visual vocabulary diagram">${bgSvg}${pinsHtml}</svg>`;
+    }
+
+    function miniIconSvg(name) {
+      const icons = {
+        eye: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#e0f2fe"/><path d="M10 32 Q32 12 54 32 Q32 52 10 32 Z" fill="#fff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="32" cy="32" r="9" fill="#2563eb"/><circle cx="32" cy="32" r="4" fill="#0f172a"/><circle cx="35" cy="29" r="2" fill="#fff"/></svg>`,
+        ear: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#fef3c7"/><path d="M24 22 C24 12, 44 12, 44 26 C44 36, 36 40, 36 46 C36 52, 26 52, 26 44" fill="#f3c6a5" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/><path d="M30 24 C34 20, 38 24, 36 30 C34 34, 30 34, 31 39" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round"/></svg>`,
+        nose: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#e6f7f5"/><path d="M32 14 L25 39 Q32 46 41 39" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 30 Q20 26 18 22 M48 26 Q52 22 50 18" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        mouth: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#ffe4e6"/><path d="M14 29 Q32 48 50 29 Q32 34 14 29 Z" fill="#e11d48" stroke="#9f1239" stroke-width="2"/><path d="M19 30 Q32 33 45 30 L42 36 Q32 39 22 36 Z" fill="#fff"/></svg>`,
+        hand: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#f3e8ff"/><path d="M22 36 L22 22 C22 19 26 19 26 22 L26 30 L26 16 C26 13 30 13 30 16 L30 29 L31 14 C31 11 35 11 35 14 L35 29 L36 18 C36 15 40 15 40 18 L40 34 L44 30 C47 28 49 32 46 35 L38 46 C34 51 24 49 22 36 Z" fill="#f3c6a5" stroke="#6b21a8" stroke-width="2" stroke-linejoin="round"/></svg>`,
+        happy: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#fef08a" stroke="#ca8a04" stroke-width="2.4"/><circle cx="22" cy="26" r="3.2" fill="#422006"/><circle cx="42" cy="26" r="3.2" fill="#422006"/><path d="M19 38 Q32 51 45 38" fill="none" stroke="#422006" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+        sad: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/><circle cx="22" cy="26" r="3" fill="#1e3a8a"/><circle cx="42" cy="26" r="3" fill="#1e3a8a"/><path d="M21 44 Q32 34 43 44" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/><path d="M44 31 Q47 37 44 40 Q41 37 44 31 Z" fill="#3b82f6"/></svg>`,
+        angry: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/><path d="M17 21 L27 26 M47 21 L37 26" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="30" r="2.8" fill="#7f1d1d"/><circle cx="42" cy="30" r="2.8" fill="#7f1d1d"/><path d="M21 44 Q32 36 43 44" fill="none" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/></svg>`,
+        scared: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.4"/><circle cx="22" cy="25" r="4.5" fill="#fff" stroke="#312e81" stroke-width="1.8"/><circle cx="42" cy="25" r="4.5" fill="#fff" stroke="#312e81" stroke-width="1.8"/><circle cx="22" cy="25" r="1.8" fill="#312e81"/><circle cx="42" cy="25" r="1.8" fill="#312e81"/><ellipse cx="32" cy="42" rx="6" ry="7" fill="#312e81"/></svg>`,
+        surprised: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#ffedd5" stroke="#ea580c" stroke-width="2.4"/><path d="M17 19 Q22 15 27 19 M37 19 Q42 15 47 19" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="27" r="3.4" fill="#7c2d12"/><circle cx="42" cy="27" r="3.4" fill="#7c2d12"/><circle cx="32" cy="43" r="6" fill="none" stroke="#7c2d12" stroke-width="3"/></svg>`,
+        tired: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#f1f5f9" stroke="#475569" stroke-width="2.4"/><path d="M17 28 Q22 31 27 28 M37 28 Q42 31 47 28" fill="none" stroke="#334155" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="6" ry="4" fill="#334155"/><text x="49" y="19" font-size="13" font-weight="800" fill="#475569">z</text></svg>`,
+        bored: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#e2e8f0" stroke="#64748b" stroke-width="2.4"/><line x1="17" y1="26" x2="27" y2="26" stroke="#334155" stroke-width="3" stroke-linecap="round"/><line x1="37" y1="26" x2="47" y2="26" stroke="#334155" stroke-width="3" stroke-linecap="round"/><line x1="22" y1="42" x2="42" y2="42" stroke="#334155" stroke-width="3" stroke-linecap="round"/></svg>`,
+        worried: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/><path d="M17 23 L26 20 M47 23 L38 20" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="29" r="3" fill="#78350f"/><circle cx="42" cy="29" r="3" fill="#78350f"/><path d="M20 43 Q26 39 32 43 Q38 47 44 43" fill="none" stroke="#78350f" stroke-width="2.8" stroke-linecap="round"/></svg>`
+      };
+      return icons[name] || icons.happy;
+    }
+
+    // -----------------------------------------------------------------------
+    // STATE & HELPERS
+    // -----------------------------------------------------------------------
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let isTeacher = false;
+    let isDemoMode = false;
+    let myLangs = ["en", "es"];
+    let homeTab = "pack";
+    let activeLesson = null;
+    let lessonSubTab = "board";
+    let hideLabels = false;
+    let showPt = true;
+    let slowAudio = false;
+    let selectedAccent = { en: "en-US", es: "es-ES" };
+    let activePin = null;
+    let revealedPins = new Set();
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcDeck = [];
+    let quizAnswers = {};
+    let isQuizGraded = false;
+    let lastFocusedInput = null;
+    let sylGuesses = {};
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function normStr(s) {
+      return String(s ?? "").toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[.,?!¿¡:;]/g, "").replace(/\s+/g, " ").trim();
+    }
+    function stripAcc(s) { return normStr(s).normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+    function storageKey() { return `lk_vocab_prog_${currentUser?.uid || "demo"}`; }
+    function loadProg() {
+      try {
+        const raw = localStorage.getItem(storageKey());
+        if (raw) {
+          const obj = JSON.parse(raw);
+          return { mastered: new Set(obj.mastered || []), quizBest: obj.quizBest || {} };
+        }
+      } catch {}
+      return { mastered: new Set(), quizBest: {} };
+    }
+    function saveProg(p) {
+      try {
+        localStorage.setItem(storageKey(), JSON.stringify({ mastered: Array.from(p.mastered), quizBest: p.quizBest }));
+      } catch {}
+    }
+
+    // SpeechSynthesis audio helper
+    function speakText(text, langCode) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Seu navegador não suporta leitura de áudio nativa.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(String(text || "").trim());
+        const target = selectedAccent[langCode] || (langCode === "es" ? "es-ES" : "en-US");
+        utt.lang = target;
+        utt.rate = slowAudio ? 0.68 : 0.95;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const exact = voices.find(v => v.lang && v.lang.toLowerCase() === target.toLowerCase());
+        const prefix = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langCode));
+        if (exact) utt.voice = exact;
+        else if (prefix) utt.voice = prefix;
+        window.speechSynthesis.speak(utt);
+      } catch {
+        showToast("Não foi possível reproduzir o áudio neste dispositivo.");
+      }
+    }
+
+    function speakPair(a, b, langCode) {
+      if (!("speechSynthesis" in window)) { showToast("Áudio nativo indisponível."); return; }
+      window.speechSynthesis.cancel();
+      const target = selectedAccent[langCode] || (langCode === "es" ? "es-ES" : "en-US");
+      const voices = window.speechSynthesis.getVoices() || [];
+      const match = voices.find(v => v.lang?.toLowerCase() === target.toLowerCase()) || voices.find(v => v.lang?.toLowerCase().startsWith(langCode));
+      const u1 = new SpeechSynthesisUtterance(a);
+      u1.lang = target; u1.rate = slowAudio ? 0.68 : 0.92; if (match) u1.voice = match;
+      const u2 = new SpeechSynthesisUtterance(b);
+      u2.lang = target; u2.rate = slowAudio ? 0.68 : 0.92; if (match) u2.voice = match;
+      u1.onend = () => setTimeout(() => window.speechSynthesis.speak(u2), 380);
+      window.speechSynthesis.speak(u1);
+    }
+
+    function resolveLanguages(acc) {
+      if (acc && Array.isArray(acc.languages)) {
+        const cleaned = VALID_LANG_CODES.filter(c => acc.languages.includes(c));
+        if (cleaned.length) return cleaned;
+      }
+      const out = ["en"];
+      if (acc && (acc.esStartUnit || acc.esMaxUnitAllowed || acc.esCefrLevel)) out.push("es");
+      if (acc && (acc.itStartUnit || acc.itMaxUnitAllowed || acc.itCefrLevel)) out.push("it");
+      return out;
+    }
+
+    function setOnlyTop(id) { ["viewLoading", "viewLogin", "viewApp"].forEach(v => $(v).classList.toggle("hidden", v !== id)); }
+    function setOnlySub(id) { ["viewHome", "viewLesson"].forEach(v => $(v).classList.toggle("hidden", v !== id)); }
+
+    function renderSidebar() {
+      const nav = $("vocabNav");
+      if (isTeacher) {
+        nav.innerHTML = `
+          <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+          <div class="nav-divider"></div>
+          <a class="nav-btn" href="./index.html">📘 Exercícios (EN)</a>
+          <a class="nav-btn" href="./exercicios-es.html?painel=professor">🇪🇸 Exercícios ES (Prof.)</a>
+          <button id="sNavVocab" class="nav-btn active" type="button">🖼️ Vocabulário &amp; Pronúncia</button>
+          <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+          <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
+          <a class="nav-btn" href="./avaliacoes-professor.html">🧾 Avaliações A/B/C</a>`;
+      } else {
+        nav.innerHTML = `
+          <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
+          <div class="nav-divider"></div>
+          ${myLangs.includes("en") ? `<a class="nav-btn" href="./index.html">📘 Exercícios (EN)</a>` : ""}
+          ${myLangs.includes("es") ? `<a class="nav-btn" href="./exercicios-es.html">🇪🇸 Exercícios (ES)</a>` : ""}
+          <button id="sNavVocab" class="nav-btn active" type="button">🖼️ Vocabulário &amp; Pronúncia</button>
+          <a class="nav-btn" href="./diario.html">📓 Meu Diário</a>
+          <a class="nav-btn" href="./avaliacoes.html">🧾 Avaliações</a>
+          <div class="nav-divider"></div>
+          <a class="nav-btn" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
+          <a class="nav-btn" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+          <a class="nav-btn" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>`;
+      }
+      $("sNavVocab")?.addEventListener("click", () => { renderHome(); setOnlySub("viewHome"); });
+    }
+
+    function allowedLessons() {
+      if (isTeacher || isDemoMode) return VOCAB_LESSONS;
+      return VOCAB_LESSONS.filter(ls => myLangs.includes(ls.lang));
+    }
+
+    // -----------------------------------------------------------------------
+    // HOME / CATALOG VIEW
+    // -----------------------------------------------------------------------
+    function renderHome() {
+      const prog = loadProg();
+      const vis = allowedLessons();
+      $("kpiPublished").textContent = String(vis.length);
+      $("kpiThemes").textContent = `${VOCAB_THEMES.length}+`;
+      $("kpiPron").textContent = String(PRON_TRACKS.length);
+      $("kpiMastered").textContent = String(prog.mastered.size);
+      $("btnQuickEnT01").classList.toggle("hidden", !vis.some(l => l.id === "en-T01-L01"));
+      $("btnQuickEsT01").classList.toggle("hidden", !vis.some(l => l.id === "es-T01-L01"));
+
+      document.querySelectorAll("#homeTabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.htab === homeTab));
+      const langF = $("filterLang").value;
+      const q = normStr($("searchCatalog").value);
+      const wrap = $("homeContent");
+
+      if (homeTab === "pack") {
+        const list = vis.filter(ls => {
+          if (langF !== "all" && ls.lang !== langF) return false;
+          if (q && !normStr(`${ls.id} ${ls.title} ${ls.subtitle} ${ls.theme} ${(ls.tags||[]).join(" ")} ${(ls.sources||[]).join(" ")}`).includes(q)) return false;
+          return true;
+        });
+        if (!list.length) {
+          wrap.innerHTML = `<div class="alert alert-info">Nenhuma aula encontrada para este filtro.</div>`;
+          return;
+        }
+        wrap.innerHTML = `<div class="grid-cards">${list.map(ls => {
+          const isPr = ls.kind === "pron";
+          const cls = isPr ? "is-pr" : (ls.lang === "es" ? "is-es" : "is-en");
+          const langBadge = ls.lang === "es" ? `<span class="badge badge-es">ES</span>` : `<span class="badge badge-en">EN</span>`;
+          const kindBadge = isPr ? `<span class="badge badge-pr">🎙️ Pronúncia</span>` : `<span class="badge badge-neutral">🖼️ Visual</span>`;
+          const best = prog.quizBest[ls.id];
+          const scoreBadge = best !== undefined ? `<span class="badge ${best >= 80 ? "badge-ok" : "badge-warn"}">Quiz: ${best}%</span>` : "";
+          const countItems = isPr
+            ? `${ls.pronGroups.reduce((s,g)=>s+g.pairs.length,0)} pares`
+            : `${ls.boards.reduce((s,b)=>s+(b.items||b.cards||[]).length,0)} itens`;
+          return `
+            <article class="item-card is-live ${cls}">
+              <div class="item-card-head">
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">${langBadge}${kindBadge}<span class="badge badge-neutral">${esc(ls.cefr)}</span></div>
+                ${scoreBadge}
+              </div>
+              <div style="font-size:0.73rem; font-weight:700; color:var(--muted);">${esc(ls.id)}</div>
+              <div class="item-card-title">${esc(ls.title)}</div>
+              <div class="item-card-sub">${esc(ls.subtitle)}</div>
+              <div class="item-card-foot">
+                <span style="font-size:0.76rem; color:var(--muted);">${countItems} · ${ls.quiz.length} q.</span>
+                <button class="btn btn-sm ${isPr ? "btn-pr" : (ls.lang === "es" ? "btn-es" : "btn-primary")}" type="button" data-open-lesson="${esc(ls.id)}">Abrir aula →</button>
+              </div>
+            </article>`;
+        }).join("")}</div>`;
+      } else if (homeTab === "themes") {
+        const list = VOCAB_THEMES.filter(t => !q || normStr(`${t.id} ${t.title} ${t.desc} ${t.sources.join(" ")}`).includes(q));
+        wrap.innerHTML = `<div class="grid-cards">${list.map(t => {
+          const liveInTheme = vis.filter(l => l.theme === t.id);
+          return `
+            <article class="item-card ${liveInTheme.length ? "is-live is-en" : "is-soon"}">
+              <div class="item-card-head">
+                <span class="badge ${liveInTheme.length ? "badge-ok" : "badge-neutral"}">${esc(t.id)} · ${liveInTheme.length ? `✓ ${liveInTheme.length} aulas` : "Em breve"}</span>
+                <span class="badge badge-neutral">${esc(t.cefr)}</span>
+              </div>
+              <div class="item-card-title">${esc(t.title)}</div>
+              <div class="item-card-sub">${esc(t.desc)}</div>
+              <div style="font-size:0.74rem; color:var(--muted);"><strong>Slots:</strong> ${esc(t.plannedSlots)}</div>
+              <div style="font-size:0.73rem; color:var(--muted);"><strong>Drive:</strong> ${esc(t.sources.slice(0,3).join(" · "))}${t.sources.length > 3 ? "…" : ""}</div>
+              ${liveInTheme.length ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;">${liveInTheme.map(l => `<button class="btn btn-sm" type="button" data-open-lesson="${esc(l.id)}">${l.lang.toUpperCase()}-L0${l.lesson}</button>`).join("")}</div>` : ""}
+            </article>`;
+        }).join("")}</div>`;
+      } else {
+        const list = PRON_TRACKS.filter(p => {
+          if (langF !== "all" && p.lang !== langF) return false;
+          if (q && !normStr(`${p.id} ${p.title} ${p.desc}`).includes(q)) return false;
+          return true;
+        });
+        wrap.innerHTML = `<div class="grid-cards">${list.map(p => {
+          const liveInPr = vis.filter(l => l.theme === p.id);
+          return `
+            <article class="item-card ${liveInPr.length ? "is-live is-pr" : "is-soon"}">
+              <div class="item-card-head">
+                <span class="badge ${p.lang === "es" ? "badge-es" : "badge-en"}">${esc(p.id)}</span>
+                <span class="badge ${liveInPr.length ? "badge-ok" : "badge-neutral"}">${liveInPr.length ? "✓ Pacote 1" : "Em breve"}</span>
+              </div>
+              <div class="item-card-title">${esc(p.title)}</div>
+              <div class="item-card-sub">${esc(p.desc)}</div>
+              <div class="item-card-foot">
+                <span class="badge badge-neutral">${esc(p.cefr)}</span>
+                ${liveInPr.length ? `<button class="btn btn-sm btn-pr" type="button" data-open-lesson="${esc(liveInPr[0].id)}">Abrir lab →</button>` : `<span style="font-size:0.75rem; color:var(--muted);">Estrutura pronta</span>`}
+              </div>
+            </article>`;
+        }).join("")}</div>`;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // LESSON VIEW
+    // -----------------------------------------------------------------------
+    function openLesson(id, keepTab = false) {
+      const ls = VOCAB_LESSONS.find(x => x.id === id);
+      if (!ls) return;
+      activeLesson = ls;
+      activePin = null;
+      revealedPins = new Set();
+      quizAnswers = {};
+      isQuizGraded = false;
+      sylGuesses = {};
+      if (!keepTab) lessonSubTab = ls.kind === "pron" ? "pairs" : "board";
+
+      // Header badges & cross links
+      const isEs = ls.lang === "es";
+      $("lessonMetaBadges").innerHTML = `
+        <span class="badge ${isEs ? "badge-es" : "badge-en"}">${isEs ? "ES · Español" : "EN · English"}</span>
+        <span class="badge ${ls.kind === "pron" ? "badge-pr" : "badge-neutral"}">${ls.kind === "pron" ? "🎙️ Laboratório de Pronúncia" : "🖼️ Prancha Visual"}</span>
+        <span class="badge badge-neutral">${esc(ls.cefr)}</span>
+        <span class="badge badge-neutral">${esc(ls.id)}</span>`;
+      $("lessonTitle").textContent = ls.title;
+      $("lessonSubtitle").textContent = ls.subtitle;
+
+      const links = [...(ls.linkedPron || []), ...(ls.linkedLessons || [])]
+        .filter((x, i, a) => a.indexOf(x) === i)
+        .map(lid => VOCAB_LESSONS.find(o => o.id === lid))
+        .filter(Boolean);
+      $("lessonCrossLinks").innerHTML = links.map(o =>
+        `<button class="btn btn-sm ${o.kind === "pron" ? "btn-pr" : (o.lang === "es" ? "btn-es" : "")}" type="button" data-open-lesson="${esc(o.id)}">${o.kind === "pron" ? "🎙️ " : "↔ "}${esc(o.id)}</button>`
+      ).join("");
+
+      // Voice dropdown
+      const vs = $("selVoice");
+      if (isEs) {
+        vs.innerHTML = `<option value="es-ES">🇪🇸 Espanhol (ES)</option><option value="es-MX">🇲🇽 Espanhol (MX)</option>`;
+        vs.value = selectedAccent.es;
+      } else {
+        vs.innerHTML = `<option value="en-US">🇺🇸 Inglês (US)</option><option value="en-GB">🇬🇧 Inglês (UK)</option>`;
+        vs.value = selectedAccent.en;
+      }
+      $("btnToggleLabels").classList.toggle("hidden", ls.kind === "pron");
+      $("btnTogglePt").classList.toggle("hidden", ls.kind === "pron");
+      syncToolbarBtns();
+
+      // Prepare flashcard deck for vocab lessons
+      if (ls.kind === "vocab") {
+        fcDeck = [];
+        ls.boards.forEach(b => {
+          (b.items || b.cards || []).forEach(it => fcDeck.push({ ...it, boardTitle: b.title, masterKey: `${ls.id}:${b.id}:${it.n}` }));
+        });
+        fcIndex = 0; fcFlipped = false;
+      }
+
+      renderLessonTabs();
+      renderLessonBody();
+      setOnlySub("viewLesson");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncToolbarBtns() {
+      $("btnToggleLabels").textContent = hideLabels ? "👁️ Revelar todos os rótulos" : "🙈 Ocultar rótulos";
+      $("btnToggleLabels").classList.toggle("btn-toggle-on", hideLabels);
+      $("btnTogglePt").textContent = showPt ? "🇧🇷 PT visível" : "🇧🇷 PT oculto";
+      $("btnTogglePt").classList.toggle("btn-toggle-on", !showPt);
+      $("btnToggleSlow").textContent = slowAudio ? "🐢 Lenta (0.68×)" : "🔊 Normal (0.95×)";
+      $("btnToggleSlow").classList.toggle("btn-toggle-on", slowAudio);
+      $("voiceWarn").textContent = ("speechSynthesis" in window) ? "" : "Áudio nativo indisponível neste navegador";
+    }
+
+    function renderLessonTabs() {
+      const tabs = activeLesson.kind === "pron"
+        ? [{ k: "pairs", l: "🎧 Pares Mínimos & Sons" }, { k: "syllables", l: "🥁 Jogo das Sílabas" }, { k: "quiz", l: `✅ Quiz Auditivo (${activeLesson.quiz.length})` }]
+        : [{ k: "board", l: "🖼️ Pranchas Visuais" }, { k: "flash", l: `🃏 Flashcards (${fcDeck.length})` }, { k: "quiz", l: `✅ Mini-Quiz (${activeLesson.quiz.length})` }];
+      $("lessonSubTabs").innerHTML = tabs.map(t =>
+        `<button class="tab-btn ${lessonSubTab === t.k ? "active" : ""}" data-ltab="${t.k}" type="button">${esc(t.l)}</button>`
+      ).join("");
+    }
+
+    function renderExtrasHtml(ls) {
+      const trapsHtml = ls.traps?.length ? `
+        <div class="trap-box">
+          <strong>⚠️ Olho vivo (PT ↔ ${ls.lang.toUpperCase()}):</strong>
+          <ul>${ls.traps.map(t => `<li>${t}</li>`).join("")}</ul>
+        </div>` : "";
+      const sentsHtml = ls.sentences?.length ? `
+        <div class="sent-box">
+          <strong style="color:var(--primary); font-size:0.9rem;">💬 Frases reais para usar em conversação</strong>
+          <div style="margin-top:6px;">
+            ${ls.sentences.map(s => `
+              <div class="sent-row">
+                <button class="icon-btn" type="button" data-speak="${esc(s.text)}" aria-label="Ouvir frase">🔊</button>
+                <div>
+                  <div style="font-size:0.92rem; font-weight:600; color:var(--primary);">${esc(s.text)}</div>
+                  ${showPt ? `<div style="font-size:0.81rem; color:var(--muted);">${esc(s.pt)}</div>` : ""}
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>` : "";
+      const srcHtml = ls.sources?.length ? `
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:8px;">
+          <strong>Fontes do Google Drive:</strong> ${ls.sources.map(esc).join(" · ")}
+        </div>` : "";
+      return trapsHtml + sentsHtml + srcHtml;
+    }
+
+    function renderLessonBody() {
+      const ls = activeLesson;
+      const body = $("lessonBody");
+      const prog = loadProg();
+      const isEs = ls.lang === "es";
+
+      if (ls.kind === "vocab" && lessonSubTab === "board") {
+        const boardsHtml = ls.boards.map(b => {
+          const opts = { activePin, revealed: revealedPins, hideLabels, mastered: prog.mastered, lessonId: ls.id, boardId: b.id };
+          if (b.svgKey === "cards") {
+            return `
+              <div class="board-block">
+                <div class="board-title">${esc(b.title)}</div>
+                <div class="board-hint">${esc(b.hint)}</div>
+                <div class="visual-deck">
+                  ${b.cards.map(c => {
+                    const key = `${ls.id}:${b.id}:${c.n}`;
+                    const done = prog.mastered.has(key);
+                    const masked = hideLabels && !revealedPins.has(key);
+                    return `
+                      <div class="v-card ${done ? "is-mastered" : ""}" data-card-key="${esc(key)}" data-speak="${esc(c.speak || c.word)}">
+                        <div class="v-icon-wrap">${miniIconSvg(c.icon)}</div>
+                        <div>${masked ? `<span class="w-mask">clique p/ revelar</span>` : `<div class="w-word">${esc(c.word)}</div>`}</div>
+                        ${masked ? "" : `<div class="w-ipa">${esc(c.ipa)}</div>`}
+                        ${showPt && !masked ? `<div class="w-pt">${esc(c.pt)}</div>` : ""}
+                        ${!masked ? `<div class="w-ex">${esc(c.ex)}</div>` : ""}
+                        ${!masked && c.note ? `<div class="w-note">${esc(c.note)}</div>` : ""}
+                        <div style="display:flex; gap:6px; margin-top:4px;">
+                          <button class="icon-btn" type="button" data-speak="${esc(c.speak || c.word)}" aria-label="Ouvir">🔊</button>
+                          <button class="icon-btn ${done ? "is-done" : ""}" type="button" data-master-key="${esc(key)}" title="Marcar como dominada">✓</button>
+                        </div>
+                      </div>`;
+                  }).join("")}
+                </div>
+              </div>`;
+          }
+          const svg = b.svgKey === "body" ? buildBodySvg(b.items, isEs, opts)
+                    : b.svgKey === "face" ? buildFaceSvg(b.items, isEs, opts)
+                    : buildFamilySvg(b.items, isEs, opts);
+          const isWide = b.svgKey === "family";
+          const swHtml = b.swatches ? `
+            <div class="swatch-row">
+              ${b.swatches.map(sw => `
+                <button class="swatch" type="button" data-speak="${esc(sw.label.replace(/\(UK\)|\(US\)|\//g, " "))}">
+                  <span class="swatch-dot" style="background:${sw.color};"></span>
+                  <span style="text-align:left;"><strong>${esc(sw.label)}</strong>${showPt ? `<br><span style="color:var(--muted);">${esc(sw.pt)}</span>` : ""}</span>
+                </button>`).join("")}
+            </div>` : "";
+          return `
+            <div class="board-block" data-board-id="${esc(b.id)}">
+              <div class="board-title">${esc(b.title)}</div>
+              <div class="board-hint">${esc(b.hint)}</div>
+              <div class="board-split ${isWide ? "wide-svg" : ""}">
+                <div class="svg-stage ${isWide ? "is-wide" : ""}">${svg}${swHtml}</div>
+                <div class="word-list">
+                  ${b.items.map(it => {
+                    const pinKey = `${b.id}:${it.n}`;
+                    const key = `${ls.id}:${pinKey}`;
+                    const done = prog.mastered.has(key);
+                    const masked = hideLabels && !revealedPins.has(pinKey);
+                    const active = activePin === pinKey;
+                    return `
+                      <div class="w-card ${active ? "is-active" : ""} ${done ? "is-mastered" : ""}" data-word-pin-key="${esc(pinKey)}" data-speak="${esc(it.speak || it.word)}">
+                        <div class="w-top">
+                          <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+                            <span class="w-num ${isEs ? "is-es" : ""}">${it.n}</span>
+                            ${masked ? `<span class="w-mask">? ? ?</span>` : `<span class="w-word">${esc(it.word)}</span>`}
+                          </div>
+                          <div class="w-actions">
+                            <button class="icon-btn" type="button" data-speak="${esc(it.speak || it.word)}" aria-label="Ouvir">🔊</button>
+                            <button class="icon-btn ${done ? "is-done" : ""}" type="button" data-master-key="${esc(key)}" title="Marcar como dominada">✓</button>
+                          </div>
+                        </div>
+                        ${masked ? `<div style="font-size:0.75rem; color:var(--muted);">Clique para revelar e ouvir</div>` : `
+                          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            <span class="w-ipa">${esc(it.ipa)}</span>
+                            <span class="badge badge-neutral" style="padding:1px 6px; font-size:0.68rem;">${esc(it.pos || "")}</span>
+                          </div>
+                          ${showPt ? `<div class="w-pt">${esc(it.pt)}</div>` : ""}
+                          <div class="w-ex">${esc(it.ex)}</div>
+                          ${it.note ? `<div class="w-note">${esc(it.note)}</div>` : ""}`}
+                      </div>`;
+                  }).join("")}
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+        body.innerHTML = boardsHtml + renderExtrasHtml(ls);
+        return;
+      }
+
+      if (ls.kind === "vocab" && lessonSubTab === "flash") {
+        const card = fcDeck[fcIndex] || fcDeck[0];
+        const key = card.masterKey || `${ls.id}:${card.n}`;
+        const done = prog.mastered.has(key);
+        body.innerHTML = `
+          <div class="fc-stage">
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:8px;">Cartão <strong>${fcIndex + 1} / ${fcDeck.length}</strong> · ${esc(card.boardTitle)}</div>
+            <div id="fcCard" class="fc-card ${fcFlipped ? "is-flipped" : ""}">
+              ${fcFlipped ? `
+                <div class="badge badge-pr">${esc(card.ipa)}</div>
+                <div class="fc-big">${esc(card.pt)}</div>
+                <div style="font-size:0.95rem; font-style:italic; color:var(--text); max-width:400px;">"${esc(card.ex)}"</div>
+                ${card.note ? `<div class="w-note" style="font-size:0.82rem;">${esc(card.note)}</div>` : ""}
+              ` : `
+                ${card.icon ? `<div style="width:76px;height:76px;">${miniIconSvg(card.icon)}</div>` : `<span class="badge ${isEs ? "badge-es" : "badge-en"}">#${card.n}</span>`}
+                <div class="fc-big">${esc(card.word)}</div>
+                <div style="font-size:0.82rem; color:var(--muted);">Clique no cartão para virar e ver tradução/exemplo</div>
+              `}
+            </div>
+            <div class="fc-controls">
+              <button id="fcPrev" class="btn btn-sm" type="button">← Anterior</button>
+              <button id="fcSpeak" class="btn btn-sm btn-primary" type="button">🔊 Ouvir</button>
+              <button id="fcMark" class="btn btn-sm ${done ? "btn-pr" : ""}" type="button">${done ? "✓ Dominada" : "Marcar dominada"}</button>
+              <button id="fcShuffle" class="btn btn-sm" type="button">🔀 Embaralhar</button>
+              <button id="fcNext" class="btn btn-sm" type="button">Próximo →</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (ls.kind === "pron" && lessonSubTab === "pairs") {
+        body.innerHTML = ls.pronGroups.map(g => `
+          <div class="pr-group">
+            <strong style="color:var(--pr-text); font-size:0.98rem;">${esc(g.title)}</strong>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:2px;">${esc(g.desc)}</p>
+            <div class="pr-pair-grid">
+              ${g.pairs.map(p => `
+                <div class="pr-pair">
+                  <div class="pr-pair-row">
+                    <button class="pr-chip" type="button" data-speak="${esc(p.a)}">🔊 ${esc(p.a)} <span class="ipa">${esc(p.aIpa)}</span></button>
+                    <span style="color:var(--muted); font-weight:800;">×</span>
+                    <button class="pr-chip" type="button" data-speak="${esc(p.b)}">🔊 ${esc(p.b)} <span class="ipa">${esc(p.bIpa)}</span></button>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <span style="font-size:0.78rem; color:var(--muted);">${esc(p.note)}</span>
+                    <button class="btn btn-sm" style="padding:3px 9px; font-size:0.73rem;" type="button" data-speak-a="${esc(p.a)}" data-speak-b="${esc(p.b)}">▶ Ouvir par</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>`).join("") + renderExtrasHtml(ls);
+        return;
+      }
+
+      if (ls.kind === "pron" && lessonSubTab === "syllables") {
+        const words = ls.syllableGame || [];
+        body.innerHTML = `
+          <div class="pr-group">
+            <strong style="color:var(--pr-text); font-size:0.98rem;">🥁 Jogo das Sílabas (inspirado em <em>Making Tracks</em> — Pronunciation Games)</strong>
+            <p style="font-size:0.85rem; color:var(--muted); margin-top:2px;">Conte quantas <strong>sílabas faladas (sons vocálicos)</strong> cada palavra tem. Clique em 🔊 para conferir e escolha 1, 2 ou 3!</p>
+            <div class="syl-grid">
+              ${words.map((w, i) => {
+                const g = sylGuesses[i];
+                const ok = g !== undefined && g === w.syl;
+                const cls = g === undefined ? "" : (ok ? "is-right" : "is-wrong");
+                return `
+                  <div class="syl-card ${cls}">
+                    <div style="display:flex; justify-content:center; align-items:center; gap:6px;">
+                      <strong style="color:var(--primary); font-size:0.95rem;">${esc(w.word)}</strong>
+                      <button class="icon-btn" type="button" data-speak="${esc(w.word)}" style="width:24px;height:24px;font-size:0.76rem;">🔊</button>
+                    </div>
+                    <div class="syl-btns">
+                      ${[1,2,3].map(n => `<button class="syl-btn" type="button" data-syl-idx="${i}" data-syl-val="${n}">${n}</button>`).join("")}
+                    </div>
+                    ${g !== undefined ? `<div style="font-size:0.74rem; margin-top:5px; font-weight:700; color:${ok ? "var(--ok-text)" : "var(--bad-text)"};">${ok ? "✓ Correto!" : `✗ São ${w.syl}`}</div>` : ""}
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+        return;
+      }
+
+      // QUIZ SUB-TAB (works for both vocab & pron!)
+      const hasFill = ls.quiz.some(q => q.type === "fill");
+      const accBar = (isEs && hasFill) ? `
+        <div class="accent-bar" id="quizAccentBar">
+          <span style="font-size:0.77rem; font-weight:700; color:var(--muted);">Inserir acento / ñ:</span>
+          ${["á","é","í","ó","ú","ñ","ü","¿","¡"].map(ch => `<button type="button" class="acc-btn" data-ch="${ch}">${ch}</button>`).join("")}
+        </div>` : "";
+      body.innerHTML = `
+        ${accBar}
+        <div id="quizWrap">
+          ${ls.quiz.map((q, idx) => {
+            const cue = q.cue ? `<span class="q-cue">${esc(q.cue)}</span>` : "";
+            const listenBtn = q.type === "listen_mcq"
+              ? `<button class="btn btn-pr btn-sm" type="button" data-speak="${esc(q.listenWord)}" style="margin-bottom:8px;">🔊 Ouvir palavra</button>` : "";
+            const inp = (q.type === "mcq" || q.type === "listen_mcq")
+              ? `<div class="radio-grid">${q.options.map((o, oi) => `
+                  <label class="radio-opt">
+                    <input type="radio" name="vq_${idx}" data-vqidx="${idx}" value="${esc(o)}" ${quizAnswers[idx] === o ? "checked" : ""}/>
+                    <span><strong>${String.fromCharCode(65 + oi)})</strong> ${esc(o)}</span>
+                  </label>`).join("")}</div>`
+              : `<input class="input" type="text" data-vqidx="${idx}" value="${esc(quizAnswers[idx] || "")}" placeholder="Digite sua resposta..." autocomplete="off" spellcheck="false" style="width:100%;"/>`;
+            return `
+              <div class="q-card" id="vqcard_${idx}">
+                <div class="q-prompt"><span class="q-num">${idx + 1}</span><span>${esc(q.prompt)}</span>${cue}</div>
+                ${listenBtn}
+                ${inp}
+                <div id="vqfb_${idx}" class="q-feedback hidden"></div>
+              </div>`;
+          }).join("")}
+        </div>
+        <div id="vQuizResult" class="hidden" style="margin-top:12px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:14px;">
+          <button id="btnResetQuiz" class="btn btn-sm" type="button">Refazer quiz</button>
+          <button id="btnGradeQuiz" class="btn btn-primary" type="button">Corrigir quiz</button>
+        </div>`;
+    }
+
+    function gradeLessonQuiz() {
+      const ls = activeLesson;
+      if (!ls || isQuizGraded) return;
+      let okCount = 0;
+      ls.quiz.forEach((q, idx) => {
+        const raw = String(quizAnswers[idx] ?? "").trim();
+        const card = $(`vqcard_${idx}`);
+        const fb = $(`vqfb_${idx}`);
+        let ok = false, nearAcc = false;
+        if (q.type === "mcq" || q.type === "listen_mcq") {
+          ok = raw === q.answer;
+        } else {
+          const got = normStr(raw);
+          ok = q.accepted.some(a => normStr(a) === got);
+          if (!ok && got) nearAcc = q.accepted.some(a => stripAcc(a) === stripAcc(raw));
+        }
+        card.classList.remove("is-right", "is-wrong");
+        if (ok) {
+          okCount++;
+          card.classList.add("is-right");
+          fb.className = "q-feedback qf-ok";
+          fb.textContent = `✓ Correto! ${q.tip}`;
+        } else {
+          card.classList.add("is-wrong");
+          fb.className = nearAcc ? "q-feedback qf-warn" : "q-feedback qf-bad";
+          fb.textContent = `${nearAcc ? "⚠ Quase! Atenção à tilde / acento. " : "✗ Revise: "}${q.tip}`;
+        }
+        fb.classList.remove("hidden");
+        card.querySelectorAll("input").forEach(i => { i.disabled = true; });
+      });
+      const pct = Math.round((okCount / ls.quiz.length) * 100);
+      const prog = loadProg();
+      prog.quizBest[ls.id] = Math.max(prog.quizBest[ls.id] || 0, pct);
+      saveProg(prog);
+      isQuizGraded = true;
+      $("btnGradeQuiz").disabled = true;
+      const res = $("vQuizResult");
+      res.className = `alert ${pct >= 80 ? "alert-ok" : "alert-warn"}`;
+      res.innerHTML = `<strong>Resultado: ${okCount}/${ls.quiz.length} (${pct}%)</strong> ${pct >= 80 ? "— Excelente! Tema dominado ✓" : "— Revise os cartões acima e tente novamente."}`;
+      res.classList.remove("hidden");
+      showToast(`Quiz salvo localmente: ${pct}%`);
+    }
+
+    // -----------------------------------------------------------------------
+    // EVENT DELEGATION
+    // -----------------------------------------------------------------------
+    document.body.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-lesson]");
+      if (openBtn) { openLesson(openBtn.dataset.openLesson); return; }
+
+      const masterBtn = e.target.closest("[data-master-key]");
+      if (masterBtn) {
+        e.stopPropagation();
+        const k = masterBtn.dataset.masterKey;
+        const p = loadProg();
+        if (p.mastered.has(k)) p.mastered.delete(k); else p.mastered.add(k);
+        saveProg(p);
+        renderLessonBody();
+        return;
+      }
+
+      const spPair = e.target.closest("[data-speak-a]");
+      if (spPair && activeLesson) {
+        e.stopPropagation();
+        speakPair(spPair.dataset.speakA, spPair.dataset.speakB, activeLesson.lang);
+        return;
+      }
+
+      const spBtn = e.target.closest("[data-speak]");
+      if (spBtn && !spBtn.matches(".w-card, .v-card") && activeLesson) {
+        e.stopPropagation();
+        speakText(spBtn.dataset.speak, activeLesson.lang);
+        return;
+      }
+
+      const pinEl = e.target.closest("[data-pin-key]");
+      if (pinEl && activeLesson) {
+        const pk = pinEl.dataset.pinKey;
+        const [bid, nStr] = pk.split(":");
+        const n = Number(nStr);
+        activePin = pk;
+        if (hideLabels) revealedPins.add(pk);
+        const b = activeLesson.boards.find(x => x.id === bid);
+        const found = (b?.items || []).find(it => it.n === n);
+        if (found) speakText(found.speak || found.word, activeLesson.lang);
+        renderLessonBody();
+        return;
+      }
+
+      const wCard = e.target.closest("[data-word-pin-key]");
+      if (wCard && activeLesson) {
+        const pk = wCard.dataset.wordPinKey;
+        activePin = pk;
+        if (hideLabels) revealedPins.add(pk);
+        speakText(wCard.dataset.speak, activeLesson.lang);
+        renderLessonBody();
+        return;
+      }
+
+      const vCard = e.target.closest("[data-card-key]");
+      if (vCard && activeLesson) {
+        if (hideLabels) revealedPins.add(vCard.dataset.cardKey);
+        speakText(vCard.dataset.speak, activeLesson.lang);
+        renderLessonBody();
+        return;
+      }
+
+      const sylBtn = e.target.closest("[data-syl-idx]");
+      if (sylBtn && activeLesson) {
+        const idx = Number(sylBtn.dataset.sylIdx);
+        sylGuesses[idx] = Number(sylBtn.dataset.sylVal);
+        renderLessonBody();
+        return;
+      }
+
+      const hTab = e.target.closest("#homeTabs [data-htab]");
+      if (hTab) { homeTab = hTab.dataset.htab; renderHome(); return; }
+
+      const lTab = e.target.closest("#lessonSubTabs [data-ltab]");
+      if (lTab) { lessonSubTab = lTab.dataset.ltab; renderLessonTabs(); renderLessonBody(); return; }
+
+      if (e.target.closest("#fcCard")) { fcFlipped = !fcFlipped; renderLessonBody(); return; }
+      if (e.target.closest("#fcPrev")) { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; renderLessonBody(); return; }
+      if (e.target.closest("#fcNext")) { fcIndex = (fcIndex + 1) % fcDeck.length; fcFlipped = false; renderLessonBody(); return; }
+      if (e.target.closest("#fcSpeak") && fcDeck[fcIndex]) { speakText(fcDeck[fcIndex].speak || fcDeck[fcIndex].word, activeLesson.lang); return; }
+      if (e.target.closest("#fcShuffle")) {
+        for (let i = fcDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+        }
+        fcIndex = 0; fcFlipped = false; renderLessonBody(); return;
+      }
+      if (e.target.closest("#fcMark") && fcDeck[fcIndex]) {
+        const k = fcDeck[fcIndex].masterKey || `${activeLesson.id}:${fcDeck[fcIndex].n}`;
+        const p = loadProg();
+        if (p.mastered.has(k)) p.mastered.delete(k); else p.mastered.add(k);
+        saveProg(p); renderLessonBody(); return;
+      }
+
+      if (e.target.closest("#btnGradeQuiz")) { gradeLessonQuiz(); return; }
+      if (e.target.closest("#btnResetQuiz")) { quizAnswers = {}; isQuizGraded = false; renderLessonBody(); return; }
+    });
+
+    document.body.addEventListener("focusin", (e) => {
+      if (e.target.matches('input[data-vqidx][type="text"]')) lastFocusedInput = e.target;
+    });
+    document.body.addEventListener("input", (e) => {
+      if (e.target.dataset.vqidx !== undefined) quizAnswers[Number(e.target.dataset.vqidx)] = e.target.value;
+    });
+    document.body.addEventListener("change", (e) => {
+      if (e.target.dataset.vqidx !== undefined && e.target.type === "radio") quizAnswers[Number(e.target.dataset.vqidx)] = e.target.value;
+    });
+    document.body.addEventListener("mousedown", (e) => {
+      const acc = e.target.closest(".acc-btn");
+      if (!acc) return;
+      e.preventDefault();
+      const target = lastFocusedInput && document.body.contains(lastFocusedInput)
+        ? lastFocusedInput
+        : document.querySelector('input[data-vqidx][type="text"]:not(:disabled)');
+      if (!target) { showToast("Clique primeiro em um campo de resposta."); return; }
+      const ch = acc.dataset.ch;
+      const st = target.selectionStart ?? target.value.length;
+      const en = target.selectionEnd ?? target.value.length;
+      target.value = target.value.slice(0, st) + ch + target.value.slice(en);
+      target.focus();
+      target.setSelectionRange(st + ch.length, st + ch.length);
+      quizAnswers[Number(target.dataset.vqidx)] = target.value;
+    });
+
+    $("btnBackHome").addEventListener("click", () => { renderHome(); setOnlySub("viewHome"); });
+    $("btnQuickEnT01").addEventListener("click", () => openLesson("en-T01-L01"));
+    $("btnQuickEsT01").addEventListener("click", () => openLesson("es-T01-L01"));
+    $("filterLang").addEventListener("change", renderHome);
+    $("searchCatalog").addEventListener("input", renderHome);
+
+    $("btnToggleLabels").addEventListener("click", () => {
+      hideLabels = !hideLabels;
+      revealedPins = new Set();
+      syncToolbarBtns(); renderLessonBody();
+    });
+    $("btnTogglePt").addEventListener("click", () => { showPt = !showPt; syncToolbarBtns(); renderLessonBody(); });
+    $("btnToggleSlow").addEventListener("click", () => { slowAudio = !slowAudio; syncToolbarBtns(); });
+    $("selVoice").addEventListener("change", (e) => {
+      if (activeLesson) selectedAccent[activeLesson.lang] = e.target.value;
+    });
+
+    $("btnExportJson").addEventListener("click", () => {
+      const data = { schemaVersion: "1.0", themes: VOCAB_THEMES, pronunciationTracks: PRON_TRACKS, lessons: VOCAB_LESSONS };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "vocab-catalogo-lk.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $("btnGuestPreview").addEventListener("click", () => {
+      isDemoMode = true; isTeacher = false; myLangs = ["en", "es"];
+      $("demoBanner").classList.remove("hidden");
+      $("btnExportJson").classList.remove("hidden");
+      renderSidebar(); renderHome(); setOnlySub("viewHome"); setOnlyTop("viewApp");
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      $("btnLogin").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos.";
+        $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLogin").disabled = false;
+      }
+    });
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        if (!isDemoMode) setOnlyTop("viewLogin");
+        return;
+      }
+      isDemoMode = false;
+      $("demoBanner").classList.add("hidden");
+      isTeacher = (user.email || "").toLowerCase() === TEACHER_EMAIL;
+      $("btnExportJson").classList.toggle("hidden", !isTeacher);
+
+      if (isTeacher) {
+        myLangs = ["en", "es", "it"];
+      } else {
+        try {
+          const snap = await getDoc(doc(db, "studentAccess", user.uid));
+          myLangs = resolveLanguages(snap.exists() ? snap.data() : null);
+        } catch {
+          myLangs = ["en", "es"];
+        }
+      }
+      renderSidebar(); renderHome(); setOnlySub("viewHome"); setOnlyTop("viewApp");
+    });
+  </script>
+  <script>
+    (function () {
+      const sb = document.querySelector(".sidebar");
+      const toggle = sb?.querySelector(".mobile-menu-toggle");
+      const nav = sb?.querySelector(".sidebar-nav");
+      if (!sb || !toggle || !nav) return;
+      toggle.addEventListener("click", () => {
+        const open = !sb.classList.contains("is-open");
+        sb.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      nav.addEventListener("click", (e) => {
+        if (e.target.closest(".nav-btn")) {
+          sb.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
