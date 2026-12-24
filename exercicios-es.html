@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Exercícios de Espanhol</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --es-bg: #fff1db;
+      --es-text: #9a4a00;
+      --es-border: #f4cf91;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img, .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-es { background: #b45309; border-color: #b45309; color: #fff; }
+    .btn-es:hover { background: #92400e; }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-es { background: var(--es-bg); color: var(--es-text); border: 1px solid var(--es-border); }
+    .badge-en { background: var(--info-bg); color: var(--info-text); border: 1px solid #c5d4f0; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    .cefr-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cefr-A1 { background: #4ab3a3; color: #fff; }
+    .cefr-A2 { background: #1b9973; color: #fff; }
+    .cefr-B1 { background: #f5c00b; color: #473600; }
+    .cefr-B2 { background: #ee7812; color: #fff; }
+    .cefr-C1 { background: #c61d60; color: #fff; }
+    .cefr-C2 { background: #6a429a; color: #fff; }
+
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .box-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 26px;
+    }
+    .box-card h1 { font-size: 1.38rem; color: var(--primary); margin-bottom: 6px; }
+    .box-card p { color: var(--muted); font-size: 0.91rem; margin-bottom: 16px; }
+
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card { min-width: 0; }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.91rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-es {
+      background: linear-gradient(135deg, #fff8eb 0%, #ffffff 100%);
+      border: 1px solid var(--es-border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi-mini {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .kpi-mini-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-mini-val { font-size: 1.2rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .input, select.input {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .input:focus, select.input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .field { margin-bottom: 13px; }
+    .fl { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+
+    .block-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .bpill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .bpill:hover { background: var(--surface-alt); color: var(--text); }
+    .bpill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .bpill.is-live { border-color: #f4cf91; }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 13px;
+    }
+    .unit-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, transform 0.08s;
+      min-width: 0;
+    }
+    .unit-card.is-open:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .unit-card.is-passed { border-color: #a9dfc0; background: #fafefc; }
+    .unit-card.is-locked-fail { border-color: #f2bdbd; background: #fffafa; }
+    .unit-card.is-soon { background: #f8f9fc; opacity: 0.82; }
+    .unit-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .unit-num { font-size: 0.74rem; font-weight: 800; color: var(--es-text); background: var(--es-bg); padding: 2px 8px; border-radius: 999px; }
+    .unit-title { font-size: 1rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .unit-sub { font-size: 0.82rem; color: var(--muted); flex: 1; }
+    .unit-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+    .grammar-box {
+      background: #fffdf7;
+      border: 1px solid var(--es-border);
+      border-left: 4px solid #d97706;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .grammar-table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; }
+    table.gtable { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 420px; }
+    table.gtable th, table.gtable td { padding: 8px 10px; border: 1px solid #eadcc2; text-align: left; }
+    table.gtable th { background: #fef3c7; color: #78350f; font-weight: 700; }
+    .contrast-box {
+      background: #edf2fb;
+      border: 1px solid #c5d4f0;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      color: var(--primary);
+      margin-top: 10px;
+    }
+
+    .accent-bar {
+      position: sticky;
+      top: 68px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      box-shadow: 0 3px 12px rgba(20, 44, 92, 0.06);
+    }
+    .accent-lbl { font-size: 0.77rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .acc-btn {
+      border: 1px solid #c5d4f0;
+      background: #f5f8ff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .acc-btn:hover { background: #dce7fa; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
+    .q-card.is-right { border-color: #98dbb5; background: #f2fbf5; }
+    .q-card.is-wrong { border-color: #f0b1b1; background: #fff6f6; }
+    .q-prompt { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
+    .q-num { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 0.76rem; font-weight: 800; flex-shrink: 0; }
+    .q-cue { font-size: 0.76rem; font-weight: 700; color: var(--es-text); background: var(--es-bg); padding: 2px 8px; border-radius: 999px; }
+    .radio-grid { display: flex; flex-direction: column; gap: 7px; }
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.91rem;
+      cursor: pointer;
+    }
+    .radio-opt:hover { background: var(--surface-alt); }
+    .radio-opt:has(input:checked) { border-color: var(--primary); background: var(--info-bg); font-weight: 600; }
+    .radio-opt input { accent-color: var(--primary); flex-shrink: 0; }
+    .q-feedback {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+    }
+    .qf-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .qf-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .qf-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.89rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: var(--info-bg); border-color: #cbd8f3; color: var(--info-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #a9dfc0; color: var(--ok-text); }
+
+    .ver-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .ver-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ver-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.data { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 720px; }
+    table.data th { text-align: left; padding: 10px; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    table.data td { padding: 11px 10px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+    table.data tr:last-child td { border-bottom: none; }
+    .num-inp { width: 72px; border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font-size: 0.86rem; font-family: inherit; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+      z-index: 99;
+    }
+
+    @media (max-width: 860px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 0.96rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 16px 14px 56px; }
+      .sidebar { position: static; display: block; padding: 10px; }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .sidebar.is-open .mobile-menu-toggle { background: #edf1f9; border-color: #c5d2eb; }
+      .mobile-menu-lead, .mobile-menu-right { display: inline-flex; align-items: center; gap: 6px; }
+      .mobile-menu-current { font-size: 0.8rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev { flex-shrink: 0; transition: transform 0.18s ease; }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev { transform: rotate(180deg); }
+      .sidebar-nav { display: none; }
+      .sidebar.is-open .sidebar-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 17px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .accent-bar { top: 66px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes · Español</span>
+    </a>
+    <div class="topbar-right">
+      <button id="btnTopTeacher" class="btn btn-sm btn-es hidden" type="button">Painel Professor</button>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p style="margin:0;">Carregando exercícios de espanhol...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div style="text-align:center; margin-bottom:8px;"><span class="badge badge-es">ES · Español</span></div>
+      <h1 style="text-align:center;">Exercícios de Espanhol</h1>
+      <p style="text-align:center;">Entre com o mesmo e-mail e senha do portal para praticar <em>Gramática y Práctica de Español para Brasileños</em>.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" style="width:100%;" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" style="width:100%;" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewApp" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="exEsNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📘 Exercícios (ES)</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="exEsNav" class="sidebar-nav"></div>
+    </aside>
+
+    <section>
+      <div id="rulesWarnBanner" class="alert alert-warn hidden"></div>
+      <div id="pausedBanner" class="alert alert-warn hidden"></div>
+
+      <div id="viewBlocked" class="hidden">
+        <div class="card" style="max-width:580px;">
+          <div id="blockedBadge" style="margin-bottom:10px;"></div>
+          <h2 id="blockedTitle" style="color:var(--primary); margin-bottom:8px;">Acesso indisponível</h2>
+          <p id="blockedText" style="color:var(--muted); font-size:0.92rem; margin-bottom:16px;"></p>
+          <div id="blockedActions" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+      </div>
+
+      <div id="viewHome" class="hidden">
+        <div class="hero-es">
+          <div class="hero-top">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+                <span class="badge badge-es">ES · Español</span>
+                <span id="heroCefr" class="badge badge-neutral">A1</span>
+                <span class="badge badge-info">100 Unidades · 10 Blocos</span>
+              </div>
+              <h1 style="font-size:1.38rem; color:var(--primary); margin-bottom:2px;">Exercícios — <em>Gramática y Práctica de Español para Brasileños</em></h1>
+              <p style="font-size:0.89rem; color:var(--muted);">Bloco 1 (<strong>Unidades 1–10 · A1</strong>) liberado para prática interativa com versões A e B. Blocos 2–10 listados no mapa abaixo.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a id="btnGoPlacementEs" class="btn btn-sm" href="./nivelamento-es.html">📝 Placement Test (ES)</a>
+              <button id="btnRefreshHome" class="btn btn-sm" type="button">Atualizar</button>
+            </div>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Faixa liberada</div><div id="kpiRange" class="kpi-mini-val">U1–U1</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Publicadas</div><div id="kpiLive" class="kpi-mini-val">10 / 100</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Aprovadas (≥80%)</div><div id="kpiPassed" class="kpi-mini-val">0</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Aguardando prof.</div><div id="kpiLocked" class="kpi-mini-val">0</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filters-bar">
+            <input id="searchUnits" class="input" type="search" placeholder="Buscar unidade ou tema (ex.: género, ser, presente)..." style="flex:1; min-width:220px;" />
+            <select id="filterState" class="input" style="max-width:210px;">
+              <option value="all">Mostrar: todas</option>
+              <option value="live">Publicadas (U1–10)</option>
+              <option value="unlocked">Liberadas para mim</option>
+              <option value="passed">Concluídas (≥80%)</option>
+              <option value="soon">Em breve (U11–100)</option>
+            </select>
+          </div>
+          <div id="blockPills" class="block-pills"></div>
+          <div id="unitsGrid" class="units-grid"></div>
+        </div>
+      </div>
+
+      <div id="viewUnit" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <button id="btnBackHome" class="btn btn-sm" type="button">← Voltar às unidades</button>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="unitMetaBadge" class="badge badge-neutral"></span>
+            <div id="teacherVerToggle" class="ver-tabs hidden">
+              <button class="ver-tab active" data-ver="A" type="button">Versão A</button>
+              <button class="ver-tab" data-ver="B" type="button">Versão B</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+            <span id="unitNumBadge" class="badge badge-es">Unidad 1</span>
+            <span id="unitCefrBadge" class="cefr-pill cefr-A1">A1</span>
+            <span id="unitVerBadge" class="badge badge-info">Versão A</span>
+            <span id="unitPageBadge" class="badge badge-neutral">p. 12</span>
+          </div>
+          <h1 id="unitHeading" style="font-size:1.35rem; color:var(--primary); margin-bottom:4px;">—</h1>
+          <p id="unitSub" style="font-size:0.89rem; color:var(--muted);"></p>
+
+          <div id="unitAttemptBanner" class="hidden" style="margin-top:12px;"></div>
+
+          <div class="grammar-box" style="margin-top:14px;">
+            <strong style="color:#92400e; font-size:0.9rem;">Resumo gramatical rápido</strong>
+            <p id="grammarSummary" style="font-size:0.9rem; margin-top:6px;"></p>
+            <div id="grammarTableWrap" class="grammar-table-wrap"></div>
+            <div id="grammarContrast" class="contrast-box"></div>
+          </div>
+
+          <div id="accentBar" class="accent-bar" aria-label="Caracteres especiales del español">
+            <span class="accent-lbl">Inserir acento / ñ:</span>
+            <button type="button" class="acc-btn" data-ch="á">á</button>
+            <button type="button" class="acc-btn" data-ch="é">é</button>
+            <button type="button" class="acc-btn" data-ch="í">í</button>
+            <button type="button" class="acc-btn" data-ch="ó">ó</button>
+            <button type="button" class="acc-btn" data-ch="ú">ú</button>
+            <button type="button" class="acc-btn" data-ch="ñ">ñ</button>
+            <button type="button" class="acc-btn" data-ch="ü">ü</button>
+            <button type="button" class="acc-btn" data-ch="¿">¿</button>
+            <button type="button" class="acc-btn" data-ch="¡">¡</button>
+          </div>
+
+          <div id="quizContainer"></div>
+          <div id="resultBanner" class="hidden" style="margin-top:14px;"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px;">
+            <span style="font-size:0.82rem; color:var(--muted);">Aprovação: <strong>≥ 80%</strong> · Até <strong>2 tentativas</strong> por ciclo (depois o professor libera Versão B).</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnRetryUnit" class="btn hidden" type="button">Tentar novamente</button>
+              <button id="btnGradeUnit" class="btn btn-primary" type="button">Corrigir exercícios</button>
+              <button id="btnNextUnit" class="btn btn-es hidden" type="button">Próxima unidade →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="viewTeacher" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="color:var(--primary); margin-bottom:2px;">Painel do Professor — Exercícios ES</h2>
+              <p style="font-size:0.88rem; color:var(--muted);">Notas de <code>scoresEs</code>, liberações de tentativa em <code>unlocksEs</code> e faixa <code>esStartUnit–esMaxUnitAllowed</code> em <code>studentAccess</code> (sem tocar no inglês).</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnTeacherBackUnits" class="btn btn-sm" type="button">← Ver unidades</button>
+              <button id="btnTeacherRefresh" class="btn btn-sm" type="button">Atualizar</button>
+              <button id="btnExportCsv" class="btn btn-primary btn-sm" type="button">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="ver-tabs" style="margin-bottom:14px;">
+            <button id="tTabScores" class="ver-tab active" type="button">Notas e Liberações</button>
+            <button id="tTabAccess" class="ver-tab" type="button">Acesso por Unidade (ES)</button>
+          </div>
+
+          <div class="filters-bar">
+            <input id="tFilter" class="input" type="search" placeholder="Filtrar aluno, e-mail ou unidade..." style="max-width:340px; width:100%;" />
+          </div>
+
+          <div id="tWrapScores" class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Aluno(a)</th>
+                  <th>Unidade</th>
+                  <th>Ver. / Tent.</th>
+                  <th>Nota</th>
+                  <th>Data</th>
+                  <th style="text-align:right;">Status / Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tScoresBody">
+                <tr><td colspan="6" style="color:var(--muted);">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="tWrapAccess" class="table-wrap hidden">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Aluno(a)</th>
+                  <th>Idiomas</th>
+                  <th>A partir da Unidad</th>
+                  <th>Liberado até Unidad</th>
+                  <th style="text-align:right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tAccessBody">
+                <tr><td colspan="5" style="color:var(--muted);">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      setDoc,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const PASS_PERCENT = 80;
+    const MAX_ATTEMPTS_PER_CYCLE = 2;
+    const VALID_LANG_CODES = ["en", "es", "it"];
+
+    const CATALOG_ES = [{"num": 1, "block": 1, "cefr": "A1", "page": 12, "title": "Alfabeto", "sub": "la a, la be, la ce etc."}, {"num": 2, "block": 1, "cefr": "A1", "page": 14, "title": "Género I", "sub": "el libro, la plaza, el hombre / la mujer, el / la cantante etc."}, {"num": 3, "block": 1, "cefr": "A1", "page": 16, "title": "Género II", "sub": "alto / alta, alemán / alemana, dormilón / dormilona etc."}, {"num": 4, "block": 1, "cefr": "A1", "page": 18, "title": "Número", "sub": "el principal autobús / los principales autobuses etc."}, {"num": 5, "block": 1, "cefr": "A1", "page": 20, "title": "Pronombres sujeto + «ser» y «estar»", "sub": "yo estoy, tú eres, él está etc."}, {"num": 6, "block": 1, "cefr": "A1", "page": 22, "title": "Artículos definidos I", "sub": "el / la / los / las + sustantivos"}, {"num": 7, "block": 1, "cefr": "A1", "page": 24, "title": "Artículos definidos II", "sub": "el / la / los / las + expresiones de tiempo; contracciones al y del"}, {"num": 8, "block": 1, "cefr": "A1", "page": 26, "title": "Presente de Indicativo I", "sub": "practico, comes, parte etc. + usos"}, {"num": 9, "block": 1, "cefr": "A1", "page": 28, "title": "Presente de Indicativo II", "sub": "comienzo, quieres, vuelve, duermen etc."}, {"num": 10, "block": 1, "cefr": "A1", "page": 30, "title": "Presente de Indicativo III", "sub": "pongo, traigo, hago, tengo, digo, oigo etc."}, {"num": 11, "block": 2, "cefr": "A1-A2", "page": 32, "title": "Presente de Indicativo IV", "sub": "pido, corrijo, sigo, construyo, conozco, veo, sé etc."}, {"num": 12, "block": 2, "cefr": "A1-A2", "page": 34, "title": "Verbos pronominales", "sub": "me llamo, te metes, se reúne etc."}, {"num": 13, "block": 2, "cefr": "A1-A2", "page": 36, "title": "Demostrativos", "sub": "este, esos, aquellas, esto etc."}, {"num": 14, "block": 2, "cefr": "A1-A2", "page": 38, "title": "Adverbios de lugar", "sub": "aquí / acá, ahí, allí / allá + expresiones"}, {"num": 15, "block": 2, "cefr": "A1-A2", "page": 40, "title": "Posesivos I", "sub": "mi mensaje, tu compra, su reunión, nuestro compañero etc."}, {"num": 16, "block": 2, "cefr": "A1-A2", "page": 42, "title": "Posesivos II", "sub": "amiga mía, el tuyo, la suya, lo nuestro etc."}, {"num": 17, "block": 2, "cefr": "A1-A2", "page": 44, "title": "Numerales I", "sub": "cero, uno, dos, tres... un billón etc."}, {"num": 18, "block": 2, "cefr": "A1-A2", "page": 46, "title": "Numerales II", "sub": "primero, segundo, tercero etc.; medio, tres cuartos, quintas partes etc."}, {"num": 19, "block": 2, "cefr": "A1-A2", "page": 48, "title": "Intensificadores", "sub": "muy inteligente, trabaja mucho, muchas amigas, mucho trabajo etc."}, {"num": 20, "block": 2, "cefr": "A1-A2", "page": 50, "title": "Indefinidos", "sub": "un/-a/-os/-as; apócopes de un, alguno y ninguno"}, {"num": 21, "block": 3, "cefr": "A2", "page": 52, "title": "Identificadores", "sub": "todo, algo / nada, alguien / nadie, mismo"}, {"num": 22, "block": 3, "cefr": "A2", "page": 54, "title": "Acentuación I", "sub": "agudas, graves, esdrújulas y sobresdrújulas"}, {"num": 23, "block": 3, "cefr": "A2", "page": 56, "title": "Acentuación II", "sub": "acento diacrítico (norma RAE actual)"}, {"num": 24, "block": 3, "cefr": "A2", "page": 58, "title": "Acentuación III", "sub": "hiatos: tía, bebida, vehículo etc."}, {"num": 25, "block": 3, "cefr": "A2", "page": 60, "title": "Pronombres complemento I", "sub": "Los compré ayer, No la detengan, Síganme etc."}, {"num": 26, "block": 3, "cefr": "A2", "page": 62, "title": "Pronombres complemento II", "sub": "Les presento al sr. López, No nos han llamado, Cuéntame todo"}, {"num": 27, "block": 3, "cefr": "A2", "page": 64, "title": "Construcciones especiales con OI", "sub": "Me gusta ir a la playa, Te duele(n) la(s) pierna(s), No nos pareces bien"}, {"num": 28, "block": 3, "cefr": "A2", "page": 66, "title": "Pretérito Imperfecto de Indicativo", "sub": "daba, creías, reía etc. + usos"}, {"num": 29, "block": 3, "cefr": "A2", "page": 68, "title": "Marcadores de tiempo I", "sub": "nunca, rara vez, a veces, todos los días, siempre etc."}, {"num": 30, "block": 3, "cefr": "A2", "page": 70, "title": "Marcadores de tiempo II", "sub": "mientras (tanto), todavía no, aún (no), cuando"}, {"num": 31, "block": 4, "cefr": "A2-B1", "page": 72, "title": "Coordinantes", "sub": "y / e, ni, también / tampoco, o / u, pero"}, {"num": 32, "block": 4, "cefr": "A2-B1", "page": 74, "title": "Aumentativos y diminutivos", "sub": "cucharón, ricazo, cafecito, amiguete, habichuela etc."}, {"num": 33, "block": 4, "cefr": "A2-B1", "page": 76, "title": "Hablar versus Decir", "sub": "hablar con alguien / alto / lentamente; decir algo a alguien etc."}, {"num": 34, "block": 4, "cefr": "A2-B1", "page": 78, "title": "Pretérito Indefinido o Perfecto Simple", "sub": "salté, defendiste, insistió etc. + usos"}, {"num": 35, "block": 4, "cefr": "A2-B1", "page": 80, "title": "Pretérito Indefinido II", "sub": "tuve, quisiste, cupo, supimos, pusisteis, dijeron etc."}, {"num": 36, "block": 4, "cefr": "A2-B1", "page": 82, "title": "Pretérito Indefinido III", "sub": "mintió, durmieron, cayó, adelgacé, aparqué, apagué etc."}, {"num": 37, "block": 4, "cefr": "A2-B1", "page": 84, "title": "Contraste I", "sub": "Pretéritos Indefinido e Imperfecto"}, {"num": 38, "block": 4, "cefr": "A2-B1", "page": 86, "title": "Futuro Imperfecto de Indicativo I", "sub": "avisaré, encenderás, decidirá etc. + usos"}, {"num": 39, "block": 4, "cefr": "A2-B1", "page": 88, "title": "Futuro Imperfecto de Indicativo II", "sub": "podrá, querrás, habrá, pondremos, haréis, dirán etc."}, {"num": 40, "block": 4, "cefr": "A2-B1", "page": 90, "title": "Perífrasis verbales I", "sub": "¿Vamos a ver una película juntos? La verdad que iba a estudiar"}, {"num": 41, "block": 5, "cefr": "B1", "page": 92, "title": "Participio", "sub": "ganado, podido, producido, abierto, escrito, vuelto etc."}, {"num": 42, "block": 5, "cefr": "B1", "page": 94, "title": "Tiempos compuestos del Indicativo", "sub": "Pret. Perfecto y Pluscuamperfecto, Futuro Perfecto y Condicional compuesto"}, {"num": 43, "block": 5, "cefr": "B1", "page": 96, "title": "Contraste II", "sub": "Pretéritos Indefinido y Perfecto"}, {"num": 44, "block": 5, "cefr": "B1", "page": 98, "title": "Pretérito Pluscuamperfecto de Indicativo", "sub": "había terminado, habías aprendido, había ido etc."}, {"num": 45, "block": 5, "cefr": "B1", "page": 100, "title": "Gerundio", "sub": "enviando, conviviendo, siendo, riendo, cayendo etc."}, {"num": 46, "block": 5, "cefr": "B1", "page": 102, "title": "Perífrasis verbales II", "sub": "andar / estar / ir / venir / llevar / seguir + gerundio"}, {"num": 47, "block": 5, "cefr": "B1", "page": 104, "title": "Apócope de adjetivos", "sub": "buen, mal, primer, tercer, cualquier, gran, san"}, {"num": 48, "block": 5, "cefr": "B1", "page": 106, "title": "Comparaciones I", "sub": "más inteligente que / trabaja menos que etc."}, {"num": 49, "block": 5, "cefr": "B1", "page": 108, "title": "Comparaciones II", "sub": "tan inteligente como / trabaja tanto como etc."}, {"num": 50, "block": 5, "cefr": "B1", "page": 110, "title": "Preposiciones de transcurso I", "sub": "a, hacia, hasta"}, {"num": 51, "block": 6, "cefr": "B1", "page": 112, "title": "Preposiciones de transcurso II", "sub": "a, en, para, por"}, {"num": 52, "block": 6, "cefr": "B1", "page": 114, "title": "Preposiciones de transcurso III", "sub": "de, desde, a, hasta, en"}, {"num": 53, "block": 6, "cefr": "B1", "page": 116, "title": "Artículo neutro «lo» I", "sub": "lo positivo, lo de la fiesta, lo más interesante etc."}, {"num": 54, "block": 6, "cefr": "B1", "page": 118, "title": "Artículo neutro «lo» II", "sub": "el mejor que / lo mejor que etc."}, {"num": 55, "block": 6, "cefr": "B1", "page": 120, "title": "Localización espacial I", "sub": "en, entre, (a)dentro (de), (a)fuera (de), cerca (de), lejos (de)"}, {"num": 56, "block": 6, "cefr": "B1", "page": 122, "title": "Localización espacial II", "sub": "arriba (de), abajo (de), bajo, encima (de), debajo (de), sobre"}, {"num": 57, "block": 6, "cefr": "B1", "page": 124, "title": "Localización espacial III", "sub": "adelante (de), atrás (de), delante (de), detrás (de), tras"}, {"num": 58, "block": 6, "cefr": "B1", "page": 126, "title": "Verbos descriptivos I", "sub": "Tiene buenos reflejos, Hay algunos problemas"}, {"num": 59, "block": 6, "cefr": "B1", "page": 128, "title": "Verbos descriptivos II", "sub": "No había nadie, Ya están todos, Estoy hambriento, Tengo calor etc."}, {"num": 60, "block": 6, "cefr": "B1", "page": 130, "title": "Pronombres complemento III", "sub": "¿Me lo das?, A mí no me pidieron nada, ¡Me comí una pizza!"}, {"num": 61, "block": 7, "cefr": "B1-B2", "page": 132, "title": "Presente de Subjuntivo I", "sub": "(que yo) visite, (que tú) temas, (que él) abra; usos"}, {"num": 62, "block": 7, "cefr": "B1-B2", "page": 134, "title": "Presente de Subjuntivo II", "sub": "piense, construyas, diga, mintamos, busquéis, traigan etc."}, {"num": 63, "block": 7, "cefr": "B1-B2", "page": 136, "title": "Imperativo afirmativo I", "sub": "ama, vende, vive etc. + usos"}, {"num": 64, "block": 7, "cefr": "B1-B2", "page": 138, "title": "Imperativo afirmativo II", "sub": "escúchalo, llévale, tráigamelas etc."}, {"num": 65, "block": 7, "cefr": "B1-B2", "page": 140, "title": "Imperativo negativo", "sub": "No cante, No seas malo, No suban ahí etc. + usos"}, {"num": 66, "block": 7, "cefr": "B1-B2", "page": 142, "title": "Pretérito Imperfecto de Subjuntivo", "sub": "llegara/-se, rompieras/-ses, viniera/-se etc. + usos"}, {"num": 67, "block": 7, "cefr": "B1-B2", "page": 144, "title": "Pretérito Perfecto de Subjuntivo", "sub": "haya llegado, hayas establecido, haya tenido etc. + usos"}, {"num": 68, "block": 7, "cefr": "B1-B2", "page": 146, "title": "Algunos regímenes preposicionales I", "sub": "acceder a, ir a, jugar a, llegar a etc."}, {"num": 69, "block": 7, "cefr": "B1-B2", "page": 148, "title": "Algunos regímenes preposicionales II", "sub": "estar de novio/-a con, acordarse de, ir en, estar en contra de etc."}, {"num": 70, "block": 7, "cefr": "B1-B2", "page": 150, "title": "Algunos regímenes preposicionales III", "sub": "votar por, amenazar (con), disculparse de / por etc. + expresiones"}, {"num": 71, "block": 8, "cefr": "B2", "page": 152, "title": "Algunos regímenes preposicionales IV", "sub": "Acabo de ver a Juan con Marisa"}, {"num": 72, "block": 8, "cefr": "B2", "page": 154, "title": "Marcadores de tiempo III", "sub": "cuando, en cuanto, apenas, no bien"}, {"num": 73, "block": 8, "cefr": "B2", "page": 156, "title": "Extrañeza y posibilidad", "sub": "Qué raro que no venga, Tendrá / habrá tenido problemas etc."}, {"num": 74, "block": 8, "cefr": "B2", "page": 158, "title": "Perífrasis verbales III", "sub": "dejar de, echarse a, estar por etc. + infinitivo"}, {"num": 75, "block": 8, "cefr": "B2", "page": 160, "title": "Perífrasis verbales IV", "sub": "haber que, tener que, deber + infinitivo"}, {"num": 76, "block": 8, "cefr": "B2", "page": 162, "title": "Expresiones de finalidad", "sub": "para ir, para que vayas, a fin de ir, con el fin de que vayas etc."}, {"num": 77, "block": 8, "cefr": "B2", "page": 164, "title": "Marcadores de tiempo IV", "sub": "antes de (que), después de (que), hasta (que)"}, {"num": 78, "block": 8, "cefr": "B2", "page": 166, "title": "Condicional de Indicativo I", "sub": "tardaría, encenderías etc.; habría seguido etc. + usos"}, {"num": 79, "block": 8, "cefr": "B2", "page": 168, "title": "Condicional de Indicativo II", "sub": "podría, querrías, habría, pondríamos, haríais, dirían etc."}, {"num": 80, "block": 8, "cefr": "B2", "page": 170, "title": "Oraciones condicionales I", "sub": "Si llego temprano, te llamo etc."}, {"num": 81, "block": 9, "cefr": "B2", "page": 172, "title": "Verbos de cambio", "sub": "convertirse en, hacerse, ponerse, quedarse, transformarse, volverse"}, {"num": 82, "block": 9, "cefr": "B2", "page": 174, "title": "Quedar(se)", "sub": "Quedaremos aquí / Solo quedan dos / El centro queda lejos etc."}, {"num": 83, "block": 9, "cefr": "B2", "page": 176, "title": "Voseo", "sub": "hablás, querés, decís etc.; hablá, tené, decime + usos"}, {"num": 84, "block": 9, "cefr": "B2", "page": 178, "title": "Discurso indirecto I", "sub": "Diego dice que nunca puede ver la tele"}, {"num": 85, "block": 9, "cefr": "B2", "page": 180, "title": "Discurso indirecto II", "sub": "Marina dice que viene / Juan dijo que había viajado etc."}, {"num": 86, "block": 9, "cefr": "B2", "page": 182, "title": "Discurso indirecto III", "sub": "Te ordena que te vayas / Nos sugirió que nos fuéramos etc."}, {"num": 87, "block": 9, "cefr": "B2", "page": 184, "title": "Verbos de actitud I", "sub": "esperar (que), querer (que), preferir (que) etc."}, {"num": 88, "block": 9, "cefr": "B2", "page": 186, "title": "Verbos de actitud II", "sub": "(no) me molesta (que), (no) me gusta (que) etc."}, {"num": 89, "block": 9, "cefr": "B2", "page": 188, "title": "Expresiones de creencia y de duda", "sub": "(no) creo (que), (no) pienso (que), no sé si etc."}, {"num": 90, "block": 9, "cefr": "B2", "page": 190, "title": "Expresiones de constatación", "sub": "(no) es / está claro / obvio (que / si) etc."}, {"num": 91, "block": 10, "cefr": "B2-C1", "page": 192, "title": "Verbos de percepción", "sub": "(no) ver / oír / sentir (algo / alguien) etc."}, {"num": 92, "block": 10, "cefr": "B2-C1", "page": 194, "title": "Formas pasivas e impersonales", "sub": "fueron construidas, se venden departamentos etc."}, {"num": 93, "block": 10, "cefr": "B2-C1", "page": 196, "title": "«Se» de involuntariedad", "sub": "Se me olvidó"}, {"num": 94, "block": 10, "cefr": "B2-C1", "page": 198, "title": "Pertenencia sin posesivos", "sub": "lavarse las manos, peinarse el pelo, cepillarse los dientes etc."}, {"num": 95, "block": 10, "cefr": "B2-C1", "page": 200, "title": "Oraciones con conectores relativos", "sub": "el supermercado que, el lugar donde, el señor quien etc."}, {"num": 96, "block": 10, "cefr": "B2-C1", "page": 202, "title": "Oraciones causales y consecutivas", "sub": "No voy porque no quiero / No tengo plata, así que no voy etc."}, {"num": 97, "block": 10, "cefr": "B2-C1", "page": 204, "title": "Oraciones condicionales II", "sub": "Ojalá hubiera llegado antes"}, {"num": 98, "block": 10, "cefr": "B2-C1", "page": 206, "title": "Oraciones condicionales III", "sub": "siempre que, en el caso de que, mientras que, salvo / excepto que etc."}, {"num": 99, "block": 10, "cefr": "B2-C1", "page": 208, "title": "Oraciones concesivas", "sub": "Aunque nos pide que no, vamos / Aunque nos pida que no, vamos"}, {"num": 100, "block": 10, "cefr": "B2-C1", "page": 210, "title": "Marcadores argumentativos", "sub": "aunque, sin embargo, no... sino, no solo... sino también"}];
+    const UNIT_CONTENT_ES = {"1": {"summary": "O alfabeto espanhol oficial (RAE) tem 27 letras: as mesmas 26 do alfabeto latino + a letra ñ (eñe). Os dígrafos ch e ll não são mais letras separadas desde 2010, mas mantêm seus sons próprios. Todos os nomes das letras são femininos (la a, la be, la eñe...).", "table": [["Letra", "Nombre", "Nota para brasileiros"], ["B / V", "be / uve", "Têm som praticamente idêntico (bilabial suave)."], ["G / J", "ge / jota", "«ge, gi» e «j» sempre soam forte na garganta (como o «r» carioca)."], ["H", "hache", "É sempre muda (hola = /ola/, ahora = /aora/)."], ["Ñ", "eñe", "Equivale ao «nh» do português (niño, mañana, España)."], ["Y / LL", "ye (i griega) / doble ele", "Na maioria dos países soam parecido (yeísmo)."], ["Z / C(e,i)", "zeta / ce", "Na Hispanoamérica soam como /s/; na Espanha como /θ/."]], "contrast": "No Brasil dizemos «o A, o B, o Ç». Em espanhol NÃO existe cedilha (ç) e as letras são sempre femininas: «la a, la be, la eñe». Além disso, use sempre «s», «z» ou «c» (nunca «ss» ou «ç»): corazón, acción, oficina.", "A": [{"type": "mcq", "prompt": "¿Cuál es el nombre oficial de la letra «ñ» en español?", "options": ["ene", "eñe", "enhe", "doble ene"], "answer": "eñe", "cue": "", "tip": "La letra «ñ» se llama «eñe» y suena como el «nh» del portugués."}, {"type": "mcq", "prompt": "¿Qué artículo se usa siempre con los nombres de las letras en español?", "options": ["el", "un", "la", "lo"], "answer": "la", "cue": "", "tip": "Los nombres de las letras son siempre femeninos: la a, la be, la ce, la eñe."}, {"type": "mcq", "prompt": "Según la RAE actual (2010), ¿cuántas letras tiene el alfabeto español?", "options": ["26", "27", "28", "29"], "answer": "27", "cue": "", "tip": "Son 27 letras: las 26 tradicionales más la «ñ». Los dígrafos «ch» y «ll» ya no cuentan como letras independientes."}, {"type": "mcq", "prompt": "¿Cuál de estas palabras está escrita correctamente en español?", "options": ["coraçón", "corasón", "corazón", "corazzón"], "answer": "corazón", "cue": "", "tip": "En español no existe la «ç» ni «ss». Se escribe «corazón»."}, {"type": "mcq", "prompt": "¿Cómo se llama oficialmente la letra «v» según la RAE (2010)?", "options": ["ve corta", "uve", "v chica", "be pequeña"], "answer": "uve", "cue": "", "tip": "El nombre recomendado por la RAE es «uve» (aunque en América también se oye «ve» o «ve corta»)."}, {"type": "fill", "prompt": "El nombre de la letra «h» en español es _____.", "accepted": ["hache", "la hache"], "cue": "nombre de la letra", "tip": "Se llama «hache» y siempre es muda en español."}, {"type": "fill", "prompt": "La letra «j» se llama _____ y tiene un sonido fuerte en la garganta.", "accepted": ["jota", "la jota"], "cue": "nombre de la letra", "tip": "Se llama «jota» (como en «jamón» o «trabajo»)."}, {"type": "fill", "prompt": "La consonante que distingue palabras como «ano» y «año» es la _____.", "accepted": ["eñe", "ñ", "la eñe"], "cue": "nombre o letra", "tip": "La «eñe» (ñ) representa un fonema nasal propio y obligatorio."}, {"type": "mcq", "prompt": "¿Qué letra es completamente muda en palabras como «hola», «hora» y «alcohol»?", "options": ["g", "j", "h", "y"], "answer": "h", "cue": "", "tip": "La «h» (hache) nunca se pronuncia en español estándar."}, {"type": "mcq", "prompt": "¿Cuál de las siguientes combinaciones NO existe en la ortografía española?", "options": ["ll", "rr", "ch", "ss"], "answer": "ss", "cue": "", "tip": "En español existen «ch», «ll» y «rr» (entre vocales), pero nunca «ss» ni «ç»."}], "B": [{"type": "mcq", "prompt": "¿Cómo se deletrea correctamente «ESPAÑA»?", "options": ["e - ese - pe - a - ene - a", "e - ese - pe - a - eñe - a", "i - ese - pi - a - eñe - a", "e - ce - pe - a - eñe - a"], "answer": "e - ese - pe - a - eñe - a", "cue": "", "tip": "e (E) - ese (S) - pe (P) - a (A) - eñe (Ñ) - a (A)."}, {"type": "mcq", "prompt": "¿Cuál es el género de «be», «efe» y «zeta»?", "options": ["masculino", "neutro", "femenino", "ambos"], "answer": "femenino", "cue": "", "tip": "En español todos los nombres de las letras son femeninos: la be, la efe, la zeta."}, {"type": "mcq", "prompt": "En español, ¿qué sonido tiene la «g» antes de «e» e «i» (gente, girar)?", "options": ["como en portugués «gato»", "como «j» fuerte en la garganta", "muda como la «h»", "como «z» en «zebra»"], "answer": "como «j» fuerte en la garganta", "cue": "", "tip": "En «ge» y «gi», la «g» suena fuerte como la «j» española (gente, girar)."}, {"type": "mcq", "prompt": "¿Cuál de estas palabras respeta la ortografía del español?", "options": ["ofissina", "expreción", "acción", "viagem"], "answer": "acción", "cue": "", "tip": "«Acción» usa doble «c» (/ks/ + /s/) y tilde; no existe «ss» ni «ç»."}, {"type": "mcq", "prompt": "El dígrafo «rr» solo se escribe doble cuando va...", "options": ["al principio de la palabra", "entre dos vocales", "después de consonante", "al final de la palabra"], "answer": "entre dos vocales", "cue": "", "tip": "La «rr» doble va únicamente entre vocales (perro, carro); al inicio basta una «r» (río)."}, {"type": "fill", "prompt": "El nombre recomendado por la RAE para la letra «y» es _____.", "accepted": ["ye", "i griega", "la ye"], "cue": "nombre de la letra", "tip": "Desde 2010, el nombre preferido es «ye», aunque se admite «i griega»."}, {"type": "fill", "prompt": "El nombre de la letra «q» en español es _____.", "accepted": ["cu", "la cu"], "cue": "nombre de la letra", "tip": "Se llama «cu» y siempre va seguida de «u» muda + «e/i» (queso, aquí)."}, {"type": "fill", "prompt": "Para mantener el sonido suave /g/ en «_____erra» (guerra), se añade una «u» muda entre «g» y «e».", "accepted": ["gu"], "cue": "completa con «gu»", "tip": "La «u» muda mantiene el sonido suave /g/ antes de «e/i» (guerra, guitarra)."}, {"type": "mcq", "prompt": "¿Qué palabra tiene una «h» muda en el interior?", "options": ["ahora", "jueves", "coche", "mapa"], "answer": "ahora", "cue": "", "tip": "En «ahora», «alcohol» y «almohada», la «h» intercalada no suena."}, {"type": "mcq", "prompt": "¿Cuál de estos nombres corresponde a una letra que NO existe en español?", "options": ["eñe", "uve", "cedilla", "doble uve"], "answer": "cedilla", "cue": "", "tip": "La cedilha (ç) no forma parte del alfabeto español."}]}, "2": {"summary": "Em espanhol, há muitos substantivos heterogenéricos — palavras parecidas com o português que mudam de gênero! Além disso, palavras terminadas em -aje, -or e -umbre/-ión seguem padrões bem regulares.", "table": [["Regla / Terminación", "Género", "Ejemplos"], ["-aje, -or", "Masculino", "el viaje, el paisaje, el color, el dolor, el olor"], ["-ión, -dad, -tad, -tud", "Femenino", "la canción, la ciudad, la libertad, la actitud"], ["-umbre", "Femenino", "la costumbre, la legumbre, la muchedumbre"], ["-e / -nte (personas)", "Común", "el / la cantante, el / la estudiante, el / la periodista"], ["Heterogenéricos clave", "¡Cuidado!", "la leche, la sal, la miel, la sangre, la nariz, la sonrisa / el puente, el árbol"]], "contrast": "Atenção ao clássico PT→ES: «a viagem» = el viaje | «a cor» = el color | «a ponte» = el puente | «a árvore» = el árbol | «o leite» = la leche | «o sal» = la sal | «o mel» = la miel | «o sangue» = la sangre | «o nariz» = la nariz | «o sorriso» = la sonrisa | «o costume» = la costumbre.", "A": [{"type": "fill", "prompt": "Por la mañana siempre tomo _____ leche caliente.", "accepted": ["la"], "cue": "el / la", "tip": "«Leche» es femenino en español (heterogenérico: o leite → la leche)."}, {"type": "fill", "prompt": "_____ viaje a Bariloche fue inolvidable.", "accepted": ["el"], "cue": "el / la", "tip": "Los sustantivos terminados en -aje son masculinos: el viaje, el paisaje."}, {"type": "fill", "prompt": "Pásame _____ sal, por favor.", "accepted": ["la"], "cue": "el / la", "tip": "«Sal» es femenino en español (o sal → la sal)."}, {"type": "fill", "prompt": "Cruzamos _____ puente antiguo en bicicleta.", "accepted": ["el"], "cue": "el / la", "tip": "«Puente» es masculino en español (a ponte → el puente)."}, {"type": "fill", "prompt": "El enfermero analizó _____ sangre del paciente.", "accepted": ["la"], "cue": "el / la", "tip": "«Sangre» es femenino en español (o sangue → la sangre)."}, {"type": "mcq", "prompt": "¿Cuál de estas palabras es MASCULINA en español?", "options": ["la costumbre", "el color", "la miel", "la nariz"], "answer": "el color", "cue": "", "tip": "Las palabras terminadas en -or suelen ser masculinas: el color, el dolor, el amor."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta para «a árvore grande»?", "options": ["la árbol grande", "el árbol grande", "la árbola grande", "un árbol granda"], "answer": "el árbol grande", "cue": "", "tip": "«Árbol» es masculino en español: el árbol grande."}, {"type": "mcq", "prompt": "¿Cómo se dice «a cantora famosa» en español?", "options": ["la cantanta famosa", "la cantante famosa", "el cantante famosa", "la cantora famosa"], "answer": "la cantante famosa", "cue": "", "tip": "«Cantante» no cambia de terminación: el cantante / la cantante."}, {"type": "mcq", "prompt": "El sustantivo «costumbre» es:", "options": ["masculino (el costumbre)", "femenino (la costumbre)", "neutro (lo costumbre)", "solo plural"], "answer": "femenino (la costumbre)", "cue": "", "tip": "Las palabras terminadas en -umbre son femeninas: la costumbre, la legumbre."}, {"type": "fill", "prompt": "¿Cuál es el femenino de «el hombre»? _____ mujer.", "accepted": ["la"], "cue": "el / la", "tip": "«Hombre» y «mujer» son heterónimos (cambian totalmente la palabra)."}], "B": [{"type": "fill", "prompt": "_____ miel de esa granja es muy dulce.", "accepted": ["la"], "cue": "el / la", "tip": "«Miel» es femenino en español (o mel → la miel)."}, {"type": "fill", "prompt": "Me encanta _____ paisaje de las montañas en invierno.", "accepted": ["el"], "cue": "el / la", "tip": "Terminada en -aje: siempre masculina (el paisaje, el garaje)."}, {"type": "fill", "prompt": "_____ sonrisa de tu abuela es preciosa.", "accepted": ["la"], "cue": "el / la", "tip": "«Sonrisa» es femenino en español (o sorriso → la sonrisa)."}, {"type": "fill", "prompt": "Tengo que guardar el coche en _____ garaje.", "accepted": ["el"], "cue": "el / la", "tip": "Terminada en -aje: masculina (el garaje)."}, {"type": "fill", "prompt": "No encuentro _____ llave del apartamento.", "accepted": ["la"], "cue": "el / la", "tip": "«Llave» es femenino en español (a chave → la llave)."}, {"type": "mcq", "prompt": "¿Qué grupo contiene SOLO sustantivos FEMENINOS en español?", "options": ["leche, viaje, sal", "nariz, sangre, risa", "puente, dolor, miel", "árbol, color, canción"], "answer": "nariz, sangre, risa", "cue": "", "tip": "«La nariz», «la sangre» y «la risa» son todos femeninos."}, {"type": "mcq", "prompt": "¿Cuál de estas frases tiene la concordancia correcta?", "options": ["El dolor era muy fuerte.", "La dolor era muy fuerte.", "La paisaje es bonita.", "El legumbre está fresco."], "answer": "El dolor era muy fuerte.", "cue": "", "tip": "«El dolor» es masculino (-or); «paisaje» también es masculino y «legumbre» femenino."}, {"type": "mcq", "prompt": "¿Cómo se dice «o jornalista brasileiro» y «a jornalista brasileira»?", "options": ["el / la periodista brasileño / brasileña", "el periodisto / la periodista", "el / la jornalisto / jornalista", "el / la periodiste"], "answer": "el / la periodista brasileño / brasileña", "cue": "", "tip": "Sustantivos en -ista son comunes en género: el periodista / la periodista."}, {"type": "mcq", "prompt": "El sustantivo «señal» (sinal / placa) en español es:", "options": ["el señal", "la señal", "lo señal", "el seño"], "answer": "la señal", "cue": "", "tip": "«La señal» es femenino en español."}, {"type": "fill", "prompt": "_____ agua fría está en la nevera. (sustantivo femenino, singular)", "accepted": ["el"], "cue": "el / la (¡regla especial!)", "tip": "Ante «a/ha» tónica inicial, el femenino singular lleva «el» para evitar cacofonía: el agua fría."}]}, "3": {"summary": "Los adjetivos deben concordar en género y número con el sustantivo. En español hay patrones específicos para formar el femenino según la terminación (-o, -or, -án, -ón, consonante o gentilicios).", "table": [["Terminación masculina", "Femenino", "Ejemplos"], ["-o", "-a", "alto / alta, moderno / moderna"], ["-án, -ón, -or, -ín", "+ -a (sin tilde)", "alemán / alemana, dormilón / dormilona, trabajador / trabajadora"], ["Gentilicios en consonante", "+ -a (sin tilde)", "español / española, francés / francesa, portugués / portuguesa"], ["-e, -a, -l, -z, -s (no gent.)", "invariables", "grande, inteligente, alegre, fácil, feliz, cortés"]], "contrast": "No espanhol, adjetivos como «alemán → alemana», «japonés → japonesa», «dormilón → dormilona» perdem o acento gráfico no feminino porque passam a ser palavras graves terminadas em vogal!", "A": [{"type": "fill", "prompt": "Mi prima es _____ (alemán) y vive en Berlín.", "accepted": ["alemana"], "cue": "femenino", "tip": "En femenino pierde la tilde y añade -a: alemán → alemana."}, {"type": "fill", "prompt": "Esa niña es muy _____ (dormilón), siempre se levanta tarde.", "accepted": ["dormilona"], "cue": "femenino", "tip": "Adjetivos en -ón añaden -a y pierden la tilde: dormilón → dormilona."}, {"type": "fill", "prompt": "Mi abuela era una mujer muy _____ (trabajador).", "accepted": ["trabajadora"], "cue": "femenino", "tip": "Adjetivos en -or añaden -a: trabajador → trabajadora."}, {"type": "fill", "prompt": "La profesora es _____ (francés), pero habla español perfectamente.", "accepted": ["francesa"], "cue": "femenino", "tip": "Gentilicio en consonante: pierde la tilde y añade -a (francesa)."}, {"type": "fill", "prompt": "Esta camisa es bastante _____ (grande).", "accepted": ["grande"], "cue": "femenino", "tip": "Los adjetivos en -e son invariables en género."}, {"type": "mcq", "prompt": "¿Cuál es el femenino correcto de «español»?", "options": ["español", "española", "españole", "españolista"], "answer": "española", "cue": "", "tip": "Gentilicios terminados en consonante forman femenino en -a: española."}, {"type": "mcq", "prompt": "¿Cuál es el femenino correcto de «charlatán»?", "options": ["charlatán", "charlatána", "charlatana", "charlatanía"], "answer": "charlatana", "cue": "", "tip": "Terminados en -án añaden -a y pierden la tilde: charlatana."}, {"type": "mcq", "prompt": "Elige la frase correcta:", "options": ["Mi madre es muy feliz.", "Mi madre es muy feliza.", "Una alumna japonésa.", "Una clase fácila."], "answer": "Mi madre es muy feliz.", "cue": "", "tip": "«Feliz» y «fácil» son invariables en género; «japonesa» va sin tilde."}, {"type": "mcq", "prompt": "¿Cuál es el femenino de «joven»?", "options": ["jovena", "joven", "jovene", "jóvena"], "answer": "joven", "cue": "", "tip": "«Joven» no cambia de género: el chico joven / la chica joven."}, {"type": "fill", "prompt": "Nuestra vecina es _____ (portugués), nació en Oporto.", "accepted": ["portuguesa"], "cue": "femenino", "tip": "Gentilicio en -és: pierde la tilde y añade -a (portuguesa)."}], "B": [{"type": "fill", "prompt": "La directora es _____ (inglés) y trabaja desde Londres.", "accepted": ["inglesa"], "cue": "femenino", "tip": "Gentilicio en -és: inglesa (sin tilde)."}, {"type": "fill", "prompt": "Mi hermana es muy _____ (hablador); nunca se queda callada.", "accepted": ["habladora"], "cue": "femenino", "tip": "Terminados en -or forman el femenino con -a: habladora."}, {"type": "fill", "prompt": "Elena es una estudiante muy _____ (inteligente).", "accepted": ["inteligente"], "cue": "femenino", "tip": "Adjetivos terminados en -e son invariables en género."}, {"type": "fill", "prompt": "La novela tiene una protagonista _____ (soñador).", "accepted": ["soñadora"], "cue": "femenino", "tip": "Terminados en -or añaden -a: soñadora."}, {"type": "fill", "prompt": "Esa receta de sopa parece _____ (fácil).", "accepted": ["fácil"], "cue": "femenino", "tip": "Adjetivos en -l (no gentilicios) son invariables en género."}, {"type": "mcq", "prompt": "¿Cuál es el femenino de «preguntón»?", "options": ["preguntóna", "preguntona", "preguntón", "preguntone"], "answer": "preguntona", "cue": "", "tip": "Terminados en -ón añaden -a y pierden la tilde: preguntona."}, {"type": "mcq", "prompt": "¿Cuál es el femenino de «holandés»?", "options": ["holandés", "holandésa", "holandesa", "holandía"], "answer": "holandesa", "cue": "", "tip": "Gentilicios en -és añaden -a y pierden la tilde: holandesa."}, {"type": "mcq", "prompt": "¿Qué par está escrito CORRECTAMENTE?", "options": ["el gato juguetón / la gata juguetona", "el niño alemána / la niña alemán", "el piso gris / la casa grisa", "el actor famoso / la actora famosa"], "answer": "el gato juguetón / la gata juguetona", "cue": "", "tip": "«Juguetón / juguetona» sigue la regla de -ón. «Gris» es invariable y el femenino de «actor» es «actriz»."}, {"type": "mcq", "prompt": "¿Cuál es la forma femenina de «el alcalde»?", "options": ["la alcalde", "la alcaldesa", "la alcalda", "la alcaldona"], "answer": "la alcaldesa", "cue": "", "tip": "Algunos títulos forman femenino en -esa: alcalde → alcaldesa."}, {"type": "fill", "prompt": "Su tía es _____ (cortés) y siempre recibe bien a las visitas.", "accepted": ["cortés"], "cue": "femenino", "tip": "«Cortés» (no gentilicio) es invariable en género: hombre cortés / mujer cortés."}]}, "4": {"summary": "El plural en español añade -s (tras vocal átona o -á/-é/-ó) o -es (tras consonante, -í/-ú tónicas a veces). Además, la «z» cambia a «c» (-ces) y muchas palabras ganan o pierden la tilde para mantener la sílaba tónica.", "table": [["Singular", "Regla", "Plural"], ["casa, café, pie", "vocal + -s", "casas, cafés, pies"], ["autobús, ciudad, papel", "consonante + -es", "autobuses, ciudades, papeles"], ["lápiz, luz, actriz, pez", "z → c + -es", "lápices, luces, actrices, peces"], ["examen, joven, origen", "añade tilde (esdrújula)", "exámenes, jóvenes, orígenes"], ["canción, alemán, inglés", "pierde tilde (grave en -s)", "canciones, alemanes, ingleses"]], "contrast": "Em português, palavras em -l trocam por -is («papel → papéis») e em -ão viram -ões («canção → canções»). Em espanhol simplesmente acrescentamos -es: papel → papeles, canción → canciones, autobús → autobuses (sem acento!).", "A": [{"type": "fill", "prompt": "El plural de «lápiz» es _____.", "accepted": ["lápices"], "cue": "plural", "tip": "Cambiamos «z» por «c» y añadimos -es; conserva la tilde porque es esdrújula."}, {"type": "fill", "prompt": "El plural de «autobús» es _____.", "accepted": ["autobuses"], "cue": "plural", "tip": "Añadimos -es y quitamos la tilde (ahora es palabra grave terminada en -s)."}, {"type": "fill", "prompt": "El plural de «examen» es _____.", "accepted": ["exámenes"], "cue": "plural", "tip": "Añade tilde porque pasa a ser palabra esdrújula: exá-me-nes."}, {"type": "fill", "prompt": "El plural de «canción» es _____.", "accepted": ["canciones"], "cue": "plural", "tip": "Añadimos -es y quitamos la tilde: can-cio-nes (grave terminada en -s)."}, {"type": "fill", "prompt": "El plural de «luz» es _____.", "accepted": ["luces"], "cue": "plural", "tip": "z → c + -es: luz → luces."}, {"type": "mcq", "prompt": "¿Cuál es el plural correcto de «el papel alemán»?", "options": ["los papéis alemanes", "los papeles alemanes", "los papeles alemánes", "los papels alemanes"], "answer": "los papeles alemanes", "cue": "", "tip": "Se añade -es en ambos y «alemanes» pierde la tilde."}, {"type": "mcq", "prompt": "¿Cuál es el plural de «el lunes»?", "options": ["los luneses", "los lunes", "los luns", "las lunes"], "answer": "los lunes", "cue": "", "tip": "Palabras graves o esdrújulas terminadas en -s no cambian: el lunes / los lunes."}, {"type": "mcq", "prompt": "¿Cuál es el plural correcto de «la joven actriz»?", "options": ["las jóvenas actrices", "las jóvenes actrices", "las jovenes actrizes", "las jóvenes actrizes"], "answer": "las jóvenes actrices", "cue": "", "tip": "«Joven» → «jóvenes» (con tilde) y «actriz» → «actrices» (z → c + -es)."}, {"type": "mcq", "prompt": "¿Cuál es el plural correcto de «el pez feliz»?", "options": ["los pezes felices", "los peces felices", "los peces felizes", "las peces felices"], "answer": "los peces felices", "cue": "", "tip": "Ambos cambian «z» por «c» y añaden -es: los peces felices."}, {"type": "fill", "prompt": "El plural de «ciudad» es _____.", "accepted": ["ciudades"], "cue": "plural", "tip": "Terminada en -d: simplemente añadimos -es (ciudad → ciudades)."}], "B": [{"type": "fill", "prompt": "El plural de «joven» es _____.", "accepted": ["jóvenes"], "cue": "plural", "tip": "Gana tilde porque pasa a ser esdrújula: jó-ve-nes."}, {"type": "fill", "prompt": "El plural de «nariz» es _____.", "accepted": ["narices"], "cue": "plural", "tip": "z → c + -es: nariz → narices."}, {"type": "fill", "prompt": "El plural de «avión» es _____.", "accepted": ["aviones"], "cue": "plural", "tip": "Añade -es y pierde la tilde (grave terminada en -s)."}, {"type": "fill", "prompt": "El plural de «origen» es _____.", "accepted": ["orígenes"], "cue": "plural", "tip": "Gana tilde porque pasa a ser esdrújula: o-rí-ge-nes."}, {"type": "fill", "prompt": "El plural de «sofá» es _____.", "accepted": ["sofás"], "cue": "plural", "tip": "Vocal tónica -á solo añade -s: sofá → sofás."}, {"type": "mcq", "prompt": "¿Cuál es el plural correcto de «el país inglés»?", "options": ["los paíss ingleses", "los países ingleses", "los países ingléses", "los paises ingleses"], "answer": "los países ingleses", "cue": "", "tip": "«Países» mantiene la tilde del hiato; «ingleses» la pierde."}, {"type": "mcq", "prompt": "¿Cuál es el plural de «la crisis»?", "options": ["las crisises", "las crisis", "las crisí", "los crisis"], "answer": "las crisis", "cue": "", "tip": "Grave terminada en -s: invariable en plural (la crisis / las crisis)."}, {"type": "mcq", "prompt": "¿Cuál es el plural correcto de «el árbol azul»?", "options": ["los árboles azules", "los arboles azules", "los árbois azuis", "los árboles azúles"], "answer": "los árboles azules", "cue": "", "tip": "«Árbol» mantiene la tilde (esdrújula) y «azul» añade -es."}, {"type": "mcq", "prompt": "¿Qué palabra forma plural añadiendo solo «-s»?", "options": ["reloj", "pan", "café", "color"], "answer": "café", "cue": "", "tip": "«Café» termina en vocal → cafés. Las otras añaden -es (relojes, panes, colores)."}, {"type": "fill", "prompt": "El plural de «hotel» es _____.", "accepted": ["hoteles"], "cue": "plural", "tip": "Terminada en consonante (-l): añade -es (hotel → hoteles)."}]}, "5": {"summary": "En español existen «tú» (informal), «usted» (formal), «vosotros/-as» (informal plural en España) y «ustedes» (formal en España / general en Hispanoamérica). «Ser» expresa identidad, origen, profesión, características esenciales y hora; «estar» expresa ubicación física, estados temporales y emociones.", "table": [["Pronombre", "SER", "ESTAR"], ["yo", "soy", "estoy"], ["tú", "eres", "estás"], ["él / ella / usted", "es", "está"], ["nosotros / -as", "somos", "estamos"], ["vosotros / -as", "sois", "estáis"], ["ellos / ellas / ustedes", "son", "están"]], "contrast": "Atenção à LOCALIZAÇÃO FÍSICA! Em português usamos «ser/ficar» («O banco é na esquina» / «Madri fica na Espanha»). Em espanhol, para localização física de pessoas, objetos, edifícios e cidades, usamos SEMPRE «ESTAR»: «Madrid está en España», «El banco está en la esquina».", "A": [{"type": "fill", "prompt": "Nosotros _____ estudiantes de español.", "accepted": ["somos"], "cue": "ser", "tip": "Profesión u ocupación usa «ser»: nosotros somos."}, {"type": "fill", "prompt": "¿Dónde _____ la estación del metro?", "accepted": ["está"], "cue": "estar", "tip": "Ubicación física siempre usa «estar» (3.ª pers. singular)."}, {"type": "fill", "prompt": "Yo _____ muy contento hoy porque aprobé el examen.", "accepted": ["estoy"], "cue": "estar", "tip": "Estado de ánimo temporal usa «estar»."}, {"type": "fill", "prompt": "Tú _____ una persona muy simpática y amable.", "accepted": ["eres"], "cue": "ser", "tip": "Característica esencial de personalidad usa «ser»."}, {"type": "fill", "prompt": "Mis llaves _____ encima de la mesa del comedor.", "accepted": ["están"], "cue": "estar", "tip": "Ubicación de objetos plurales usa «estar»: están."}, {"type": "mcq", "prompt": "¿Cuál es la frase CORRECTA en español?", "options": ["Madrid es en España.", "Madrid está en España.", "Yo soy en mi casa ahora.", "Hoy estoy lunes."], "answer": "Madrid está en España.", "cue": "", "tip": "Para ubicación geográfica se usa siempre «estar». Los días de la semana usan «ser»: Hoy es lunes."}, {"type": "mcq", "prompt": "«¿Qué hora _____ ahora?» — «_____ las tres y media.»", "options": ["está / Están", "es / Son", "es / Es", "son / Son"], "answer": "es / Son", "cue": "", "tip": "Para preguntar la hora: «¿Qué hora es?». Para responder plural: «Son las tres y media»."}, {"type": "mcq", "prompt": "Elige la forma de «estar» que corresponde a «usted»:", "options": ["estás", "estáis", "está", "estoy"], "answer": "está", "cue": "", "tip": "«Usted» se conjuga siempre en 3.ª persona singular: está."}, {"type": "mcq", "prompt": "¿Cuándo usamos «vosotros estáis»?", "options": ["En España, plural informal", "En México, singular formal", "Solo en textos antiguos", "Con la palabra «yo»"], "answer": "En España, plural informal", "cue": "", "tip": "«Vosotros/-as» es la 2.ª persona del plural informal en España."}, {"type": "fill", "prompt": "El café ya _____ frío porque hace rato que lo servimos.", "accepted": ["está"], "cue": "estar", "tip": "Estado temporal / resultado usa «estar»."}], "B": [{"type": "fill", "prompt": "Ellos _____ de Argentina, pero ahora viven en Lima.", "accepted": ["son"], "cue": "ser", "tip": "Origen / nacionalidad usa «ser»: ellos son de..."}, {"type": "fill", "prompt": "El museo _____ cerrado los lunes.", "accepted": ["está"], "cue": "estar", "tip": "Estado / condición temporal usa «estar»: está cerrado."}, {"type": "fill", "prompt": "¿De qué color _____ tu coche nuevo?", "accepted": ["es"], "cue": "ser", "tip": "Característica permanente usa «ser»: es."}, {"type": "fill", "prompt": "Vosotros _____ muy puntuales, gracias.", "accepted": ["sois"], "cue": "ser", "tip": "Conjugación de «ser» para vosotros: sois."}, {"type": "fill", "prompt": "Perdón, ¿_____ usted el señor Morales?", "accepted": ["es"], "cue": "ser", "tip": "«Usted» concuerda con 3.ª persona singular: es."}, {"type": "mcq", "prompt": "¿Qué frase diferencia mejor «ser listo» de «estar listo»?", "options": ["«Es listo» = inteligente; «Está listo» = preparado.", "Son exactamente iguales.", "«Es listo» = preparado; «Está listo» = rápido.", "«Estar listo» no existe."], "answer": "«Es listo» = inteligente; «Está listo» = preparado.", "cue": "", "tip": "«Ser listo» significa ser inteligente/espabilado; «estar listo» significa estar preparado/pronto."}, {"type": "mcq", "prompt": "¿Cuál es la forma CORRECTA para decir que la fiesta acontece en mi casa?", "options": ["La fiesta está en mi casa.", "La fiesta es en mi casa.", "La fiesta estoy en mi casa.", "La fiesta están en mi casa."], "answer": "La fiesta es en mi casa.", "cue": "", "tip": "Para el lugar de un EVENTO (fiesta, boda, concierto, reunión), se usa «ser»."}, {"type": "mcq", "prompt": "Completa: «María y yo _____ cansadas después del viaje.»", "options": ["somos", "estamos", "son", "estáis"], "answer": "estamos", "cue": "", "tip": "Cansancio es un estado temporal → «estar»: María y yo estamos."}, {"type": "mcq", "prompt": "¿Qué pronombre lleva SIEMPRE tilde diacrítica?", "options": ["nosotros", "usted", "él (pronombre)", "ella"], "answer": "él (pronombre)", "cue": "", "tip": "«Él» (pronombre) lleva tilde para distinguirse de «el» (artículo). «Tú» también."}, {"type": "fill", "prompt": "Ahora mismo _____ las cuatro en punto de la tarde.", "accepted": ["son"], "cue": "ser", "tip": "Con horas a partir de las dos se usa plural: son las cuatro."}]}, "6": {"summary": "Los artículos definidos son: el (masc. sg.), la (fem. sg.), los (masc. pl.), las (fem. pl.). No se usan delante de nombres propios de persona ni de países sin modificador (salvo excepciones), y ante sustantivos femeninos singulares que empiezan por a-/ha- tónica se usa «el».", "table": [["Género / Número", "Artículo", "Ejemplos"], ["Masculino singular", "el", "el libro, el coche, el mapa, el problema"], ["Femenino singular", "la (o «el» ante á-/há- tónica)", "la mesa, la plaza, el agua fría, el águila negra"], ["Masculino plural", "los", "los libros, los mapas, los problemas"], ["Femenino plural", "las", "las mesas, las aguas frías, las águilas"]], "contrast": "Atenção aos nomes de países e línguas! Em português falamos «o Brasil, a Espanha, a Argentina». Em espanhol normalmente NÃO se usa artigo com países (Vivo en Brasil, Viajo a España), salvo com adjetivo («el Brasil moderno»). Mas com títulos falando DE alguém usa-se artigo: «El señor López llegó».", "A": [{"type": "fill", "prompt": "_____ problemas de matemáticas fueron fáciles hoy.", "accepted": ["los"], "cue": "artículo definido", "tip": "«Problema» es masculino (origen griego): el problema / los problemas."}, {"type": "fill", "prompt": "_____ mapa de América Latina está en la pared.", "accepted": ["el"], "cue": "artículo definido", "tip": "«Mapa» es masculino en español: el mapa."}, {"type": "fill", "prompt": "_____ agua de este río está muy limpia.", "accepted": ["el"], "cue": "artículo definido", "tip": "Femenino singular que empieza por «a-» tónica: lleva «el», pero el adjetivo queda en femenino (limpia)."}, {"type": "fill", "prompt": "_____ plazas de Sevilla son muy bonitas.", "accepted": ["las"], "cue": "artículo definido", "tip": "«Plaza» es femenino: las plazas."}, {"type": "fill", "prompt": "_____ señor Gómez está esperando en recepción.", "accepted": ["el"], "cue": "artículo definido", "tip": "Al hablar de alguien con título (señor, doctora, profesor) se usa artículo definido."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta?", "options": ["El agua está fría.", "La agua está fría.", "El agua está frío.", "Los aguas están fríos."], "answer": "El agua está fría.", "cue": "", "tip": "Ante á- tónica femenina singular: artículo «el», pero adjetivo femenino «fría»."}, {"type": "mcq", "prompt": "¿Cuál de estas frases NO debe llevar artículo definido?", "options": ["Vivo en _____ Brasil.", "_____ doctor Ruiz llamó.", "Me gusta _____ música clásica.", "_____ lunes voy al médico."], "answer": "Vivo en _____ Brasil.", "cue": "", "tip": "En general no se usa artículo ante nombres de países: Vivo en Brasil."}, {"type": "mcq", "prompt": "El plural correcto de «el agua fría» es:", "options": ["los aguas frías", "las aguas frías", "el aguas frías", "las aguas fríos"], "answer": "las aguas frías", "cue": "", "tip": "En plural vuelve el artículo femenino normal: las aguas frías."}, {"type": "mcq", "prompt": "¿Qué sustantivo terminado en «-ma» es MASCULINO en español?", "options": ["la cama", "la forma", "el tema", "la rama"], "answer": "el tema", "cue": "", "tip": "Palabras de origen griego en -ma son masculinas: el tema, el sistema, el clima, el idioma."}, {"type": "fill", "prompt": "_____ días de verano son largos y calurosos.", "accepted": ["los"], "cue": "artículo definido", "tip": "«Día» es masculino en español: el día / los días."}], "B": [{"type": "fill", "prompt": "_____ clima en esta ciudad es muy agradable.", "accepted": ["el"], "cue": "artículo definido", "tip": "«Clima» es masculino: el clima."}, {"type": "fill", "prompt": "_____ águila voló sobre las montañas.", "accepted": ["el"], "cue": "artículo definido", "tip": "Femenino singular con «á-» tónica: el águila."}, {"type": "fill", "prompt": "_____ águilas viven en zonas altas.", "accepted": ["las"], "cue": "artículo definido", "tip": "En plural usa el femenino normal: las águilas."}, {"type": "fill", "prompt": "_____ hacha estaba sobre la madera.", "accepted": ["el"], "cue": "artículo definido", "tip": "«Hacha» empieza por «ha-» tónica → el hacha (pero «las hachas» en plural)."}, {"type": "fill", "prompt": "_____ sistemas informáticos necesitan actualización.", "accepted": ["los"], "cue": "artículo definido", "tip": "«Sistema» es masculino: los sistemas."}, {"type": "mcq", "prompt": "¿Qué opción está escrita correctamente?", "options": ["La planeta Tierra es azul.", "El planeta Tierra es azul.", "El sistema es nueva.", "La problema se resolvió."], "answer": "El planeta Tierra es azul.", "cue": "", "tip": "«Planeta», «sistema» y «problema» son masculinos."}, {"type": "mcq", "prompt": "En «Buenos días, señora Silva», ¿por qué no usamos artículo antes de «señora»?", "options": ["Porque es un error omitirlo.", "Porque hablamos directamente con la persona (vocativo).", "Porque «señora» es masculino.", "Porque es plural."], "answer": "Porque hablamos directamente con la persona (vocativo).", "cue": "", "tip": "En vocativo (hablando directamente con la persona) se omite el artículo: «Hola, señora Silva»."}, {"type": "mcq", "prompt": "¿Cuál es la opción correcta?", "options": ["Me interesa mucho el idioma español.", "Me interesa mucho la idioma española.", "Viajo a la España mañana.", "Estudio en el Argentina."], "answer": "Me interesa mucho el idioma español.", "cue": "", "tip": "«Idioma» es masculino; países sin modificador van sin artículo (a España, en Argentina)."}, {"type": "mcq", "prompt": "¿Cómo se dice «a fome» (sustantivo femenino «hambre» con artículo definido)?", "options": ["la hambre", "el hambre", "una hambre", "los hambres"], "answer": "el hambre", "cue": "", "tip": "«Hambre» empieza con «ha-» tónica → «el hambre» (pero «mucha hambre»)."}, {"type": "fill", "prompt": "_____ manos de mi hijo están limpias.", "accepted": ["las"], "cue": "artículo definido", "tip": "«Mano» es femenino en español: la mano / las manos."}]}, "7": {"summary": "Los artículos definidos se usan con días de la semana (el lunes = na segunda, los lunes = às segundas), horas (a las ocho) y fechas (el 12 de octubre). En español solo existen DOS contracciones obligatorias: a + el = al y de + el = del.", "table": [["Expresión", "Ejemplo", "Nota"], ["a + el → al", "Voy al trabajo. / Llegamos al cine.", "No ocurre ante nombre propio con «El» (a El Cairo)."], ["de + el → del", "La casa del profesor. / Vengo del banco.", "NO existen *no, *na, *do, *da, *pelo, *pela."], ["en + el / la", "Está en el coche. / En la mesa.", "NUNCA se contrae (*nel, *nela no existen)."], ["Días y horas", "El martes / Los martes / A la una y media", "Usa artículo + día (no «en el lunes»)."]], "contrast": "Atenção total! Em português temos muitas contrações (no, na, pelo, pela, deste, nessa). Em espanhol só existem DUAS contrações: «al» (a + el) e «del» (de + el). Todo o resto fica separado: «en el, en la, de la, por el, de este».", "A": [{"type": "fill", "prompt": "Mañana voy _____ dentista a las diez.", "accepted": ["al"], "cue": "a + el", "tip": "a + el = al (contracción obligatoria)."}, {"type": "fill", "prompt": "Esta es la cartera _____ director de la empresa.", "accepted": ["del"], "cue": "de + el", "tip": "de + el = del (contracción obligatoria)."}, {"type": "fill", "prompt": "Los libros están _____ escritorio de mi hermana.", "accepted": ["en el"], "cue": "en + el", "tip": "En español NO existe contracción con «en»: se escribe «en el»."}, {"type": "fill", "prompt": "_____ lunes tengo clases de español por la tarde.", "accepted": ["los", "el"], "cue": "artículo", "tip": "Con días de la semana se usa artículo definido (sin «en»)."}, {"type": "fill", "prompt": "Mi cumpleaños es _____ 15 de mayo.", "accepted": ["el"], "cue": "artículo", "tip": "Las fechas llevan artículo definido masculino: el 15 de mayo."}, {"type": "mcq", "prompt": "¿Cuál es la forma CORRECTA en español?", "options": ["Voy en el cine.", "Voy al cine.", "Vengo de el parque.", "Trabajo no centro."], "answer": "Voy al cine.", "cue": "", "tip": "«a + el = al» es obligatoria; «de + el = del» también. «En el» es separado."}, {"type": "mcq", "prompt": "¿Cómo se dice «Às quartas-feiras estudo inglês»?", "options": ["En las miércoles estudio inglés.", "Los miércoles estudio inglés.", "A los miércoles estudio inglés.", "En miércoles estudio inglés."], "answer": "Los miércoles estudio inglés.", "cue": "", "tip": "Para hábito semanal se usa artículo plural: los miércoles."}, {"type": "mcq", "prompt": "¿Cómo se dice «Pela manhã saio de casa»?", "options": ["Pela mañana salgo de casa.", "Por la mañana salgo de casa.", "En la mañana salgo de casa.", "Del mañana salgo de casa."], "answer": "Por la mañana salgo de casa.", "cue": "", "tip": "En español «por + la» no se contrae: por la mañana / por la tarde / por la noche."}, {"type": "mcq", "prompt": "¿Cuál es la opción correcta con «a la una»?", "options": ["La clase empieza a las una.", "La clase empieza a la una.", "La clase empieza al una.", "La clase empieza en la una."], "answer": "La clase empieza a la una.", "cue": "", "tip": "La hora «una» es singular: a la una. Desde las dos es plural: a las dos."}, {"type": "fill", "prompt": "Regreso _____ aeropuerto en taxi.", "accepted": ["del"], "cue": "de + el", "tip": "de + el = del."}], "B": [{"type": "fill", "prompt": "Siempre caminamos _____ parque los domingos.", "accepted": ["al", "por el", "en el"], "cue": "a/por/en + el", "tip": "Aquí cabe «al parque» (dirección), «por el parque» o «en el parque»."}, {"type": "fill", "prompt": "¿Cuál es el precio _____ diccionario de español?", "accepted": ["del"], "cue": "de + el", "tip": "de + el = del."}, {"type": "fill", "prompt": "La reunión empieza _____ tres y cuarto de la tarde.", "accepted": ["a las"], "cue": "preposición + artículo", "tip": "Para indicar a qué hora ocurre algo: «a las» + número plural."}, {"type": "fill", "prompt": "En julio vamos de vacaciones _____ sur de Chile.", "accepted": ["al"], "cue": "a + el", "tip": "a + el = al."}, {"type": "fill", "prompt": "Prefiero trabajar _____ la noche porque hay menos ruido.", "accepted": ["por"], "cue": "preposición", "tip": "«Por la mañana / por la tarde / por la noche»."}, {"type": "mcq", "prompt": "¿Dónde NO debemos contraer «de + el»?", "options": ["Vengo de el trabajo.", "Es el libro de el profesor.", "El periódico El País → Hablo de El País.", "Salimos de el teatro."], "answer": "El periódico El País → Hablo de El País.", "cue": "", "tip": "Cuando «El» forma parte del nombre propio (El País, El Salvador), no se contrae."}, {"type": "mcq", "prompt": "¿Cómo se dice «Cheguei no hotel às 14h»?", "options": ["Llegué en el hotel a las dos.", "Llegué al hotel a las dos.", "Llegué nel hotel a las dos.", "Llegué del hotel a las dos."], "answer": "Llegué al hotel a las dos.", "cue": "", "tip": "Con verbos de movimiento como «llegar» o «ir», se usa «a»: llegar al hotel."}, {"type": "mcq", "prompt": "¿Qué frase expresa correctamente un hábito?", "options": ["Los viernes vamos al teatro.", "En los viernes vamos a el teatro.", "De viernes vamos al teatro.", "Los viernes vamos a el teatro."], "answer": "Los viernes vamos al teatro.", "cue": "", "tip": "«Los viernes» (sin preposición) + «al teatro» (a + el)."}, {"type": "mcq", "prompt": "¿Cuál de las siguientes contracciones EXISTE en español?", "options": ["nel", "pelo", "del", "desta"], "answer": "del", "cue": "", "tip": "En español solo existen «al» y «del»."}, {"type": "fill", "prompt": "¿Sabes el horario _____ tren que va a Córdoba?", "accepted": ["del"], "cue": "de + el", "tip": "de + el = del."}]}, "8": {"summary": "El Presente de Indicativo regular tiene tres conjugaciones: -ar (practicar), -er (comer) y -ir (partir). Se usa para rutinas, verdades generales, hechos actuales y acciones futuras próximas.", "table": [["Persona", "-AR (practicar)", "-ER (comer)", "-IR (partir)"], ["yo", "practico", "como", "parto"], ["tú", "practicas", "comes", "partes"], ["él / ella / usted", "practica", "come", "parte"], ["nosotros / -as", "practicamos", "comemos", "partimos"], ["vosotros / -as", "practicáis", "coméis", "partís"], ["ellos / ellas / ustedes", "practican", "comen", "parten"]], "contrast": "Atenção à 1.ª pessoa do plural (-ir) e à 2.ª pessoa do plural (vosotros): «nosotros partimos», «vosotros practicáis / coméis / partís» (sempre com tilde!). Não confunda «comen» (espanhol, com -n) com «comem» (português, com -m).", "A": [{"type": "fill", "prompt": "Todos los días yo _____ (estudiar) español durante veinte minutos.", "accepted": ["estudio"], "cue": "estudiar, yo", "tip": "Regular en -ar (yo): estudio."}, {"type": "fill", "prompt": "Mi hermano _____ (comer) frutas y yogur en el desayuno.", "accepted": ["come"], "cue": "comer, él", "tip": "Regular en -er (él): come."}, {"type": "fill", "prompt": "Nosotros _____ (vivir) en un barrio muy tranquilo.", "accepted": ["vivimos"], "cue": "vivir, nosotros", "tip": "Regular en -ir (nosotros): vivimos."}, {"type": "fill", "prompt": "Los turistas siempre _____ (sacar) muchas fotos en la plaza.", "accepted": ["sacan"], "cue": "sacar, ellos", "tip": "Regular en -ar (ellos): sacan (con -n final, no -m)."}, {"type": "fill", "prompt": "¿Qué _____ (leer) tú antes de dormir?", "accepted": ["lees"], "cue": "leer, tú", "tip": "Regular en -er (tú): lees."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «escribir» para «ustedes»?", "options": ["escribem", "escribís", "escriben", "escribemos"], "answer": "escriben", "cue": "", "tip": "«Ustedes» se conjuga como 3.ª persona plural: escriben."}, {"type": "mcq", "prompt": "¿Cuál es la conjugación correcta de «hablar» para «vosotros»?", "options": ["hablás", "habláis", "hablan", "hableis"], "answer": "habláis", "cue": "", "tip": "En presente regular -ar, vosotros termina en -áis: habláis."}, {"type": "mcq", "prompt": "¿En qué frase el presente indica una acción FUTURA cercana?", "options": ["La tierra gira alrededor del sol.", "Mañana tomo el tren a las siete.", "Normalmente ceno a las nueve.", "Siempre bebemos agua."], "answer": "Mañana tomo el tren a las siete.", "cue": "", "tip": "Con marcador temporal futuro («mañana»), el presente expresa plan o futuro próximo."}, {"type": "mcq", "prompt": "Completa: «Marta y yo _____ la puerta a las ocho.» (abrir)", "options": ["abremos", "abrimos", "abre", "abren"], "answer": "abrimos", "cue": "", "tip": "Regular en -ir (nosotros): abrimos."}, {"type": "fill", "prompt": "¿A qué hora _____ (terminar) ustedes el trabajo hoy?", "accepted": ["terminan"], "cue": "terminar, ustedes", "tip": "«Ustedes» usa la terminación de 3.ª plural: terminan."}], "B": [{"type": "fill", "prompt": "Yo _____ (trabajar) en una oficina cerca del centro.", "accepted": ["trabajo"], "cue": "trabajar, yo", "tip": "Regular en -ar (yo): trabajo."}, {"type": "fill", "prompt": "Usted _____ (hablar) español con mucha claridad.", "accepted": ["habla"], "cue": "hablar, usted", "tip": "«Usted» se conjuga en 3.ª singular: habla."}, {"type": "fill", "prompt": "Nosotros _____ (beber) bastante agua durante el día.", "accepted": ["bebemos"], "cue": "beber, nosotros", "tip": "Regular en -er (nosotros): bebemos."}, {"type": "fill", "prompt": "El tren _____ (partir) de la estación central a las seis.", "accepted": ["parte"], "cue": "partir, él", "tip": "Regular en -ir (él): parte."}, {"type": "fill", "prompt": "Mis amigos _____ (recibir) correos de clientes extranjeros.", "accepted": ["reciben"], "cue": "recibir, ellos", "tip": "Regular en -ir (ellos): reciben."}, {"type": "mcq", "prompt": "¿Cuál es la forma de «correr» para «vosotros»?", "options": ["corréis", "corrís", "corremos", "corren"], "answer": "corréis", "cue": "", "tip": "Conjugación -er para vosotros termina en -éis: corréis."}, {"type": "mcq", "prompt": "¿Cuál es la forma de «subir» para «vosotros»?", "options": ["subéis", "subís", "subimos", "suben"], "answer": "subís", "cue": "", "tip": "Conjugación -ir para vosotros termina en -ís: subís."}, {"type": "mcq", "prompt": "Elige la frase SIN error ortográfico:", "options": ["Ellos comem en casa.", "Ellos comen en casa.", "Tu trabaja mucho.", "Nosotros vivemos aquí."], "answer": "Ellos comen en casa.", "cue": "", "tip": "En español el plural verbal termina siempre en -n («comen»), y «nosotros vivimos»."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «aprender» para «tú»?", "options": ["aprende", "aprendes", "aprendas", "aprendéis"], "answer": "aprendes", "cue": "", "tip": "Regular en -er (tú): aprendes."}, {"type": "fill", "prompt": "La librería _____ (vender) novelas y diccionarios antiguos.", "accepted": ["vende"], "cue": "vender, ella", "tip": "Regular en -er (ella): vende."}]}, "9": {"summary": "En el Presente de Indicativo II aparecen los verbos con cambio vocálico (diptongación): e → ie (comenzar, empezar, querer, entender, cerrar, pensar), o → ue (volver, poder, dormir, almorzar, recordar) y u → ue (jugar). ¡Atención! El cambio NO ocurre en nosotros ni en vosotros.", "table": [["Cambio", "Verbo", "yo / tú / él / ellos", "nosotros / vosotros"], ["e → ie", "empezar, querer, pensar", "empiezo, quieres, piensa, entienden", "empezamos, queréis"], ["o → ue", "volver, dormir, poder", "vuelvo, duermes, puede, almuerzan", "volvemos, dormís"], ["u → ue", "jugar", "juego, juegas, juega, juegan", "jugamos, jugáis"]], "contrast": "No português dizemos «eu começo, eu volto, eu jogo» sem ditongo. Em espanhol o ditongo é obrigatório nas formas tônicas (forma de «bota»): comienzo, vuelvo, juego — mas mantém a vogal original em nosotros/vosotros (comenzamos, volvemos, jugamos).", "A": [{"type": "fill", "prompt": "La película _____ (comenzar) a las nueve de la noche.", "accepted": ["comienza"], "cue": "comenzar, ella", "tip": "Diptongación e → ie: comenzar → comienza."}, {"type": "fill", "prompt": "¿_____ (querer) tú un poco más de té?", "accepted": ["quieres"], "cue": "querer, tú", "tip": "Diptongación e → ie: querer → quieres."}, {"type": "fill", "prompt": "Mi madre _____ (volver) a casa hacia las seis.", "accepted": ["vuelve"], "cue": "volver, ella", "tip": "Diptongación o → ue: volver → vuelve."}, {"type": "fill", "prompt": "Los gatos _____ (dormir) casi todo el día.", "accepted": ["duermen"], "cue": "dormir, ellos", "tip": "Diptongación o → ue: dormir → duermen."}, {"type": "fill", "prompt": "Nosotros siempre _____ (almorzar) en casa los domingos.", "accepted": ["almorzamos"], "cue": "almorzar, nosotros", "tip": "¡Atención! En «nosotros» NO hay diptongación: almorzamos."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «jugar» para «yo»?", "options": ["jugo", "juego", "joigo", "juegamos"], "answer": "juego", "cue": "", "tip": "«Jugar» cambia u → ue en las formas de bota: yo juego."}, {"type": "mcq", "prompt": "Completa: «Nosotros _____ empezar ahora si vosotros _____.»", "options": ["podemos / queréis", "puedemos / quieréis", "podemos / quieréis", "puedemos / queréis"], "answer": "podemos / queréis", "cue": "", "tip": "«Nosotros» y «vosotros» nunca diptongan: podemos, queréis."}, {"type": "mcq", "prompt": "¿Qué verbo NO tiene diptongación en presente?", "options": ["cerrar", "pensar", "comer", "entender"], "answer": "comer", "cue": "", "tip": "«Comer» es totalmente regular (como, comes, come)."}, {"type": "mcq", "prompt": "Completa: «Las tiendas _____ a las ocho.» (cerrar)", "options": ["cerran", "cierran", "cieren", "cerramos"], "answer": "cierran", "cue": "", "tip": "Diptongación e → ie: cerrar → cierran."}, {"type": "fill", "prompt": "Perdón, no _____ (entender) esta frase en español.", "accepted": ["entiendo"], "cue": "entender, yo", "tip": "Diptongación e → ie: entender → entiendo."}], "B": [{"type": "fill", "prompt": "Yo _____ (empezar) a trabajar siempre a las ocho en punto.", "accepted": ["empiezo"], "cue": "empezar, yo", "tip": "Diptongación e → ie: empezar → empiezo."}, {"type": "fill", "prompt": "¿A qué hora _____ (almorzar) ustedes normalmente?", "accepted": ["almuerzan"], "cue": "almorzar, ustedes", "tip": "Diptongación o → ue: almorzar → almuerzan."}, {"type": "fill", "prompt": "Mi padre _____ (recordar) todos los cumpleaños de la familia.", "accepted": ["recuerda"], "cue": "recordar, él", "tip": "Diptongación o → ue: recordar → recuerda."}, {"type": "fill", "prompt": "Yo _____ (jugar) al ajedrez con mi abuelo cada sábado.", "accepted": ["juego"], "cue": "jugar, yo", "tip": "Diptongación u → ue: jugar → juego."}, {"type": "fill", "prompt": "Vosotros _____ (dormir) muy poco entre semana.", "accepted": ["dormís"], "cue": "dormir, vosotros", "tip": "En «vosotros» NO hay diptongación: dormís."}, {"type": "mcq", "prompt": "¿Qué forma es CORRECTA?", "options": ["Nosotros piensamos mucho.", "Nosotros pensamos mucho.", "Ellos volven tarde.", "Tú podes pasar."], "answer": "Nosotros pensamos mucho.", "cue": "", "tip": "«Nosotros» no diptonga → pensamos. Los otros serían «vuelven» y «puedes»."}, {"type": "mcq", "prompt": "¿Cuál es la forma de «preferir» para «ella»?", "options": ["prefera", "prefiere", "prefire", "prefere"], "answer": "prefiere", "cue": "", "tip": "Diptongación e → ie: preferir → prefiere."}, {"type": "mcq", "prompt": "¿Cuál es la forma de «costar» para «estos zapatos»?", "options": ["costan", "cuestan", "cuostan", "cuesten"], "answer": "cuestan", "cue": "", "tip": "Diptongación o → ue: costar → cuestan."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «encontrar» para «yo»?", "options": ["encontro", "encuentro", "encuantro", "encuéntro"], "answer": "encuentro", "cue": "", "tip": "Diptongación o → ue (sin tilde): yo encuentro."}, {"type": "fill", "prompt": "El profesor no _____ (poder) venir mañana por la mañana.", "accepted": ["puede"], "cue": "poder, él", "tip": "Diptongación o → ue: poder → puede."}]}, "10": {"summary": "En el Presente de Indicativo III agrupamos verbos muy frecuentes que son irregulares en la 1.ª persona singular («yo») y, algunos, también en otras personas: poner, traer, hacer, tener, venir, decir, oír y salir.", "table": [["Verbo", "yo", "tú / él / ellos", "nosotros / vosotros"], ["poner", "pongo", "pones / pone / ponen", "ponemos / ponéis"], ["salir", "salgo", "sales / sale / salen", "salimos / salís"], ["traer", "traigo", "traes / trae / traen", "traemos / traéis"], ["hacer", "hago", "haces / hace / hacen", "hacemos / hacéis"], ["tener / venir", "tengo / vengo", "tienes, tiene / vienes, viene", "tenemos / venimos"], ["decir", "digo", "dices / dice / dicen", "decimos / decís"], ["oír", "oigo", "oyes / oye / oyen", "oímos / oís"]], "contrast": "Muito cuidado com o «yo»: eu ponho = yo pongo (não *pono) | eu trago = yo traigo (não *trago) | eu faço = yo hago | eu tenho = yo tengo | eu digo = yo digo | eu ouço = yo oigo | eu saio = yo salgo.", "A": [{"type": "fill", "prompt": "Siempre _____ (poner) la mesa antes de la cena.", "accepted": ["pongo"], "cue": "poner, yo", "tip": "Irregular en «yo» (-go): poner → pongo."}, {"type": "fill", "prompt": "Yo _____ (traer) el postre para la comida del domingo.", "accepted": ["traigo"], "cue": "traer, yo", "tip": "Irregular en «yo» (-igo): traer → traigo."}, {"type": "fill", "prompt": "¿Qué _____ (hacer) tú los fines de semana?", "accepted": ["haces"], "cue": "hacer, tú", "tip": "Solo «yo hago» es irregular; «tú» es regular: haces."}, {"type": "fill", "prompt": "No _____ (tener) tiempo ahora mismo para hablar.", "accepted": ["tengo"], "cue": "tener, yo", "tip": "Irregular en «yo»: tener → tengo."}, {"type": "fill", "prompt": "¿Qué _____ (decir) ese cartel en la entrada?", "accepted": ["dice"], "cue": "decir, él", "tip": "«Decir» tiene e → i en bota: dice."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «oír» para «yo»?", "options": ["oío", "oigo", "ouço", "oyó"], "answer": "oigo", "cue": "", "tip": "«Oír» en presente (yo) es «oigo»."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «oír» para «ellos»?", "options": ["oíen", "oigen", "oyen", "oíren"], "answer": "oyen", "cue": "", "tip": "«Oír» añade -y- en tú/él/ellos: oyes, oye, oyen."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «salir» para «yo»?", "options": ["salo", "saio", "salgo", "salio"], "answer": "salgo", "cue": "", "tip": "«Salir» toma -go en 1.ª persona: yo salgo."}, {"type": "mcq", "prompt": "Completa: «Nosotros _____ la verdad y ellos no _____ nada.» (decir)", "options": ["decimos / dicen", "digimos / decen", "decimos / decen", "dicimos / dicen"], "answer": "decimos / dicen", "cue": "", "tip": "En nosotros no cambia la vocal (decimos); en ellos sí (dicen)."}, {"type": "fill", "prompt": "Yo siempre _____ (venir) en metro porque es más rápido.", "accepted": ["vengo"], "cue": "venir, yo", "tip": "Irregular en «yo»: venir → vengo."}], "B": [{"type": "fill", "prompt": "Cada mañana _____ (hacer) ejercicio durante treinta minutos.", "accepted": ["hago"], "cue": "hacer, yo", "tip": "Irregular en «yo»: hacer → hago."}, {"type": "fill", "prompt": "Cuando entro al coche, siempre _____ (poner) música suave.", "accepted": ["pongo"], "cue": "poner, yo", "tip": "Irregular en «yo»: poner → pongo."}, {"type": "fill", "prompt": "¿_____ (oír) tú ese ruido en la calle?", "accepted": ["oyes"], "cue": "oír, tú", "tip": "«Oír» con -y-: tú oyes."}, {"type": "fill", "prompt": "Yo _____ (salir) de casa a las siete y media.", "accepted": ["salgo"], "cue": "salir, yo", "tip": "Irregular en «yo»: salir → salgo."}, {"type": "fill", "prompt": "Mis padres siempre me _____ (traer) regalos cuando viajan.", "accepted": ["traen"], "cue": "traer, ellos", "tip": "Solo «yo traigo» cambia; «ellos» es regular: traen."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «venir» para «tú»?", "options": ["vengas", "vienes", "venes", "venis"], "answer": "vienes", "cue": "", "tip": "«Venir» diptonga e → ie en tú/él/ellos: vienes, viene, vienen."}, {"type": "mcq", "prompt": "¿Cuál es la forma correcta de «decir» para «yo»?", "options": ["dego", "digo", "decío", "diezo"], "answer": "digo", "cue": "", "tip": "Irregular en «yo»: decir → digo."}, {"type": "mcq", "prompt": "¿Qué frase contiene un ERROR?", "options": ["Yo tengo dos gatos.", "Yo traigo el café.", "Yo oío la radio.", "Ellos hacen deporte."], "answer": "Yo oío la radio.", "cue": "", "tip": "Lo correcto es «Yo oigo la radio»."}, {"type": "mcq", "prompt": "Completa: «¿Dónde _____ (poner) ustedes las maletas?»", "options": ["pongen", "pongan", "ponen", "ponéis"], "answer": "ponen", "cue": "", "tip": "«Ustedes» usa la 3.ª plural: ponen."}, {"type": "fill", "prompt": "Nosotros _____ (oír) las noticias todas las mañanas.", "accepted": ["oímos"], "cue": "oír, nosotros", "tip": "En «nosotros» lleva tilde por el hiato: oímos."}]}};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentProfile = null;
+    let isTeacher = false;
+    let myAccess = { esStartUnit: 1, esMaxUnitAllowed: 1, esCefrLevel: "", languages: ["en"] };
+    let myScores = [];
+    let myUnlocks = [];
+    let isFinanceHidden = true;
+
+    let selectedBlock = "1";
+    let activeUnitNum = null;
+    let activeVersion = "A";
+    let quizAnswers = {};
+    let lastFocusedInput = null;
+    let isGradedView = false;
+
+    let tAllScores = [];
+    let tAllUnlocks = [];
+    let tStudents = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function normEs(str) {
+      return String(str ?? "")
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[.,?!¿¡:;]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function stripAccentsEs(str) {
+      return normEs(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function resolveStudentLanguages(acc) {
+      if (acc && Array.isArray(acc.languages)) {
+        const cleaned = VALID_LANG_CODES.filter((c) => acc.languages.includes(c));
+        if (cleaned.length) return cleaned;
+      }
+      const inferred = ["en"];
+      if (acc && (acc.esStartUnit || acc.esMaxUnitAllowed || acc.esCefrLevel)) inferred.push("es");
+      if (acc && (acc.itStartUnit || acc.itMaxUnitAllowed || acc.itCefrLevel)) inferred.push("it");
+      return inferred;
+    }
+
+    function toMs(ts) {
+      if (!ts) return 0;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (typeof ts === "number") return ts;
+      const p = Date.parse(ts);
+      return Number.isFinite(p) ? p : 0;
+    }
+
+    function unitIdOf(num) { return `es-u${num}`; }
+
+    function getUnitStatus(num, scoresList = myScores, unlocksList = myUnlocks, asTeacher = isTeacher) {
+      const uid = unitIdOf(num);
+      const uScores = scoresList.filter((s) => s.unitId === uid);
+      const uUnlocks = unlocksList.filter((u) => u.unitId === uid);
+      const unlockCount = uUnlocks.length;
+      const best = uScores.reduce((m, s) => Math.max(m, Number(s.percent || 0)), 0);
+      const passed = uScores.some((s) => Number(s.percent || 0) >= PASS_PERCENT);
+
+      const cycleScores = uScores.filter((s) => {
+        if (s.cycle !== undefined && s.cycle !== null) return Number(s.cycle) === unlockCount;
+        const lastU = uUnlocks.reduce((mx, u) => Math.max(mx, u.unlockedMs || 0), 0);
+        return lastU === 0 || (s.createdMs || 0) > lastU;
+      });
+      const attemptsInCycle = cycleScores.length;
+      const locked = !asTeacher && !passed && attemptsInCycle >= MAX_ATTEMPTS_PER_CYCLE;
+      const nextVersion = unlockCount % 2 === 1 ? "B" : "A";
+      return { uid, attemptsTotal: uScores.length, attemptsInCycle, unlockCount, best, passed, locked, nextVersion };
+    }
+
+    function isUnitInAllowedRange(num) {
+      if (isTeacher) return true;
+      const startU = Math.max(1, Number(myAccess.esStartUnit || 1));
+      const maxU = Math.max(startU, Number(myAccess.esMaxUnitAllowed || 1));
+      return num >= startU && num <= maxU;
+    }
+
+    function setOnlyTop(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function setOnlySub(id) {
+      ["viewBlocked", "viewHome", "viewUnit", "viewTeacher"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function renderSidebar() {
+      const nav = $("exEsNav");
+      if (isTeacher) {
+        nav.innerHTML = `
+          <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+          <div class="nav-divider"></div>
+          <a class="nav-btn" href="./index.html">📘 Notas e Liberações (EN)</a>
+          <button id="sNavEsTeacher" class="nav-btn active" type="button">🇪🇸 Exercícios ES (Prof.)</button>
+          <a class="nav-btn" href="./nivelamento-professor.html?lang=es">📝 Leveling Tests</a>
+          <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+          <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
+          <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+          <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+          <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+          <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+          <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
+          <a class="nav-btn" href="./avaliacoes-professor.html">🧾 Avaliações A/B/C</a>`;
+        const cur = document.querySelector(".mobile-menu-current");
+        if (cur) cur.textContent = "🇪🇸 Exercícios ES (Prof.)";
+        $("sNavEsTeacher").addEventListener("click", () => openTeacherPanel());
+        return;
+      }
+
+      const langs = resolveStudentLanguages(myAccess);
+      const hasEn = langs.includes("en");
+      const st = currentProfile?.accountStatus || "active";
+      const disableStudy = st === "pending" || st === "placement" || st === "inactive";
+      const disableLev = st === "pending" || st === "inactive";
+      const finHtml = (!isFinanceHidden && !disableStudy)
+        ? `<a class="nav-btn" href="./financeiro.html">💰 Financeiro</a>`
+        : "";
+      const disAttr = disableStudy ? ` style="pointer-events:none;opacity:0.45;" aria-disabled="true" tabindex="-1"` : "";
+      const disLev = disableLev ? ` style="pointer-events:none;opacity:0.45;" aria-disabled="true" tabindex="-1"` : "";
+      const enExLink = hasEn ? `<a class="nav-btn" href="./index.html"${disAttr}>📘 Exercícios (EN)</a>` : "";
+      const enLevLink = hasEn ? `<a class="nav-btn" href="./nivelamento.html"${disLev}>📝 Leveling Test (EN)</a>` : "";
+
+      nav.innerHTML = `
+        <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
+        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
+        ${finHtml}
+        <a class="nav-btn" href="./agenda.html"${disAttr}>📅 Agenda</a>
+        <div class="nav-divider"></div>
+        ${enExLink}
+        <button id="sNavEsHome" class="nav-btn active" type="button">📘 Exercícios (ES)</button>
+        <a class="nav-btn" href="./diario.html"${disAttr}>📓 Meu Diário</a>
+        <a class="nav-btn" href="./avaliacoes.html"${disAttr}>🧾 Avaliações</a>
+        ${enLevLink}
+        <a class="nav-btn" href="./nivelamento-es.html"${disLev}>📝 Leveling Test (ES)</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./materiais.html?aba=gramatica"${disAttr}>📚 Livros de Gramática</a>
+        <a class="nav-btn" href="./materiais.html?aba=conversacao"${disAttr}>💬 Aulas de Conversação</a>
+        <a class="nav-btn" href="./materiais.html?aba=leitura"${disAttr}>📖 Textos e Leitura</a>`;
+      $("sNavEsHome").addEventListener("click", () => { renderHome(); setOnlySub("viewHome"); });
+    }
+
+    function showBlocked(badgeHtml, title, text, actionsHtml = "") {
+      $("blockedBadge").innerHTML = badgeHtml;
+      $("blockedTitle").textContent = title;
+      $("blockedText").textContent = text;
+      $("blockedActions").innerHTML = actionsHtml || `<a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Portal</a>`;
+      setOnlySub("viewBlocked");
+    }
+
+    function renderBlockPills() {
+      const items = [{ key: "all", label: "Todos (1–100)" }];
+      for (let b = 1; b <= 10; b++) {
+        const s = (b - 1) * 10 + 1;
+        const e = b * 10;
+        const live = b === 1 ? " ✓" : "";
+        items.push({ key: String(b), label: `Bloco ${b} (U${s}–${e})${live}`, live: b === 1 });
+      }
+      $("blockPills").innerHTML = items.map((it) =>
+        `<button type="button" class="bpill ${selectedBlock === it.key ? "active" : ""} ${it.live ? "is-live" : ""}" data-block="${it.key}">${esc(it.label)}</button>`
+      ).join("");
+      $("blockPills").querySelectorAll("[data-block]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedBlock = btn.dataset.block;
+          renderBlockPills();
+          renderUnitsGrid();
+        });
+      });
+    }
+
+    function renderHome() {
+      const liveNums = Object.keys(UNIT_CONTENT_ES).map(Number);
+      const startU = isTeacher ? 1 : Math.max(1, Number(myAccess.esStartUnit || 1));
+      const maxU = isTeacher ? 100 : Math.max(startU, Number(myAccess.esMaxUnitAllowed || 1));
+      const cefr = myAccess.esCefrLevel || "A1";
+      $("heroCefr").textContent = isTeacher ? "Modo Professor" : (cefr ? `Nível ${cefr}` : "A1");
+      $("kpiRange").textContent = isTeacher ? "U1–U100" : `U${startU}–U${maxU}`;
+      $("kpiLive").textContent = `${liveNums.length} / 100`;
+      const passedCnt = liveNums.filter((n) => getUnitStatus(n).passed).length;
+      const lockedCnt = liveNums.filter((n) => getUnitStatus(n).locked).length;
+      $("kpiPassed").textContent = String(passedCnt);
+      $("kpiLocked").textContent = String(lockedCnt);
+      $("btnGoPlacementEs").classList.toggle("hidden", isTeacher);
+      renderBlockPills();
+      renderUnitsGrid();
+    }
+
+    function renderUnitsGrid() {
+      const q = normEs($("searchUnits").value);
+      const fState = $("filterState").value;
+
+      const filtered = CATALOG_ES.filter((u) => {
+        const isLive = Boolean(UNIT_CONTENT_ES[u.num]);
+        const allowed = isLive && isUnitInAllowedRange(u.num);
+        const st = isLive ? getUnitStatus(u.num) : null;
+        if (selectedBlock !== "all" && String(u.block) !== selectedBlock) return false;
+        if (fState === "live" && !isLive) return false;
+        if (fState === "soon" && isLive) return false;
+        if (fState === "unlocked" && !allowed) return false;
+        if (fState === "passed" && !(st && st.passed)) return false;
+        if (q) {
+          const hay = normEs(`unidad ${u.num} u${u.num} ${u.title} ${u.sub} ${u.cefr}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        $("unitsGrid").innerHTML = `<div class="alert alert-info" style="grid-column:1/-1; margin:0;">Nenhuma unidade encontrada para este filtro.</div>`;
+        return;
+      }
+
+      $("unitsGrid").innerHTML = filtered.map((u) => {
+        const isLive = Boolean(UNIT_CONTENT_ES[u.num]);
+        const allowed = isLive && isUnitInAllowedRange(u.num);
+        const st = isLive ? getUnitStatus(u.num) : null;
+
+        let cardCls = "is-soon";
+        let statusBadge = `<span class="badge badge-neutral">Em breve</span>`;
+        let actionHtml = `<span style="font-size:0.77rem; color:var(--muted);">p. ${u.page}</span>`;
+
+        if (isLive) {
+          if (!allowed) {
+            cardCls = "is-soon";
+            statusBadge = `<span class="badge badge-neutral">🔒 Bloqueada pelo prof.</span>`;
+            actionHtml = `<span style="font-size:0.77rem; color:var(--muted);">Liberado até U${myAccess.esMaxUnitAllowed || 1}</span>`;
+          } else if (st.passed) {
+            cardCls = "is-open is-passed";
+            statusBadge = `<span class="badge badge-ok">✓ ${st.best}%</span>`;
+            actionHtml = `<button class="btn btn-sm" type="button" data-open-unit="${u.num}">Revisar</button>`;
+          } else if (st.locked) {
+            cardCls = "is-open is-locked-fail";
+            statusBadge = `<span class="badge badge-bad">🔒 Aguardando prof.</span>`;
+            actionHtml = `<button class="btn btn-sm" type="button" data-open-unit="${u.num}">Ver dicas</button>`;
+          } else {
+            cardCls = "is-open";
+            statusBadge = st.attemptsTotal > 0
+              ? `<span class="badge badge-warn">Melhor: ${st.best}%</span>`
+              : `<span class="badge badge-info">Disponível</span>`;
+            actionHtml = `<button class="btn btn-sm btn-primary" type="button" data-open-unit="${u.num}">${st.attemptsTotal > 0 ? "Refazer" : "Praticar"}</button>`;
+          }
+        }
+
+        return `
+          <article class="unit-card ${cardCls}">
+            <div class="unit-card-head">
+              <span class="unit-num">Unidad ${u.num} · ${u.cefr}</span>
+              ${statusBadge}
+            </div>
+            <div class="unit-title">${esc(u.title)}</div>
+            <div class="unit-sub">${esc(u.sub)}</div>
+            <div class="unit-foot">
+              <span style="font-size:0.76rem; color:var(--muted);">p. ${u.page}${isLive && st.unlockCount > 0 ? ` · Ver. ${st.nextVersion}` : ""}</span>
+              ${actionHtml}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function openUnit(num, forcedVer = null) {
+      const meta = CATALOG_ES.find((u) => u.num === num);
+      const data = UNIT_CONTENT_ES[num];
+      if (!meta || !data) return;
+      if (!isTeacher && !isUnitInAllowedRange(num)) {
+        showToast("Esta unidade ainda não foi liberada pelo professor.");
+        return;
+      }
+      activeUnitNum = num;
+      const st = getUnitStatus(num);
+      activeVersion = (isTeacher && forcedVer) ? forcedVer : st.nextVersion;
+      quizAnswers = {};
+      isGradedView = false;
+
+      $("unitNumBadge").textContent = `Unidad ${num}`;
+      $("unitCefrBadge").textContent = meta.cefr;
+      $("unitCefrBadge").className = `cefr-pill cefr-${meta.cefr.split("-")[0]}`;
+      $("unitVerBadge").textContent = `Versão ${activeVersion}`;
+      $("unitPageBadge").textContent = `p. ${meta.page}`;
+      $("unitHeading").textContent = meta.title;
+      $("unitSub").textContent = meta.sub;
+      $("unitMetaBadge").textContent = isTeacher
+        ? "Visualização Professor"
+        : `Tentativas no ciclo: ${st.attemptsInCycle}/${MAX_ATTEMPTS_PER_CYCLE}`;
+
+      $("teacherVerToggle").classList.toggle("hidden", !isTeacher);
+      if (isTeacher) {
+        $("teacherVerToggle").querySelectorAll(".ver-tab").forEach((b) => {
+          b.classList.toggle("active", b.dataset.ver === activeVersion);
+        });
+      }
+
+      const ban = $("unitAttemptBanner");
+      if (!isTeacher && st.passed) {
+        ban.className = "alert alert-ok";
+        ban.innerHTML = `<strong>Unidade concluída com ${st.best}%!</strong> Você pode consultar o resumo e revisar as questões.`;
+        ban.classList.remove("hidden");
+      } else if (!isTeacher && st.locked) {
+        ban.className = "alert alert-bad";
+        ban.innerHTML = `<strong>Limite de ${MAX_ATTEMPTS_PER_CYCLE} tentativas atingido neste ciclo.</strong> Revise o resumo gramatical abaixo e avise o professor para liberar nova tentativa (${st.nextVersion === "A" ? "Versão B" : "Versão A"}).`;
+        ban.classList.remove("hidden");
+      } else if (!isTeacher && st.unlockCount > 0 && st.attemptsInCycle === 0) {
+        ban.className = "alert alert-info";
+        ban.innerHTML = `<strong>Nova tentativa liberada pelo professor!</strong> Esta é a <strong>Versão ${activeVersion}</strong> com exercícios inéditos.`;
+        ban.classList.remove("hidden");
+      } else {
+        ban.className = "hidden";
+      }
+
+      $("grammarSummary").textContent = data.summary;
+      if (Array.isArray(data.table) && data.table.length) {
+        const [head, ...rows] = data.table;
+        $("grammarTableWrap").innerHTML = `<table class="gtable"><thead><tr>${head.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      } else {
+        $("grammarTableWrap").innerHTML = "";
+      }
+      $("grammarContrast").innerHTML = `<strong>⚠️ Olho vivo (PT ↔ ES):</strong> ${esc(data.contrast)}`;
+
+      renderQuizItems();
+      $("resultBanner").className = "hidden";
+      $("btnRetryUnit").classList.add("hidden");
+      const canGrade = isTeacher || (!st.locked && !st.passed);
+      $("btnGradeUnit").classList.toggle("hidden", !canGrade);
+      $("btnGradeUnit").disabled = !canGrade;
+      const nextExists = Boolean(UNIT_CONTENT_ES[num + 1]) && (isTeacher || isUnitInAllowedRange(num + 1));
+      $("btnNextUnit").classList.toggle("hidden", !(st.passed && nextExists));
+      setOnlySub("viewUnit");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuizItems() {
+      const data = UNIT_CONTENT_ES[activeUnitNum];
+      const items = data[activeVersion] || [];
+      $("quizContainer").innerHTML = items.map((q, idx) => {
+        const cueHtml = q.cue ? `<span class="q-cue">${esc(q.cue)}</span>` : "";
+        let inputHtml = "";
+        if (q.type === "mcq") {
+          inputHtml = `<div class="radio-grid">${q.options.map((opt, oi) => `
+            <label class="radio-opt">
+              <input type="radio" name="q_${idx}" data-qidx="${idx}" value="${esc(opt)}" />
+              <span><strong>${String.fromCharCode(65 + oi)})</strong> ${esc(opt)}</span>
+            </label>`).join("")}</div>`;
+        } else {
+          inputHtml = `<input class="input" type="text" data-qidx="${idx}" placeholder="Escribe tu respuesta en español..." autocomplete="off" spellcheck="false" style="width:100%;" />`;
+        }
+        return `
+          <div class="q-card" id="qcard_${idx}">
+            <div class="q-prompt"><span class="q-num">${idx + 1}</span><span>${esc(q.prompt)}</span>${cueHtml}</div>
+            ${inputHtml}
+            <div id="qfb_${idx}" class="q-feedback hidden"></div>
+          </div>`;
+      }).join("");
+    }
+
+    $("quizContainer").addEventListener("focusin", (e) => {
+      if (e.target.matches('input[type="text"]')) lastFocusedInput = e.target;
+    });
+    $("quizContainer").addEventListener("input", (e) => {
+      if (e.target.dataset.qidx !== undefined) {
+        quizAnswers[Number(e.target.dataset.qidx)] = e.target.value;
+      }
+    });
+    $("quizContainer").addEventListener("change", (e) => {
+      if (e.target.dataset.qidx !== undefined && e.target.type === "radio") {
+        quizAnswers[Number(e.target.dataset.qidx)] = e.target.value;
+      }
+    });
+
+    $("accentBar").addEventListener("mousedown", (e) => {
+      const btn = e.target.closest(".acc-btn");
+      if (!btn) return;
+      e.preventDefault();
+      const target = lastFocusedInput && document.body.contains(lastFocusedInput)
+        ? lastFocusedInput
+        : $("quizContainer").querySelector('input[type="text"]:not(:disabled)');
+      if (!target) {
+        showToast("Clique primeiro em um campo de texto.");
+        return;
+      }
+      const ch = btn.dataset.ch;
+      const start = target.selectionStart ?? target.value.length;
+      const end = target.selectionEnd ?? target.value.length;
+      target.value = target.value.slice(0, start) + ch + target.value.slice(end);
+      target.focus();
+      target.setSelectionRange(start + ch.length, start + ch.length);
+      if (target.dataset.qidx !== undefined) {
+        quizAnswers[Number(target.dataset.qidx)] = target.value;
+      }
+    });
+
+    async function gradeActiveUnit() {
+      if (isGradedView) return;
+      const data = UNIT_CONTENT_ES[activeUnitNum];
+      const meta = CATALOG_ES.find((u) => u.num === activeUnitNum);
+      const items = data[activeVersion] || [];
+      const stBefore = getUnitStatus(activeUnitNum);
+      if (!isTeacher && (stBefore.locked || stBefore.passed)) return;
+
+      let correct = 0;
+      items.forEach((q, idx) => {
+        const raw = String(quizAnswers[idx] ?? "").trim();
+        const card = $(`qcard_${idx}`);
+        const fb = $(`qfb_${idx}`);
+        let ok = false;
+        let accentNearMiss = false;
+
+        if (q.type === "mcq") {
+          ok = raw === q.answer;
+        } else {
+          const got = normEs(raw);
+          ok = q.accepted.some((a) => normEs(a) === got);
+          if (!ok && got) {
+            const gotNoAcc = stripAccentsEs(raw);
+            accentNearMiss = q.accepted.some((a) => stripAccentsEs(a) === gotNoAcc);
+          }
+        }
+
+        card.classList.remove("is-right", "is-wrong");
+        if (ok) {
+          correct++;
+          card.classList.add("is-right");
+          fb.className = "q-feedback qf-ok";
+          fb.textContent = `✓ Correto! ${q.tip}`;
+        } else {
+          card.classList.add("is-wrong");
+          fb.className = accentNearMiss ? "q-feedback qf-warn" : "q-feedback qf-bad";
+          const prefix = accentNearMiss ? "⚠ Quase! Atenção à tilde / ñ. " : "✗ Revise este ponto: ";
+          fb.textContent = `${prefix}${q.tip}`;
+        }
+        fb.classList.remove("hidden");
+        card.querySelectorAll("input").forEach((inp) => { inp.disabled = true; });
+      });
+
+      const total = items.length;
+      const percent = Math.round((correct / total) * 100);
+      const passed = percent >= PASS_PERCENT;
+      isGradedView = true;
+      $("btnGradeUnit").disabled = true;
+
+      const rb = $("resultBanner");
+      if (passed) {
+        rb.className = "alert alert-ok";
+        rb.innerHTML = `<strong>Resultado: ${correct}/${total} (${percent}%) — Aprovado! ✓</strong>`;
+      } else {
+        rb.className = "alert alert-bad";
+        const leftAfter = Math.max(0, MAX_ATTEMPTS_PER_CYCLE - (stBefore.attemptsInCycle + 1));
+        rb.innerHTML = `<strong>Resultado: ${correct}/${total} (${percent}%).</strong> Mínimo para aprovação: ${PASS_PERCENT}%. ${
+          isTeacher
+            ? "(Modo Professor — sem bloqueio)"
+            : (leftAfter > 0
+                ? `Você ainda tem <strong>${leftAfter} tentativa</strong> neste ciclo.`
+                : "Limite de tentativas atingido. Revise as dicas acima e peça ao professor para liberar a próxima versão.")
+        }`;
+      }
+      rb.classList.remove("hidden");
+
+      const stuName = isTeacher
+        ? "Professor (Teste)"
+        : (`${currentProfile?.firstName || ""} ${currentProfile?.lastName || ""}`.trim() || currentUser.email);
+      const rec = {
+        uid: currentUser.uid,
+        language: "es",
+        studentName: stuName,
+        studentEmail: currentUser.email,
+        unitId: unitIdOf(activeUnitNum),
+        unitNumber: activeUnitNum,
+        unitTitle: meta.title,
+        score: correct,
+        total,
+        percent,
+        attempt: stBefore.attemptsInCycle + 1,
+        cycle: stBefore.unlockCount,
+        version: activeVersion,
+        createdMs: Date.now()
+      };
+      myScores.push(rec);
+      if (!isTeacher) {
+        try {
+          await addDoc(collection(db, "scoresEs"), {
+            uid: rec.uid,
+            language: "es",
+            studentName: rec.studentName,
+            studentEmail: rec.studentEmail,
+            unitId: rec.unitId,
+            unitNumber: rec.unitNumber,
+            unitTitle: rec.unitTitle,
+            score: rec.score,
+            total: rec.total,
+            percent: rec.percent,
+            attempt: rec.attempt,
+            cycle: rec.cycle,
+            version: rec.version,
+            createdAt: serverTimestamp()
+          });
+          showToast("Nota registrada!");
+        } catch (err) {
+          console.error("Erro ao gravar scoresEs:", err);
+          showToast("Atenção: não foi possível salvar a nota (confira as regras de scoresEs).");
+        }
+      } else {
+        showToast("Correção de teste concluída (não salva no histórico de alunos).");
+      }
+
+      const stAfter = getUnitStatus(activeUnitNum);
+      $("btnRetryUnit").classList.toggle("hidden", !isTeacher && (stAfter.passed || stAfter.locked));
+      const nextExists = Boolean(UNIT_CONTENT_ES[activeUnitNum + 1]) && (isTeacher || isUnitInAllowedRange(activeUnitNum + 1));
+      $("btnNextUnit").classList.toggle("hidden", !(passed && nextExists));
+      rb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function openTeacherPanel() {
+      setOnlySub("viewTeacher");
+      await loadTeacherData();
+    }
+
+    async function loadTeacherData() {
+      $("tScoresBody").innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Carregando notas...</td></tr>`;
+      $("tAccessBody").innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Carregando alunos...</td></tr>`;
+      $("rulesWarnBanner").classList.add("hidden");
+      try {
+        const [scRes, unRes, acRes] = await Promise.allSettled([
+          getDocs(collection(db, "scoresEs")),
+          getDocs(collection(db, "unlocksEs")),
+          getDocs(collection(db, "studentAccess"))
+        ]);
+        if (scRes.status === "rejected" || unRes.status === "rejected") {
+          $("rulesWarnBanner").innerHTML = `As coleções <code>scoresEs</code> e/ou <code>unlocksEs</code> ainda não estão liberadas nas Regras do Firestore. Publique o arquivo <code>Regras-Firestore-atualizadas.txt</code> no projeto <code>exercicios-lk</code>.`;
+          $("rulesWarnBanner").classList.remove("hidden");
+        }
+        tAllUnlocks = unRes.status === "fulfilled"
+          ? unRes.value.docs.map((d) => ({ id: d.id, ...d.data(), unlockedMs: toMs(d.data().unlockedAt) }))
+          : [];
+        tAllScores = scRes.status === "fulfilled"
+          ? scRes.value.docs.map((d) => {
+              const data = d.data();
+              const ms = toMs(data.createdAt);
+              const dt = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString("pt-BR") : "—";
+              return { id: d.id, ...data, createdMs: ms, dateStr: dt };
+            }).sort((a, b) => b.createdMs - a.createdMs)
+          : [];
+        const acDocs = acRes.status === "fulfilled" ? acRes.value.docs : [];
+        const map = new Map();
+        acDocs.forEach((d) => {
+          const data = d.data() || {};
+          if (String(data.studentEmail || "").toLowerCase() === TEACHER_EMAIL) return;
+          const langs = resolveStudentLanguages(data);
+          if (!langs.includes("es")) return;
+          map.set(d.id, {
+            uid: d.id,
+            studentName: data.studentName || "Sem nome",
+            studentEmail: data.studentEmail || "",
+            languages: langs,
+            esStartUnit: Number(data.esStartUnit || 1),
+            esMaxUnitAllowed: Number(data.esMaxUnitAllowed || 1)
+          });
+        });
+        tAllScores.forEach((r) => {
+          if (!r.uid || String(r.studentEmail || "").toLowerCase() === TEACHER_EMAIL) return;
+          if (!map.has(r.uid)) {
+            map.set(r.uid, {
+              uid: r.uid,
+              studentName: r.studentName || "Sem nome",
+              studentEmail: r.studentEmail || "",
+              languages: ["es"],
+              esStartUnit: 1,
+              esMaxUnitAllowed: 1
+            });
+          }
+        });
+        tStudents = Array.from(map.values()).sort((a, b) => a.studentName.localeCompare(b.studentName, "pt-BR"));
+        renderTeacherTables();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderTeacherTables() {
+      const q = normEs($("tFilter").value);
+      const scRows = tAllScores.filter((r) => !q || normEs(`${r.studentName} ${r.studentEmail} u${r.unitNumber} ${r.unitTitle}`).includes(q));
+      if (!scRows.length) {
+        $("tScoresBody").innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhuma nota de espanhol registrada ainda.</td></tr>`;
+      } else {
+        $("tScoresBody").innerHTML = scRows.map((r) => {
+          const uScores = tAllScores.filter((s) => s.uid === r.uid);
+          const uUnlocks = tAllUnlocks.filter((u) => u.uid === r.uid);
+          const st = getUnitStatus(Number(r.unitNumber || 1), uScores, uUnlocks, false);
+          const oldCycle = Number(r.cycle ?? 0) < st.unlockCount;
+          let action = `<span class="badge badge-neutral">Em curso</span>`;
+          if (Number(r.percent || 0) >= PASS_PERCENT) action = `<span class="badge badge-ok">✓ Aprovado</span>`;
+          else if (oldCycle) action = `<span class="badge badge-info">Reaberto</span>`;
+          else if (st.locked) action = `<button class="btn btn-sm btn-primary" type="button" data-unlock-uid="${esc(r.uid)}" data-unlock-unit="${esc(r.unitId)}">Liberar nova tentativa</button>`;
+          return `
+            <tr>
+              <td><strong>${esc(r.studentName || "—")}</strong><br><span style="font-size:0.78rem; color:var(--muted);">${esc(r.studentEmail || "")}</span></td>
+              <td><strong>U${esc(r.unitNumber)}</strong> — ${esc(r.unitTitle || "")}</td>
+              <td>Ver. ${esc(r.version || "A")} · #${esc(r.attempt || 1)}</td>
+              <td><strong>${esc(r.score)}/${esc(r.total)} (${esc(r.percent)}%)</strong></td>
+              <td style="font-size:0.79rem; color:var(--muted);">${esc(r.dateStr)}</td>
+              <td style="text-align:right;">${action}</td>
+            </tr>`;
+        }).join("");
+      }
+
+      const acRows = tStudents.filter((s) => !q || normEs(`${s.studentName} ${s.studentEmail}`).includes(q));
+      if (!acRows.length) {
+        $("tAccessBody").innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Nenhum aluno habilitado para Espanhol ainda. Habilite no Portal (Ver ficha → Idiomas habilitados).</td></tr>`;
+      } else {
+        $("tAccessBody").innerHTML = acRows.map((s) => `
+          <tr>
+            <td><strong>${esc(s.studentName)}</strong><br><span style="font-size:0.78rem; color:var(--muted);">${esc(s.studentEmail)}</span></td>
+            <td>${s.languages.map((c) => `<span class="badge ${c === "es" ? "badge-es" : "badge-en"}">${c.toUpperCase()}</span>`).join(" ")}</td>
+            <td><input class="num-inp" type="number" min="1" max="100" value="${s.esStartUnit}" data-es-start="${esc(s.uid)}" /></td>
+            <td><input class="num-inp" type="number" min="1" max="100" value="${s.esMaxUnitAllowed}" data-es-max="${esc(s.uid)}" /></td>
+            <td style="text-align:right; white-space:nowrap;">
+              <button class="btn btn-sm" type="button" data-es-plus1="${esc(s.uid)}" data-name="${esc(s.studentName)}" data-email="${esc(s.studentEmail)}">+1</button>
+              <button class="btn btn-sm btn-primary" type="button" data-es-save="${esc(s.uid)}" data-name="${esc(s.studentName)}" data-email="${esc(s.studentEmail)}">Salvar</button>
+            </td>
+          </tr>`).join("");
+      }
+    }
+
+    function csvCell(v) {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    $("unitsGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-unit]");
+      if (btn) openUnit(Number(btn.dataset.openUnit));
+    });
+    $("searchUnits").addEventListener("input", renderUnitsGrid);
+    $("filterState").addEventListener("change", renderUnitsGrid);
+    $("btnRefreshHome").addEventListener("click", async () => {
+      if (currentUser) await loadStudentData(currentUser.uid);
+      renderHome();
+      showToast("Atualizado!");
+    });
+    $("btnBackHome").addEventListener("click", () => { renderHome(); setOnlySub("viewHome"); });
+    $("btnGradeUnit").addEventListener("click", gradeActiveUnit);
+    $("btnRetryUnit").addEventListener("click", () => openUnit(activeUnitNum, isTeacher ? activeVersion : null));
+    $("btnNextUnit").addEventListener("click", () => openUnit(activeUnitNum + 1));
+    $("teacherVerToggle").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ver]");
+      if (b && activeUnitNum) openUnit(activeUnitNum, b.dataset.ver);
+    });
+
+    $("btnTopTeacher").addEventListener("click", openTeacherPanel);
+    $("btnTeacherBackUnits").addEventListener("click", () => { renderHome(); setOnlySub("viewHome"); });
+    $("btnTeacherRefresh").addEventListener("click", loadTeacherData);
+    $("tFilter").addEventListener("input", renderTeacherTables);
+    $("tTabScores").addEventListener("click", () => {
+      $("tTabScores").classList.add("active");
+      $("tTabAccess").classList.remove("active");
+      $("tWrapScores").classList.remove("hidden");
+      $("tWrapAccess").classList.add("hidden");
+    });
+    $("tTabAccess").addEventListener("click", () => {
+      $("tTabAccess").classList.add("active");
+      $("tTabScores").classList.remove("active");
+      $("tWrapAccess").classList.remove("hidden");
+      $("tWrapScores").classList.add("hidden");
+    });
+    $("tScoresBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-unlock-uid]");
+      if (!btn) return;
+      btn.disabled = true;
+      btn.textContent = "Liberando...";
+      try {
+        await addDoc(collection(db, "unlocksEs"), {
+          uid: btn.dataset.unlockUid,
+          unitId: btn.dataset.unlockUnit,
+          unlockedAt: serverTimestamp()
+        });
+        showToast("Nova tentativa liberada!");
+        await loadTeacherData();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao liberar unidade. Confira as regras de unlocksEs.");
+        btn.disabled = false;
+        btn.textContent = "Liberar nova tentativa";
+      }
+    });
+    $("tAccessBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-es-plus1], button[data-es-save]");
+      if (!btn) return;
+      const uid = btn.dataset.esPlus1 || btn.dataset.esSave;
+      const sInp = $("tAccessBody").querySelector(`[data-es-start="${CSS.escape(uid)}"]`);
+      const mInp = $("tAccessBody").querySelector(`[data-es-max="${CSS.escape(uid)}"]`);
+      if (!sInp || !mInp) return;
+      let esStartUnit = Math.max(1, Math.min(100, parseInt(sInp.value, 10) || 1));
+      let esMaxUnitAllowed = Math.max(esStartUnit, Math.min(100, parseInt(mInp.value, 10) || esStartUnit));
+      if (btn.dataset.esPlus1) {
+        esMaxUnitAllowed = Math.min(100, esMaxUnitAllowed + 1);
+        mInp.value = esMaxUnitAllowed;
+      }
+      btn.disabled = true;
+      try {
+        await setDoc(doc(db, "studentAccess", uid), {
+          uid,
+          studentName: btn.dataset.name || "Sem nome",
+          studentEmail: btn.dataset.email || "",
+          esStartUnit,
+          esMaxUnitAllowed,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        sInp.value = esStartUnit;
+        mInp.value = esMaxUnitAllowed;
+        showToast(`Faixa ES salva: U${esStartUnit}–U${esMaxUnitAllowed}`);
+        await loadTeacherData();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar acesso de espanhol.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    $("btnExportCsv").addEventListener("click", () => {
+      const header = ["Aluno", "Email", "Unidad", "Titulo", "Versao", "Tentativa", "Acertos", "Total", "Porcentagem", "Data"].map(csvCell).join(";");
+      const lines = tAllScores.map((r) =>
+        [r.studentName, r.studentEmail, r.unitNumber, r.unitTitle, r.version || "A", r.attempt || 1, r.score, r.total, `${r.percent}%`, r.dateStr].map(csvCell).join(";")
+      );
+      const blob = new Blob(["\uFEFF" + [header, ...lines].join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `notas-espanhol-lk-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      $("btnLogin").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos.";
+        $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLogin").disabled = false;
+      }
+    });
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    async function loadStudentData(uid) {
+      $("rulesWarnBanner").classList.add("hidden");
+      const [accRes, scRes, unRes] = await Promise.allSettled([
+        getDoc(doc(db, "studentAccess", uid)),
+        getDocs(query(collection(db, "scoresEs"), where("uid", "==", uid))),
+        getDocs(query(collection(db, "unlocksEs"), where("uid", "==", uid)))
+      ]);
+      myAccess = accRes.status === "fulfilled" && accRes.value.exists()
+        ? { esStartUnit: 1, esMaxUnitAllowed: 1, esCefrLevel: "", languages: ["en"], ...accRes.value.data() }
+        : { esStartUnit: 1, esMaxUnitAllowed: 1, esCefrLevel: "", languages: ["en"] };
+      if (scRes.status === "rejected" || unRes.status === "rejected") {
+        $("rulesWarnBanner").innerHTML = `Aviso: as coleções <code>scoresEs</code> / <code>unlocksEs</code> ainda não estão publicadas nas Regras do Firestore. Você pode praticar, mas as notas não serão salvas até a publicação.`;
+        $("rulesWarnBanner").classList.remove("hidden");
+      }
+      myScores = scRes.status === "fulfilled"
+        ? scRes.value.docs.map((d) => ({ id: d.id, ...d.data(), createdMs: toMs(d.data().createdAt) }))
+        : [];
+      myUnlocks = unRes.status === "fulfilled"
+        ? unRes.value.docs.map((d) => ({ id: d.id, ...d.data(), unlockedMs: toMs(d.data().unlockedAt) }))
+        : [];
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        isTeacher = false;
+        $("btnTopTeacher").classList.add("hidden");
+        setOnlyTop("viewLogin");
+        return;
+      }
+      isTeacher = (user.email || "").toLowerCase() === TEACHER_EMAIL;
+      $("btnTopTeacher").classList.toggle("hidden", !isTeacher);
+      $("pausedBanner").classList.add("hidden");
+      setOnlyTop("viewApp");
+
+      if (isTeacher) {
+        currentProfile = { accountStatus: "active" };
+        myAccess = { esStartUnit: 1, esMaxUnitAllowed: 100, esCefrLevel: "", languages: ["en", "es"] };
+        renderSidebar();
+        const mode = new URLSearchParams(window.location.search).get("painel");
+        if (mode === "professor") {
+          await openTeacherPanel();
+        } else {
+          renderHome();
+          setOnlySub("viewHome");
+        }
+        return;
+      }
+
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", user.uid));
+        if (!pSnap.exists()) {
+          currentProfile = null;
+          isFinanceHidden = true;
+          renderSidebar();
+          showBlocked(`<span class="badge badge-warn">Cadastro incompleto</span>`, "Conclua seu cadastro primeiro", "Finalize seus dados no Portal para acessar os exercícios de espanhol.");
+          return;
+        }
+        currentProfile = pSnap.data();
+      } catch (err) {
+        console.error(err);
+        showBlocked(`<span class="badge badge-bad">Erro</span>`, "Não foi possível carregar seu perfil", "Tente recarregar a página.");
+        return;
+      }
+
+      const st = currentProfile.accountStatus || "active";
+      isFinanceHidden = true;
+      if (st === "active" || st === "paused") {
+        isFinanceHidden = false;
+        try {
+          const bpSnap = await getDoc(doc(db, "billingProfiles", user.uid));
+          if (bpSnap.exists() && bpSnap.data()?.hideFromStudent === true) isFinanceHidden = true;
+        } catch (err) {
+          if (err?.code === "permission-denied") isFinanceHidden = true;
+        }
+      }
+
+      await loadStudentData(user.uid);
+      renderSidebar();
+
+      if (st === "pending") {
+        showBlocked(`<span class="badge badge-warn">Aguardando aprovação</span>`, "Cadastro em análise", "Seus exercícios serão liberados após a aprovação do professor.");
+        return;
+      }
+      if (st === "placement") {
+        showBlocked(
+          `<span class="badge badge-info">Placement Test liberado</span>`,
+          "Faça seu nivelamento de espanhol primeiro",
+          "Antes de iniciar os exercícios, complete o Placement Test de Espanhol para definirmos sua unidade inicial.",
+          `<a class="btn btn-primary btn-sm" href="./nivelamento-es.html">Fazer Placement Test (ES) →</a><a class="btn btn-sm" href="./portal.html">Voltar ao Portal</a>`
+        );
+        return;
+      }
+      if (st === "inactive") {
+        showBlocked(`<span class="badge badge-bad">Acesso suspenso</span>`, "Conta temporariamente inativa", "Entre em contato com o professor para reativar suas aulas.");
+        return;
+      }
+
+      const langs = resolveStudentLanguages(myAccess);
+      if (!langs.includes("es")) {
+        const enBtn = langs.includes("en") ? `<a class="btn btn-primary btn-sm" href="./index.html">Ir para Exercícios (Inglês) →</a>` : "";
+        showBlocked(
+          `<span class="badge badge-info">Espanhol não habilitado</span>`,
+          "Espanhol não está habilitado para sua conta",
+          "Peça ao professor para habilitar o idioma Espanhol na sua ficha do Portal.",
+          `${enBtn}<a class="btn btn-sm" href="./portal.html">Voltar ao Portal</a>`
+        );
+        return;
+      }
+
+      if (st === "paused") {
+        $("pausedBanner").innerHTML = `<strong>Matrícula congelada / pausada.</strong> Seus exercícios anteriores permanecem disponíveis para consulta.`;
+        $("pausedBanner").classList.remove("hidden");
+      }
+
+      renderHome();
+      setOnlySub("viewHome");
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

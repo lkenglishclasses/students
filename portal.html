@@ -1143,6 +1143,7 @@
       <a id="sideAgendaLink" class="nav-btn" href="./agenda.html">📅 Agenda</a>
       <div class="nav-divider"></div>
       <a id="sideExercisesLink" class="nav-btn" href="./index.html">📘 Exercícios / Homework</a>
+      <a id="sideExercisesEsLink" class="nav-btn hidden" href="./exercicios-es.html">📘 Exercícios (ES)</a>
       <a id="sideDiaryLink" class="nav-btn" href="./diario.html">📓 Meu Diário</a>
       <a id="sideEvalLink" class="nav-btn" href="./avaliacoes.html">🧾 Avaliações</a>
       <a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
@@ -1194,6 +1195,7 @@
           <p class="card-sub">Centralize aqui seus exercícios, horários combinados e condições da matrícula.</p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a id="sdExercisesBtn" class="btn btn-primary" href="./index.html">Ir para Exercícios / Homework</a>
+            <a id="sdExercisesEsBtn" class="btn hidden" href="./exercicios-es.html">📘 Exercícios (ES)</a>
             <a id="sdPlacementEsBtn" class="btn hidden" href="./nivelamento-es.html">📝 Placement Test (ES)</a>
             <a id="sdAgendaBtn" class="btn" href="./agenda.html">📅 Minha Agenda</a>
             <a id="sdDiaryBtn" class="btn" href="./diario.html">📓 Meu Diário</a>
@@ -1689,7 +1691,7 @@
         maxKey: "esMaxUnitAllowed",
         cefrKey: "esCefrLevel",
         placementHref: "./nivelamento-es.html",
-        exercisesHref: ""
+        exercisesHref: "./exercicios-es.html"
       },
       {
         code: "it",
@@ -2359,11 +2361,57 @@
       const hasEn = currentLanguages.includes("en");
       const hasEs = currentLanguages.includes("es");
 
-      setLinkDisabled($("topExercisesLink"), disableStudy || !hasEn);
-      setLinkDisabled($("sideExercisesLink"), disableStudy || !hasEn);
-      $("sideExercisesLink").title = hasEn ? "" : "Exercícios de espanhol em breve";
-      $("sdExercisesBtn").classList.toggle("hidden", !hasEn);
-      setLinkDisabled($("sdExercisesBtn"), disableStudy || !hasEn);
+      const topEx = $("topExercisesLink");
+      const sideEx = $("sideExercisesLink");
+      const sideExEs = $("sideExercisesEsLink");
+      const sdEx = $("sdExercisesBtn");
+      const sdExEs = $("sdExercisesEsBtn");
+
+      if (hasEn && hasEs) {
+        topEx.href = "./index.html";
+        setLinkDisabled(topEx, disableStudy);
+        sideEx.href = "./index.html";
+        sideEx.textContent = "📘 Exercícios (EN)";
+        sideEx.title = "";
+        sideExEs.href = "./exercicios-es.html";
+        sideExEs.textContent = "📘 Exercícios (ES)";
+        sideExEs.classList.remove("hidden");
+        setLinkDisabled(sideEx, disableStudy);
+        setLinkDisabled(sideExEs, disableStudy);
+        sdEx.classList.remove("hidden");
+        sdEx.textContent = "Ir para Exercícios (EN)";
+        sdEx.className = "btn btn-primary";
+        setLinkDisabled(sdEx, disableStudy);
+        sdExEs.classList.remove("hidden");
+        sdExEs.className = "btn";
+        setLinkDisabled(sdExEs, disableStudy);
+      } else if (hasEs) {
+        topEx.href = "./exercicios-es.html";
+        setLinkDisabled(topEx, disableStudy);
+        sideEx.href = "./exercicios-es.html";
+        sideEx.textContent = "📘 Exercícios (ES)";
+        sideEx.title = "";
+        sideExEs.classList.add("hidden");
+        setLinkDisabled(sideEx, disableStudy);
+        sdEx.classList.add("hidden");
+        sdExEs.classList.remove("hidden");
+        sdExEs.className = "btn btn-primary";
+        sdExEs.textContent = "Ir para Exercícios (ES)";
+        setLinkDisabled(sdExEs, disableStudy);
+      } else {
+        topEx.href = "./index.html";
+        setLinkDisabled(topEx, disableStudy);
+        sideEx.href = "./index.html";
+        sideEx.textContent = "📘 Exercícios / Homework";
+        sideEx.title = "";
+        sideExEs.classList.add("hidden");
+        setLinkDisabled(sideEx, disableStudy);
+        sdEx.classList.remove("hidden");
+        sdEx.textContent = "Ir para Exercícios / Homework";
+        sdEx.className = "btn btn-primary";
+        setLinkDisabled(sdEx, disableStudy);
+        sdExEs.classList.add("hidden");
+      }
 
       const sdPlacEs = $("sdPlacementEsBtn");
       if (sdPlacEs) {
@@ -2436,14 +2484,11 @@
             ? `${metaL.unitPlural} ${escapeHtml(lStart)}–${escapeHtml(lMax)} liberadas`
             : (metaL.status === "soon" ? "Conteúdos e nivelamento em preparação." : "Nivelamento disponível para definir seu ponto de partida.");
           const acts = [];
-          if (metaL.exercisesHref && hasEn && code === "en") {
+          if (metaL.exercisesHref) {
             acts.push(`<a class="btn btn-sm btn-primary" href="${metaL.exercisesHref}">Exercícios</a>`);
           }
           if (metaL.placementHref) {
             acts.push(`<a class="btn btn-sm" href="${metaL.placementHref}">Placement Test</a>`);
-          }
-          if (code === "es") {
-            acts.push(`<span class="badge badge-neutral" style="font-size:0.7rem;">Exercícios em breve</span>`);
           }
           return `
             <div class="lang-card">
@@ -2833,7 +2878,7 @@
             ? `${l.unitPlural} ${escapeHtml(stU)}–${escapeHtml(mxU)}${cf ? ` • ${escapeHtml(cf)}` : ""}`
             : (l.status === "soon" ? "Módulo em preparação" : "Sem nivelamento publicado");
           const linkHtml = l.status === "active"
-            ? `<a class="btn btn-sm" style="padding:3px 10px; font-size:0.74rem;" href="./nivelamento-professor.html?lang=${l.code}">Nivelamento ${l.short} ↗</a>`
+            ? `<span style="display:inline-flex;gap:6px;flex-wrap:wrap;"><a class="btn btn-sm" style="padding:3px 10px; font-size:0.74rem;" href="./nivelamento-professor.html?lang=${l.code}">Nivelamento ${l.short} ↗</a>${l.code === "es" ? `<a class="btn btn-sm" style="padding:3px 10px; font-size:0.74rem;" href="./exercicios-es.html?painel=professor">Exercícios ES ↗</a>` : ""}</span>`
             : "";
           return `<div class="lang-summary-row"><span>${langPillHtml(l.code, true)} &nbsp;${progressTxt}</span>${linkHtml}</div>`;
         }).join("");

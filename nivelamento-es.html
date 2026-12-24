@@ -771,7 +771,7 @@
         Este teste é de envio único. O detalhamento questão por questão fica com o professor e pode ser revisado juntos em aula.
       </p>
       <div class="btn-row">
-        <a id="btnGoExercises" class="btn btn-primary hidden" href="./materiais.html">Ver Materiais →</a>
+        <a id="btnGoExercises" class="btn btn-primary hidden" href="./exercicios-es.html">Ir para Exercícios (ES) →</a>
         <a id="btnBackPortalRes" class="btn btn-primary" href="./portal.html">Voltar ao Meu Portal</a>
       </div>
     </div>
@@ -2382,8 +2382,9 @@ let timerInterval = null;
       if (!hasEn) {
         const exNav = document.querySelector('#nivStudentNav a[href="./index.html"]');
         if (exNav) {
-          setLinkDisabled(exNav, true);
-          exNav.title = "Exercícios de espanhol em breve";
+          exNav.href = "./exercicios-es.html";
+          exNav.textContent = "📘 Exercícios (ES)";
+          exNav.title = "";
         }
       }
 
