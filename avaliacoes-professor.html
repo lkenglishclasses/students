@@ -407,9 +407,9 @@
           </div>
         </section>
 
-        <!-- TAB 2: EDITOR A/B/C -->
+        <!-- TAB 3: EDITOR A/B/C -->
         <section id="panelEditor" class="hidden">
-          <div id="editorEmpty" class="alert alert-info">Selecione uma prova na aba <strong>Provas</strong> (botão <em>Editar A/B/C</em>) ou clique em <strong>+ Nova Prova (2h)</strong>.</div>
+          <div id="editorEmpty" class="alert alert-info">Selecione uma prova na aba <strong>Provas</strong> (botão <em>Editar A/B/C</em>) ou clique em <strong>+ Modelo 5 Partes</strong> ou <strong>+ Nova Prova (6p)</strong>.</div>
           <div id="editorBody" class="hidden">
             <div class="toolbar">
               <div class="ver-tabs">
@@ -476,7 +476,7 @@
           </div>
         </section>
 
-        <!-- TAB 3: ATRIBUIÇÕES & IRMÃOS -->
+        <!-- TAB 4: ATRIBUIÇÕES & IRMÃOS -->
         <section id="panelAssign" class="hidden">
           <div class="toolbar">
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -511,7 +511,7 @@
           </div>
         </section>
 
-        <!-- TAB 4: CORREÇÃO -->
+        <!-- TAB 5: CORREÇÃO -->
         <section id="panelGrade" class="hidden">
           <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Provas enviadas pelos alunos e já corrigidas. A correção automática confere objetivas usando o gabarito oficial (<code>assessmentKeys</code>) e você avalia a redação pela rubrica.</p>
           <div class="table-wrap">
@@ -1064,7 +1064,7 @@
 
     function renderExamsGrid() {
       if (!exams.length) {
-        $("examsGrid").innerHTML = `<div class="alert alert-info" style="grid-column:1/-1;">Nenhuma prova criada ainda. Clique em <strong>⚡ Carregar Provas-Modelo (EN + ES)</strong> acima para importar já prontas as duas provas completas de 2h em 3 versões (A/B/C) baseadas nos livros do seu Google Drive!</div>`;
+        $("examsGrid").innerHTML = `<div class="alert alert-info" style="grid-column:1/-1;">Nenhuma prova criada ainda. Clique em <strong>⚡ Carregar Provas-Modelo (3)</strong> acima para importar já prontas as 3 provas completas de 2h em 3 versões (A/B/C) — <em>Modelo 5 Partes EN</em>, <em>Checkpoint EN 6p</em> e <em>Evaluación ES B1</em> — baseadas nos livros do seu Google Drive!</div>`;
         return;
       }
       $("examsGrid").innerHTML = exams.map((ex) => {
@@ -1813,6 +1813,8 @@
 
       const optText = (opts, oid) => (opts || []).find((o) => o.id === oid)?.text || "(em branco)";
 
+      const mTitleOf = (key, fallback) => ((a.sectionsMeta || examsMap[a.examId]?.sectionsMeta || []).find((m) => m.key === key)?.title) || fallback;
+
       // Reading
       const rHtml = Object.entries(k.reading || {}).map(([id, info], idx) => {
         const cur = Number(sc.reading?.[id]) || 0;
@@ -1821,16 +1823,14 @@
         const keyDisp = info.type === "tf" ? (info.answer ? "True / V" : "False / F") : optText(info.options, info.correctOptionId);
         return `<div class="gr-item ${ok ? "is-ok" : "is-bad"}"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>R${idx + 1}.</strong> ${esc(info.prompt)}<br>Aluno: <strong>${esc(stuDisp)}</strong> · Gabarito: <em>${esc(keyDisp)}</em></div><div style="white-space:nowrap;"><input class="gr-score-inp" type="number" step="0.5" min="0" max="${info.points}" data-gr-sec="reading" data-gr-id="${id}" value="${cur}" /> / ${info.points}</div></div></div>`;
       }).join("");
-      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">Parte 1 — Interpretação</h3>${rHtml}</div>`);
+      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">${esc(mTitleOf("reading", "Parte 1 — Interpretação"))}</h3>${rHtml}</div>`);
 
       // Gap-fill
       const gHtml = Object.entries(k.gap_fill || {}).map(([id, info], idx) => {
         const cur = Number(sc.gap_fill?.[id]) || 0;
         return `<div class="gr-item ${cur >= info.points ? "is-ok" : "is-bad"}"><div style="display:flex; justify-content:space-between; gap:8px;"><div><strong>G${idx + 1}.</strong> ${esc(info.prompt)}<br>Aluno: <strong>${esc(ans.gap_fill?.[id] || "(em branco)")}</strong> · Aceitas: <em>${esc((info.accepted || []).join(" | "))}</em></div><div style="white-space:nowrap;"><input class="gr-score-inp" type="number" step="0.5" min="0" max="${info.points}" data-gr-sec="gap_fill" data-gr-id="${id}" value="${cur}" /> / ${info.points}</div></div></div>`;
       }).join("");
-      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">Parte 2 — Completar Lacunas</h3>${gHtml}</div>`);
-
-      const mTitleOf = (key, fallback) => ((a.sectionsMeta || examsMap[a.examId]?.sectionsMeta || []).find((m) => m.key === key)?.title) || fallback;
+      blocks.push(`<div class="ed-sec-box"><h3 style="font-size:0.95rem; color:var(--primary); margin-bottom:8px;">${esc(mTitleOf("gap_fill", "Parte 2 — Completar Lacunas"))}</h3>${gHtml}</div>`);
 
       // Full Answers (open complete sentences — amber highlight for manual check!)
       const fEntries = Object.entries(k.full_answers || {});
@@ -2128,7 +2128,7 @@
         showToast("3 provas-modelo (9 versões A/B/C) carregadas e publicadas!");
       } catch (err) {
         console.error(err);
-        alert("Erro ao publicar provas-modelo. Confira se as novas Regras do Firestore foram publicadas.");
+        alert("Erro ao publicar provas-modelo. Confira se o arquivo firestore-rules-v3.txt foi publicado no Firebase Console.");
       } finally {
         $("btnSeedStarters").disabled = false;
       }
