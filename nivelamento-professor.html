@@ -335,6 +335,56 @@
     .gbtn.sel-0 { background: var(--bad-bg); color: var(--bad-text); border-color: #ecabab; }
     .gbtn.sel-skip { background: var(--surface-alt); color: var(--muted); border-color: #c7cfdd; }
 
+    .lang-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .lang-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-tab:hover { color: var(--text); }
+    .lang-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(20, 44, 92, 0.1);
+    }
+    .lang-badge-es { background: #fff1db; color: #9a4a00; }
+    .lang-badge-en { background: #e8eefb; color: #142c5c; }
+    .lang-badge-it { background: #e7f6ec; color: #136c38; }
+    .lang-mini { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 0.69rem; font-weight: 800; margin-left: 4px; vertical-align: middle; }
+    .rules-warn {
+      background: var(--warn-bg);
+      border: 1px solid #f0d788;
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .rules-warn code {
+      background: rgba(255,255,255,0.65);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
     .toast {
       position: fixed;
       bottom: 20px;
@@ -553,13 +603,18 @@
     <section>
       <div id="viewList" class="hidden">
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div>
           <h2 style="color:var(--primary);">Placement Tests Recebidos</h2>
-          <p style="color:var(--muted); font-size:0.9rem;">Clique em <strong>Avaliar</strong> para revisar, ajustar a unidade inicial nas 145 unidades do <em>English Grammar in Use</em> e gerar PDF.</p>
+          <p id="listSubtitle" style="color:var(--muted); font-size:0.9rem;">Clique em <strong>Avaliar</strong> para revisar, ajustar a unidade inicial nas 145 unidades do <em>English Grammar in Use</em> e gerar PDF.</p>
         </div>
         <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar lista</button>
       </div>
+      <div class="lang-tabs" role="tablist" aria-label="Idioma do Placement Test">
+        <button id="tabLangEn" class="lang-tab active" data-lang="en" type="button">EN · Inglês (<span id="cntLangEn">0</span>)</button>
+        <button id="tabLangEs" class="lang-tab" data-lang="es" type="button">ES · Español (<span id="cntLangEs">0</span>)</button>
+      </div>
+      <div id="rulesWarnBox" class="rules-warn hidden"></div>
       <div class="table-wrap">
         <table class="data">
           <thead>
@@ -644,7 +699,7 @@
           </label>
           <label class="check-item">
             <input id="chkSyncAccess" type="checkbox" checked />
-            <span>Gravar unidade inicial e nível CEFR em <code>studentAccess</code> (<code>index.html</code> e <code>materiais.html</code>)</span>
+            <span id="lblSyncAccessDesc">Gravar unidade inicial e nível CEFR em <code>studentAccess</code> (<code>index.html</code> e <code>materiais.html</code>)</span>
           </label>
         </div>
         <div id="dtPublishNoProfileWarn" class="alert-inline hidden">
@@ -652,11 +707,11 @@
         </div>
         <div class="publish-grid">
           <div>
-            <label class="fl" for="inpStartUnitNum">A partir da Unit</label>
+            <label id="lblStartUnitNum" class="fl" for="inpStartUnitNum">A partir da Unit</label>
             <input id="inpStartUnitNum" class="num-inp" type="number" min="1" max="145" value="1" />
           </div>
           <div>
-            <label class="fl" for="inpMaxUnitNum">Liberado até Unit</label>
+            <label id="lblMaxUnitNum" class="fl" for="inpMaxUnitNum">Liberado até Unit</label>
             <input id="inpMaxUnitNum" class="num-inp" type="number" min="1" max="145" value="1" />
           </div>
           <div>
@@ -672,12 +727,13 @@
             </select>
           </div>
         </div>
-        <div id="dtAccessHint" style="font-size:0.79rem; color:var(--muted); margin-top:7px;"></div>
+        <div id="dtCefrSuggest" style="font-size:0.79rem; color:var(--primary); font-weight:700; margin-top:7px;"></div>
+        <div id="dtAccessHint" style="font-size:0.79rem; color:var(--muted); margin-top:4px;"></div>
       </div>
 
       <button id="btnUseAuto" class="btn btn-sm" type="button">Preencher campos com sugestão automática</button>
 
-      <h3 style="color:var(--primary); font-size:0.96rem; margin-top:20px;">Mapa de Desempenho por Bloco (<em>English Grammar in Use</em>)</h3>
+      <h3 id="dtBandHeading" style="color:var(--primary); font-size:0.96rem; margin-top:20px;">Mapa de Desempenho por Bloco (<em>English Grammar in Use</em>)</h3>
       <div id="bandGrid" class="band-grid"></div>
     </div>
 
@@ -1032,12 +1088,1559 @@
 
     const ALL_KEY_ITEMS = KEY_SECTIONS.flatMap((s) => s.items);
 
+    const BANDS_ES = [
+      {
+        "id": "es_base",
+        "label": "Preguntas personales (Base)",
+        "startUnit": 1,
+        "order": 0,
+        "ignoreForStart": true
+      },
+      {
+        "id": "es_gn",
+        "label": "Género, número, artículos y heterogenéricos (U2–7, Ap. 1)",
+        "startUnit": 2,
+        "order": 1
+      },
+      {
+        "id": "es_pres",
+        "label": "Presente de Indicativo y pronominales (U5–12)",
+        "startUnit": 5,
+        "order": 2
+      },
+      {
+        "id": "es_det",
+        "label": "Demostrativos, posesivos, muy/mucho y acentuación (U13–24)",
+        "startUnit": 13,
+        "order": 3
+      },
+      {
+        "id": "es_pron",
+        "label": "Pronombres CD/OI y gustar (U25–27, U60)",
+        "startUnit": 25,
+        "order": 4
+      },
+      {
+        "id": "es_past",
+        "label": "Pasados: Indefinido, Imperfecto y Perfecto (U28, U34–44)",
+        "startUnit": 28,
+        "order": 5
+      },
+      {
+        "id": "es_fut",
+        "label": "Futuro, participio, perífrasis y comparaciones (U38–49)",
+        "startUnit": 38,
+        "order": 6
+      },
+      {
+        "id": "es_prep",
+        "label": "Preposiciones, lo neutro y descriptivos (U31–33, U50–59, U68–69)",
+        "startUnit": 50,
+        "order": 7
+      },
+      {
+        "id": "es_subj_pres",
+        "label": "Presente de Subjuntivo e Imperativo (U61–65)",
+        "startUnit": 61,
+        "order": 8
+      },
+      {
+        "id": "es_reg",
+        "label": "Regímenes, sin Futuro Subj. y Condicional (U71–79, Ap. 8)",
+        "startUnit": 71,
+        "order": 9
+      },
+      {
+        "id": "es_cond_ind",
+        "label": "Condicionales I, imp. subj., cambio y Discurso Ind. (U66, U80–86)",
+        "startUnit": 80,
+        "order": 10
+      },
+      {
+        "id": "es_adv",
+        "label": "Actitud, pasiva/se, conectores y contrastes PT↔ES (U87–100)",
+        "startUnit": 87,
+        "order": 11
+      }
+    ];
+    const KEY_SECTIONS_ES = [
+      {
+        "title": "1 – Preguntas personales",
+        "items": [
+          {
+            "id": "es1a",
+            "code": "1a",
+            "prompt": "¿Cuál es tu nombre completo?",
+            "unit": 5,
+            "band": "es_base",
+            "ref": "Mi nombre completo es... / Me llamo..."
+          },
+          {
+            "id": "es1b",
+            "code": "1b",
+            "prompt": "¿Cuántos años tienes y cuándo es tu cumpleaños?",
+            "unit": 17,
+            "band": "es_base",
+            "ref": "Tengo ... años y mi cumpleaños es el ... de ..."
+          },
+          {
+            "id": "es1c",
+            "code": "1c",
+            "prompt": "¿De dónde eres y dónde vives actualmente?",
+            "unit": 5,
+            "band": "es_base",
+            "ref": "Soy de ... y vivo en ..."
+          },
+          {
+            "id": "es1d",
+            "code": "1d",
+            "prompt": "¿A qué te dedicas (qué estudias o en qué trabajas)?",
+            "unit": 8,
+            "band": "es_base",
+            "ref": "Soy ... / Trabajo como ... / Estudio ..."
+          },
+          {
+            "id": "es1e",
+            "code": "1e",
+            "prompt": "¿Tienes hermanos o hijos? ¿Cómo son?",
+            "unit": 5,
+            "band": "es_base",
+            "ref": "Sí, tengo ... Es/son ... (ser para descripción)."
+          },
+          {
+            "id": "es1f",
+            "code": "1f",
+            "prompt": "¿Qué te gusta hacer en tu tiempo libre?",
+            "unit": 27,
+            "band": "es_base",
+            "ref": "En mi tiempo libre me gusta + infinitivo..."
+          },
+          {
+            "id": "es1g",
+            "code": "1g",
+            "prompt": "¿Qué hiciste el fin de semana pasado?",
+            "unit": 34,
+            "band": "es_base",
+            "ref": "El fin de semana pasado fui / salí / vi / descansé..."
+          },
+          {
+            "id": "es1h",
+            "code": "1h",
+            "prompt": "¿Has viajado alguna vez a un país hispanohablante? ¿Adónde?",
+            "unit": 42,
+            "band": "es_base",
+            "ref": "Sí, he viajado a ... / No, todavía no he viajado..."
+          },
+          {
+            "id": "es1i",
+            "code": "1i",
+            "prompt": "¿Qué vas a hacer después de terminar este test?",
+            "unit": 40,
+            "band": "es_base",
+            "ref": "Después de terminar este test, voy a + infinitivo..."
+          },
+          {
+            "id": "es1j",
+            "code": "1j",
+            "prompt": "¿Qué hora es ahora?",
+            "unit": 17,
+            "band": "es_base",
+            "ref": "Es la una... / Son las ... y ..."
+          }
+        ]
+      },
+      {
+        "title": "2 – Género, número, artículos y heterogenéricos",
+        "items": [
+          {
+            "id": "es2a",
+            "code": "2a",
+            "prompt": "En el desayuno siempre tomo ___ leche caliente con café.",
+            "unit": 2,
+            "band": "es_gn",
+            "ref": "la (heterogenérico: la leche)",
+            "blanksAccepted": [
+              [
+                "la"
+              ]
+            ]
+          },
+          {
+            "id": "es2b",
+            "code": "2b",
+            "prompt": "El mes pasado hicimos ___ viaje increíble por la Patagonia.",
+            "unit": 2,
+            "band": "es_gn",
+            "ref": "un (heterogenérico: el viaje)",
+            "blanksAccepted": [
+              [
+                "un"
+              ]
+            ]
+          },
+          {
+            "id": "es2c",
+            "code": "2c",
+            "prompt": "Pásame ___ sal, por favor; la sopa está un poco sosa.",
+            "unit": 2,
+            "band": "es_gn",
+            "ref": "la (heterogenérico: la sal)",
+            "blanksAccepted": [
+              [
+                "la"
+              ]
+            ]
+          },
+          {
+            "id": "es2d",
+            "code": "2d",
+            "prompt": "La lluvia arruinó ___ puente antiguo que cruza el río.",
+            "unit": 2,
+            "band": "es_gn",
+            "ref": "el (heterogenérico: el puente)",
+            "blanksAccepted": [
+              [
+                "el"
+              ]
+            ]
+          },
+          {
+            "id": "es2e",
+            "code": "2e",
+            "prompt": "El enfermero analizó ___ sangre del paciente en el laboratorio.",
+            "unit": 2,
+            "band": "es_gn",
+            "ref": "la (heterogenérico: la sangre)",
+            "blanksAccepted": [
+              [
+                "la"
+              ]
+            ]
+          },
+          {
+            "id": "es2f",
+            "code": "2f",
+            "prompt": "Todos los lunes por la mañana vamos ___ gimnasio del barrio.",
+            "unit": 7,
+            "band": "es_gn",
+            "ref": "al (contracción a + el)",
+            "blanksAccepted": [
+              [
+                "al"
+              ]
+            ]
+          },
+          {
+            "id": "es2g",
+            "code": "2g",
+            "prompt": "Esta es la mochila ___ profesor nuevo de historia.",
+            "unit": 7,
+            "band": "es_gn",
+            "ref": "del (contracción de + el)",
+            "blanksAccepted": [
+              [
+                "del"
+              ]
+            ]
+          },
+          {
+            "id": "es2h",
+            "code": "2h",
+            "prompt": "En la parada esperan dos ___ verdes llenos de pasajeros.",
+            "unit": 4,
+            "band": "es_gn",
+            "ref": "autobuses",
+            "blanksAccepted": [
+              [
+                "autobuses"
+              ]
+            ]
+          },
+          {
+            "id": "es2i",
+            "code": "2i",
+            "prompt": "Necesito tres ___ de colores para el dibujo de la clase.",
+            "unit": 4,
+            "band": "es_gn",
+            "ref": "lápices",
+            "blanksAccepted": [
+              [
+                "lápices"
+              ]
+            ]
+          },
+          {
+            "id": "es2j",
+            "code": "2j",
+            "prompt": "Esta semana los alumnos tienen dos ___ difíciles.",
+            "unit": 4,
+            "band": "es_gn",
+            "ref": "exámenes",
+            "blanksAccepted": [
+              [
+                "exámenes"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "3 – Presente de Indicativo y pronominales",
+        "items": [
+          {
+            "id": "es3a",
+            "code": "3a",
+            "prompt": "Nosotros ___ ingenieros y trabajamos en una empresa multinacional.",
+            "unit": 5,
+            "band": "es_pres",
+            "ref": "somos",
+            "blanksAccepted": [
+              [
+                "somos"
+              ]
+            ]
+          },
+          {
+            "id": "es3b",
+            "code": "3b",
+            "prompt": "¿Dónde ___ las llaves del coche? No las encuentro.",
+            "unit": 5,
+            "band": "es_pres",
+            "ref": "están",
+            "blanksAccepted": [
+              [
+                "están"
+              ]
+            ]
+          },
+          {
+            "id": "es3c",
+            "code": "3c",
+            "prompt": "La reunión ___ a las diez en punto todos los martes.",
+            "unit": 9,
+            "band": "es_pres",
+            "ref": "empieza (diptongación e→ie)",
+            "blanksAccepted": [
+              [
+                "empieza"
+              ]
+            ]
+          },
+          {
+            "id": "es3d",
+            "code": "3d",
+            "prompt": "Mis hijos ___ diez horas por noche durante las vacaciones.",
+            "unit": 9,
+            "band": "es_pres",
+            "ref": "duermen (diptongación o→ue)",
+            "blanksAccepted": [
+              [
+                "duermen"
+              ]
+            ]
+          },
+          {
+            "id": "es3e",
+            "code": "3e",
+            "prompt": "Siempre ___ la mesa antes de cenar con mi familia.",
+            "unit": 10,
+            "band": "es_pres",
+            "ref": "pongo",
+            "blanksAccepted": [
+              [
+                "pongo"
+              ]
+            ]
+          },
+          {
+            "id": "es3f",
+            "code": "3f",
+            "prompt": "Yo nunca ___ caso a los rumores que circulan en internet.",
+            "unit": 10,
+            "band": "es_pres",
+            "ref": "hago",
+            "blanksAccepted": [
+              [
+                "hago"
+              ]
+            ]
+          },
+          {
+            "id": "es3g",
+            "code": "3g",
+            "prompt": "No ___ bien este barrio; llegué hace apenas una semana.",
+            "unit": 11,
+            "band": "es_pres",
+            "ref": "conozco",
+            "blanksAccepted": [
+              [
+                "conozco"
+              ]
+            ]
+          },
+          {
+            "id": "es3h",
+            "code": "3h",
+            "prompt": "Lo siento, yo no ___ a qué hora sale el último autobús.",
+            "unit": 11,
+            "band": "es_pres",
+            "ref": "sé (con tilde diacrítica)",
+            "blanksAccepted": [
+              [
+                "sé"
+              ]
+            ]
+          },
+          {
+            "id": "es3i",
+            "code": "3i",
+            "prompt": "Cada viernes ___ los ejercicios de mis estudiantes.",
+            "unit": 11,
+            "band": "es_pres",
+            "ref": "corrijo (cambio g→j)",
+            "blanksAccepted": [
+              [
+                "corrijo"
+              ]
+            ]
+          },
+          {
+            "id": "es3j",
+            "code": "3j",
+            "prompt": "Todos los días nosotros ___ a las seis y media para correr.",
+            "unit": 12,
+            "band": "es_pres",
+            "ref": "nos levantamos",
+            "blanksAccepted": [
+              [
+                "nos levantamos"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "4 – Demostrativos, posesivos, muy/mucho, apócopes y acentuación",
+        "items": [
+          {
+            "id": "es4a",
+            "code": "4a",
+            "prompt": "¿De quién son _____ gafas que están allá lejos, junto a la ventana?",
+            "unit": 13,
+            "band": "es_det",
+            "ref": "aquellas (lejos + femenino plural)",
+            "accepted": [
+              "aquellas"
+            ]
+          },
+          {
+            "id": "es4b",
+            "code": "4b",
+            "prompt": "Este cuaderno no es mío; creo que es _____.",
+            "unit": 16,
+            "band": "es_det",
+            "ref": "tuyo (posesivo tónico masculino)",
+            "accepted": [
+              "tuyo"
+            ]
+          },
+          {
+            "id": "es4c",
+            "code": "4c",
+            "prompt": "El libro de matemáticas está en el _____ cajón del escritorio.",
+            "unit": 18,
+            "band": "es_det",
+            "ref": "tercer (apócope delante de sustantivo masculino)",
+            "accepted": [
+              "tercer"
+            ]
+          },
+          {
+            "id": "es4d",
+            "code": "4d",
+            "prompt": "Tu presentación fue _____ interesante y clara.",
+            "unit": 19,
+            "band": "es_det",
+            "ref": "muy (antes de adjetivo)",
+            "accepted": [
+              "muy"
+            ]
+          },
+          {
+            "id": "es4e",
+            "code": "4e",
+            "prompt": "Hoy me siento _____ mejor que ayer, gracias.",
+            "unit": 19,
+            "band": "es_det",
+            "ref": "mucho (antes de comparativo 'mejor')",
+            "accepted": [
+              "mucho"
+            ]
+          },
+          {
+            "id": "es4f",
+            "code": "4f",
+            "prompt": "No tengo _____ problema si llegas quince minutos tarde.",
+            "unit": 20,
+            "band": "es_det",
+            "ref": "ningún (apócope de ninguno)",
+            "accepted": [
+              "ningún"
+            ]
+          },
+          {
+            "id": "es4g",
+            "code": "4g",
+            "prompt": "Aquí no hay _____ en la sala; todos ya se fueron a casa.",
+            "unit": 21,
+            "band": "es_det",
+            "ref": "nadie (persona, negativo)",
+            "accepted": [
+              "nadie"
+            ]
+          },
+          {
+            "id": "es4h",
+            "code": "4h",
+            "prompt": "_____ siempre llega puntual a las reuniones.",
+            "unit": 23,
+            "band": "es_det",
+            "ref": "Él (pronombre personal con tilde diacrítica)",
+            "accepted": [
+              "Él"
+            ]
+          },
+          {
+            "id": "es4i",
+            "code": "4i",
+            "prompt": "Según la ortografía actual de la RAE (2010), ¿cuál frase está escrita correctamente?",
+            "unit": 23,
+            "band": "es_det",
+            "ref": "Solo quiero un café, por favor. (sin tilde en 'solo', 'o' ni demostrativos)",
+            "accepted": [
+              "Solo quiero un café, por favor."
+            ]
+          },
+          {
+            "id": "es4j",
+            "code": "4j",
+            "prompt": "El número 1.000.000.000 (10⁹) se dice en español:",
+            "unit": 17,
+            "band": "es_det",
+            "ref": "mil millones (un billón en ES = 10¹²)",
+            "accepted": [
+              "mil millones"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "5 – Pronombres CD/OI y gustar",
+        "items": [
+          {
+            "id": "es5a",
+            "code": "5a",
+            "prompt": "¿Dónde pusiste mis libros nuevos? No ___ encuentro.",
+            "unit": 25,
+            "band": "es_pron",
+            "ref": "los",
+            "blanksAccepted": [
+              [
+                "los"
+              ]
+            ]
+          },
+          {
+            "id": "es5b",
+            "code": "5b",
+            "prompt": "Ayer compré unas flores frescas y ___ puse en el jarrón.",
+            "unit": 25,
+            "band": "es_pron",
+            "ref": "las",
+            "blanksAccepted": [
+              [
+                "las"
+              ]
+            ]
+          },
+          {
+            "id": "es5c",
+            "code": "5c",
+            "prompt": "A los clientes nuevos ___ enviamos el presupuesto esta mañana.",
+            "unit": 26,
+            "band": "es_pron",
+            "ref": "les",
+            "blanksAccepted": [
+              [
+                "les"
+              ]
+            ]
+          },
+          {
+            "id": "es5d",
+            "code": "5d",
+            "prompt": "Si tienes dudas con el informe, ___ explico ahora mismo.",
+            "unit": 60,
+            "band": "es_pron",
+            "ref": "te lo",
+            "blanksAccepted": [
+              [
+                "te lo"
+              ]
+            ]
+          },
+          {
+            "id": "es5e",
+            "code": "5e",
+            "prompt": "No pude entregar la carta a Marta; mañana ___ entrego personalmente.",
+            "unit": 60,
+            "band": "es_pron",
+            "ref": "se la (le la → se la)",
+            "blanksAccepted": [
+              [
+                "se la"
+              ]
+            ]
+          },
+          {
+            "id": "es5f",
+            "code": "5f",
+            "prompt": "A mis padres _____ mucho las películas antiguas en blanco y negro.",
+            "unit": 27,
+            "band": "es_pron",
+            "ref": "les gustan (sujeto plural: las películas)",
+            "accepted": [
+              "les gustan"
+            ]
+          },
+          {
+            "id": "es5g",
+            "code": "5g",
+            "prompt": "A mí _____ viajar en tren por la costa.",
+            "unit": 27,
+            "band": "es_pron",
+            "ref": "me encanta (sujeto infinitivo en singular, sin 'de')",
+            "accepted": [
+              "me encanta"
+            ]
+          },
+          {
+            "id": "es5h",
+            "code": "5h",
+            "prompt": "Después de caminar diez kilómetros, me ___ los pies.",
+            "unit": 27,
+            "band": "es_pron",
+            "ref": "duelen",
+            "blanksAccepted": [
+              [
+                "duelen"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "6 – Pasados (Indefinido, Imperfecto, Perfecto y Pluscuamperfecto)",
+        "items": [
+          {
+            "id": "es6a",
+            "code": "6a",
+            "prompt": "Cuando era niño, todos los veranos nosotros ___ a la playa.",
+            "unit": 28,
+            "band": "es_past",
+            "ref": "íbamos",
+            "blanksAccepted": [
+              [
+                "íbamos"
+              ]
+            ]
+          },
+          {
+            "id": "es6b",
+            "code": "6b",
+            "prompt": "En aquella época, mi abuela ___ novelas románticas todas las noches.",
+            "unit": 28,
+            "band": "es_past",
+            "ref": "leía (hiato con tilde)",
+            "blanksAccepted": [
+              [
+                "leía"
+              ]
+            ]
+          },
+          {
+            "id": "es6c",
+            "code": "6c",
+            "prompt": "Ayer yo ___ que ir al médico porque tenía fiebre.",
+            "unit": 35,
+            "band": "es_past",
+            "ref": "tuve",
+            "blanksAccepted": [
+              [
+                "tuve"
+              ]
+            ]
+          },
+          {
+            "id": "es6d",
+            "code": "6d",
+            "prompt": "El mes pasado mis primos no ___ venir a la fiesta.",
+            "unit": 35,
+            "band": "es_past",
+            "ref": "pudieron",
+            "blanksAccepted": [
+              [
+                "pudieron"
+              ]
+            ]
+          },
+          {
+            "id": "es6e",
+            "code": "6e",
+            "prompt": "La secretaria me ___ que la reunión cambió para el viernes.",
+            "unit": 35,
+            "band": "es_past",
+            "ref": "dijo",
+            "blanksAccepted": [
+              [
+                "dijo"
+              ]
+            ]
+          },
+          {
+            "id": "es6f",
+            "code": "6f",
+            "prompt": "Los bebés ___ tranquilamente durante todo el vuelo.",
+            "unit": 36,
+            "band": "es_past",
+            "ref": "durmieron (o→u)",
+            "blanksAccepted": [
+              [
+                "durmieron"
+              ]
+            ]
+          },
+          {
+            "id": "es6g",
+            "code": "6g",
+            "prompt": "Ayer ___ el coche frente al supermercado y entré rápido.",
+            "unit": 36,
+            "band": "es_past",
+            "ref": "aparqué (c→qu)",
+            "blanksAccepted": [
+              [
+                "aparqué"
+              ]
+            ]
+          },
+          {
+            "id": "es6h",
+            "code": "6h",
+            "prompt": "Mientras yo _____ la cena, sonó el teléfono.",
+            "unit": 37,
+            "band": "es_past",
+            "ref": "preparaba (acción en curso interrumpida)",
+            "accepted": [
+              "preparaba"
+            ]
+          },
+          {
+            "id": "es6i",
+            "code": "6i",
+            "prompt": "Esta mañana todavía no ___ el correo que me mandaste.",
+            "unit": 43,
+            "band": "es_past",
+            "ref": "he leído",
+            "blanksAccepted": [
+              [
+                "he leído"
+              ]
+            ]
+          },
+          {
+            "id": "es6j",
+            "code": "6j",
+            "prompt": "Cuando llegamos a la estación, el tren ya ___.",
+            "unit": 44,
+            "band": "es_past",
+            "ref": "había salido",
+            "blanksAccepted": [
+              [
+                "había salido"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "7 – Futuro, participio, perífrasis y comparaciones",
+        "items": [
+          {
+            "id": "es7a",
+            "code": "7a",
+            "prompt": "Mañana te ___ la respuesta definitiva sin falta.",
+            "unit": 39,
+            "band": "es_fut",
+            "ref": "tendré",
+            "blanksAccepted": [
+              [
+                "tendré"
+              ]
+            ]
+          },
+          {
+            "id": "es7b",
+            "code": "7b",
+            "prompt": "El próximo verano nosotros ___ un viaje por Andalucía.",
+            "unit": 39,
+            "band": "es_fut",
+            "ref": "haremos",
+            "blanksAccepted": [
+              [
+                "haremos"
+              ]
+            ]
+          },
+          {
+            "id": "es7c",
+            "code": "7c",
+            "prompt": "No sé si ___ bastante tiempo para revisar todo hoy.",
+            "unit": 39,
+            "band": "es_fut",
+            "ref": "habrá",
+            "blanksAccepted": [
+              [
+                "habrá"
+              ]
+            ]
+          },
+          {
+            "id": "es7d",
+            "code": "7d",
+            "prompt": "Los técnicos ya han ___ el informe final antes de las cinco.",
+            "unit": 41,
+            "band": "es_fut",
+            "ref": "escrito (participio irregular)",
+            "blanksAccepted": [
+              [
+                "escrito"
+              ]
+            ]
+          },
+          {
+            "id": "es7e",
+            "code": "7e",
+            "prompt": "Carlos lleva tres meses ___ español en una escuela online.",
+            "unit": 46,
+            "band": "es_fut",
+            "ref": "estudiando",
+            "blanksAccepted": [
+              [
+                "estudiando"
+              ]
+            ]
+          },
+          {
+            "id": "es7f",
+            "code": "7f",
+            "prompt": "Este hotel es _____ caro _____ el otro, pero mucho más tranquilo.",
+            "unit": 49,
+            "band": "es_fut",
+            "ref": "tan / como (antes de adjetivo 'caro')",
+            "accepted": [
+              "tan / como"
+            ]
+          },
+          {
+            "id": "es7g",
+            "code": "7g",
+            "prompt": "Es un _____ médico; todos los pacientes lo recomiendan.",
+            "unit": 47,
+            "band": "es_fut",
+            "ref": "buen (apócope delante de sustantivo masculino)",
+            "accepted": [
+              "buen"
+            ]
+          },
+          {
+            "id": "es7h",
+            "code": "7h",
+            "prompt": "Esta película es _____ que la anterior.",
+            "unit": 48,
+            "band": "es_fut",
+            "ref": "mejor (comparativo sintético)",
+            "accepted": [
+              "mejor"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "8 – Coordinantes, preposiciones, lo neutro y descriptivos",
+        "items": [
+          {
+            "id": "es8a",
+            "code": "8a",
+            "prompt": "En la clase hay estudiantes de España ___ Italia.",
+            "unit": 31,
+            "band": "es_prep",
+            "ref": "e (antes de sonido /i/)",
+            "blanksAccepted": [
+              [
+                "e"
+              ]
+            ]
+          },
+          {
+            "id": "es8b",
+            "code": "8b",
+            "prompt": "¿Quieres pasar el fin de semana aquí ___ otro lugar más tranquilo?",
+            "unit": 31,
+            "band": "es_prep",
+            "ref": "u (antes de sonido /o/)",
+            "blanksAccepted": [
+              [
+                "u"
+              ]
+            ]
+          },
+          {
+            "id": "es8c",
+            "code": "8c",
+            "prompt": "Este regalo lo compré ___ mi madre porque mañana es su cumpleaños.",
+            "unit": 51,
+            "band": "es_prep",
+            "ref": "para (destinatario)",
+            "blanksAccepted": [
+              [
+                "para"
+              ]
+            ]
+          },
+          {
+            "id": "es8d",
+            "code": "8d",
+            "prompt": "Muchas gracias ___ tu ayuda y paciencia durante todo el curso.",
+            "unit": 51,
+            "band": "es_prep",
+            "ref": "por (causa/agradecimiento)",
+            "blanksAccepted": [
+              [
+                "por"
+              ]
+            ]
+          },
+          {
+            "id": "es8e",
+            "code": "8e",
+            "prompt": "La farmacia está abierta ___ las ocho de la mañana hasta las diez de la noche.",
+            "unit": 52,
+            "band": "es_prep",
+            "ref": "desde (correlación desde... hasta)",
+            "blanksAccepted": [
+              [
+                "desde",
+                "de"
+              ]
+            ]
+          },
+          {
+            "id": "es8f",
+            "code": "8f",
+            "prompt": "___ más interesante del libro es el capítulo final.",
+            "unit": 53,
+            "band": "es_prep",
+            "ref": "lo (artículo neutro antes de adjetivo)",
+            "blanksAccepted": [
+              [
+                "lo"
+              ]
+            ]
+          },
+          {
+            "id": "es8g",
+            "code": "8g",
+            "prompt": "El gato siempre duerme _____ la silla del comedor.",
+            "unit": 56,
+            "band": "es_prep",
+            "ref": "debajo de (posición respecto a un sustantivo)",
+            "accepted": [
+              "debajo de"
+            ]
+          },
+          {
+            "id": "es8h",
+            "code": "8h",
+            "prompt": "¿Cómo se dice 'Eu preciso de mais tempo' en español?",
+            "unit": 68,
+            "band": "es_prep",
+            "ref": "Yo necesito más tiempo. (sin preposición 'de' — Ap. 13)",
+            "accepted": [
+              "Yo necesito más tiempo."
+            ]
+          },
+          {
+            "id": "es8i",
+            "code": "8i",
+            "prompt": "En verano suelo ir al trabajo ___ metro porque es más rápido.",
+            "unit": 69,
+            "band": "es_prep",
+            "ref": "en (ir en metro/autobús/coche)",
+            "blanksAccepted": [
+              [
+                "en"
+              ]
+            ]
+          },
+          {
+            "id": "es8j",
+            "code": "8j",
+            "prompt": "Ahora mismo no ___ nada en la nevera; hay que hacer la compra.",
+            "unit": 58,
+            "band": "es_prep",
+            "ref": "hay",
+            "blanksAccepted": [
+              [
+                "hay"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "9 – Imperativo afirmativo y negativo",
+        "items": [
+          {
+            "id": "es9a",
+            "code": "9a",
+            "prompt": "Por favor, ___ la ventana porque hace mucho calor aquí. (tú)",
+            "unit": 63,
+            "band": "es_subj_pres",
+            "ref": "abre",
+            "blanksAccepted": [
+              [
+                "abre"
+              ]
+            ]
+          },
+          {
+            "id": "es9b",
+            "code": "9b",
+            "prompt": "___ más despacio, por favor; todavía estoy aprendiendo. (tú)",
+            "unit": 63,
+            "band": "es_subj_pres",
+            "ref": "habla",
+            "blanksAccepted": [
+              [
+                "habla"
+              ]
+            ]
+          },
+          {
+            "id": "es9c",
+            "code": "9c",
+            "prompt": "___ aquí un momento antes de salir, Carlos. (tú)",
+            "unit": 63,
+            "band": "es_subj_pres",
+            "ref": "ven (irregular)",
+            "blanksAccepted": [
+              [
+                "ven"
+              ]
+            ]
+          },
+          {
+            "id": "es9d",
+            "code": "9d",
+            "prompt": "No ___ ese correo todavía; falta revisar la fecha. (tú)",
+            "unit": 65,
+            "band": "es_subj_pres",
+            "ref": "envíes",
+            "blanksAccepted": [
+              [
+                "envíes"
+              ]
+            ]
+          },
+          {
+            "id": "es9e",
+            "code": "9e",
+            "prompt": "Señores, no ___ tarde a la conferencia de apertura. (ustedes)",
+            "unit": 65,
+            "band": "es_subj_pres",
+            "ref": "lleguen (g→gu)",
+            "blanksAccepted": [
+              [
+                "lleguen"
+              ]
+            ]
+          },
+          {
+            "id": "es9f",
+            "code": "9f",
+            "prompt": "El libro está encima de la mesa; ___ antes de irte. (tú)",
+            "unit": 64,
+            "band": "es_subj_pres",
+            "ref": "llévalo (con tilde)",
+            "blanksAccepted": [
+              [
+                "llévalo"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "10 – Subjuntivo, regímenes, perífrasis y Condicional",
+        "items": [
+          {
+            "id": "es10a",
+            "code": "10a",
+            "prompt": "Espero que tú ___ pronto del hospital.",
+            "unit": 61,
+            "band": "es_subj_pres",
+            "ref": "salgas",
+            "blanksAccepted": [
+              [
+                "salgas"
+              ]
+            ]
+          },
+          {
+            "id": "es10b",
+            "code": "10b",
+            "prompt": "Te recomiendo que ___ un poco más antes del examen.",
+            "unit": 62,
+            "band": "es_subj_pres",
+            "ref": "duermas",
+            "blanksAccepted": [
+              [
+                "duermas"
+              ]
+            ]
+          },
+          {
+            "id": "es10c",
+            "code": "10c",
+            "prompt": "Llámame en cuanto ___ al aeropuerto.",
+            "unit": 72,
+            "band": "es_reg",
+            "ref": "llegues (NO existe 'llegar' futuro subjuntivo)",
+            "blanksAccepted": [
+              [
+                "llegues"
+              ]
+            ]
+          },
+          {
+            "id": "es10d",
+            "code": "10d",
+            "prompt": "Cuando ___ tiempo libre la semana que viene, te ayudo con la mudanza.",
+            "unit": 72,
+            "band": "es_reg",
+            "ref": "tenga (pres. de subjuntivo)",
+            "blanksAccepted": [
+              [
+                "tenga"
+              ]
+            ]
+          },
+          {
+            "id": "es10e",
+            "code": "10e",
+            "prompt": "Acabo ___ ver a Lucía saliendo de la biblioteca.",
+            "unit": 71,
+            "band": "es_reg",
+            "ref": "de (acabar de + inf.)",
+            "blanksAccepted": [
+              [
+                "de"
+              ]
+            ]
+          },
+          {
+            "id": "es10f",
+            "code": "10f",
+            "prompt": "Si yo tuviera más vacaciones, ___ todo el norte de España.",
+            "unit": 78,
+            "band": "es_reg",
+            "ref": "recorrería",
+            "blanksAccepted": [
+              [
+                "recorrería"
+              ]
+            ]
+          },
+          {
+            "id": "es10g",
+            "code": "10g",
+            "prompt": "¿___ tú decirme a qué hora cierra la estación?",
+            "unit": 79,
+            "band": "es_reg",
+            "ref": "podrías",
+            "blanksAccepted": [
+              [
+                "podrías"
+              ]
+            ]
+          },
+          {
+            "id": "es10h",
+            "code": "10h",
+            "prompt": "Te envié el documento para que lo ___ con calma.",
+            "unit": 76,
+            "band": "es_reg",
+            "ref": "revises",
+            "blanksAccepted": [
+              [
+                "revises"
+              ]
+            ]
+          },
+          {
+            "id": "es10i",
+            "code": "10i",
+            "prompt": "Ojalá ayer ___ llegado a tiempo para ver el comienzo.",
+            "unit": 97,
+            "band": "es_adv",
+            "ref": "hubiera / hubiese",
+            "blanksAccepted": [
+              [
+                "hubiera",
+                "hubiese"
+              ]
+            ]
+          },
+          {
+            "id": "es10j",
+            "code": "10j",
+            "prompt": "Si ___ más cuidado, no habría roto el vaso.",
+            "unit": 66,
+            "band": "es_cond_ind",
+            "ref": "tuviera / tuviese",
+            "blanksAccepted": [
+              [
+                "tuviera",
+                "tuviese"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "11 – Discurso indirecto",
+        "items": [
+          {
+            "id": "es11a",
+            "code": "11a",
+            "prompt": "Diego dice: \"Nunca puedo ver la tele entre semana.\"",
+            "unit": 84,
+            "band": "es_cond_ind",
+            "ref": "Diego dice que nunca puede ver la tele entre semana."
+          },
+          {
+            "id": "es11b",
+            "code": "11b",
+            "prompt": "Marina dijo: \"Hoy estoy muy ocupada con el informe.\"",
+            "unit": 85,
+            "band": "es_cond_ind",
+            "ref": "Marina dijo que ese día estaba muy ocupada con el informe."
+          },
+          {
+            "id": "es11c",
+            "code": "11c",
+            "prompt": "Juan dijo: \"Viajé a Colombia el año pasado.\"",
+            "unit": 85,
+            "band": "es_cond_ind",
+            "ref": "Juan dijo que había viajado a Colombia el año anterior."
+          },
+          {
+            "id": "es11d",
+            "code": "11d",
+            "prompt": "El jefe ordenó: \"¡Envíen el proyecto antes del viernes!\"",
+            "unit": 86,
+            "band": "es_cond_ind",
+            "ref": "El jefe ordenó que enviaran / enviasen el proyecto antes del viernes."
+          },
+          {
+            "id": "es11e",
+            "code": "11e",
+            "prompt": "Ana me preguntó: \"¿Dónde estuviste ayer por la tarde?\"",
+            "unit": 85,
+            "band": "es_cond_ind",
+            "ref": "Ana me preguntó dónde había estado (o estuve) el día anterior por la tarde."
+          }
+        ]
+      },
+      {
+        "title": "12 – Verbos de cambio, pasiva/se, conectores y actitud",
+        "items": [
+          {
+            "id": "es12a",
+            "code": "12a",
+            "prompt": "Si llego temprano a la estación, te _____ para avisarte.",
+            "unit": 80,
+            "band": "es_cond_ind",
+            "ref": "llamo (condicional real: si + presente, presente/futuro)",
+            "accepted": [
+              "llamo"
+            ]
+          },
+          {
+            "id": "es12b",
+            "code": "12b",
+            "prompt": "Cuando escuchó la noticia, Marta _____ muy nerviosa.",
+            "unit": 81,
+            "band": "es_cond_ind",
+            "ref": "se puso (cambio de estado anímico temporal)",
+            "accepted": [
+              "se puso"
+            ]
+          },
+          {
+            "id": "es12c",
+            "code": "12c",
+            "prompt": "No creo que tu hermana _____ a tiempo si sale ahora.",
+            "unit": 89,
+            "band": "es_adv",
+            "ref": "llegue (no creo que + subjuntivo)",
+            "accepted": [
+              "llegue"
+            ]
+          },
+          {
+            "id": "es12d",
+            "code": "12d",
+            "prompt": "Es obvio que ellos _____ mucho para preparar la presentación.",
+            "unit": 90,
+            "band": "es_adv",
+            "ref": "han trabajado (constatación afirmativa + indicativo)",
+            "accepted": [
+              "han trabajado"
+            ]
+          },
+          {
+            "id": "es12e",
+            "code": "12e",
+            "prompt": "Perdón, ayer _____ olvidó completamente traerte el libro.",
+            "unit": 93,
+            "band": "es_adv",
+            "ref": "se me (se de involuntariedad + OI)",
+            "accepted": [
+              "se me"
+            ]
+          },
+          {
+            "id": "es12f",
+            "code": "12f",
+            "prompt": "Antes de cenar, los niños tienen que lavarse _____.",
+            "unit": 94,
+            "band": "es_adv",
+            "ref": "las manos (pertenencia sin posesivo)",
+            "accepted": [
+              "las manos"
+            ]
+          },
+          {
+            "id": "es12g",
+            "code": "12g",
+            "prompt": "No quiero café, _____ un vaso de té helado.",
+            "unit": 100,
+            "band": "es_adv",
+            "ref": "sino (no X, sino Y)",
+            "accepted": [
+              "sino"
+            ]
+          },
+          {
+            "id": "es12h",
+            "code": "12h",
+            "prompt": "_____ nos pida que no vayamos, iremos igualmente a apoyarla.",
+            "unit": 99,
+            "band": "es_adv",
+            "ref": "Aunque (concesiva con subjuntivo para hipótesis)",
+            "accepted": [
+              "Aunque"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "13 – Corrección de errores típicos PT→ES",
+        "items": [
+          {
+            "id": "es13a",
+            "code": "13a",
+            "prompt": "Necesito de ayuda para resolver este ejercicio difícil.",
+            "unit": 68,
+            "band": "es_prep",
+            "ref": "Necesito ayuda para resolver este ejercicio difícil. (sin 'de' — Ap. 13)",
+            "accepted": [
+              "necesito ayuda para resolver este ejercicio difícil",
+              "yo necesito ayuda para resolver este ejercicio difícil"
+            ]
+          },
+          {
+            "id": "es13b",
+            "code": "13b",
+            "prompt": "El coche del profesor está aparcado frente al museo.",
+            "unit": 7,
+            "band": "es_gn",
+            "ref": "Frase CORRECTA (al/del están bien usados).",
+            "accepted": [
+              "el coche del profesor está aparcado frente al museo"
+            ]
+          },
+          {
+            "id": "es13c",
+            "code": "13c",
+            "prompt": "Cuando tú llegar a Madrid, mándame un mensaje.",
+            "unit": 72,
+            "band": "es_reg",
+            "ref": "Cuando llegues a Madrid, mándame un mensaje. (sin futuro de subjuntivo — Ap. 8)",
+            "accepted": [
+              "cuando llegues a madrid mandame un mensaje",
+              "cuando llegues a madrid mándame un mensaje",
+              "cuando tú llegues a madrid mándame un mensaje"
+            ]
+          },
+          {
+            "id": "es13d",
+            "code": "13d",
+            "prompt": "Me gusta de caminar por la playa muy temprano.",
+            "unit": 27,
+            "band": "es_pron",
+            "ref": "Me gusta caminar por la playa muy temprano. (sin 'de')",
+            "accepted": [
+              "me gusta caminar por la playa muy temprano",
+              "a mí me gusta caminar por la playa muy temprano"
+            ]
+          },
+          {
+            "id": "es13e",
+            "code": "13e",
+            "prompt": "Ese restaurante es mucho bueno y la comida cuesta poco.",
+            "unit": 19,
+            "band": "es_det",
+            "ref": "Ese restaurante es muy bueno y la comida cuesta poco. ('muy', no 'mucho')",
+            "accepted": [
+              "ese restaurante es muy bueno y la comida cuesta poco"
+            ]
+          },
+          {
+            "id": "es13f",
+            "code": "13f",
+            "prompt": "No pienso que él viene hoy porque está enfermo.",
+            "unit": 89,
+            "band": "es_adv",
+            "ref": "No pienso que él venga hoy porque está enfermo. (subjuntivo tras negación de creencia)",
+            "accepted": [
+              "no pienso que él venga hoy porque está enfermo",
+              "no pienso que venga hoy porque está enfermo"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "14 – Redacción (Expresión escrita)",
+        "items": [
+          {
+            "id": "es14a",
+            "code": "14",
+            "prompt": "Redacción libre (80–130 palabras)",
+            "unit": 0,
+            "band": "es_base",
+            "ref": "Evaluar fluidez, coherencia, ser/estar, tiempos verbales, tildes, falsos amigos y estructura general."
+          }
+        ]
+      }
+    ];
+    const ALL_KEY_ITEMS_ES = KEY_SECTIONS_ES.flatMap((s) => s.items);
+
+    const LANG_CONFIGS = {
+      en: {
+        code: "en",
+        label: "Inglês",
+        book: "English Grammar in Use",
+        unitWord: "Unit",
+        unitPlural: "Units",
+        maxUnit: 145,
+        subCol: "levelingSubmissions",
+        resCol: "levelingResults",
+        pubCol: "levelingPublished",
+        accStartKey: "startUnit",
+        accMaxKey: "maxUnitAllowed",
+        accCefrKey: "cefrLevel",
+        bands: BANDS,
+        keySections: KEY_SECTIONS,
+        allItems: ALL_KEY_ITEMS,
+        doneLabel: "Revisão avançada / Conversação (Units 137–145)",
+        pdfTitle: "Relatório de Nivelamento",
+        listSub: 'Clique em <strong>Avaliar</strong> para revisar, ajustar a unidade inicial nas 145 unidades do <em>English Grammar in Use</em> e gerar PDF.',
+        syncDesc: 'Gravar unidade inicial e nível CEFR em <code>studentAccess</code> (<code>index.html</code> e <code>materiais.html</code>)',
+        hintActive: "O aluno já está Ativo. Marque acima apenas se precisar alterar a unidade inicial ou o nível CEFR.",
+        hintPending: "Ao liberar, a matrícula mudará automaticamente para Ativo e a unidade inicial será desbloqueada no index.html."
+      },
+      es: {
+        code: "es",
+        label: "Español",
+        book: "Gramática y Práctica de Español para Brasileños",
+        unitWord: "Unidad",
+        unitPlural: "Unidades",
+        maxUnit: 100,
+        subCol: "levelingSubmissionsEs",
+        resCol: "levelingResultsEs",
+        pubCol: "levelingPublishedEs",
+        accStartKey: "esStartUnit",
+        accMaxKey: "esMaxUnitAllowed",
+        accCefrKey: "esCefrLevel",
+        bands: BANDS_ES,
+        keySections: KEY_SECTIONS_ES,
+        allItems: ALL_KEY_ITEMS_ES,
+        doneLabel: "Revisión avanzada / Conversación (Unidades 91–100)",
+        pdfTitle: "Informe de Nivelación",
+        listSub: 'Clique em <strong>Avaliar</strong> para revisar, ajustar a unidade inicial nas 100 unidades de <em>Gramática y Práctica de Español para Brasileños</em> e gerar PDF.',
+        syncDesc: 'Gravar unidade inicial e nível CEFR de espanhol em <code>studentAccess</code> (<code>esStartUnit</code>, <code>esMaxUnitAllowed</code>, <code>esCefrLevel</code> — sem alterar o inglês)',
+        hintActive: "O aluno já está Ativo. Marque acima apenas se precisar alterar a unidade inicial ou o nível CEFR de espanhol.",
+        hintPending: "Ao liberar, a matrícula mudará automaticamente para Ativo e a unidade inicial de espanhol será registrada em studentAccess."
+      }
+    };
+
+    const urlLangParam = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    let currentLang = urlLangParam === "es" ? "es" : "en";
+    const dataByLang = {
+      en: { submissions: [], resultsMap: {}, error: "" },
+      es: { submissions: [], resultsMap: {}, error: "" }
+    };
+    const activeCfg = () => LANG_CONFIGS[currentLang];
+    const LANG_META_MINI = {
+      en: { short: "EN", cls: "lang-badge-en" },
+      es: { short: "ES", cls: "lang-badge-es" },
+      it: { short: "IT", cls: "lang-badge-it" }
+    };
+    const VALID_LANG_CODES = ["en", "es", "it"];
+    function resolveStudentLanguages(acc) {
+      if (acc && Array.isArray(acc.languages)) {
+        const cleaned = VALID_LANG_CODES.filter((c) => acc.languages.includes(c));
+        if (cleaned.length) return cleaned;
+      }
+      const inferred = ["en"];
+      if (acc && (acc.esStartUnit || acc.esMaxUnitAllowed || acc.esCefrLevel)) inferred.push("es");
+      if (acc && (acc.itStartUnit || acc.itMaxUnitAllowed || acc.itCefrLevel)) inferred.push("it");
+      return inferred;
+    }
+    function langMiniPills(acc) {
+      return resolveStudentLanguages(acc).map((c) => {
+        const m = LANG_META_MINI[c];
+        return m ? `<span class="lang-mini ${m.cls}">${m.short}</span>` : "";
+      }).join("");
+    }
+
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let submissions = [];
-    let resultsMap = {};
     let profilesMap = {};
     let accessMap = {};
     let activeSub = null;
@@ -1060,7 +2663,7 @@
         .replace(/[’‘]/g, "'")
         .replace(/[“”]/g, '"')
         .replace(/-/g, " ")
-        .replace(/[.,?!:;]/g, "")
+        .replace(/[.,?!¿¡:;]/g, "")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -1091,19 +2694,36 @@
     }
 
     function parseUnitNum(str, fallback = 1) {
+      const cfg = activeCfg();
       const m = String(str || "").match(/(\d+)/);
       if (!m) return fallback;
       const n = parseInt(m[1], 10);
-      return Number.isFinite(n) ? Math.max(1, Math.min(145, n)) : fallback;
+      return Number.isFinite(n) ? Math.max(1, Math.min(cfg.maxUnit, n)) : fallback;
+    }
+
+    function suggestCefrFromUnit(lang, startUnitNum, hasFullPass) {
+      if (lang === "es") {
+        if (hasFullPass || startUnitNum >= 87) return "B2/C1";
+        if (startUnitNum >= 68) return "B2";
+        if (startUnitNum >= 50) return "B1";
+        if (startUnitNum >= 25) return "A2";
+        return "A1";
+      }
+      if (hasFullPass || startUnitNum >= 121) return "B2/C1";
+      if (startUnitNum >= 69) return "B2";
+      if (startUnitNum >= 26) return "B1";
+      if (startUnitNum >= 10) return "A2";
+      return "A1";
     }
 
     function syncUnitNumsFromText(respectHigherMax = true) {
+      const cfg = activeCfg();
       const startNum = parseUnitNum($("inpStartUnit").value, 1);
       $("inpStartUnitNum").value = startNum;
-      const existingMax = Number(accessMap[activeSub?.uid]?.maxUnitAllowed || 0);
+      const existingMax = Number(accessMap[activeSub?.uid]?.[cfg.accMaxKey] || 0);
       const curMax = parseInt($("inpMaxUnitNum").value, 10) || 1;
       const baseMax = respectHigherMax ? Math.max(curMax, existingMax, startNum) : startNum;
-      $("inpMaxUnitNum").value = Math.max(startNum, Math.min(145, baseMax));
+      $("inpMaxUnitNum").value = Math.max(startNum, Math.min(cfg.maxUnit, baseMax));
     }
 
     function formatDuration(totalSec) {
@@ -1149,11 +2769,12 @@
     }
 
     function computeDiagnosis(grades) {
+      const cfg = activeCfg();
       let totalScore = 0, totalGraded = 0;
-      const bandStats = BANDS.map((b) => ({ ...b, score: 0, graded: 0, wrongUnits: new Set() }));
+      const bandStats = cfg.bands.map((b) => ({ ...b, score: 0, graded: 0, wrongUnits: new Set() }));
       const bMap = Object.fromEntries(bandStats.map((b) => [b.id, b]));
 
-      ALL_KEY_ITEMS.forEach((item) => {
+      cfg.allItems.forEach((item) => {
         const g = grades[item.id];
         if (g === "skip" || g === undefined) return;
         const pts = Number(g);
@@ -1178,13 +2799,13 @@
       }
 
       let startUnitNum = null;
-      let startLabel = "Revisão avançada / Conversação (Units 137–145)";
+      let startLabel = cfg.doneLabel;
       const reviewSet = new Set();
 
       if (startBand) {
         const wrongs = [...startBand.wrongUnits].sort((a, b) => a - b);
         startUnitNum = wrongs.length ? wrongs[0] : startBand.startUnit;
-        startLabel = `Unit ${startUnitNum}`;
+        startLabel = `${cfg.unitWord} ${startUnitNum}`;
         for (const b of bandStats) {
           if (b.ignoreForStart || b.order >= startBand.order) continue;
           b.wrongUnits.forEach((u) => {
@@ -1195,9 +2816,10 @@
         bandStats.filter((b) => !b.ignoreForStart).forEach((b) => b.wrongUnits.forEach((u) => reviewSet.add(u)));
       }
 
-      const reviewUnits = [...reviewSet].sort((a, b) => a - b).map((u) => `Unit ${u}`);
+      const reviewUnits = [...reviewSet].sort((a, b) => a - b).map((u) => `${cfg.unitWord} ${u}`);
       const pctTotal = totalGraded > 0 ? Math.round((totalScore / totalGraded) * 100) : 0;
-      return { totalScore, totalGraded, pctTotal, bandStats, startLabel, reviewUnits };
+      const cefrSuggestion = totalGraded > 0 ? suggestCefrFromUnit(cfg.code, startUnitNum || cfg.maxUnit, !startBand) : "";
+      return { totalScore, totalGraded, pctTotal, bandStats, startLabel, reviewUnits, cefrSuggestion };
     }
 
     function updateDiagnosisUI() {
@@ -1205,6 +2827,7 @@
       $("dtScore").textContent = diag.totalGraded ? `${diag.totalScore}/${diag.totalGraded} (${diag.pctTotal}%)` : "Sem itens avaliados";
       $("dtAutoStart").textContent = diag.startLabel;
       $("dtAutoReview").textContent = diag.reviewUnits.length ? diag.reviewUnits.join(", ") : "Nenhuma pendente";
+      $("dtCefrSuggest").textContent = diag.cefrSuggestion ? `Referência CEFR sugerida: ${diag.cefrSuggestion} (ajuste manualmente abaixo se desejar).` : "";
 
       $("bandGrid").innerHTML = diag.bandStats.map((b) => {
         if (b.graded === 0) {
@@ -1224,23 +2847,83 @@
       }).join("");
     }
 
+    function syncLangUI() {
+      const cfg = activeCfg();
+      $("tabLangEn").classList.toggle("active", currentLang === "en");
+      $("tabLangEs").classList.toggle("active", currentLang === "es");
+      $("cntLangEn").textContent = dataByLang.en.submissions.length;
+      $("cntLangEs").textContent = dataByLang.es.submissions.length;
+      $("listSubtitle").innerHTML = cfg.listSub;
+      $("lblSyncAccessDesc").innerHTML = cfg.syncDesc;
+      $("lblStartUnitNum").textContent = `A partir da ${cfg.unitWord}`;
+      $("lblMaxUnitNum").textContent = `Liberado até ${cfg.unitWord}`;
+      $("inpStartUnitNum").max = String(cfg.maxUnit);
+      $("inpMaxUnitNum").max = String(cfg.maxUnit);
+      $("inpStartUnit").placeholder = `Ex.: ${cfg.unitWord} ${currentLang === "es" ? "25" : "15"}`;
+      $("inpReviewUnits").placeholder = `Ex.: ${cfg.unitWord} 5, ${cfg.unitWord} 8, ${cfg.unitWord} 12`;
+      $("dtBandHeading").innerHTML = `Mapa de Desempenho por Bloco (<em>${esc(cfg.book)}</em>)`;
+      const errMsg = dataByLang[currentLang].error;
+      $("rulesWarnBox").classList.toggle("hidden", !errMsg);
+      if (errMsg) $("rulesWarnBox").innerHTML = errMsg;
+    }
+
     async function loadAllData() {
       $("subTableBody").innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Carregando envios...</td></tr>`;
       try {
-        const [subSnap, resSnap, profSnap, accSnap] = await Promise.all([
+        const [subEn, resEn, subEs, resEs, profSnap, accSnap] = await Promise.allSettled([
           getDocs(collection(db, "levelingSubmissions")),
           getDocs(collection(db, "levelingResults")),
+          getDocs(collection(db, "levelingSubmissionsEs")),
+          getDocs(collection(db, "levelingResultsEs")),
           getDocs(collection(db, "profiles")),
-          getDocs(collection(db, "studentAccess")).catch(() => null)
+          getDocs(collection(db, "studentAccess"))
         ]);
-        resultsMap = {};
-        resSnap.forEach((d) => { resultsMap[d.id] = d.data(); });
-        profilesMap = {};
-        profSnap.forEach((d) => { profilesMap[d.id] = d.data(); });
-        accessMap = {};
-        if (accSnap) accSnap.forEach((d) => { accessMap[d.id] = d.data(); });
-        submissions = subSnap.docs.map((d) => ({ uid: d.id, ...d.data() }))
-          .sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
+
+        if (profSnap.status === "fulfilled") {
+          profilesMap = {};
+          profSnap.value.forEach((d) => { profilesMap[d.id] = d.data(); });
+        }
+        if (accSnap.status === "fulfilled") {
+          accessMap = {};
+          accSnap.value.forEach((d) => { accessMap[d.id] = d.data(); });
+        }
+
+        if (subEn.status === "fulfilled" && resEn.status === "fulfilled") {
+          const rMap = {};
+          resEn.value.forEach((d) => { rMap[d.id] = d.data(); });
+          dataByLang.en = {
+            submissions: subEn.value.docs.map((d) => ({ uid: d.id, ...d.data() }))
+              .sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0)),
+            resultsMap: rMap,
+            error: ""
+          };
+        } else {
+          dataByLang.en = {
+            submissions: [],
+            resultsMap: {},
+            error: "Erro ao ler <code>levelingSubmissions</code> / <code>levelingResults</code> no Firestore. Confira as Regras de Segurança."
+          };
+        }
+
+        if (subEs.status === "fulfilled" && resEs.status === "fulfilled") {
+          const rMapEs = {};
+          resEs.value.forEach((d) => { rMapEs[d.id] = d.data(); });
+          dataByLang.es = {
+            submissions: subEs.value.docs.map((d) => ({ uid: d.id, ...d.data() }))
+              .sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0)),
+            resultsMap: rMapEs,
+            error: ""
+          };
+        } else {
+          const code = (subEs.status === "rejected" ? subEs.reason?.code : resEs.reason?.code) || "permission-denied";
+          dataByLang.es = {
+            submissions: [],
+            resultsMap: {},
+            error: `Coleções de Espanhol ainda sem leitura liberada (<code>${esc(code)}</code>). Publique as regras Firestore para <code>levelingSubmissionsEs</code>, <code>levelingResultsEs</code> e <code>levelingPublishedEs</code> no projeto <code>exercicios-lk</code>.`
+          };
+        }
+
+        syncLangUI();
         renderList();
       } catch (err) {
         console.error(err);
@@ -1249,8 +2932,12 @@
     }
 
     function renderList() {
+      const cfg = activeCfg();
+      const bucket = dataByLang[currentLang];
+      const submissions = bucket.submissions;
+      const resultsMap = bucket.resultsMap;
       if (!submissions.length) {
-        $("subTableBody").innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Nenhum Placement Test enviado ainda.</td></tr>`;
+        $("subTableBody").innerHTML = `<tr><td colspan="7" style="color:var(--muted);">Nenhum Placement Test de ${esc(cfg.label)} enviado ainda.</td></tr>`;
         return;
       }
       $("subTableBody").innerHTML = submissions.map((s) => {
@@ -1264,13 +2951,16 @@
           : res
             ? `<span class="badge badge-neutral">Rascunho</span>`
             : `<span class="badge badge-warn">Pendente</span>`;
-        const accMeta = acc?.startUnit ? `<br><span style="font-size:0.75rem;color:var(--muted);">Units ${esc(acc.startUnit)}–${esc(acc.maxUnitAllowed || acc.startUnit)}${acc.cefrLevel ? ` • ${esc(acc.cefrLevel)}` : ""}</span>` : "";
+        const aStart = acc?.[cfg.accStartKey];
+        const aMax = acc?.[cfg.accMaxKey] || aStart;
+        const aCefr = acc?.[cfg.accCefrKey];
+        const accMeta = aStart ? `<br><span style="font-size:0.75rem;color:var(--muted);">${cfg.unitPlural} ${esc(aStart)}–${esc(aMax)}${aCefr ? ` • ${esc(aCefr)}` : ""}</span>` : "";
         return `
           <tr>
-            <td><strong>${esc(name)}</strong><br><span style="font-size:0.8rem;color:var(--muted);">${esc(s.email)}</span></td>
+            <td><strong>${esc(name)}</strong>${langMiniPills(acc)}<br><span style="font-size:0.8rem;color:var(--muted);">${esc(s.email)}</span></td>
             <td>${accountStatusBadge(p)}${accMeta}</td>
             <td>${esc(dt)}${formatDuration(s.durationSeconds) ? `<br><span style="font-size:0.78rem;color:var(--muted);">⏱ ${formatDuration(s.durationSeconds)}</span>` : ""}</td>
-            <td>${s.answeredCount || 0}/${s.totalItems || ALL_KEY_ITEMS.length}</td>
+            <td>${s.answeredCount || 0}/${s.totalItems || cfg.allItems.length}</td>
             <td>${statusBadge}</td>
             <td>${esc(res?.startUnit || "—")}</td>
             <td style="text-align:right;"><button class="btn btn-sm" data-open="${esc(s.uid)}" type="button">Avaliar</button></td>
@@ -1282,21 +2972,27 @@
     }
 
     function openDetail(uid) {
-      activeSub = submissions.find((s) => s.uid === uid);
+      const cfg = activeCfg();
+      const bucket = dataByLang[currentLang];
+      activeSub = bucket.submissions.find((s) => s.uid === uid);
       if (!activeSub) return;
-      const saved = resultsMap[uid];
+      syncLangUI();
+      const saved = bucket.resultsMap[uid];
       const p = profilesMap[uid];
       const name = p ? `${p.firstName || ""} ${p.lastName || ""}`.trim() : (activeSub.studentName || activeSub.email);
       const dt = activeSub.submittedAt?.toDate ? activeSub.submittedAt.toDate().toLocaleString("pt-BR") : "—";
 
       const acc = accessMap[uid] || {};
+      const aStart = acc[cfg.accStartKey];
+      const aMax = acc[cfg.accMaxKey] || aStart;
+      const aCefr = acc[cfg.accCefrKey];
       $("dtStudentName").textContent = name;
       $("dtAccountBadge").outerHTML = accountStatusBadge(p).replace('class="badge ', 'id="dtAccountBadge" class="badge ');
       const dur = formatDuration(activeSub.durationSeconds);
-      const curAccTxt = acc.startUnit ? ` • Acesso atual: Units ${acc.startUnit}–${acc.maxUnitAllowed || acc.startUnit}${acc.cefrLevel ? ` (${acc.cefrLevel})` : ""}` : "";
-      $("dtStudentMeta").textContent = `${activeSub.email} • Enviado em ${dt}${dur ? ` • Duração: ${dur}` : ""}${curAccTxt}`;
+      const curAccTxt = aStart ? ` • Acesso atual (${cfg.label}): ${cfg.unitPlural} ${aStart}–${aMax}${aCefr ? ` (${aCefr})` : ""}` : "";
+      $("dtStudentMeta").textContent = `[${cfg.code.toUpperCase()}] ${activeSub.email} • Enviado em ${dt}${dur ? ` • Duração: ${dur}` : ""}${curAccTxt}`;
       currentGrades = {};
-      ALL_KEY_ITEMS.forEach((item) => {
+      cfg.allItems.forEach((item) => {
         if (saved?.grades && saved.grades[item.id] !== undefined) {
           currentGrades[item.id] = saved.grades[item.id];
         } else {
@@ -1318,17 +3014,17 @@
       // Só vem pré-marcado para pending/placement (evita reativar ex-aluno suspenso sem querer!)
       $("chkActivateStudent").checked = hasProfile && (curStatus === "pending" || curStatus === "placement");
       $("chkSyncAccess").checked = true;
-      const startNum = parseUnitNum($("inpStartUnit").value, Number(acc.startUnit || 1));
+      const startNum = parseUnitNum($("inpStartUnit").value, Number(aStart || 1));
       $("inpStartUnitNum").value = startNum;
-      $("inpMaxUnitNum").value = Math.max(startNum, Number(acc.maxUnitAllowed || startNum));
-      $("inpCefrLevel").value = saved?.cefrLevel || acc.cefrLevel || "";
+      $("inpMaxUnitNum").value = Math.max(startNum, Number(aMax || startNum));
+      $("inpCefrLevel").value = saved?.cefrLevel || aCefr || "";
       $("dtAccessHint").textContent = hasProfile
         ? (curStatus === "active"
-            ? "O aluno já está Ativo. Marque acima apenas se precisar alterar a unidade inicial ou o nível CEFR."
+            ? cfg.hintActive
             : (curStatus === "pending" || curStatus === "placement"
-                ? "Ao liberar, a matrícula mudará automaticamente para Ativo e a unidade inicial será desbloqueada no index.html."
+                ? cfg.hintPending
                 : "Atenção: este aluno está Pausado ou Suspenso. Marque ativação acima somente se quiser reativá-lo agora."))
-        : "Libera o resultado apenas em levelingPublished (sem ficha em profiles para ativar).";
+        : `Libera o resultado apenas em ${cfg.pubCol} (sem ficha em profiles para ativar).`;
 
       $("btnUnpublishResult").classList.toggle("hidden", !saved?.published);
       $("btnPublishResult").textContent = saved?.published ? "Atualizar resultado liberado" : "Liberar para o aluno";
@@ -1339,11 +3035,12 @@
     }
 
     function renderItems() {
-      const html = KEY_SECTIONS.map((sec) => {
+      const cfg = activeCfg();
+      const html = cfg.keySections.map((sec) => {
         const rows = sec.items.map((item) => {
           const g = currentGrades[item.id] ?? "skip";
           const ansText = formatAns(activeSub.answers?.[item.id]);
-          const unitBadge = item.unit > 0 ? `<span class="badge badge-unit">Unit ${item.unit}</span>` : `<span class="badge badge-neutral">Base</span>`;
+          const unitBadge = item.unit > 0 ? `<span class="badge badge-unit">${cfg.unitWord} ${item.unit}</span>` : `<span class="badge badge-neutral">Base</span>`;
           return `
             <div class="item-row">
               <div>
@@ -1425,12 +3122,14 @@
           reviewUnits: $("inpReviewUnits").value.trim(),
           notes: $("inpNotes").value.trim(),
           showScore: $("chkShowScoreStudent").checked,
+          language: activeCfg().code,
           ...(cefrLevel ? { cefrLevel } : {}),
           published: publishedFlag,
           reviewedAt: serverTimestamp()
         },
         publicSummary: {
           uid: activeSub.uid,
+          language: activeCfg().code,
           startUnit: $("inpStartUnit").value.trim() || diag.startLabel,
           reviewUnits: $("inpReviewUnits").value.trim(),
           notes: $("inpNotes").value.trim(),
@@ -1448,10 +3147,12 @@
     $("btnSaveResult").addEventListener("click", async () => {
       if (!activeSub) return;
       $("btnSaveResult").disabled = true;
+      const cfg = activeCfg();
+      const resultsMap = dataByLang[currentLang].resultsMap;
       const keepPublished = Boolean(resultsMap[activeSub.uid]?.published);
       const { draft } = buildResultPayload(keepPublished);
       try {
-        await setDoc(doc(db, "levelingResults", activeSub.uid), draft, { merge: true });
+        await setDoc(doc(db, cfg.resCol, activeSub.uid), draft, { merge: true });
         resultsMap[activeSub.uid] = { ...resultsMap[activeSub.uid], ...draft };
         showToast(keepPublished ? "Rascunho salvo (clique em Atualizar resultado liberado para refletir ao aluno)." : "Rascunho salvo! O aluno ainda não vê o resultado.");
       } catch (err) {
@@ -1464,16 +3165,18 @@
 
     $("btnPublishResult").addEventListener("click", async () => {
       if (!activeSub) return;
+      const cfg = activeCfg();
+      const resultsMap = dataByLang[currentLang].resultsMap;
       const doActivate = $("chkActivateStudent").checked && Boolean(profilesMap[activeSub.uid]);
       const doSyncAccess = $("chkSyncAccess").checked;
-      const startNum = Math.max(1, Math.min(145, parseInt($("inpStartUnitNum").value, 10) || parseUnitNum($("inpStartUnit").value, 1)));
-      const maxNum = Math.max(startNum, Math.min(145, parseInt($("inpMaxUnitNum").value, 10) || startNum));
+      const startNum = Math.max(1, Math.min(cfg.maxUnit, parseInt($("inpStartUnitNum").value, 10) || parseUnitNum($("inpStartUnit").value, 1)));
+      const maxNum = Math.max(startNum, Math.min(cfg.maxUnit, parseInt($("inpMaxUnitNum").value, 10) || startNum));
       const cefrLevel = $("inpCefrLevel").value.trim();
 
-      const skipped = ALL_KEY_ITEMS.filter((it) => (currentGrades[it.id] ?? "skip") === "skip").length;
+      const skipped = cfg.allItems.filter((it) => (currentGrades[it.id] ?? "skip") === "skip").length;
       const extras = [];
       if (doActivate) extras.push("• Mudar matrícula para Ativo (profiles)");
-      if (doSyncAccess) extras.push(`• Liberar Units ${startNum}–${maxNum}${cefrLevel ? ` e nível ${cefrLevel}` : ""} (studentAccess)`);
+      if (doSyncAccess) extras.push(`• Liberar ${cfg.unitPlural} ${startNum}–${maxNum} (${cfg.label})${cefrLevel ? ` e nível ${cefrLevel}` : ""} (studentAccess)`);
       const extrasTxt = extras.length ? `\n\nAções extras selecionadas:\n${extras.join("\n")}` : "";
       const msg = skipped > 0
         ? `Ainda existem ${skipped} item(ns) marcados como "— Ignorar" (não entram na nota nem no diagnóstico).${extrasTxt}\n\nDeseja liberar o resultado para o aluno mesmo assim?`
@@ -1488,8 +3191,8 @@
 
       try {
         await Promise.all([
-          setDoc(doc(db, "levelingResults", uid), draft, { merge: true }),
-          setDoc(doc(db, "levelingPublished", uid), publicSummary)
+          setDoc(doc(db, cfg.resCol, uid), draft, { merge: true }),
+          setDoc(doc(db, cfg.pubCol, uid), publicSummary)
         ]);
         resultsMap[uid] = { ...resultsMap[uid], ...draft };
 
@@ -1511,13 +3214,16 @@
         }
         if (doSyncAccess) {
           try {
+            const curLangs = resolveStudentLanguages(accessMap[uid]);
+            const mergedLangs = curLangs.includes(cfg.code) ? curLangs : [...curLangs, cfg.code];
             const accUpd = {
               uid,
               studentName: studentDisplayName || "Sem nome",
               studentEmail: activeSub.email || p?.email || "",
-              startUnit: startNum,
-              maxUnitAllowed: maxNum,
-              ...(cefrLevel ? { cefrLevel } : {}),
+              languages: mergedLangs,
+              [cfg.accStartKey]: startNum,
+              [cfg.accMaxKey]: maxNum,
+              ...(cefrLevel ? { [cfg.accCefrKey]: cefrLevel } : {}),
               updatedAt: serverTimestamp()
             };
             await setDoc(doc(db, "studentAccess", uid), accUpd, { merge: true });
@@ -1531,7 +3237,7 @@
         const accNow = accessMap[uid] || {};
         const dur = formatDuration(activeSub.durationSeconds);
         const dt = activeSub.submittedAt?.toDate ? activeSub.submittedAt.toDate().toLocaleString("pt-BR") : "—";
-        const curAccTxt = accNow.startUnit ? ` • Acesso atual: Units ${accNow.startUnit}–${accNow.maxUnitAllowed || accNow.startUnit}${accNow.cefrLevel ? ` (${accNow.cefrLevel})` : ""}` : "";
+        const curAccTxt = accNow[cfg.accStartKey] ? ` • Acesso atual (${cfg.label}): ${cfg.unitPlural} ${accNow[cfg.accStartKey]}–${accNow[cfg.accMaxKey] || accNow[cfg.accStartKey]}${accNow[cfg.accCefrKey] ? ` (${accNow[cfg.accCefrKey]})` : ""}` : "";
         $("dtStudentMeta").textContent = `${activeSub.email} • Enviado em ${dt}${dur ? ` • Duração: ${dur}` : ""}${curAccTxt}`;
         $("btnUnpublishResult").classList.remove("hidden");
         $("btnPublishResult").textContent = "Atualizar resultado liberado";
@@ -1546,7 +3252,7 @@
         }
       } catch (err) {
         console.error(err);
-        alert("Erro ao liberar resultado. Confira se a regra de levelingPublished foi publicada no Firestore.");
+        alert(`Erro ao liberar resultado. Confira se a regra de ${cfg.pubCol} foi publicada no Firestore.`);
       } finally {
         $("btnPublishResult").disabled = false;
       }
@@ -1556,10 +3262,12 @@
       if (!activeSub) return;
       if (!confirm("Ocultar o resultado do aluno? Ele voltará a ver a mensagem de teste em revisão.")) return;
       $("btnUnpublishResult").disabled = true;
+      const cfg = activeCfg();
+      const resultsMap = dataByLang[currentLang].resultsMap;
       try {
         await Promise.all([
-          deleteDoc(doc(db, "levelingPublished", activeSub.uid)),
-          setDoc(doc(db, "levelingResults", activeSub.uid), { published: false }, { merge: true })
+          deleteDoc(doc(db, cfg.pubCol, activeSub.uid)),
+          setDoc(doc(db, cfg.resCol, activeSub.uid), { published: false }, { merge: true })
         ]);
         if (resultsMap[activeSub.uid]) resultsMap[activeSub.uid].published = false;
         $("btnUnpublishResult").classList.add("hidden");
@@ -1577,11 +3285,12 @@
       if (!activeSub) return;
       const ok = confirm("Tem certeza? Isso apagará o envio, o rascunho de correção e qualquer resultado liberado deste aluno para que ele refaça o Placement Test.");
       if (!ok) return;
+      const cfg = activeCfg();
       try {
         await Promise.all([
-          deleteDoc(doc(db, "levelingSubmissions", activeSub.uid)),
-          deleteDoc(doc(db, "levelingPublished", activeSub.uid)),
-          deleteDoc(doc(db, "levelingResults", activeSub.uid))
+          deleteDoc(doc(db, cfg.subCol, activeSub.uid)),
+          deleteDoc(doc(db, cfg.pubCol, activeSub.uid)),
+          deleteDoc(doc(db, cfg.resCol, activeSub.uid))
         ]);
         showToast("Nova tentativa liberada!");
         await loadAllData();
@@ -1593,6 +3302,7 @@
     });
     $("btnPrintPdf").addEventListener("click", () => {
       if (!activeSub) return;
+      const cfg = activeCfg();
       const diag = computeDiagnosis(currentGrades);
       const includeDetail = $("chkPdfDetail").checked;
       const name = $("dtStudentName").textContent;
@@ -1610,12 +3320,12 @@
       let detailHtml = "";
       if (includeDetail) {
         detailHtml = `<h3 style="color:#142c5c;margin:18px 0 8px;">Respostas e Correção Detalhada</h3>` +
-          KEY_SECTIONS.map((sec) => {
+          cfg.keySections.map((sec) => {
             const items = sec.items.map((item) => {
               const g = currentGrades[item.id];
               const gLabel = g === "1" ? "✓ Certo" : g === "0.5" ? "~ Parcial" : g === "0" ? "✗ Errado" : "—";
               return `<div class="pdf-break" style="border:1px solid #e5e8ef;border-radius:8px;padding:8px 10px;margin-bottom:6px;">
-                <div><strong>${esc(item.code)}</strong> ${item.unit > 0 ? `(Unit ${item.unit})` : ""} — ${esc(item.prompt)} <strong style="float:right;">${gLabel}</strong></div>
+                <div><strong>${esc(item.code)}</strong> ${item.unit > 0 ? `(${cfg.unitWord} ${item.unit})` : ""} — ${esc(item.prompt)} <strong style="float:right;">${gLabel}</strong></div>
                 <div style="margin-top:3px;"><strong>Resposta:</strong> ${esc(formatAns(activeSub.answers?.[item.id]))}</div>
                 <div style="color:#5d6a7e;"><strong>Ref.:</strong> ${esc(item.ref)}</div>
               </div>`;
@@ -1631,7 +3341,7 @@
           </div>
           <div>
             <h2 style="color:#142c5c;margin:0;">LK ENGLISH CLASSES</h2>
-            <p style="margin:2px 0 0;color:#5d6a7e;">Relatório de Nivelamento — <em>English Grammar in Use</em></p>
+            <p style="margin:2px 0 0;color:#5d6a7e;">${esc(cfg.pdfTitle)} — <em>${esc(cfg.book)}</em></p>
           </div>
         </div>
         <p style="margin:0 0 4px;"><strong>Aluno(a):</strong> ${esc(name)}</p>
@@ -1661,8 +3371,23 @@
     });
 
     $("btnBackList").addEventListener("click", () => {
+      syncLangUI();
       renderList();
       setOnlyView("viewList");
+    });
+    ["tabLangEn", "tabLangEs"].forEach((id) => {
+      $(id).addEventListener("click", () => {
+        const lang = $(id).dataset.lang;
+        if (lang === currentLang) return;
+        currentLang = lang;
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("lang", currentLang);
+          window.history.replaceState({}, "", u.toString());
+        } catch {}
+        syncLangUI();
+        renderList();
+      });
     });
     $("btnRefresh").addEventListener("click", loadAllData);
     $("btnLogout").addEventListener("click", () => signOut(auth));

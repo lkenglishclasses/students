@@ -581,9 +581,36 @@
       }
     }
     @media print {
-      .topbar, .sidebar, .btn-row { display: none !important; }
+      .topbar, .sidebar, .btn-row, .lang-switch-bar { display: none !important; }
       .shell { display: block; padding: 0; }
     }
+    .lang-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f5f8ff;
+      border: 1px solid #d5e0f5;
+      border-radius: 14px;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--primary);
+    }
+    .lang-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .lang-pill-es { background: #fff1db; color: #9a4a00; border: 1px solid #f4cf91; }
+    .lang-pill-en { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
+
   </style>
 </head>
 <body>
@@ -663,7 +690,8 @@
         <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
         <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
         <a class="nav-btn side-study-link" href="./avaliacoes.html">🧾 Avaliações</a>
-        <button class="nav-btn active" type="button">📝 Leveling Test</button>
+        <button id="sideLevelingEnBtn" class="nav-btn active" type="button">📝 Leveling Test</button>
+        <a id="sideLevelingEsLink" class="nav-btn hidden" href="./nivelamento-es.html">📝 Leveling Test (ES)</a>
         <div class="nav-divider"></div>
         <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
         <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
@@ -677,11 +705,15 @@
           <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
           <h1 id="blockedTitle">Nivelamento indisponível</h1>
           <p id="blockedText"></p>
-          <a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a>
+          <div id="blockedActions" class="btn-row"><a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a></div>
         </div>
       </div>
 
       <div id="viewSubmitted" class="hidden">
+        <div class="lang-switch-bar hidden" data-lang-switch="es">
+          <span><span class="lang-pill-tag lang-pill-en">EN · Inglês</span> &nbsp;Você enviou o Placement Test de <strong>Inglês</strong>.</span>
+          <a class="btn btn-sm" href="./nivelamento-es.html">Fazer / ver Espanhol →</a>
+        </div>
         <div class="card student-box">
           <h1>Teste enviado com sucesso ✓</h1>
           <div class="alert alert-ok" style="margin-bottom:14px;">
@@ -694,6 +726,10 @@
       </div>
 
       <div id="viewResult" class="hidden">
+    <div class="lang-switch-bar hidden" data-lang-switch="es">
+      <span><span class="lang-pill-tag lang-pill-en">EN · Inglês</span> &nbsp;Resultado do Placement Test de <strong>Inglês</strong>.</span>
+      <a class="btn btn-sm" href="./nivelamento-es.html">Fazer / ver Espanhol →</a>
+    </div>
     <div id="pausedBannerResult" class="alert alert-warn hidden"></div>
     <div class="card">
       <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
@@ -740,6 +776,10 @@
     </div>
       </div>
       <div id="viewTest" class="hidden">
+    <div class="lang-switch-bar hidden" data-lang-switch="es">
+      <span><span class="lang-pill-tag lang-pill-en">EN · Inglês</span> &nbsp;Você está no Placement Test de <strong>Inglês</strong>.</span>
+      <a class="btn btn-sm" href="./nivelamento-es.html">Ir para Espanhol →</a>
+    </div>
     <div id="pausedBannerTest" class="alert alert-warn hidden"></div>
     <div class="card" style="padding:20px 24px;">
       <div class="progress-head">
@@ -1140,6 +1180,17 @@
     ];
 
     const ALL_ITEMS = TEST_STEPS.flatMap((st) => st.sections.flatMap((sec) => sec.items));
+    const VALID_LANG_CODES = ["en", "es", "it"];
+    function resolveStudentLanguages(acc) {
+      if (acc && Array.isArray(acc.languages)) {
+        const cleaned = VALID_LANG_CODES.filter((c) => acc.languages.includes(c));
+        if (cleaned.length) return cleaned;
+      }
+      const inferred = ["en"];
+      if (acc && (acc.esStartUnit || acc.esMaxUnitAllowed || acc.esCefrLevel)) inferred.push("es");
+      if (acc && (acc.itStartUnit || acc.itMaxUnitAllowed || acc.itCefrLevel)) inferred.push("it");
+      return inferred;
+    }
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1247,10 +1298,11 @@ let timerInterval = null;
       return `${d}/${m}/${y}`;
     }
 
-    function showBlocked(badgeHtml, title, text) {
+    function showBlocked(badgeHtml, title, text, actionsHtml = "") {
       $("blockedBadgeWrap").innerHTML = badgeHtml;
       $("blockedTitle").textContent = title;
       $("blockedText").textContent = text;
+      $("blockedActions").innerHTML = actionsHtml || `<a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a>`;
       setOnlyView("viewBlocked");
     }
 
@@ -1617,7 +1669,20 @@ let timerInterval = null;
           if (err?.code === "permission-denied") isFinanceHidden = true;
         }
       }
+      let studentLangs = ["en"];
+      try {
+        const accSnap = await getDoc(doc(db, "studentAccess", user.uid));
+        studentLangs = resolveStudentLanguages(accSnap.exists() ? (accSnap.data() || {}) : null);
+      } catch {}
+      const hasEn = studentLangs.includes("en");
+      const hasEs = studentLangs.includes("es");
+      $("sideLevelingEsLink").classList.toggle("hidden", !hasEs);
+      $("sideLevelingEnBtn").textContent = hasEs ? "📝 Leveling Test (EN)" : "📝 Leveling Test";
+      $("sideLevelingEnBtn").classList.toggle("hidden", !hasEn && hasEs);
+      document.querySelectorAll('[data-lang-switch="es"]').forEach((el) => el.classList.toggle("hidden", !hasEs));
+
       syncStudentNav(currentProfile, isFinanceHidden);
+      setLinkDisabled($("sideLevelingEsLink"), st === "pending" || st === "inactive");
 
       if (st === "pending") {
         showBlocked(
@@ -1657,6 +1722,18 @@ let timerInterval = null;
         }
       } catch (err) {
         console.error(err);
+      }
+      if (!studentLangs.includes("en")) {
+        const esBtn = studentLangs.includes("es")
+          ? `<a class="btn btn-primary btn-sm" href="./nivelamento-es.html">Ir para Placement Test (Espanhol) →</a>`
+          : "";
+        showBlocked(
+          `<span class="badge badge-info">Idioma não habilitado</span>`,
+          "Inglês não está habilitado para sua conta",
+          "Seu acesso atual não inclui o Placement Test de Inglês. Caso queira habilitar este idioma, fale com o professor.",
+          `${esBtn}<a class="btn btn-sm" href="./portal.html">Voltar ao Meu Portal</a>`
+        );
+        return;
       }
       fillPausedBanner($("pausedBannerTest"));
       loadDraft(user.uid);

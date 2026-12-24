@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Placement Test (Español)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img,
+    .lk-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.07);
+      display: block;
+    }
+    .lk-logo-login {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 7px 14px; font-size: 0.83rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .cefr-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .cefr-A1 { background: #4ab3a3; color: #fff; }
+    .cefr-A2 { background: #1b9973; color: #fff; }
+    .cefr-B1 { background: #f5c00b; color: #473600; }
+    .cefr-B2 { background: #ee7812; color: #fff; }
+    .cefr-C1 { background: #c61d60; color: #fff; }
+    .cefr-C2 { background: #6a429a; color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .center-wrap {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .box-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 28px;
+    }
+    .box-card h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
+    .box-card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
+
+    .wrap {
+      max-width: 880px;
+      margin: 26px auto 70px;
+      padding: 0 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-dot {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .step-dot.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .sec-banner {
+      background: #fff9db;
+      border: 1px solid #f0dc7a;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .sec-sub {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 3px;
+    }
+
+    .q-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #eef1f6;
+    }
+    .q-item:last-child { border-bottom: none; }
+    .q-label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .q-label .q-code {
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .input, textarea.input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fcfdff;
+      font-family: inherit;
+    }
+    .input:focus, .inline-blank:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+    .inline-sentence {
+      font-size: 0.95rem;
+      line-height: 2.1;
+      color: var(--text);
+    }
+    .inline-blank {
+      border: 1px solid #b9c3d4;
+      border-radius: 8px;
+      padding: 4px 9px;
+      margin: 0 3px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fcfdff;
+      color: var(--text);
+      width: 128px;
+      max-width: 100%;
+    }
+    .inline-blank.wide { width: 225px; }
+    .brackets {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-style: italic;
+      margin-left: 4px;
+    }
+    .radio-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.89rem;
+      background: #fafbfd;
+      cursor: pointer;
+    }
+    .radio-pill input { accent-color: var(--primary); cursor: pointer; }
+    .radio-pill:has(input:checked) {
+      border-color: var(--primary);
+      background: #edf1f9;
+      font-weight: 600;
+    }
+
+    .alert {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: #edf2fb; border-color: #cbd8f3; color: #193b7a; }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f2bdbd; color: var(--bad-text); }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .field { margin-bottom: 14px; }
+    .fl { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 45, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal h2 { color: var(--primary); font-size: 1.25rem; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    @media (max-width: 600px) {
+      .card { padding: 18px; }
+      .inline-blank { width: 112px; }
+      .inline-blank.wide { width: 100%; margin: 4px 0; }
+    }
+    .lk-timer {
+      position: fixed;
+      top: 78px;
+      right: 18px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(20, 44, 92, 0.94);
+      color: #ffffff;
+      border: 2px solid var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 18px rgba(20, 44, 92, 0.22);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+      user-select: none;
+    }
+    @media (max-width: 600px) {
+      .lk-timer {
+        top: 74px;
+        right: 12px;
+        padding: 5px 11px;
+        font-size: 0.8rem;
+      }
+    }
+    @media print {
+      .lk-timer { display: none !important; }
+    }
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .res-stat {
+      background: #f5f7fb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .res-stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .res-stat-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .res-bands {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .res-band {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fcfdff;
+      font-size: 0.84rem;
+    }
+    .res-band-bar {
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .res-band-bar > div { height: 100%; }
+    @media (max-width: 600px) {
+      .res-grid { grid-template-columns: 1fr; }
+    }
+    /* App Shell & Collapsible Sidebar */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card {
+      min-width: 0;
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+    .student-box {
+      max-width: 560px;
+    }
+    .student-box h1 { font-size: 1.4rem; color: var(--primary); margin-bottom: 8px; }
+    .student-box p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
+    @media (max-width: 860px) {
+      .topbar { min-height: 68px; height: auto; padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; font-size: 0.96rem; line-height: 1.2; min-width: 0; }
+      .brand-badge { width: 40px; height: 40px; }
+      .topbar-right { gap: 6px; flex-shrink: 0; }
+      .topbar .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+      .shell { grid-template-columns: 1fr; gap: 16px; padding: 18px 14px 72px; }
+      .sidebar {
+        position: static;
+        display: block;
+        padding: 10px;
+      }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s, border-color 0.15s;
+      }
+      .mobile-menu-toggle:hover { background: #e6ebf5; }
+      .mobile-menu-toggle:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.14);
+      }
+      .sidebar.is-open .mobile-menu-toggle {
+        background: #edf1f9;
+        border-color: #c5d2eb;
+      }
+      .mobile-menu-lead {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .mobile-menu-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      .mobile-menu-current {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 185px;
+      }
+      .mobile-menu-toggle .icon-close { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-menu { display: none; }
+      .sidebar.is-open .mobile-menu-toggle .icon-close { display: block; }
+      .mobile-menu-toggle .icon-chev {
+        flex-shrink: 0;
+        transition: transform 0.18s ease;
+      }
+      .sidebar.is-open .mobile-menu-toggle .icon-chev {
+        transform: rotate(180deg);
+      }
+      .sidebar-nav {
+        display: none;
+      }
+      .sidebar.is-open .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
+      .nav-divider { display: block; margin: 6px 4px; }
+      .card { padding: 18px; }
+      .lk-timer {
+        top: auto;
+        bottom: 16px;
+        right: 14px;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+      }
+    }
+    @media print {
+      .topbar, .sidebar, .btn-row, .lang-switch-bar { display: none !important; }
+      .shell { display: block; padding: 0; }
+    }
+    .lang-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f5f8ff;
+      border: 1px solid #d5e0f5;
+      border-radius: 14px;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--primary);
+    }
+    .lang-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .lang-pill-es { background: #fff1db; color: #9a4a00; border: 1px solid #f4cf91; }
+    .lang-pill-en { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="viewLoading" class="center-wrap">
+    <div class="box-card" style="text-align:center;">
+      <p style="margin:0;">Verificando seu acesso ao Placement Test de Español...</p>
+    </div>
+  </main>
+
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="box-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div style="text-align:center; margin-bottom:8px;"><span class="lang-pill-tag lang-pill-es">ES · Español</span></div>
+      <h1 style="text-align:center;">Placement Test de Español</h1>
+      <p style="text-align:center;">Entre com o mesmo e-mail e senha da plataforma para realizar o teste de nivelamento de espanhol.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" />
+        </div>
+        <button id="btnLogin" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="viewTeacherNotice" class="center-wrap hidden">
+    <div class="box-card">
+      <h1>Painel de Correção</h1>
+      <p>Você está conectado como professor. Acesse o painel de nivelamentos e clique na aba <strong>Espanhol</strong> para corrigir envios, ver o cruzamento com as 100 unidades e gerar PDFs.</p>
+      <a class="btn btn-primary" style="width:100%;" href="./nivelamento-professor.html?lang=es">Abrir Leveling Tests — Español (Professor)</a>
+    </div>
+  </main>
+
+  <main id="viewStudent" class="shell hidden">
+    <aside class="sidebar">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="nivStudentNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">📝 Leveling Test (ES)</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+      <div id="nivStudentNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
+        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
+        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+        <a id="sideAgendaLink" class="nav-btn side-study-link" href="./agenda.html">📅 Agenda</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
+        <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
+        <a class="nav-btn side-study-link" href="./avaliacoes.html">🧾 Avaliações</a>
+        <a id="sideLevelingEnLink" class="nav-btn hidden" href="./nivelamento.html">📝 Leveling Test (EN)</a>
+        <button id="sideLevelingEsBtn" class="nav-btn active" type="button">📝 Leveling Test (ES)</button>
+        <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
+        <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+        <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+      </div>
+    </aside>
+
+    <section>
+      <div id="viewBlocked" class="hidden">
+        <div class="card student-box">
+          <div id="blockedBadgeWrap" style="margin-bottom:10px;"></div>
+          <h1 id="blockedTitle">Nivelamento indisponível</h1>
+          <p id="blockedText"></p>
+          <div id="blockedActions" class="btn-row"><a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a></div>
+        </div>
+      </div>
+
+      <div id="viewSubmitted" class="hidden">
+        <div class="lang-switch-bar">
+          <span><span class="lang-pill-tag lang-pill-es">ES · Español</span> &nbsp;Você enviou o Placement Test de <strong>Español</strong>.</span>
+          <a class="btn btn-sm hidden" data-en-switch="1" href="./nivelamento.html">Ir para Inglês →</a>
+        </div>
+        <div class="card student-box">
+          <h1>Teste de Espanhol enviado com sucesso ✓</h1>
+          <div class="alert alert-ok" style="margin-bottom:14px;">
+            <strong>Envio único registrado!</strong> Seu Placement Test de Español foi recebido e está em revisão pelo professor.
+          </div>
+          <p>Assim que o professor concluir a correção manual e liberar o diagnóstico, seu resultado aparecerá diretamente nesta página.</p>
+          <p id="submittedMeta" style="font-size:0.84rem; margin-bottom:20px;"></p>
+          <a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a>
+        </div>
+      </div>
+
+      <div id="viewResult" class="hidden">
+    <div class="lang-switch-bar">
+      <span><span class="lang-pill-tag lang-pill-es">ES · Español</span> &nbsp;Resultado do Placement Test de <strong>Español</strong>.</span>
+      <a class="btn btn-sm hidden" data-en-switch="1" href="./nivelamento.html">Ir para Inglês →</a>
+    </div>
+    <div id="pausedBannerResult" class="alert alert-warn hidden"></div>
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
+        <span class="brand-badge" style="width:58px; height:58px;"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+        <div>
+          <h1 style="font-size:1.35rem; color:var(--primary); margin:0;">Resultado do Placement Test — Español</h1>
+          <p id="resMeta" style="color:var(--muted); font-size:0.85rem; margin:2px 0 0;"></p>
+        </div>
+      </div>
+
+      <div id="resStatsGrid" class="res-grid">
+        <div class="res-stat">
+          <div class="res-stat-label">Início Recomendado</div>
+          <div id="resStartUnit" class="res-stat-val">—</div>
+          <div id="resCefrWrap"></div>
+        </div>
+        <div id="resScoreBox" class="res-stat">
+          <div class="res-stat-label">Aproveitamento</div>
+          <div id="resScoreVal" class="res-stat-val">—</div>
+        </div>
+      </div>
+
+      <div id="resReviewBox" class="alert alert-warn" style="margin-bottom:14px;">
+        <strong>Unidades para revisión previa:</strong> <span id="resReviewUnits"></span>
+      </div>
+
+      <div id="resNotesBox" class="alert alert-info hidden" style="margin-bottom:16px;">
+        <strong>Observações do Professor:</strong>
+        <p id="resNotes" style="margin:6px 0 0; white-space:pre-wrap;"></p>
+      </div>
+
+      <div id="resBandsSection" class="hidden" style="margin-top:18px;">
+        <h2 style="font-size:1rem; color:var(--primary); margin-bottom:4px;">Desempenho por Bloco (<em>Gramática y Práctica de Español para Brasileños</em>)</h2>
+        <div id="resBandsGrid" class="res-bands"></div>
+      </div>
+
+      <p id="resNextStepsText" style="font-size:0.84rem; color:var(--muted); margin:20px 0 16px;">
+        Este teste é de envio único. O detalhamento questão por questão fica com o professor e pode ser revisado juntos em aula.
+      </p>
+      <div class="btn-row">
+        <a id="btnGoExercises" class="btn btn-primary hidden" href="./materiais.html">Ver Materiais →</a>
+        <a id="btnBackPortalRes" class="btn btn-primary" href="./portal.html">Voltar ao Meu Portal</a>
+      </div>
+    </div>
+      </div>
+      <div id="viewTest" class="hidden">
+    <div class="lang-switch-bar">
+      <span><span class="lang-pill-tag lang-pill-es">ES · Español</span> &nbsp;<strong>Nivelación de Español</strong> — atenção às tildes (á, é, í, ó, ú) e à letra <strong>ñ</strong>.</span>
+      <a class="btn btn-sm hidden" data-en-switch="1" href="./nivelamento.html">Ir para Inglês →</a>
+    </div>
+    <div id="pausedBannerTest" class="alert alert-warn hidden"></div>
+    <div class="card" style="padding:20px 24px;">
+      <div class="progress-head">
+        <span id="stepTitle">Etapa 1 de 7</span>
+        <span id="draftStatus" style="color:var(--muted); font-weight:500; font-size:0.82rem;">Rascunho salvo automaticamente</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:14%;"></div></div>
+      <div id="stepDots" class="step-dots"></div>
+    </div>
+
+    <div class="alert alert-warn">
+      <strong>Atenção:</strong> responda com calma e sem tradutor para que o diagnóstico seja real (use tildes e <strong>ñ</strong> quando necessário — no celular basta segurar a letra). Este teste pode ser enviado <strong>apenas uma vez</strong> e seu progresso fica salvo neste navegador até você clicar em <em>Finalizar e Enviar</em>.
+    </div>
+
+    <div id="stepContent"></div>
+
+    <div id="submitError" class="alert alert-bad hidden"></div>
+
+    <div class="nav-actions">
+      <button id="btnPrev" class="btn" type="button">← Anterior</button>
+      <span id="bottomCounter" style="font-size:0.86rem; color:var(--muted); font-weight:600;"></span>
+      <button id="btnNext" class="btn btn-primary" type="button">Próxima etapa →</button>
+      <button id="btnFinish" class="btn btn-primary hidden" type="button">Finalizar e Enviar</button>
+    </div>
+      </div>
+    </section>
+  </main>
+<div id="testTimer" class="lk-timer hidden" title="Tempo decorrido no Placement Test" aria-live="off">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </svg>
+    <span id="testTimerValue">00:00</span>
+  </div>
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Confirmar envio definitivo?</h2>
+      <p id="confirmText">Após enviar, você não poderá editar nem refazer o teste de nivelamento. Deseja finalizar agora?</p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button id="btnCancelSend" class="btn" type="button">Revisar respostas</button>
+        <button id="btnConfirmSend" class="btn btn-primary" type="button">Sim, enviar agora</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const TEST_VERSION = "es-v1-2026";
+    const CEFR_MAP = {
+      A1: "Acceso / Principiante",
+      A2: "Plataforma / Básico",
+      B1: "Umbral / Intermedio",
+      B2: "Avanzado / Intermedio Alto",
+      C1: "Dominio Operativo Eficaz",
+      C2: "Maestría"
+    };
+
+    // IMPORTANTE: nenhum gabarito ou pontuação fica neste arquivo.
+    const TEST_STEPS = [
+          {
+                "label": "1–2",
+                "title": "Etapas 1 y 2 — Preguntas personales, género, número y artículos",
+                "sections": [
+                      {
+                            "title": "1 – Responde las siguientes preguntas con oraciones completas:",
+                            "items": [
+                                  {
+                                        "id": "es1a",
+                                        "code": "a)",
+                                        "type": "text",
+                                        "prompt": "¿Cuál es tu nombre completo?"
+                                  },
+                                  {
+                                        "id": "es1b",
+                                        "code": "b)",
+                                        "type": "text",
+                                        "prompt": "¿Cuántos años tienes y cuándo es tu cumpleaños?"
+                                  },
+                                  {
+                                        "id": "es1c",
+                                        "code": "c)",
+                                        "type": "text",
+                                        "prompt": "¿De dónde eres y dónde vives actualmente?"
+                                  },
+                                  {
+                                        "id": "es1d",
+                                        "code": "d)",
+                                        "type": "text",
+                                        "prompt": "¿A qué te dedicas (qué estudias o en qué trabajas)?"
+                                  },
+                                  {
+                                        "id": "es1e",
+                                        "code": "e)",
+                                        "type": "text",
+                                        "prompt": "¿Tienes hermanos o hijos? ¿Cómo son?"
+                                  },
+                                  {
+                                        "id": "es1f",
+                                        "code": "f)",
+                                        "type": "text",
+                                        "prompt": "¿Qué te gusta hacer en tu tiempo libre?"
+                                  },
+                                  {
+                                        "id": "es1g",
+                                        "code": "g)",
+                                        "type": "text",
+                                        "prompt": "¿Qué hiciste el fin de semana pasado?"
+                                  },
+                                  {
+                                        "id": "es1h",
+                                        "code": "h)",
+                                        "type": "text",
+                                        "prompt": "¿Has viajado alguna vez a un país hispanohablante? ¿Adónde?"
+                                  },
+                                  {
+                                        "id": "es1i",
+                                        "code": "i)",
+                                        "type": "text",
+                                        "prompt": "¿Qué vas a hacer después de terminar este test?"
+                                  },
+                                  {
+                                        "id": "es1j",
+                                        "code": "j)",
+                                        "type": "text",
+                                        "prompt": "¿Qué hora es ahora?"
+                                  }
+                            ]
+                      },
+                      {
+                            "title": "2 – Completa con el artículo (el, la, un, una), contracción (al, del) o plural correcto:",
+                            "items": [
+                                  {
+                                        "id": "es2a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "En el desayuno siempre tomo ___ leche caliente con café.",
+                                        "hint": "[artículo]"
+                                  },
+                                  {
+                                        "id": "es2b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "El mes pasado hicimos ___ viaje increíble por la Patagonia.",
+                                        "hint": "[un / una]"
+                                  },
+                                  {
+                                        "id": "es2c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "Pásame ___ sal, por favor; la sopa está un poco sosa.",
+                                        "hint": "[artículo]"
+                                  },
+                                  {
+                                        "id": "es2d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "La lluvia arruinó ___ puente antiguo que cruza el río.",
+                                        "hint": "[artículo]"
+                                  },
+                                  {
+                                        "id": "es2e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "El enfermero analizó ___ sangre del paciente en el laboratorio.",
+                                        "hint": "[artículo]"
+                                  },
+                                  {
+                                        "id": "es2f",
+                                        "code": "f)",
+                                        "type": "blanks",
+                                        "template": "Todos los lunes por la mañana vamos ___ gimnasio del barrio.",
+                                        "hint": "[a + el]"
+                                  },
+                                  {
+                                        "id": "es2g",
+                                        "code": "g)",
+                                        "type": "blanks",
+                                        "template": "Esta es la mochila ___ profesor nuevo de historia.",
+                                        "hint": "[de + el]"
+                                  },
+                                  {
+                                        "id": "es2h",
+                                        "code": "h)",
+                                        "type": "blanks",
+                                        "template": "En la parada esperan dos ___ verdes llenos de pasajeros.",
+                                        "hint": "[plural de autobús]"
+                                  },
+                                  {
+                                        "id": "es2i",
+                                        "code": "i)",
+                                        "type": "blanks",
+                                        "template": "Necesito tres ___ de colores para el dibujo de la clase.",
+                                        "hint": "[plural de lápiz]"
+                                  },
+                                  {
+                                        "id": "es2j",
+                                        "code": "j)",
+                                        "type": "blanks",
+                                        "template": "Esta semana los alumnos tienen dos ___ difíciles.",
+                                        "hint": "[plural de examen]"
+                                  }
+                            ],
+                            "sub": "Escribe únicamente la palabra que falta en cada hueco (atención a los heterogenéricos PT↔ES)."
+                      }
+                ]
+          },
+          {
+                "label": "3–4",
+                "title": "Etapas 3 y 4 — Presente, pronominales, posesivos, muy/mucho y acentuación",
+                "sections": [
+                      {
+                            "title": "3 – Conjuga el verbo entre corchetes en Presente de Indicativo:",
+                            "items": [
+                                  {
+                                        "id": "es3a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "Nosotros ___ ingenieros y trabajamos en una empresa multinacional.",
+                                        "hint": "[ser]"
+                                  },
+                                  {
+                                        "id": "es3b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "¿Dónde ___ las llaves del coche? No las encuentro.",
+                                        "hint": "[estar]"
+                                  },
+                                  {
+                                        "id": "es3c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "La reunión ___ a las diez en punto todos los martes.",
+                                        "hint": "[empezar]"
+                                  },
+                                  {
+                                        "id": "es3d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "Mis hijos ___ diez horas por noche durante las vacaciones.",
+                                        "hint": "[dormir]"
+                                  },
+                                  {
+                                        "id": "es3e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "Siempre ___ la mesa antes de cenar con mi familia.",
+                                        "hint": "[poner, yo]"
+                                  },
+                                  {
+                                        "id": "es3f",
+                                        "code": "f)",
+                                        "type": "blanks",
+                                        "template": "Yo nunca ___ caso a los rumores que circulan en internet.",
+                                        "hint": "[hacer, yo]"
+                                  },
+                                  {
+                                        "id": "es3g",
+                                        "code": "g)",
+                                        "type": "blanks",
+                                        "template": "No ___ bien este barrio; llegué hace apenas una semana.",
+                                        "hint": "[conocer, yo]"
+                                  },
+                                  {
+                                        "id": "es3h",
+                                        "code": "h)",
+                                        "type": "blanks",
+                                        "template": "Lo siento, yo no ___ a qué hora sale el último autobús.",
+                                        "hint": "[saber, yo]"
+                                  },
+                                  {
+                                        "id": "es3i",
+                                        "code": "i)",
+                                        "type": "blanks",
+                                        "template": "Cada viernes ___ los ejercicios de mis estudiantes.",
+                                        "hint": "[corregir, yo]"
+                                  },
+                                  {
+                                        "id": "es3j",
+                                        "code": "j)",
+                                        "type": "blanks",
+                                        "template": "Todos los días nosotros ___ a las seis y media para correr.",
+                                        "hint": "[levantarse, nosotros]"
+                                  }
+                            ]
+                      },
+                      {
+                            "title": "4 – Elige la opción correcta:",
+                            "items": [
+                                  {
+                                        "id": "es4a",
+                                        "code": "a)",
+                                        "type": "radio",
+                                        "prompt": "¿De quién son _____ gafas que están allá lejos, junto a la ventana?",
+                                        "options": [
+                                              "estas",
+                                              "esas",
+                                              "aquellas",
+                                              "aquello"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4b",
+                                        "code": "b)",
+                                        "type": "radio",
+                                        "prompt": "Este cuaderno no es mío; creo que es _____.",
+                                        "options": [
+                                              "tu",
+                                              "tuyo",
+                                              "de tú",
+                                              "tuya"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4c",
+                                        "code": "c)",
+                                        "type": "radio",
+                                        "prompt": "El libro de matemáticas está en el _____ cajón del escritorio.",
+                                        "options": [
+                                              "tercero",
+                                              "tercer",
+                                              "tres",
+                                              "tercera"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4d",
+                                        "code": "d)",
+                                        "type": "radio",
+                                        "prompt": "Tu presentación fue _____ interesante y clara.",
+                                        "options": [
+                                              "mucho",
+                                              "muy",
+                                              "mucha",
+                                              "tan que"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4e",
+                                        "code": "e)",
+                                        "type": "radio",
+                                        "prompt": "Hoy me siento _____ mejor que ayer, gracias.",
+                                        "options": [
+                                              "muy",
+                                              "mucho",
+                                              "mucha",
+                                              "demasiada"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4f",
+                                        "code": "f)",
+                                        "type": "radio",
+                                        "prompt": "No tengo _____ problema si llegas quince minutos tarde.",
+                                        "options": [
+                                              "ninguno",
+                                              "ninguna",
+                                              "ningún",
+                                              "algún"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4g",
+                                        "code": "g)",
+                                        "type": "radio",
+                                        "prompt": "Aquí no hay _____ en la sala; todos ya se fueron a casa.",
+                                        "options": [
+                                              "alguien",
+                                              "nadie",
+                                              "ninguno",
+                                              "nada"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4h",
+                                        "code": "h)",
+                                        "type": "radio",
+                                        "prompt": "_____ siempre llega puntual a las reuniones.",
+                                        "options": [
+                                              "El",
+                                              "Él",
+                                              "Lo",
+                                              "Eles"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4i",
+                                        "code": "i)",
+                                        "type": "radio",
+                                        "prompt": "Según la ortografía actual de la RAE (2010), ¿cuál frase está escrita correctamente?",
+                                        "options": [
+                                              "Sólo quiero un café, por favor.",
+                                              "Solo quiero un café, por favor.",
+                                              "Quiero 3 ó 4 cafés.",
+                                              "Me gusta éste libro."
+                                        ]
+                                  },
+                                  {
+                                        "id": "es4j",
+                                        "code": "j)",
+                                        "type": "radio",
+                                        "prompt": "El número 1.000.000.000 (10⁹) se dice en español:",
+                                        "options": [
+                                              "un billón",
+                                              "mil millones",
+                                              "un millón de millones",
+                                              "cien millones"
+                                        ]
+                                  }
+                            ]
+                      }
+                ]
+          },
+          {
+                "label": "5–6",
+                "title": "Etapas 5 y 6 — Pronombres CD/OI, gustar y tiempos del pasado",
+                "sections": [
+                      {
+                            "title": "5 – Completa con los pronombres complemento adecuados o elige la forma correcta:",
+                            "items": [
+                                  {
+                                        "id": "es5a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "¿Dónde pusiste mis libros nuevos? No ___ encuentro.",
+                                        "hint": "[CD plural masc.]"
+                                  },
+                                  {
+                                        "id": "es5b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "Ayer compré unas flores frescas y ___ puse en el jarrón.",
+                                        "hint": "[CD plural fem.]"
+                                  },
+                                  {
+                                        "id": "es5c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "A los clientes nuevos ___ enviamos el presupuesto esta mañana.",
+                                        "hint": "[OI plural]"
+                                  },
+                                  {
+                                        "id": "es5d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "Si tienes dudas con el informe, ___ explico ahora mismo.",
+                                        "hint": "[te + lo]"
+                                  },
+                                  {
+                                        "id": "es5e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "No pude entregar la carta a Marta; mañana ___ entrego personalmente.",
+                                        "hint": "[OI + CD: se la]"
+                                  },
+                                  {
+                                        "id": "es5f",
+                                        "code": "f)",
+                                        "type": "radio",
+                                        "prompt": "A mis padres _____ mucho las películas antiguas en blanco y negro.",
+                                        "options": [
+                                              "les gusta",
+                                              "les gustan",
+                                              "los gustan",
+                                              "gusta"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es5g",
+                                        "code": "g)",
+                                        "type": "radio",
+                                        "prompt": "A mí _____ viajar en tren por la costa.",
+                                        "options": [
+                                              "me gusta de",
+                                              "yo gusto de",
+                                              "me encanta",
+                                              "me encantan"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es5h",
+                                        "code": "h)",
+                                        "type": "blanks",
+                                        "template": "Después de caminar diez kilómetros, me ___ los pies.",
+                                        "hint": "[doler, presente]"
+                                  }
+                            ]
+                      },
+                      {
+                            "title": "6 – Completa con la forma verbal correcta en pasado (Indefinido, Imperfecto, Perfecto o Pluscuamperfecto):",
+                            "items": [
+                                  {
+                                        "id": "es6a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "Cuando era niño, todos los veranos nosotros ___ a la playa.",
+                                        "hint": "[ir — imperfecto]"
+                                  },
+                                  {
+                                        "id": "es6b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "En aquella época, mi abuela ___ novelas románticas todas las noches.",
+                                        "hint": "[leer — imperfecto]"
+                                  },
+                                  {
+                                        "id": "es6c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "Ayer yo ___ que ir al médico porque tenía fiebre.",
+                                        "hint": "[tener — indefinido]"
+                                  },
+                                  {
+                                        "id": "es6d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "El mes pasado mis primos no ___ venir a la fiesta.",
+                                        "hint": "[poder — indefinido]"
+                                  },
+                                  {
+                                        "id": "es6e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "La secretaria me ___ que la reunión cambió para el viernes.",
+                                        "hint": "[decir — indefinido]"
+                                  },
+                                  {
+                                        "id": "es6f",
+                                        "code": "f)",
+                                        "type": "blanks",
+                                        "template": "Los bebés ___ tranquilamente durante todo el vuelo.",
+                                        "hint": "[dormir — indefinido]"
+                                  },
+                                  {
+                                        "id": "es6g",
+                                        "code": "g)",
+                                        "type": "blanks",
+                                        "template": "Ayer ___ el coche frente al supermercado y entré rápido.",
+                                        "hint": "[aparcar — indefinido, yo]"
+                                  },
+                                  {
+                                        "id": "es6h",
+                                        "code": "h)",
+                                        "type": "radio",
+                                        "prompt": "Mientras yo _____ la cena, sonó el teléfono.",
+                                        "options": [
+                                              "preparé",
+                                              "preparaba",
+                                              "he preparado",
+                                              "habré preparado"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es6i",
+                                        "code": "i)",
+                                        "type": "blanks",
+                                        "template": "Esta mañana todavía no ___ el correo que me mandaste.",
+                                        "hint": "[leer — pret. perfecto, yo]"
+                                  },
+                                  {
+                                        "id": "es6j",
+                                        "code": "j)",
+                                        "type": "blanks",
+                                        "template": "Cuando llegamos a la estación, el tren ya ___.",
+                                        "hint": "[salir — pluscuamperfecto]"
+                                  }
+                            ]
+                      }
+                ]
+          },
+          {
+                "label": "7–8",
+                "title": "Etapas 7 y 8 — Futuro, perífrasis, comparaciones y preposiciones",
+                "sections": [
+                      {
+                            "title": "7 – Completa con Futuro Imperfecto, participio, gerundio o elige la comparación correcta:",
+                            "items": [
+                                  {
+                                        "id": "es7a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "Mañana te ___ la respuesta definitiva sin falta.",
+                                        "hint": "[tener — futuro, yo]"
+                                  },
+                                  {
+                                        "id": "es7b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "El próximo verano nosotros ___ un viaje por Andalucía.",
+                                        "hint": "[hacer — futuro, nosotros]"
+                                  },
+                                  {
+                                        "id": "es7c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "No sé si ___ bastante tiempo para revisar todo hoy.",
+                                        "hint": "[haber — futuro, impersonal]"
+                                  },
+                                  {
+                                        "id": "es7d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "Los técnicos ya han ___ el informe final antes de las cinco.",
+                                        "hint": "[escribir — participio]"
+                                  },
+                                  {
+                                        "id": "es7e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "Carlos lleva tres meses ___ español en una escuela online.",
+                                        "hint": "[estudiar — gerundio]"
+                                  },
+                                  {
+                                        "id": "es7f",
+                                        "code": "f)",
+                                        "type": "radio",
+                                        "prompt": "Este hotel es _____ caro _____ el otro, pero mucho más tranquilo.",
+                                        "options": [
+                                              "tan / como",
+                                              "tanto / como",
+                                              "más / de",
+                                              "tan / que"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es7g",
+                                        "code": "g)",
+                                        "type": "radio",
+                                        "prompt": "Es un _____ médico; todos los pacientes lo recomiendan.",
+                                        "options": [
+                                              "bueno",
+                                              "buen",
+                                              "gran bueno",
+                                              "malo"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es7h",
+                                        "code": "h)",
+                                        "type": "radio",
+                                        "prompt": "Esta película es _____ que la anterior.",
+                                        "options": [
+                                              "más buena",
+                                              "mejor",
+                                              "la mejor de",
+                                              "más mejor"
+                                        ]
+                                  }
+                            ]
+                      },
+                      {
+                            "title": "8 – Completa con la preposición, conjunción o artículo neutro correcto (o elige la opción):",
+                            "items": [
+                                  {
+                                        "id": "es8a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "En la clase hay estudiantes de España ___ Italia.",
+                                        "hint": "[y / e]"
+                                  },
+                                  {
+                                        "id": "es8b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "¿Quieres pasar el fin de semana aquí ___ otro lugar más tranquilo?",
+                                        "hint": "[o / u]"
+                                  },
+                                  {
+                                        "id": "es8c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "Este regalo lo compré ___ mi madre porque mañana es su cumpleaños.",
+                                        "hint": "[por / para]"
+                                  },
+                                  {
+                                        "id": "es8d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "Muchas gracias ___ tu ayuda y paciencia durante todo el curso.",
+                                        "hint": "[por / para]"
+                                  },
+                                  {
+                                        "id": "es8e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "La farmacia está abierta ___ las ocho de la mañana hasta las diez de la noche.",
+                                        "hint": "[desde / de]"
+                                  },
+                                  {
+                                        "id": "es8f",
+                                        "code": "f)",
+                                        "type": "blanks",
+                                        "template": "___ más interesante del libro es el capítulo final.",
+                                        "hint": "[artículo neutro]"
+                                  },
+                                  {
+                                        "id": "es8g",
+                                        "code": "g)",
+                                        "type": "radio",
+                                        "prompt": "El gato siempre duerme _____ la silla del comedor.",
+                                        "options": [
+                                              "debajo de",
+                                              "abajo de",
+                                              "bajo de",
+                                              "atrás"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es8h",
+                                        "code": "h)",
+                                        "type": "radio",
+                                        "prompt": "¿Cómo se dice 'Eu preciso de mais tempo' en español?",
+                                        "options": [
+                                              "Yo necesito de más tiempo.",
+                                              "Yo necesito más tiempo.",
+                                              "Yo preciso de más tiempo.",
+                                              "Yo necesito en más tiempo."
+                                        ]
+                                  },
+                                  {
+                                        "id": "es8i",
+                                        "code": "i)",
+                                        "type": "blanks",
+                                        "template": "En verano suelo ir al trabajo ___ metro porque es más rápido.",
+                                        "hint": "[preposición transporte]"
+                                  },
+                                  {
+                                        "id": "es8j",
+                                        "code": "j)",
+                                        "type": "blanks",
+                                        "template": "Ahora mismo no ___ nada en la nevera; hay que hacer la compra.",
+                                        "hint": "[haber — presente]"
+                                  }
+                            ]
+                      }
+                ]
+          },
+          {
+                "label": "9–10",
+                "title": "Etapas 9 y 10 — Imperativo, Subjuntivo y ausencia del Futuro de Subjuntivo",
+                "sections": [
+                      {
+                            "title": "9 – Transforma cada verbo al Imperativo indicado:",
+                            "items": [
+                                  {
+                                        "id": "es9a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "Por favor, ___ la ventana porque hace mucho calor aquí. (tú)",
+                                        "hint": "[abrir, afirmativo]"
+                                  },
+                                  {
+                                        "id": "es9b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "___ más despacio, por favor; todavía estoy aprendiendo. (tú)",
+                                        "hint": "[hablar, afirmativo]"
+                                  },
+                                  {
+                                        "id": "es9c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "___ aquí un momento antes de salir, Carlos. (tú)",
+                                        "hint": "[venir, afirmativo]"
+                                  },
+                                  {
+                                        "id": "es9d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "No ___ ese correo todavía; falta revisar la fecha. (tú)",
+                                        "hint": "[enviar, negativo]"
+                                  },
+                                  {
+                                        "id": "es9e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "Señores, no ___ tarde a la conferencia de apertura. (ustedes)",
+                                        "hint": "[llegar, negativo]"
+                                  },
+                                  {
+                                        "id": "es9f",
+                                        "code": "f)",
+                                        "type": "blanks",
+                                        "template": "El libro está encima de la mesa; ___ antes de irte. (tú)",
+                                        "hint": "[llevar + lo, afirmativo]"
+                                  }
+                            ]
+                      },
+                      {
+                            "title": "10 – Completa con la forma verbal o preposición correcta (Subjuntivo, Condicional o Regímenes):",
+                            "items": [
+                                  {
+                                        "id": "es10a",
+                                        "code": "a)",
+                                        "type": "blanks",
+                                        "template": "Espero que tú ___ pronto del hospital.",
+                                        "hint": "[salir — pres. subjuntivo]"
+                                  },
+                                  {
+                                        "id": "es10b",
+                                        "code": "b)",
+                                        "type": "blanks",
+                                        "template": "Te recomiendo que ___ un poco más antes del examen.",
+                                        "hint": "[dormir — pres. subjuntivo]"
+                                  },
+                                  {
+                                        "id": "es10c",
+                                        "code": "c)",
+                                        "type": "blanks",
+                                        "template": "Llámame en cuanto ___ al aeropuerto.",
+                                        "hint": "[llegar — tú]"
+                                  },
+                                  {
+                                        "id": "es10d",
+                                        "code": "d)",
+                                        "type": "blanks",
+                                        "template": "Cuando ___ tiempo libre la semana que viene, te ayudo con la mudanza.",
+                                        "hint": "[tener — yo]"
+                                  },
+                                  {
+                                        "id": "es10e",
+                                        "code": "e)",
+                                        "type": "blanks",
+                                        "template": "Acabo ___ ver a Lucía saliendo de la biblioteca.",
+                                        "hint": "[preposición: acabar ___ + inf.]"
+                                  },
+                                  {
+                                        "id": "es10f",
+                                        "code": "f)",
+                                        "type": "blanks",
+                                        "template": "Si yo tuviera más vacaciones, ___ todo el norte de España.",
+                                        "hint": "[recorrer — condicional, yo]"
+                                  },
+                                  {
+                                        "id": "es10g",
+                                        "code": "g)",
+                                        "type": "blanks",
+                                        "template": "¿___ tú decirme a qué hora cierra la estación?",
+                                        "hint": "[poder — condicional, tú]"
+                                  },
+                                  {
+                                        "id": "es10h",
+                                        "code": "h)",
+                                        "type": "blanks",
+                                        "template": "Te envié el documento para que lo ___ con calma.",
+                                        "hint": "[revisar — pres. subjuntivo, tú]"
+                                  },
+                                  {
+                                        "id": "es10i",
+                                        "code": "i)",
+                                        "type": "blanks",
+                                        "template": "Ojalá ayer ___ llegado a tiempo para ver el comienzo.",
+                                        "hint": "[haber — pluscuamp. subj., yo]"
+                                  },
+                                  {
+                                        "id": "es10j",
+                                        "code": "j)",
+                                        "type": "blanks",
+                                        "template": "Si ___ más cuidado, no habría roto el vaso.",
+                                        "hint": "[tener — imp. subjuntivo, yo]"
+                                  }
+                            ],
+                            "sub": "Atención especial a la ausencia del futuro de subjuntivo en español (Apéndice 8)."
+                      }
+                ]
+          },
+          {
+                "label": "11–12",
+                "title": "Etapas 11 y 12 — Discurso indirecto, verbos de cambio, pasiva y conectores",
+                "sections": [
+                      {
+                            "title": "11 – Pasa las siguientes frases al Discurso Indirecto:",
+                            "items": [
+                                  {
+                                        "id": "es11a",
+                                        "code": "a)",
+                                        "type": "text",
+                                        "prompt": "Diego dice: \"Nunca puedo ver la tele entre semana.\""
+                                  },
+                                  {
+                                        "id": "es11b",
+                                        "code": "b)",
+                                        "type": "text",
+                                        "prompt": "Marina dijo: \"Hoy estoy muy ocupada con el informe.\""
+                                  },
+                                  {
+                                        "id": "es11c",
+                                        "code": "c)",
+                                        "type": "text",
+                                        "prompt": "Juan dijo: \"Viajé a Colombia el año pasado.\""
+                                  },
+                                  {
+                                        "id": "es11d",
+                                        "code": "d)",
+                                        "type": "text",
+                                        "prompt": "El jefe ordenó: \"¡Envíen el proyecto antes del viernes!\""
+                                  },
+                                  {
+                                        "id": "es11e",
+                                        "code": "e)",
+                                        "type": "text",
+                                        "prompt": "Ana me preguntó: \"¿Dónde estuviste ayer por la tarde?\""
+                                  }
+                            ]
+                      },
+                      {
+                            "title": "12 – Elige la opción correcta (verbos de cambio, creencia/duda, se, conectores):",
+                            "items": [
+                                  {
+                                        "id": "es12a",
+                                        "code": "a)",
+                                        "type": "radio",
+                                        "prompt": "Si llego temprano a la estación, te _____ para avisarte.",
+                                        "options": [
+                                              "llame",
+                                              "llamo",
+                                              "llamaría",
+                                              "haya llamado"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es12b",
+                                        "code": "b)",
+                                        "type": "radio",
+                                        "prompt": "Cuando escuchó la noticia, Marta _____ muy nerviosa.",
+                                        "options": [
+                                              "se convirtió",
+                                              "se puso",
+                                              "se volvió rica",
+                                              "hizo"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es12c",
+                                        "code": "c)",
+                                        "type": "radio",
+                                        "prompt": "No creo que tu hermana _____ a tiempo si sale ahora.",
+                                        "options": [
+                                              "llega",
+                                              "llegue",
+                                              "llegará",
+                                              "llegó"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es12d",
+                                        "code": "d)",
+                                        "type": "radio",
+                                        "prompt": "Es obvio que ellos _____ mucho para preparar la presentación.",
+                                        "options": [
+                                              "trabajen",
+                                              "han trabajado",
+                                              "trabajarán",
+                                              "trabajarían"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es12e",
+                                        "code": "e)",
+                                        "type": "radio",
+                                        "prompt": "Perdón, ayer _____ olvidó completamente traerte el libro.",
+                                        "options": [
+                                              "me",
+                                              "se me",
+                                              "se yo",
+                                              "me lo"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es12f",
+                                        "code": "f)",
+                                        "type": "radio",
+                                        "prompt": "Antes de cenar, los niños tienen que lavarse _____.",
+                                        "options": [
+                                              "sus manos",
+                                              "las manos",
+                                              "mías manos",
+                                              "manos de ellos"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es12g",
+                                        "code": "g)",
+                                        "type": "radio",
+                                        "prompt": "No quiero café, _____ un vaso de té helado.",
+                                        "options": [
+                                              "pero",
+                                              "sino",
+                                              "aunque",
+                                              "sin embargo"
+                                        ]
+                                  },
+                                  {
+                                        "id": "es12h",
+                                        "code": "h)",
+                                        "type": "radio",
+                                        "prompt": "_____ nos pida que no vayamos, iremos igualmente a apoyarla.",
+                                        "options": [
+                                              "Porque",
+                                              "Aunque",
+                                              "Ya que",
+                                              "Puesto que"
+                                        ]
+                                  }
+                            ]
+                      }
+                ]
+          },
+          {
+                "label": "13–14",
+                "title": "Etapas 13 y 14 — Corrige los errores y Redacción",
+                "sections": [
+                      {
+                            "title": "13 – Corrige los errores típicos de hablantes de portugués en las siguientes frases:",
+                            "items": [
+                                  {
+                                        "id": "es13a",
+                                        "code": "a)",
+                                        "type": "text",
+                                        "prompt": "Necesito de ayuda para resolver este ejercicio difícil."
+                                  },
+                                  {
+                                        "id": "es13b",
+                                        "code": "b)",
+                                        "type": "text",
+                                        "prompt": "El coche del profesor está aparcado frente al museo."
+                                  },
+                                  {
+                                        "id": "es13c",
+                                        "code": "c)",
+                                        "type": "text",
+                                        "prompt": "Cuando tú llegar a Madrid, mándame un mensaje."
+                                  },
+                                  {
+                                        "id": "es13d",
+                                        "code": "d)",
+                                        "type": "text",
+                                        "prompt": "Me gusta de caminar por la playa muy temprano."
+                                  },
+                                  {
+                                        "id": "es13e",
+                                        "code": "e)",
+                                        "type": "text",
+                                        "prompt": "Ese restaurante es mucho bueno y la comida cuesta poco."
+                                  },
+                                  {
+                                        "id": "es13f",
+                                        "code": "f)",
+                                        "type": "text",
+                                        "prompt": "No pienso que él viene hoy porque está enfermo."
+                                  }
+                            ],
+                            "sub": "Si crees que alguna frase ya es correcta, reescríbela tal como está."
+                      },
+                      {
+                            "title": "14 – REDACCIÓN",
+                            "items": [
+                                  {
+                                        "id": "es14a",
+                                        "code": "",
+                                        "type": "textarea",
+                                        "prompt": ""
+                                  }
+                            ],
+                            "sub": "Escribe un texto breve (80–130 palabras) en español contando por qué quieres estudiar el idioma, cómo empezaste a aprenderlo y cuáles son tus objetivos o planes para el futuro:"
+                      }
+                ]
+          }
+    ];
+
+    const ALL_ITEMS = TEST_STEPS.flatMap((st) => st.sections.flatMap((sec) => sec.items));
+    const VALID_LANG_CODES = ["en", "es", "it"];
+    function resolveStudentLanguages(acc) {
+      if (acc && Array.isArray(acc.languages)) {
+        const cleaned = VALID_LANG_CODES.filter((c) => acc.languages.includes(c));
+        if (cleaned.length) return cleaned;
+      }
+      const inferred = ["en"];
+      if (acc && (acc.esStartUnit || acc.esMaxUnitAllowed || acc.esCefrLevel)) inferred.push("es");
+      if (acc && (acc.itStartUnit || acc.itMaxUnitAllowed || acc.itCefrLevel)) inferred.push("it");
+      return inferred;
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentProfile = null;
+    let currentStep = 0;
+    let answers = {};
+let timerInterval = null;
+    let testStartedAt = null;
+    let lastDurationSeconds = 0;
+
+    function timerKey(uid) { return `lk_placement_es_timer_${uid}`; }
+
+    function formatDuration(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+    }
+
+    function getElapsedSeconds() {
+      if (!testStartedAt) return lastDurationSeconds;
+      return Math.max(0, Math.floor((Date.now() - testStartedAt) / 1000));
+    }
+
+    function startTimer(uid) {
+      stopTimer();
+      try {
+        const saved = Number(localStorage.getItem(timerKey(uid)));
+        if (saved && !isNaN(saved) && saved <= Date.now()) {
+          testStartedAt = saved;
+        } else {
+          testStartedAt = Date.now();
+          localStorage.setItem(timerKey(uid), String(testStartedAt));
+        }
+      } catch {
+        testStartedAt = Date.now();
+      }
+      const tick = () => {
+        lastDurationSeconds = getElapsedSeconds();
+        $("testTimerValue").textContent = formatDuration(lastDurationSeconds);
+      };
+      tick();
+      $("testTimer").classList.remove("hidden");
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      $("testTimer").classList.add("hidden");
+    }
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function draftKey(uid) { return `lk_placement_es_draft_${uid}`; }
+
+    function loadDraft(uid) {
+      try {
+        const raw = localStorage.getItem(draftKey(uid));
+        answers = raw ? JSON.parse(raw) : {};
+      } catch {
+        answers = {};
+      }
+    }
+
+    function saveDraft() {
+      if (!currentUser) return;
+      try {
+        localStorage.setItem(draftKey(currentUser.uid), JSON.stringify(answers));
+        $("draftStatus").textContent = "Rascunho salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      } catch {}
+    }
+
+    function countAnswered() {
+      let c = 0;
+      ALL_ITEMS.forEach((item) => {
+        const val = answers[item.id];
+        if (item.type === "blanks") {
+          if (Array.isArray(val) && val.some((v) => String(v || "").trim() !== "")) c++;
+        } else {
+          if (String(val || "").trim() !== "") c++;
+        }
+      });
+      return c;
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return "";
+      const [y, m, d] = String(iso).split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function showBlocked(badgeHtml, title, text, actionsHtml = "") {
+      $("blockedBadgeWrap").innerHTML = badgeHtml;
+      $("blockedTitle").textContent = title;
+      $("blockedText").textContent = text;
+      $("blockedActions").innerHTML = actionsHtml || `<a class="btn btn-primary btn-sm" href="./portal.html">Voltar ao Meu Portal</a>`;
+      setOnlyView("viewBlocked");
+    }
+
+    function fillPausedBanner(el) {
+      if (!el) return;
+      if (currentProfile && currentProfile.accountStatus === "paused") {
+        let extra = "";
+        if (currentProfile.statusNote) extra += ` Motivo: ${esc(currentProfile.statusNote)}.`;
+        if (currentProfile.returnDate) {
+          const retBR = formatDateBR(currentProfile.returnDate);
+          if (retBR) extra += ` Previsão de retorno: ${retBR}.`;
+        }
+        el.innerHTML = `<strong>Matrícula congelada / pausada.</strong>${extra}`;
+        el.classList.remove("hidden");
+      } else {
+        el.classList.add("hidden");
+      }
+    }
+
+    function setLinkDisabled(el, disabled) {
+      if (!el) return;
+      el.style.pointerEvents = disabled ? "none" : "auto";
+      el.style.opacity = disabled ? "0.45" : "1";
+      el.setAttribute("aria-disabled", disabled ? "true" : "false");
+      el.tabIndex = disabled ? -1 : 0;
+    }
+
+    function syncStudentNav(profile, isFinanceHidden = true) {
+      const finLink = $("sideFinanceLink");
+      if (!profile) {
+        document.querySelectorAll(".side-study-link").forEach((el) => setLinkDisabled(el, true));
+        if (finLink) finLink.classList.add("hidden");
+        return;
+      }
+      const st = profile.accountStatus || "active";
+      const disableStudy = st === "pending" || st === "placement" || st === "inactive";
+      document.querySelectorAll(".side-study-link").forEach((el) => setLinkDisabled(el, disableStudy));
+      if (finLink) {
+        finLink.classList.toggle("hidden", Boolean(isFinanceHidden || disableStudy));
+      }
+    }
+
+    function setOnlyView(id) {
+      const inStudent = ["viewBlocked", "viewSubmitted", "viewResult", "viewTest"].includes(id);
+      ["viewLoading", "viewLogin", "viewTeacherNotice"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+      $("viewStudent").classList.toggle("hidden", !inStudent);
+      ["viewBlocked", "viewSubmitted", "viewResult", "viewTest"].forEach((v) => {
+        $(v).classList.toggle("hidden", v !== id);
+      });
+      if (id !== "viewTest") stopTimer();
+    }
+
+    function renderStepDots() {
+      $("stepDots").innerHTML = TEST_STEPS.map((st, idx) =>
+        `<button type="button" class="step-dot ${idx === currentStep ? "active" : ""}" data-step="${idx}">${esc(st.label)}</button>`
+      ).join("");
+      document.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentStep = Number(btn.dataset.step);
+          renderStep();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderStep() {
+      const step = TEST_STEPS[currentStep];
+      const total = TEST_STEPS.length;
+      $("stepTitle").textContent = `Etapa ${currentStep + 1} de ${total} — ${step.title}`;
+      $("progressFill").style.width = `${Math.round(((currentStep + 1) / total) * 100)}%`;
+      renderStepDots();
+
+      const html = step.sections.map((sec) => {
+        const itemsHtml = sec.items.map((item) => {
+          const codeHtml = item.code ? `<span class="q-code">${esc(item.code)}</span>` : "";
+          if (item.type === "text") {
+            const val = esc(answers[item.id] || "");
+            return `
+              <div class="q-item">
+                <label class="q-label" for="inp_${item.id}">${codeHtml}${esc(item.prompt)}</label>
+                <input id="inp_${item.id}" class="input" type="text" data-qid="${item.id}" value="${val}" placeholder="Digite sua resposta..." />
+              </div>`;
+          }
+          if (item.type === "textarea") {
+            const val = esc(answers[item.id] || "");
+            return `
+              <div class="q-item">
+                <textarea id="inp_${item.id}" class="input" rows="8" data-qid="${item.id}" placeholder="Escribe tu redacción aquí (80–130 palabras)...">${val}</textarea>
+              </div>`;
+          }
+          if (item.type === "radio") {
+            const cur = answers[item.id] || "";
+            const optsHtml = item.options.map((opt) => {
+              const checked = cur === opt ? "checked" : "";
+              return `<label class="radio-pill"><input type="radio" name="r_${item.id}" value="${esc(opt)}" data-qid="${item.id}" ${checked} /> ${esc(opt)}</label>`;
+            }).join("");
+            return `
+              <div class="q-item">
+                <div class="q-label">${codeHtml}${esc(item.prompt)}</div>
+                <div class="radio-grid">${optsHtml}</div>
+              </div>`;
+          }
+          if (item.type === "blanks") {
+            const parts = item.template.split("___");
+            const arr = Array.isArray(answers[item.id]) ? answers[item.id] : [];
+            let built = "";
+            parts.forEach((p, idx) => {
+              built += esc(p);
+              if (idx < parts.length - 1) {
+                built += `<input type="text" class="inline-blank ${item.wide ? "wide" : ""}" data-qid="${item.id}" data-bidx="${idx}" value="${esc(arr[idx] || "")}" aria-label="${esc(item.id)} campo ${idx + 1}" />`;
+              }
+            });
+            const hintHtml = item.hint ? `<span class="brackets">${esc(item.hint)}</span>` : "";
+            return `
+              <div class="q-item">
+                <div class="inline-sentence"><span class="q-code" style="color:var(--primary);font-weight:800;margin-right:4px;">${esc(item.code)}</span>${built}${hintHtml}</div>
+              </div>`;
+          }
+          return "";
+        }).join("");
+
+        return `
+          <section class="card">
+            <div class="sec-banner">${esc(sec.title)}${sec.sub ? `<span class="sec-sub">${esc(sec.sub)}</span>` : ""}</div>
+            ${itemsHtml}
+          </section>`;
+      }).join("");
+
+      $("stepContent").innerHTML = html;
+
+      // Bind inputs
+      $("stepContent").querySelectorAll("input[type='text'], textarea").forEach((el) => {
+        el.addEventListener("input", () => {
+          const qid = el.dataset.qid;
+          if (el.dataset.bidx !== undefined) {
+            if (!Array.isArray(answers[qid])) answers[qid] = [];
+            answers[qid][Number(el.dataset.bidx)] = el.value;
+          } else {
+            answers[qid] = el.value;
+          }
+          saveDraft();
+          updateCounter();
+        });
+      });
+
+      $("stepContent").querySelectorAll("input[type='radio']").forEach((el) => {
+        el.addEventListener("change", () => {
+          answers[el.dataset.qid] = el.value;
+          saveDraft();
+          updateCounter();
+        });
+      });
+
+      $("btnPrev").disabled = currentStep === 0;
+      const isLast = currentStep === total - 1;
+      $("btnNext").classList.toggle("hidden", isLast);
+      $("btnFinish").classList.toggle("hidden", !isLast);
+      updateCounter();
+    }
+
+    function updateCounter() {
+      $("bottomCounter").textContent = `${countAnswered()} de ${ALL_ITEMS.length} respondidas`;
+    }
+
+    $("btnPrev").addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    $("btnNext").addEventListener("click", () => {
+      if (currentStep < TEST_STEPS.length - 1) {
+        currentStep++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    $("btnFinish").addEventListener("click", () => {
+      const answered = countAnswered();
+      const missing = ALL_ITEMS.length - answered;
+      $("confirmText").textContent = missing > 0
+        ? `Você respondeu ${answered} de ${ALL_ITEMS.length} itens (${missing} ficaram em branco). Após enviar, não será possível editar nem refazer o teste. Deseja enviar mesmo assim?`
+        : `Todas as ${ALL_ITEMS.length} questões estão preenchidas! Após enviar, não será possível editar nem refazer o teste. Confirmar envio?`;
+      $("confirmModal").classList.remove("hidden");
+    });
+
+    $("btnCancelSend").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+
+    $("btnConfirmSend").addEventListener("click", async () => {
+      $("confirmModal").classList.add("hidden");
+      $("submitError").classList.add("hidden");
+      $("btnFinish").disabled = true;
+      $("btnConfirmSend").disabled = true;
+
+      let studentName = currentUser.email;
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", currentUser.uid));
+        if (pSnap.exists()) {
+          const p = pSnap.data();
+          studentName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || currentUser.email;
+        }
+      } catch {}
+
+     const durationSeconds = getElapsedSeconds();
+      const startedAtIso = testStartedAt ? new Date(testStartedAt).toISOString() : "";
+
+      try {
+        await setDoc(doc(db, "levelingSubmissionsEs", currentUser.uid), {
+          language: "es",
+          uid: currentUser.uid,
+          email: currentUser.email,
+          studentName,
+          testVersion: TEST_VERSION,
+          answers,
+          answeredCount: countAnswered(),
+          totalItems: ALL_ITEMS.length,
+          durationSeconds,
+          startedAtIso,
+          submittedAt: serverTimestamp()
+        });
+        try {
+          localStorage.removeItem(draftKey(currentUser.uid));
+          localStorage.removeItem(timerKey(currentUser.uid));
+        } catch {}
+        lastDurationSeconds = durationSeconds;
+        testStartedAt = null;
+        stopTimer();
+        $("submittedMeta").textContent = `Enviado por ${currentUser.email} • Tempo de realização: ${formatDuration(durationSeconds)}.`;
+        setOnlyView("viewSubmitted");
+      } catch (err) {
+        console.error(err);
+        $("submitError").textContent = "Não foi possível enviar (verifique sua conexão, se o teste já foi enviado anteriormente ou se as regras de levelingSubmissionsEs foram publicadas no Firebase).";
+        $("submitError").classList.remove("hidden");
+      } finally {
+        $("btnFinish").disabled = false;
+        $("btnConfirmSend").disabled = false;
+      }
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      $("btnLogin").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos.";
+        $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLogin").disabled = false;
+      }
+    });
+
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+
+    function renderPublishedResult(pub, sub) {
+      const subTs = sub?.submittedAt;
+      const subDt = subTs && typeof subTs.toDate === "function" ? subTs.toDate().toLocaleString("pt-BR") : "";
+      const pubTs = pub?.publishedAt;
+      const pubDt = pubTs && typeof pubTs.toDate === "function" ? pubTs.toDate().toLocaleDateString("pt-BR") : "";
+      const dur = typeof sub?.durationSeconds === "number" ? formatDuration(sub.durationSeconds) : "";
+
+      const metaParts = [];
+      if (subDt) metaParts.push(`Enviado em ${subDt}`);
+      if (dur) metaParts.push(`Duração: ${dur}`);
+      if (pubDt) metaParts.push(`Liberado em ${pubDt}`);
+      $("resMeta").textContent = metaParts.join(" • ");
+
+      $("resStartUnit").textContent = pub.startUnit || "A definir com o professor";
+      const cefr = String(pub.cefrLevel || "").trim().toUpperCase();
+      $("resCefrWrap").innerHTML = CEFR_MAP[cefr]
+        ? `<span class="cefr-pill cefr-${esc(cefr)}">Nível ${esc(cefr)} — ${esc(CEFR_MAP[cefr])}</span>`
+        : "";
+      const isActive = (currentProfile?.accountStatus || "") === "active";
+      $("btnGoExercises").classList.toggle("hidden", !isActive);
+      $("btnBackPortalRes").className = isActive ? "btn" : "btn btn-primary";
+      $("resNextStepsText").textContent = isActive
+        ? "Sua matrícula já está ativa e sua unidade inicial de espanhol foi registrada! Este teste é de envio único — o detalhamento questão por questão pode ser revisado juntos em aula."
+        : "Este teste é de envio único. O detalhamento questão por questão fica com o professor e pode ser revisado juntos em aula.";
+      fillPausedBanner($("pausedBannerResult"));
+
+      const showScore = pub.showScore !== false && Number(pub.gradedCount) > 0;
+      $("resScoreBox").classList.toggle("hidden", !showScore);
+      $("resStatsGrid").style.gridTemplateColumns = showScore ? "" : "1fr";
+      if (showScore) {
+        $("resScoreVal").textContent = `${pub.score}/${pub.gradedCount} (${pub.percent}%)`;
+      }
+
+      $("resReviewUnits").textContent = pub.reviewUnits || "Nenhuma revisão prévia necessária";
+
+      const notes = String(pub.notes || "").trim();
+      $("resNotesBox").classList.toggle("hidden", !notes);
+      $("resNotes").textContent = notes;
+
+      const bands = Array.isArray(pub.bandSummary) ? pub.bandSummary.filter((b) => b.graded > 0) : [];
+      $("resBandsSection").classList.toggle("hidden", !showScore || bands.length === 0);
+      if (showScore && bands.length > 0) {
+        $("resBandsGrid").innerHTML = bands.map((b) => {
+          const pct = Math.round(Number(b.pct) || 0);
+          const color = pct >= 80 ? "#198754" : pct >= 65 ? "#d99b00" : "#c62828";
+          return `
+            <div class="res-band">
+              <div style="display:flex; justify-content:space-between; gap:6px;">
+                <strong>${esc(b.label)}</strong>
+                <span style="font-weight:800; color:${color};">${pct}%</span>
+              </div>
+              <div style="color:var(--muted); font-size:0.78rem; margin-top:2px;">${esc(b.score)}/${esc(b.graded)} pts</div>
+              <div class="res-band-bar"><div style="width:${pct}%; background:${color};"></div></div>
+            </div>`;
+        }).join("");
+      } else {
+        $("resBandsGrid").innerHTML = "";
+      }
+
+      setOnlyView("viewResult");
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      $("btnLogout").classList.toggle("hidden", !user);
+      if (!user) {
+        setOnlyView("viewLogin");
+        return;
+      }
+      if ((user.email || "").toLowerCase() === TEACHER_EMAIL) {
+        setOnlyView("viewTeacherNotice");
+        return;
+      }
+      currentProfile = null;
+      syncStudentNav(null, true);
+      try {
+        const pSnap = await getDoc(doc(db, "profiles", user.uid));
+        if (!pSnap.exists()) {
+          showBlocked(
+            `<span class="badge badge-warn">Cadastro incompleto</span>`,
+            "Conclua seu cadastro primeiro",
+            "Para acessar o Placement Test, finalize o aceite das condições e seus dados no Meu Portal."
+          );
+          return;
+        }
+        currentProfile = pSnap.data();
+      } catch (err) {
+        console.error(err);
+        showBlocked(
+          `<span class="badge badge-bad">Erro de leitura</span>`,
+          "Não foi possível verificar seu cadastro",
+          "Verifique sua conexão e recarregue a página. Se o problema persistir, avise o professor."
+        );
+        return;
+      }
+
+      const st = currentProfile.accountStatus || "active";
+      let isFinanceHidden = true;
+      if (st === "active" || st === "paused") {
+        isFinanceHidden = false;
+        try {
+          const bpSnap = await getDoc(doc(db, "billingProfiles", user.uid));
+          if (bpSnap.exists() && bpSnap.data()?.hideFromStudent === true) isFinanceHidden = true;
+        } catch (err) {
+          if (err?.code === "permission-denied") isFinanceHidden = true;
+        }
+      }
+      let studentLangs = ["en"];
+      try {
+        const accSnap = await getDoc(doc(db, "studentAccess", user.uid));
+        studentLangs = resolveStudentLanguages(accSnap.exists() ? (accSnap.data() || {}) : null);
+      } catch {}
+      const hasEn = studentLangs.includes("en");
+      const hasEs = studentLangs.includes("es");
+      $("sideLevelingEnLink").classList.toggle("hidden", !hasEn);
+      $("sideLevelingEsBtn").textContent = "📝 Leveling Test (ES)";
+      $("sideLevelingEsBtn").classList.toggle("hidden", !hasEs && hasEn);
+      document.querySelectorAll('[data-en-switch="1"]').forEach((el) => el.classList.toggle("hidden", !hasEn));
+
+      syncStudentNav(currentProfile, isFinanceHidden);
+      setLinkDisabled($("sideLevelingEnLink"), st === "pending" || st === "inactive");
+      if (!hasEn) {
+        const exNav = document.querySelector('#nivStudentNav a[href="./index.html"]');
+        if (exNav) {
+          setLinkDisabled(exNav, true);
+          exNav.title = "Exercícios de espanhol em breve";
+        }
+      }
+
+      if (st === "pending") {
+        showBlocked(
+          `<span class="badge badge-warn">Aguardando aprovação</span>`,
+          "Cadastro em análise",
+          "Seu cadastro ainda está sendo revisado pelo professor. O Placement Test será liberado assim que ele aprovar seu acesso."
+        );
+        return;
+      }
+      if (st === "inactive") {
+        showBlocked(
+          `<span class="badge badge-bad">Acesso suspenso</span>`,
+          "Conta temporariamente inativa",
+          "Entre em contato com o professor caso precise reativar suas aulas ou realizar o teste de nivelamento."
+        );
+        return;
+      }
+      try {
+        const subSnap = await getDoc(doc(db, "levelingSubmissionsEs", user.uid));
+        if (subSnap.exists()) {
+          const subData = subSnap.data();
+          try {
+            const pubSnap = await getDoc(doc(db, "levelingPublishedEs", user.uid));
+            if (pubSnap.exists()) {
+              renderPublishedResult(pubSnap.data(), subData);
+              return;
+            }
+          } catch (pubErr) {
+            console.error(pubErr);
+          }
+          const ts = subData.submittedAt;
+          const dt = ts && typeof ts.toDate === "function" ? ts.toDate().toLocaleString("pt-BR") : "registrado";
+          const dur = typeof subData.durationSeconds === "number" ? ` • Duração: ${formatDuration(subData.durationSeconds)}` : "";
+          $("submittedMeta").textContent = `Envio registrado em: ${dt}${dur}.`;
+          setOnlyView("viewSubmitted");
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+      if (!studentLangs.includes("es")) {
+        const enBtn = studentLangs.includes("en")
+          ? `<a class="btn btn-primary btn-sm" href="./nivelamento.html">Ir para Placement Test (Inglês) →</a>`
+          : "";
+        showBlocked(
+          `<span class="badge badge-info">Espanhol não habilitado</span>`,
+          "Espanhol não está habilitado para sua conta",
+          "Peça ao professor para habilitar o idioma Espanhol na sua ficha do Portal antes de iniciar o teste de nivelamento.",
+          `${enBtn}<a class="btn btn-sm" href="./portal.html">Voltar ao Meu Portal</a>`
+        );
+        return;
+      }
+      fillPausedBanner($("pausedBannerTest"));
+      loadDraft(user.uid);
+      currentStep = 0;
+      renderStep();
+      setOnlyView("viewTest");
+      startTimer(user.uid);
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+
+      function syncCurrentLabel(sidebar) {
+        const curEl = sidebar.querySelector(".mobile-menu-current");
+        if (!curEl) return;
+        const activeBtn = sidebar.querySelector(".sidebar-nav .nav-btn.active");
+        if (activeBtn) {
+          curEl.textContent = (activeBtn.textContent || "").trim().replace(/\s+/g, " ");
+        }
+      }
+
+      function setOpen(sidebar, open) {
+        sidebar.classList.toggle("is-open", open);
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sidebars.forEach((sidebar) => {
+        const toggle = sidebar.querySelector(".mobile-menu-toggle");
+        const nav = sidebar.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+
+        syncCurrentLabel(sidebar);
+
+        toggle.addEventListener("click", () => {
+          const willOpen = !sidebar.classList.contains("is-open");
+          sidebars.forEach((sb) => { if (sb !== sidebar) setOpen(sb, false); });
+          setOpen(sidebar, willOpen);
+        });
+
+        nav.addEventListener("click", (e) => {
+          const item = e.target.closest(".nav-btn");
+          if (!item || item.disabled || item.getAttribute("aria-disabled") === "true") return;
+          setOpen(sidebar, false);
+          syncCurrentLabel(sidebar);
+        });
+
+        if (window.MutationObserver) {
+          const obs = new MutationObserver(() => syncCurrentLabel(sidebar));
+          obs.observe(nav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open") && !sidebar.contains(e.target)) {
+            setOpen(sidebar, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        sidebars.forEach((sidebar) => {
+          if (sidebar.classList.contains("is-open")) {
+            setOpen(sidebar, false);
+            const toggle = sidebar.querySelector(".mobile-menu-toggle");
+            if (toggle) toggle.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

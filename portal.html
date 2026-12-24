@@ -193,6 +193,99 @@
       color: #92400e;
       border: 1px solid #f5d061;
     }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .lang-en { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
+    .lang-es { background: #fff1db; color: #9a4a00; border: 1px solid #f4cf91; }
+    .lang-it { background: #e7f6ec; color: #136c38; border: 1px solid #b4e2c6; }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .lang-card {
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .lang-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-card-meta { font-size: 0.82rem; color: var(--muted); }
+    .lang-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .lang-enable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lang-enable-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      min-width: 0;
+    }
+    .lang-enable-card:hover { background: #f2f5fb; }
+    .lang-enable-card:has(input:checked) {
+      border-color: var(--primary);
+      background: #eef3fc;
+    }
+    .lang-enable-card input {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .lang-enable-info { font-size: 0.82rem; color: var(--muted); line-height: 1.35; min-width: 0; }
+    .lang-enable-info strong { color: var(--text); font-size: 0.9rem; }
+    .lang-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .lang-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f5f7fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+    }
+
 
     /* Auth screen */
     .auth-wrap {
@@ -953,7 +1046,12 @@
           </div>
         </div>
         <div class="field">
-          <label class="fl">Já perdeu alguma oportunidade de trabalho por falta do inglês?</label>
+          <label class="fl">Idioma(s) de interesse *</label>
+          <div id="obLangsGroup" class="check-group" style="padding-top:4px;"></div>
+          <div class="muted-note" style="margin-top:4px;">A liberação oficial de cada idioma é feita pelo professor após a aprovação.</div>
+        </div>
+        <div class="field">
+          <label class="fl">Já perdeu alguma oportunidade de trabalho por falta do idioma desejado?</label>
           <div class="check-group">
             <label class="check-item"><input type="radio" name="obMissed" value="sim" /> Sim</label>
             <label class="check-item"><input type="radio" name="obMissed" value="nao" /> Não</label>
@@ -1048,6 +1146,7 @@
       <a id="sideDiaryLink" class="nav-btn" href="./diario.html">📓 Meu Diário</a>
       <a id="sideEvalLink" class="nav-btn" href="./avaliacoes.html">🧾 Avaliações</a>
       <a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
+      <a id="sideLevelingEsLink" class="nav-btn hidden" href="./nivelamento-es.html">📝 Leveling Test (ES)</a>
       <div class="nav-divider"></div>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
@@ -1073,7 +1172,7 @@
         <div style="margin-bottom:10px;"><span class="badge badge-placement">Placement Test liberado</span></div>
         <h2>Acesso aprovado!</h2>
         <p class="card-sub">O próximo passo é realizar o <strong>Placement Test</strong> para que o professor avalie seu nível e libere sua unidade inicial nos exercícios e na biblioteca de materiais.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <div id="spPlacementActions" style="display:flex; flex-wrap:wrap; gap:10px;">
           <a class="btn btn-primary" href="./nivelamento.html">Fazer / ver meu Placement Test →</a>
           <button id="spGoAccountBtn" class="btn" type="button">Ver meus dados e agenda</button>
         </div>
@@ -1095,11 +1194,21 @@
           <p class="card-sub">Centralize aqui seus exercícios, horários combinados e condições da matrícula.</p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a id="sdExercisesBtn" class="btn btn-primary" href="./index.html">Ir para Exercícios / Homework</a>
+            <a id="sdPlacementEsBtn" class="btn hidden" href="./nivelamento-es.html">📝 Placement Test (ES)</a>
             <a id="sdAgendaBtn" class="btn" href="./agenda.html">📅 Minha Agenda</a>
             <a id="sdDiaryBtn" class="btn" href="./diario.html">📓 Meu Diário</a>
             <a id="sdEvalBtn" class="btn" href="./avaliacoes.html">🧾 Avaliações</a>
             <button id="sdGoAccountBtn" class="btn" type="button">Ver meus dados e plano</button>
           </div>
+        </div>
+
+        <div id="sdLanguagesCard" class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:2px;">
+            <h3 style="margin-bottom:0;">Meus Idiomas</h3>
+            <div id="sdLanguagesPills" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+          <p class="card-sub" style="margin-bottom:0;">Trilhas habilitadas pelo professor na sua matrícula.</p>
+          <div id="sdLanguagesGrid" class="lang-grid"></div>
         </div>
 
         <div class="card">
@@ -1282,7 +1391,7 @@
           </div>
           <ul id="stTermsList" class="terms-list"></ul>
           <div class="alert alert-info" style="margin-top:16px; margin-bottom:0;">
-            <strong>Leveling Test:</strong> acompanhe o status ou o resultado liberado diretamente na página do <a href="./nivelamento.html" style="color:var(--primary); font-weight:700;">Placement Test</a>.
+            <strong>Leveling Test:</strong> <span id="stTermsLevelingLinks">acompanhe o status ou o resultado liberado diretamente na página do <a href="./nivelamento.html" style="color:var(--primary); font-weight:700;">Placement Test</a>.</span>
           </div>
         </div>
       </div>
@@ -1355,7 +1464,7 @@
         <div class="toolbar">
           <div class="toolbar-left">
             <input id="tcSearch" class="input" type="search" placeholder="Buscar por nome ou e-mail..." />
-            <select id="tcFilterStatus" class="input" style="max-width:230px;">
+            <select id="tcFilterStatus" class="input" style="max-width:220px;">
               <option value="all">Todos os status</option>
               <option value="pending">Aguardando aprovação</option>
               <option value="placement">Placement liberado</option>
@@ -1363,6 +1472,9 @@
               <option value="paused">Congelados / Pausados</option>
               <option value="inactive">Suspensos / Desistentes</option>
               <option value="vip">Somente ★VIP</option>
+            </select>
+            <select id="tcFilterLang" class="input" style="max-width:210px;" aria-label="Filtrar por idioma">
+              <option value="all">Todos os idiomas</option>
             </select>
           </div>
           <div style="display:flex; gap:8px;">
@@ -1410,8 +1522,14 @@
       </div>
 
       <div style="border-top:1px solid var(--border); padding-top:18px;">
-        <h3 style="color:var(--primary); margin-bottom:10px;">Status da conta (controle do professor)</h3>
         <form id="statusForm">
+          <h3 style="color:var(--primary); margin-bottom:4px;">Idiomas habilitados</h3>
+          <p class="card-sub" style="margin-bottom:10px; font-size:0.84rem;">Marque os idiomas liberados para este aluno em <code>studentAccess</code> (vale imediatamente no portal e nos testes de nivelamento).</p>
+          <div id="mdLangReqHint" class="alert alert-info hidden" style="margin-bottom:10px; padding:9px 12px; font-size:0.83rem;"></div>
+          <div id="mdLangsGroup" class="lang-enable-grid"></div>
+          <div id="mdLangsSummary" class="lang-summary-list"></div>
+
+          <h3 style="color:var(--primary); margin:16px 0 10px;">Status da conta (controle do professor)</h3>
           <div class="field-row">
             <div class="field">
               <label class="fl" for="mdStatusSelect">Status</label>
@@ -1433,7 +1551,7 @@
             <textarea id="mdStatusNote" class="input" rows="2" placeholder="Ex.: Viagem de trabalho até dia 15/02"></textarea>
           </div>
           <div style="display:flex; justify-content:flex-end; gap:10px;">
-            <button id="btnSaveStatus" class="btn btn-primary" type="submit">Salvar status</button>
+            <button id="btnSaveStatus" class="btn btn-primary" type="submit">Salvar alterações</button>
           </div>
         </form>
       </div>
@@ -1540,13 +1658,91 @@
 
     let currentUser = null;
     let currentProfile = null;
+    const LANGUAGE_CATALOG = [
+      {
+        code: "en",
+        short: "EN",
+        label: "Inglês",
+        nativeLabel: "English",
+        pillCls: "lang-en",
+        status: "active",
+        book: "English Grammar in Use",
+        unitWord: "Unit",
+        unitPlural: "Units",
+        startKey: "startUnit",
+        maxKey: "maxUnitAllowed",
+        cefrKey: "cefrLevel",
+        placementHref: "./nivelamento.html",
+        exercisesHref: "./index.html"
+      },
+      {
+        code: "es",
+        short: "ES",
+        label: "Espanhol",
+        nativeLabel: "Español",
+        pillCls: "lang-es",
+        status: "active",
+        book: "Gramática y Práctica de Español para Brasileños",
+        unitWord: "Unidad",
+        unitPlural: "Unidades",
+        startKey: "esStartUnit",
+        maxKey: "esMaxUnitAllowed",
+        cefrKey: "esCefrLevel",
+        placementHref: "./nivelamento-es.html",
+        exercisesHref: ""
+      },
+      {
+        code: "it",
+        short: "IT",
+        label: "Italiano",
+        nativeLabel: "Italiano",
+        pillCls: "lang-it",
+        status: "soon",
+        book: "Trilha em preparação",
+        unitWord: "Unità",
+        unitPlural: "Unità",
+        startKey: "itStartUnit",
+        maxKey: "itMaxUnitAllowed",
+        cefrKey: "itCefrLevel",
+        placementHref: "",
+        exercisesHref: ""
+      }
+    ];
+    const LANG_BY_CODE = Object.fromEntries(LANGUAGE_CATALOG.map((l) => [l.code, l]));
+    const VALID_LANG_CODES = LANGUAGE_CATALOG.map((l) => l.code);
+
+    function resolveStudentLanguages(acc) {
+      if (acc && Array.isArray(acc.languages)) {
+        const cleaned = VALID_LANG_CODES.filter((c) => acc.languages.includes(c));
+        if (cleaned.length) return cleaned;
+      }
+      const inferred = ["en"];
+      if (acc) {
+        LANGUAGE_CATALOG.forEach((l) => {
+          if (l.code === "en") return;
+          if (acc[l.startKey] || acc[l.maxKey] || acc[l.cefrKey]) inferred.push(l.code);
+        });
+      }
+      return inferred;
+    }
+
+    function langPillHtml(code, showFull = false) {
+      const m = LANG_BY_CODE[code];
+      if (!m) return "";
+      const txt = showFull ? `${m.short} · ${m.label}` : m.short;
+      return `<span class="lang-pill ${m.pillCls}">${txt}</span>`;
+    }
+
     let currentCefrLevel = "";
+    let currentStudentAccess = null;
+    let currentLanguages = ["en"];
     let isFinanceHidden = false;
     let isCurrentStudentVip = false;
     let openPaymentsSummary = { overdue: 0, pending: 0, nextDue: "" };
     let calendarSnap = { updatedAt: "", recurringBusy: {} };
     let allStudents = [];
     let teacherBillingMap = {};
+    let teacherAccessMap = {};
     let selectedStudentUid = null;
     let isSelfSignup = false;
     let isRegistering = false;
@@ -1819,6 +2015,16 @@
     populateClassesSelect("obClassesPerWeek");
     populateClassesSelect("sfClassesPerWeek");
     renderAvailGrid("obAvailContainer", "ob");
+    $("obLangsGroup").innerHTML = LANGUAGE_CATALOG.map((l) => `
+      <label class="check-item">
+        <input type="checkbox" name="obLang" value="${l.code}" />
+        <span>${escapeHtml(l.label)}${l.status === "soon" ? ` <span class="badge badge-neutral" style="padding:1px 7px; font-size:0.68rem;">em breve</span>` : ""}</span>
+      </label>
+    `).join("");
+    $("tcFilterLang").innerHTML =
+      `<option value="all">Todos os idiomas</option>` +
+      LANGUAGE_CATALOG.map((l) => `<option value="${l.code}">${l.short} · ${escapeHtml(l.label)}${l.status === "soon" ? " (em breve)" : ""}</option>`).join("") +
+      `<option value="en_es">EN + ES (ambos)</option>`;
 
     // Auth Listener
     onAuthStateChanged(auth, async (user) => {
@@ -1830,6 +2036,8 @@
       if (!user) {
         currentProfile = null;
         currentCefrLevel = "";
+        currentStudentAccess = null;
+        currentLanguages = ["en"];
         isFinanceHidden = false;
         isCurrentStudentVip = false;
         openPaymentsSummary = { overdue: 0, pending: 0, nextDue: "" };
@@ -1859,9 +2067,13 @@
           const st = currentProfile.accountStatus || "active";
           try {
             const accSnap = await getDoc(doc(db, "studentAccess", user.uid));
-            const lvl = accSnap.exists() ? (accSnap.data().cefrLevel || "") : "";
+            currentStudentAccess = accSnap.exists() ? (accSnap.data() || {}) : null;
+            currentLanguages = resolveStudentLanguages(currentStudentAccess);
+            const lvl = currentStudentAccess?.cefrLevel || "";
             currentCefrLevel = CEFR_NAMES[lvl] ? lvl : "";
           } catch {
+            currentStudentAccess = null;
+            currentLanguages = ["en"];
             currentCefrLevel = "";
           }
           await loadFinanceStatus(user.uid, st);
@@ -1959,6 +2171,13 @@
         return;
       }
 
+      const obReqLangs = collectCheckedValues("obLang").filter((c) => VALID_LANG_CODES.includes(c));
+      if (!obReqLangs.length) {
+        $("step2Error").textContent = "Selecione pelo menos um idioma de interesse.";
+        $("step2Error").classList.remove("hidden");
+        return;
+      }
+
       const typedEmail = $("obEmail").value.trim().toLowerCase();
       if (isSelfSignup) {
         const confirmEmail = $("obEmailConfirm").value.trim().toLowerCase();
@@ -2010,6 +2229,7 @@
           phone: $("obPhone").value.trim(),
           birthDate: $("obBirthDate").value || "",
           interests: collectCheckedValues("obInterest"),
+          requestedLanguages: obReqLangs,
           missedOpportunity: missedVal === "sim" ? true : missedVal === "nao" ? false : null,
           address: {
             street: $("obStreet").value.trim(),
@@ -2037,6 +2257,8 @@
         const refreshed = await getDoc(doc(db, "profiles", userToSave.uid));
         currentProfile = refreshed.data();
         currentCefrLevel = "";
+        currentStudentAccess = null;
+        currentLanguages = obReqLangs.length ? obReqLangs : ["en"];
         isFinanceHidden = false;
         isCurrentStudentVip = false;
         openPaymentsSummary = { overdue: 0, pending: 0, nextDue: "" };
@@ -2134,18 +2356,118 @@
       setLinkDisabled($("sideEvalLink"), disableFinance);
       setLinkDisabled($("sdEvalBtn"), disableFinance);
 
-      setLinkDisabled($("topExercisesLink"), disableStudy);
-      setLinkDisabled($("sideExercisesLink"), disableStudy);
-      setLinkDisabled($("sdExercisesBtn"), disableStudy);
-      setLinkDisabled($("sideLevelingLink"), disableLeveling);
+      const hasEn = currentLanguages.includes("en");
+      const hasEs = currentLanguages.includes("es");
+
+      setLinkDisabled($("topExercisesLink"), disableStudy || !hasEn);
+      setLinkDisabled($("sideExercisesLink"), disableStudy || !hasEn);
+      $("sideExercisesLink").title = hasEn ? "" : "Exercícios de espanhol em breve";
+      $("sdExercisesBtn").classList.toggle("hidden", !hasEn);
+      setLinkDisabled($("sdExercisesBtn"), disableStudy || !hasEn);
+
+      const sdPlacEs = $("sdPlacementEsBtn");
+      if (sdPlacEs) {
+        sdPlacEs.classList.toggle("hidden", !hasEs);
+        sdPlacEs.classList.toggle("btn-primary", hasEs && !hasEn);
+        setLinkDisabled(sdPlacEs, disableLeveling);
+      }
+
+      const sideLev = $("sideLevelingLink");
+      const sideLevEs = $("sideLevelingEsLink");
+      if (hasEn && hasEs) {
+        sideLev.href = "./nivelamento.html";
+        sideLev.textContent = "📝 Leveling Test (EN)";
+        sideLevEs.href = "./nivelamento-es.html";
+        sideLevEs.textContent = "📝 Leveling Test (ES)";
+        sideLevEs.classList.remove("hidden");
+        setLinkDisabled(sideLev, disableLeveling);
+        setLinkDisabled(sideLevEs, disableLeveling);
+      } else if (hasEs) {
+        sideLev.href = "./nivelamento-es.html";
+        sideLev.textContent = "📝 Leveling Test (ES)";
+        sideLevEs.classList.add("hidden");
+        setLinkDisabled(sideLev, disableLeveling);
+      } else {
+        sideLev.href = "./nivelamento.html";
+        sideLev.textContent = "📝 Leveling Test";
+        sideLevEs.classList.add("hidden");
+        setLinkDisabled(sideLev, disableLeveling);
+      }
+
       document.querySelectorAll(".student-mat-link").forEach((el) => setLinkDisabled(el, disableStudy));
+
+      // Dynamic Placement Test buttons when accountStatus === "placement"
+      const spActions = $("spPlacementActions");
+      if (spActions) {
+        const placBtns = [];
+        if (hasEn) placBtns.push(`<a class="btn btn-primary" href="./nivelamento.html">Fazer / ver Placement Test (Inglês) →</a>`);
+        if (hasEs) placBtns.push(`<a class="btn btn-primary" href="./nivelamento-es.html">Fazer / ver Placement Test (Espanhol) →</a>`);
+        if (!placBtns.length) placBtns.push(`<a class="btn btn-primary" href="./nivelamento.html">Fazer / ver meu Placement Test →</a>`);
+        spActions.innerHTML = placBtns.join("") + `<button id="spGoAccountBtn" class="btn" type="button">Ver meus dados e agenda</button>`;
+      }
+
+      // Dynamic terms leveling links
+      const termsLev = $("stTermsLevelingLinks");
+      if (termsLev) {
+        const tLinks = [];
+        if (hasEn) tLinks.push(`<a href="./nivelamento.html" style="color:var(--primary); font-weight:700;">Placement Test (Inglês)</a>`);
+        if (hasEs) tLinks.push(`<a href="./nivelamento-es.html" style="color:var(--primary); font-weight:700;">Placement Test (Espanhol)</a>`);
+        termsLev.innerHTML = tLinks.length
+          ? `acompanhe o status ou o resultado liberado diretamente em ${tLinks.join(" e ")}.`
+          : `acompanhe o status ou o resultado liberado diretamente na página do <a href="./nivelamento.html" style="color:var(--primary); font-weight:700;">Placement Test</a>.`;
+      }
+
+      // Dashboard "Meus Idiomas" card
+      const pillsEl = $("sdLanguagesPills");
+      const gridEl = $("sdLanguagesGrid");
+      const acc = currentStudentAccess || {};
+      if (pillsEl) pillsEl.innerHTML = currentLanguages.map((c) => langPillHtml(c, true)).join("");
+      if (gridEl) {
+        gridEl.innerHTML = currentLanguages.map((code) => {
+          const metaL = LANG_BY_CODE[code];
+          if (!metaL) return "";
+          const lCefr = acc[metaL.cefrKey] || "";
+          const lStart = acc[metaL.startKey];
+          const lMax = acc[metaL.maxKey] || lStart;
+          const cefrBadgeHtml = lCefr && CEFR_NAMES[lCefr]
+            ? `<span class="cefr-pill cefr-${lCefr}" style="font-size:0.71rem; padding:2px 8px;">${lCefr}</span>`
+            : (metaL.status === "soon" ? `<span class="badge badge-neutral" style="font-size:0.69rem; padding:2px 8px;">Em breve</span>` : `<span class="badge badge-neutral" style="font-size:0.69rem; padding:2px 8px;">Nível a definir</span>`);
+          const unitsTxt = lStart
+            ? `${metaL.unitPlural} ${escapeHtml(lStart)}–${escapeHtml(lMax)} liberadas`
+            : (metaL.status === "soon" ? "Conteúdos e nivelamento em preparação." : "Nivelamento disponível para definir seu ponto de partida.");
+          const acts = [];
+          if (metaL.exercisesHref && hasEn && code === "en") {
+            acts.push(`<a class="btn btn-sm btn-primary" href="${metaL.exercisesHref}">Exercícios</a>`);
+          }
+          if (metaL.placementHref) {
+            acts.push(`<a class="btn btn-sm" href="${metaL.placementHref}">Placement Test</a>`);
+          }
+          if (code === "es") {
+            acts.push(`<span class="badge badge-neutral" style="font-size:0.7rem;">Exercícios em breve</span>`);
+          }
+          return `
+            <div class="lang-card">
+              <div class="lang-card-head">
+                ${langPillHtml(code, true)}
+                ${cefrBadgeHtml}
+              </div>
+              <div class="lang-card-meta"><strong>${escapeHtml(metaL.book)}</strong><br>${unitsTxt}</div>
+              ${acts.length ? `<div class="lang-card-actions">${acts.join("")}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
 
       // CEFR badge on dashboard library card
       const cefrEl = $("sdCefrBadge");
       if (cefrEl) {
-        if (currentCefrLevel && CEFR_NAMES[currentCefrLevel]) {
+        const esCefr = acc.esCefrLevel || "";
+        if (hasEn && currentCefrLevel && CEFR_NAMES[currentCefrLevel]) {
           cefrEl.className = `cefr-pill cefr-${currentCefrLevel}`;
-          cefrEl.textContent = `${currentCefrLevel} — ${CEFR_NAMES[currentCefrLevel]}`;
+          cefrEl.textContent = `${hasEs ? "EN: " : ""}${currentCefrLevel} — ${CEFR_NAMES[currentCefrLevel]}`;
+        } else if (hasEs && esCefr && CEFR_NAMES[esCefr]) {
+          cefrEl.className = `cefr-pill cefr-${esCefr}`;
+          cefrEl.textContent = `ES: ${esCefr} — ${CEFR_NAMES[esCefr]}`;
         } else {
           cefrEl.className = "badge badge-neutral";
           cefrEl.textContent = "Nível a definir";
@@ -2157,9 +2479,10 @@
       $("sdClasses").textContent = p.classesPerWeek ? `${p.classesPerWeek}x / sem.` : "—";
       $("sdPlan").textContent = p.paymentPlan || "—";
       const stuVipBadge = isCurrentStudentVip
-     ? ` <span class="badge badge-vip" style="margin-left:8px; vertical-align:middle;">★VIP</span>`
-     : "";
-   $("sdWelcome").innerHTML = `Olá, ${escapeHtml(p.firstName || "aluno(a)")}! ${stuVipBadge}`;
+        ? ` <span class="badge badge-vip" style="margin-left:6px; vertical-align:middle;">★VIP</span>`
+        : "";
+      const stuLangBadges = currentLanguages.map((c) => langPillHtml(c, false)).join(" ");
+      $("sdWelcome").innerHTML = `Olá, ${escapeHtml(p.firstName || "aluno(a)")}! ${stuLangBadges}${stuVipBadge}`;
    $("sdAvailSummary").innerHTML = formatAvailHtml(p.availability);
 
    // Profile tab
@@ -2204,7 +2527,9 @@
       btn.addEventListener("click", () => switchStudentNav(btn.dataset.snav));
     });
     $("sdGoAccountBtn").addEventListener("click", () => switchStudentNav("account"));
-    $("spGoAccountBtn").addEventListener("click", () => switchStudentNav("account"));
+    $("spPlacementActions").addEventListener("click", (e) => {
+      if (e.target.closest("#spGoAccountBtn")) switchStudentNav("account");
+    });
 
     // Student pill tabs
     document.querySelectorAll("[data-stab]").forEach((tab) => {
@@ -2296,12 +2621,15 @@
     async function loadAllStudents() {
       $("tcTableBody").innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Carregando alunos...</td></tr>`;
       try {
-        const [snap, bpSnap] = await Promise.all([
+        const [snap, bpSnap, accSnap] = await Promise.all([
           getDocs(collection(db, "profiles")),
-          getDocs(collection(db, "billingProfiles")).catch(() => null)
+          getDocs(collection(db, "billingProfiles")).catch(() => null),
+          getDocs(collection(db, "studentAccess")).catch(() => null)
         ]);
         teacherBillingMap = {};
         if (bpSnap) bpSnap.forEach((d) => { teacherBillingMap[d.id] = d.data(); });
+        teacherAccessMap = {};
+        if (accSnap) accSnap.forEach((d) => { teacherAccessMap[d.id] = d.data(); });
         const orderRank = { pending: 0, placement: 1, active: 2, paused: 3, inactive: 4 };
         allStudents = snap.docs
           .map((d) => ({ uid: d.id, ...d.data() }))
@@ -2331,11 +2659,18 @@
 
       const q = $("tcSearch").value.trim().toLowerCase();
       const filter = $("tcFilterStatus").value;
+      const langFilter = $("tcFilterLang").value;
       const filtered = allStudents.filter((s) => {
         const st = s.accountStatus || "active";
         if (filter === "vip") {
           if (!teacherBillingMap[s.uid]?.isVip) return false;
         } else if (filter !== "all" && st !== filter) {
+          return false;
+        }
+        const stuLangs = resolveStudentLanguages(teacherAccessMap[s.uid]);
+        if (langFilter === "en_es") {
+          if (!(stuLangs.includes("en") && stuLangs.includes("es"))) return false;
+        } else if (langFilter !== "all" && !stuLangs.includes(langFilter)) {
           return false;
         }
         if (!q) return true;
@@ -2358,12 +2693,14 @@
         const vipBadge = teacherBillingMap[s.uid]?.isVip
           ? ` <span class="badge badge-vip" style="margin-left:4px;">★VIP</span>`
           : "";
+        const stuLangs = resolveStudentLanguages(teacherAccessMap[s.uid]);
+        const langBadges = stuLangs.map((c) => langPillHtml(c, false)).join(" ");
         const quickBtn = st === "pending"
           ? `<button class="btn btn-sm btn-primary" data-approve-placement="${escapeHtml(s.uid)}" type="button">Liberar Teste</button>`
           : "";
         return `
           <tr>
-            <td><strong>${escapeHtml(s.firstName)} ${escapeHtml(s.lastName)}</strong>${vipBadge}<br><span style="color:var(--muted);font-size:0.82rem;">${escapeHtml(s.email)}</span></td>
+            <td><strong>${escapeHtml(s.firstName)} ${escapeHtml(s.lastName)}</strong> ${langBadges}${vipBadge}<br><span style="color:var(--muted);font-size:0.82rem;">${escapeHtml(s.email)}</span></td>
             <td>${phoneHtml}</td>
             <td>${escapeHtml(s.paymentPlan || "—")}<br><span style="color:var(--muted);font-size:0.82rem;">${s.classesPerWeek ? `${s.classesPerWeek}x/sem.` : "—"}</span></td>
             <td><span class="badge ${meta.cls}">${meta.label}</span></td>
@@ -2399,6 +2736,21 @@
             updatedAt: serverTimestamp()
           };
           await updateDoc(doc(db, "profiles", uid), updates);
+          if (!Array.isArray(teacherAccessMap[uid]?.languages) || !teacherAccessMap[uid].languages.length) {
+            const reqLangs = Array.isArray(stu.requestedLanguages)
+              ? VALID_LANG_CODES.filter((c) => stu.requestedLanguages.includes(c))
+              : [];
+            const initLangs = reqLangs.length ? reqLangs : ["en"];
+            const accInit = {
+              uid,
+              studentName: `${stu.firstName || ""} ${stu.lastName || ""}`.trim() || stu.email || "Sem nome",
+              studentEmail: stu.email || "",
+              languages: initLangs,
+              updatedAt: serverTimestamp()
+            };
+            await setDoc(doc(db, "studentAccess", uid), accInit, { merge: true });
+            teacherAccessMap[uid] = { ...(teacherAccessMap[uid] || {}), ...accInit };
+          }
           stu.accountStatus = "placement";
           stu.statusNote = "";
           renderTeacherTable();
@@ -2429,6 +2781,7 @@
         ["Telefone", s.phone || "—"],
         ["Data de Nascimento", formatDateBR(s.birthDate)],
         ["Interesses", Array.isArray(s.interests) && s.interests.length ? s.interests.join(", ") : "—"],
+        ["Idioma(s) no cadastro", Array.isArray(s.requestedLanguages) && s.requestedLanguages.length ? s.requestedLanguages.map((c) => LANG_BY_CODE[c]?.label || c).join(", ") : "—"],
         ["Perdeu oportunidade por inglês?", missedTxt],
         ["Aulas por semana", s.classesPerWeek ? `${s.classesPerWeek}x` : "—"],
         ["Plano desejado", s.paymentPlan || "—"],
@@ -2439,6 +2792,51 @@
         ([k, v]) => `<div><div class="kv-label">${escapeHtml(k)}</div><div class="kv-value">${escapeHtml(v)}</div></div>`
       ).join("");
       $("mdAvail").innerHTML = formatAvailHtml(s.availability);
+
+      const acc = teacherAccessMap[uid] || null;
+      const hasSavedLangs = Array.isArray(acc?.languages) && acc.languages.length > 0;
+      const reqLangs = Array.isArray(s.requestedLanguages)
+        ? VALID_LANG_CODES.filter((c) => s.requestedLanguages.includes(c))
+        : [];
+      const activeLangs = hasSavedLangs
+        ? VALID_LANG_CODES.filter((c) => acc.languages.includes(c))
+        : (reqLangs.length ? reqLangs : resolveStudentLanguages(acc));
+
+      const reqHint = $("mdLangReqHint");
+      if (!hasSavedLangs && reqLangs.length) {
+        reqHint.textContent = `Pré-marcado com o pedido feito no cadastro (${reqLangs.map((c) => LANG_BY_CODE[c]?.label || c).join(", ")}). Clique em "Salvar alterações" para confirmar em studentAccess.`;
+        reqHint.classList.remove("hidden");
+      } else {
+        reqHint.classList.add("hidden");
+      }
+
+      $("mdLangsGroup").innerHTML = LANGUAGE_CATALOG.map((l) => {
+        const checked = activeLangs.includes(l.code) ? "checked" : "";
+        const soonBadge = l.status === "soon" ? ` <span class="badge badge-neutral" style="padding:1px 6px; font-size:0.67rem;">em breve</span>` : "";
+        return `
+          <label class="lang-enable-card">
+            <input type="checkbox" name="mdLang" value="${l.code}" ${checked} />
+            <div class="lang-enable-info">
+              <strong>${l.short} · ${escapeHtml(l.label)}</strong>${soonBadge}<br>
+              <span>${escapeHtml(l.book)}</span>
+            </div>
+          </label>`;
+      }).join("");
+
+      $("mdLangsSummary").innerHTML = LANGUAGE_CATALOG
+        .filter((l) => activeLangs.includes(l.code))
+        .map((l) => {
+          const stU = acc?.[l.startKey];
+          const mxU = acc?.[l.maxKey] || stU;
+          const cf = acc?.[l.cefrKey] || "";
+          const progressTxt = stU
+            ? `${l.unitPlural} ${escapeHtml(stU)}–${escapeHtml(mxU)}${cf ? ` • ${escapeHtml(cf)}` : ""}`
+            : (l.status === "soon" ? "Módulo em preparação" : "Sem nivelamento publicado");
+          const linkHtml = l.status === "active"
+            ? `<a class="btn btn-sm" style="padding:3px 10px; font-size:0.74rem;" href="./nivelamento-professor.html?lang=${l.code}">Nivelamento ${l.short} ↗</a>`
+            : "";
+          return `<div class="lang-summary-row"><span>${langPillHtml(l.code, true)} &nbsp;${progressTxt}</span>${linkHtml}</div>`;
+        }).join("");
 
       $("mdStatusSelect").value = s.accountStatus || "active";
       $("mdReturnDate").value = s.returnDate || "";
@@ -2454,24 +2852,43 @@
     $("statusForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!selectedStudentUid) return;
+      const selectedLangs = Array.from(document.querySelectorAll('input[name="mdLang"]:checked'))
+        .map((el) => el.value)
+        .filter((c) => VALID_LANG_CODES.includes(c));
+      if (!selectedLangs.length) {
+        alert("Selecione pelo menos um idioma habilitado para este aluno.");
+        return;
+      }
       $("btnSaveStatus").disabled = true;
-      const updates = {
+      const stu = allStudents.find((s) => s.uid === selectedStudentUid);
+      const profUpdates = {
         accountStatus: $("mdStatusSelect").value,
         returnDate: $("mdReturnDate").value || "",
         statusNote: $("mdStatusNote").value.trim(),
         statusUpdatedAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       };
+      const accUpdates = {
+        uid: selectedStudentUid,
+        studentName: `${stu?.firstName || ""} ${stu?.lastName || ""}`.trim() || stu?.email || "Sem nome",
+        studentEmail: stu?.email || "",
+        languages: selectedLangs,
+        updatedAt: serverTimestamp()
+      };
       try {
-        await updateDoc(doc(db, "profiles", selectedStudentUid), updates);
+        await Promise.all([
+          updateDoc(doc(db, "profiles", selectedStudentUid), profUpdates),
+          setDoc(doc(db, "studentAccess", selectedStudentUid), accUpdates, { merge: true })
+        ]);
         const idx = allStudents.findIndex((s) => s.uid === selectedStudentUid);
-        if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...updates };
+        if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...profUpdates };
+        teacherAccessMap[selectedStudentUid] = { ...(teacherAccessMap[selectedStudentUid] || {}), ...accUpdates };
         renderTeacherTable();
         $("studentModal").classList.add("hidden");
-        showToast("Status do aluno atualizado!");
+        showToast(`Alterações salvas (${selectedLangs.map((c) => LANG_BY_CODE[c]?.short || c).join(" + ")})!`);
       } catch (err) {
         console.error(err);
-        alert("Erro ao atualizar status.");
+        alert("Erro ao atualizar status ou idiomas do aluno.");
       } finally {
         $("btnSaveStatus").disabled = false;
       }
@@ -2479,6 +2896,7 @@
 
     $("tcSearch").addEventListener("input", renderTeacherTable);
     $("tcFilterStatus").addEventListener("change", renderTeacherTable);
+    $("tcFilterLang").addEventListener("change", renderTeacherTable);
     $("btnRefreshStudents").addEventListener("click", loadAllStudents);
 
     // CSV Export (Excel PT-BR friendly)
@@ -2493,18 +2911,29 @@
         "Nome", "Sobrenome", "E-mail", "Telefone", "Data Nascimento",
         "Interesses", "Perdeu Oportunidade", "Endereco", "Complemento",
         "Cidade", "Estado", "CEP", "Aulas/Semana", "Plano",
-        "Disponibilidade", "Status", "Previsao Retorno", "Observacao",
+        "Disponibilidade", "Status", "Idiomas Habilitados", "Idiomas Solicitados",
+        "Nivel EN", "Units EN", "Nivel ES", "Unidades ES",
+        "Previsao Retorno", "Observacao",
         "Termo Versao", "Termo Aceito Em"
       ];
-      const rows = allStudents.map((s) => [
-        s.firstName, s.lastName, s.email, s.phone, formatDateBR(s.birthDate),
-        (s.interests || []).join(", "),
-        s.missedOpportunity === true ? "Sim" : s.missedOpportunity === false ? "Não" : "",
-        s.address?.street, s.address?.complement, s.address?.city, s.address?.state, s.address?.zip,
-        s.classesPerWeek, s.paymentPlan, formatAvailPlain(s.availability),
-        statusMeta(s.accountStatus).label, formatDateBR(s.returnDate), s.statusNote,
-        s.termsAccepted?.version, formatTimestampBR(s.termsAccepted?.acceptedAt)
-      ].map(csvCell).join(";"));
+      const rows = allStudents.map((s) => {
+        const acc = teacherAccessMap[s.uid] || {};
+        const langsTxt = resolveStudentLanguages(acc).map((c) => LANG_BY_CODE[c]?.short || c).join(", ");
+        const reqTxt = Array.isArray(s.requestedLanguages) ? s.requestedLanguages.map((c) => LANG_BY_CODE[c]?.short || c).join(", ") : "";
+        const enUnits = acc.startUnit ? `${acc.startUnit}-${acc.maxUnitAllowed || acc.startUnit}` : "";
+        const esUnits = acc.esStartUnit ? `${acc.esStartUnit}-${acc.esMaxUnitAllowed || acc.esStartUnit}` : "";
+        return [
+          s.firstName, s.lastName, s.email, s.phone, formatDateBR(s.birthDate),
+          (s.interests || []).join(", "),
+          s.missedOpportunity === true ? "Sim" : s.missedOpportunity === false ? "Não" : "",
+          s.address?.street, s.address?.complement, s.address?.city, s.address?.state, s.address?.zip,
+          s.classesPerWeek, s.paymentPlan, formatAvailPlain(s.availability),
+          statusMeta(s.accountStatus).label, langsTxt, reqTxt,
+          acc.cefrLevel || "", enUnits, acc.esCefrLevel || "", esUnits,
+          formatDateBR(s.returnDate), s.statusNote,
+          s.termsAccepted?.version, formatTimestampBR(s.termsAccepted?.acceptedAt)
+        ].map(csvCell).join(";");
+      });
 
       const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...rows].join("\r\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
