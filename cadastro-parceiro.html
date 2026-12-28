@@ -1,1 +1,1321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Professor Parceiro — LK English Classes</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #eaf1fc;
+      --info-text: #1c3d7d;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sm { padding: 7px 14px; font-size: 0.83rem; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger {
+      color: var(--bad-text);
+      border-color: #f2bdbd;
+      background: #fff9f9;
+    }
+    .btn-danger:hover { background: var(--bad-bg); }
+
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 28px 18px 54px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #142c5c 0%, #1c3d7d 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 26px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(244, 197, 49, 0.15);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffe380;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: 1.52rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.94rem;
+      max-width: 60ch;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pill {
+      font-size: 0.78rem;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .sec-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vis-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .vis-pub { background: var(--info-bg); color: var(--info-text); }
+    .vis-priv { background: var(--warn-bg); color: var(--warn-text); }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .fl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .fl .req { color: #c02828; }
+    .fl .opt { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.12);
+    }
+    textarea.input { resize: vertical; min-height: 88px; }
+    .char-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+    .field-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Avatar upload & live mini preview */
+    .avatar-uploader {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #e1e8f5;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.45rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2.5px solid #cbd7ed;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-body {
+      flex: 1;
+      min-width: 200px;
+    }
+    .avatar-name-prev {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .avatar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .avatar-status {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+    .avatar-status.is-err { color: var(--bad-text); font-weight: 600; }
+    .avatar-status.is-ok { color: var(--ok-text); font-weight: 600; }
+
+    /* Pill checkboxes */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-opt {
+      position: relative;
+      display: inline-flex;
+      cursor: pointer;
+    }
+    .chip-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .chip-opt span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .chip-opt:hover span { border-color: #b7c3da; }
+    .chip-opt input:checked + span {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .chip-opt input:focus-visible + span {
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.22);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    .opt-box {
+      background: #fafbfd;
+      border: 1px dashed #c8d2e5;
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-top: 4px;
+    }
+    .opt-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .consent-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 2px;
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .alert-bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid #f4c6c6; }
+    .alert-info { background: var(--info-bg); color: var(--info-text); border: 1px solid #cbd8f3; }
+
+    .submit-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .submit-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hp-wrap {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Success */
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .success-avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 8px;
+    }
+    .summary-list {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      display: grid;
+      gap: 8px;
+      font-size: 0.89rem;
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 6px;
+    }
+    .summary-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .summary-item span:first-child { color: var(--muted); flex-shrink: 0; }
+    .summary-item strong { text-align: right; color: var(--primary); word-break: break-word; }
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 620px) {
+      .topbar { padding: 0 14px; height: 62px; }
+      .brand { font-size: 0.92rem; gap: 9px; }
+      .brand-badge { width: 38px; height: 38px; }
+      .wrap { padding: 18px 14px 40px; }
+      .hero { padding: 20px 18px; }
+      .hero h1 { font-size: 1.32rem; }
+      .card { padding: 18px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .summary-item { flex-direction: column; gap: 2px; }
+      .summary-item strong { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span>LK English Classes</span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-tag">Rede de Teachers Parceiros</div>
+      <h1>Cadastro de Professor(a) Parceiro(a)</h1>
+      <p>Preencha seu perfil de apresentação e sua disponibilidade para receber indicações de alunos da LK English Classes. Tudo leva menos de 3 minutos.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">📸 Foto com recorte automático</span>
+        <span class="hero-pill">🔒 Dados pessoais protegidos (LGPD)</span>
+        <span class="hero-pill">✓ Revisão manual antes de publicar</span>
+      </div>
+    </section>
+
+    <div id="viewForm">
+      <form id="partnerForm" novalidate>
+        <!-- Honeypot anti-bot -->
+        <div class="hp-wrap" aria-hidden="true">
+          <label for="hpWebsite">Website</label>
+          <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- Seção 1: Foto e apresentação pública -->
+        <div class="card">
+          <div class="sec-head">
+            <div class="sec-title"><span class="sec-num">1</span> Apresentação pública</div>
+            <span class="vis-badge vis-pub">Exibido após aprovação</span>
+          </div>
+          <p class="sec-sub">Essas informações aparecem para alunos interessados quando o seu perfil estiver publicado pelo Léo.</p>
+
+          <div class="avatar-uploader">
+            <div id="prevAvatar" class="avatar">PR</div>
+            <div class="avatar-body">
+              <div id="prevName" class="avatar-name-prev">Seu nome de exibição</div>
+              <div style="font-size:0.8rem; color:var(--muted);">Foto de perfil opcional (recomendada para transmitir confiança nas indicações).</div>
+              <div class="avatar-actions">
+                <input id="inpPhoto" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                <button id="btnPickPhoto" class="btn btn-sm" type="button">Adicionar foto</button>
+                <button id="btnRemovePhoto" class="btn btn-sm btn-danger hidden" type="button">Remover foto</button>
+              </div>
+              <div id="photoStatus" class="avatar-status">JPG, PNG ou WebP · Recorte quadrado automático (180×180, metadados da câmera removidos).</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpDisplayName"><span>Nome de exibição <span class="req">*</span></span><span class="opt">Como prefere aparecer para os alunos</span></label>
+            <input id="inpDisplayName" class="input" type="text" maxlength="80" required placeholder="Ex.: Prof. Mariana Silva ou Teacher Rafa" />
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpBio"><span>Mini-bio de apresentação</span><span class="opt">Opcional</span></label>
+            <textarea id="inpBio" class="input" maxlength="500" placeholder="Conte brevemente sua abordagem, sotaque/vivência no idioma, certificações e o que os alunos mais gostam nas suas aulas..."></textarea>
+            <div id="bioCount" class="char-hint">0 / 500</div>
+          </div>
+        </div>
+
+        <!-- Seção 2: Idiomas, níveis e público -->
+        <div class="card">
+          <div class="sec-head">
+            <div class="sec-title"><span class="sec-num">2</span> Idiomas, níveis e público</div>
+            <span class="vis-badge vis-pub">Exibido após aprovação</span>
+          </div>
+          <p class="sec-sub">Marque tudo o que você costuma lecionar com conforto.</p>
+
+          <div class="field">
+            <label class="fl"><span>Idioma(s) que leciona <span class="req">*</span></span></label>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="languages" value="en" /><span>EN · Inglês</span></label>
+              <label class="chip-opt"><input type="checkbox" name="languages" value="es" /><span>ES · Espanhol</span></label>
+              <label class="chip-opt"><input type="checkbox" name="languages" value="it" /><span>IT · Italiano</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl"><span>Níveis CEFR atendidos <span class="req">*</span></span></label>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="levels" value="A1" /><span>A1</span></label>
+              <label class="chip-opt"><input type="checkbox" name="levels" value="A2" /><span>A2</span></label>
+              <label class="chip-opt"><input type="checkbox" name="levels" value="B1" /><span>B1</span></label>
+              <label class="chip-opt"><input type="checkbox" name="levels" value="B2" /><span>B2</span></label>
+              <label class="chip-opt"><input type="checkbox" name="levels" value="C1" /><span>C1</span></label>
+              <label class="chip-opt"><input type="checkbox" name="levels" value="C2" /><span>C2</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl"><span>Público / foco <span class="req">*</span></span></label>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="audience" value="Kids" /><span>Kids</span></label>
+              <label class="chip-opt"><input type="checkbox" name="audience" value="Teens" /><span>Teens</span></label>
+              <label class="chip-opt"><input type="checkbox" name="audience" value="Adultos" /><span>Adultos</span></label>
+              <label class="chip-opt"><input type="checkbox" name="audience" value="Negócios" /><span>Negócios / Carreira</span></label>
+              <label class="chip-opt"><input type="checkbox" name="audience" value="Viagens" /><span>Viagens</span></label>
+              <label class="chip-opt"><input type="checkbox" name="audience" value="Exames" /><span>Exames (IELTS/TOEFL/DELE)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção 3: Disponibilidade -->
+        <div class="card">
+          <div class="sec-head">
+            <div class="sec-title"><span class="sec-num">3</span> Disponibilidade para indicações</div>
+            <span class="vis-badge vis-pub">Exibido após aprovação</span>
+          </div>
+          <p class="sec-sub">Informe os turnos e dias em que costuma ter janelas livres para novos alunos.</p>
+
+          <div class="field">
+            <label class="fl"><span>Turnos com disponibilidade <span class="req">*</span></span></label>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Manhã" /><span>Manhã</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Tarde" /><span>Tarde</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Noite" /><span>Noite</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredShifts" value="Sábado" /><span>Sábado</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl"><span>Dias preferidos</span><span class="opt">Opcional</span></label>
+            <div class="chip-group">
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Seg" /><span>Seg</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Ter" /><span>Ter</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Qua" /><span>Qua</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Qui" /><span>Qui</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Sex" /><span>Sex</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Sáb" /><span>Sáb</span></label>
+              <label class="chip-opt"><input type="checkbox" name="preferredDays" value="Dom" /><span>Dom</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpAvailNote"><span>Detalhe rápido de horários</span><span class="opt">Opcional</span></label>
+            <input id="inpAvailNote" class="input" type="text" maxlength="200" placeholder="Ex.: Terças e quintas após as 19h, sábados pela manhã" />
+          </div>
+        </div>
+
+        <!-- Seção 4: Dados privados -->
+        <div class="card">
+          <div class="sec-head">
+            <div class="sec-title"><span class="sec-num">4</span> Dados de contato e parceria</div>
+            <span class="vis-badge vis-priv">🔒 Visível só para o Léo</span>
+          </div>
+          <p class="sec-sub">Esses dados são gravados em uma coleção privada restrita ao administrador — nunca aparecem para alunos ou leads.</p>
+
+          <div class="field">
+            <label class="fl" for="inpFullName"><span>Nome completo <span class="req">*</span></span></label>
+            <input id="inpFullName" class="input" type="text" maxlength="120" required autocomplete="name" placeholder="Seu nome civil completo" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="fl" for="inpWhatsapp"><span>WhatsApp (com DDD) <span class="req">*</span></span></label>
+              <input id="inpWhatsapp" class="input" type="tel" maxlength="30" required autocomplete="tel" placeholder="(21) 99999-9999" />
+            </div>
+            <div class="field">
+              <label class="fl" for="inpEmail"><span>E-mail <span class="req">*</span></span></label>
+              <input id="inpEmail" class="input" type="email" maxlength="160" required autocomplete="email" placeholder="professor@exemplo.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="fl" for="inpExperience"><span>Experiência / formação / certificações</span><span class="opt">Opcional</span></label>
+            <textarea id="inpExperience" class="input" maxlength="500" placeholder="Ex.: Formado(a) em Letras, 5 anos ensinando online, certificação Cambridge / CELTA / DELE, valor/hora de referência..."></textarea>
+            <div id="expCount" class="char-hint">0 / 500</div>
+          </div>
+
+          <div class="opt-box">
+            <div class="opt-box-title">Dados financeiros para repasse (opcionais agora)</div>
+            <p style="font-size:0.79rem; color:var(--muted); margin-bottom:10px;">Se preferir, deixe em branco e combine diretamente pelo WhatsApp ao fechar a primeira indicação.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label class="fl" for="inpTaxId"><span>CPF ou CNPJ</span><span id="taxBadge" class="badge hidden"></span></label>
+                <input id="inpTaxId" class="input" type="text" inputmode="numeric" maxlength="18" placeholder="000.000.000-00" />
+              </div>
+              <div class="field">
+                <label class="fl" for="inpPixType"><span>Tipo de chave PIX</span></label>
+                <select id="inpPixType" class="input">
+                  <option value="">Não informar agora</option>
+                  <option value="CPF/CNPJ">CPF / CNPJ</option>
+                  <option value="E-mail">E-mail</option>
+                  <option value="Telefone">Telefone</option>
+                  <option value="Aleatória">Chave aleatória</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top:0;">
+              <label class="fl" for="inpPixKey"><span>Chave PIX</span></label>
+              <input id="inpPixKey" class="input" type="text" maxlength="140" placeholder="Deixe em branco se preferir informar depois" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Consentimentos e envio -->
+        <div class="consent-box">
+          <label class="check-row">
+            <input id="chkConsentPrivacy" type="checkbox" required />
+            <span>
+              <strong>Autorizo o armazenamento dos meus dados e a exibição do meu perfil de apresentação após aprovação (LGPD).</strong>
+              <small>WhatsApp, e-mail, CPF/CNPJ e PIX ficam restritos ao administrador. Você pode pedir alteração ou exclusão a qualquer momento.</small>
+            </span>
+          </label>
+          <label id="lblConsentImage" class="check-row">
+            <input id="chkConsentImage" type="checkbox" />
+            <span>
+              <strong>Autorizo o uso da minha foto enviada</strong> para exibição junto ao meu perfil nas indicações da LK English Classes.
+              <small id="imgConsentHint">Obrigatório caso você envie uma foto acima.</small>
+            </span>
+          </label>
+        </div>
+
+        <div id="formError" class="alert alert-bad hidden" role="alert"></div>
+
+        <div class="submit-bar">
+          <button id="btnSubmit" class="btn btn-primary" type="submit" style="padding:13px 22px; font-size:0.98rem;">Enviar cadastro de parceiro</button>
+          <div class="submit-note">Seu perfil entra como <strong>Pendente</strong> e só fica visível após revisão e publicação pelo Léo.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tela de confirmação -->
+    <section id="viewSuccess" class="card hidden" style="text-align:center;">
+      <div class="success-icon">✓</div>
+      <h2 style="color:var(--primary); font-size:1.35rem; margin-bottom:6px;">Cadastro enviado com sucesso!</h2>
+      <p style="color:var(--muted); font-size:0.93rem;">Obrigado por fazer parte da rede de professores parceiros da LK English Classes. Seu perfil está como <strong>Pendente</strong> até a revisão e publicação pelo Léo.</p>
+
+      <div class="success-avatar-wrap">
+        <div id="sucAvatar" class="avatar">PR</div>
+        <strong id="sucDisplayName" style="color:var(--primary); font-size:1rem;">—</strong>
+      </div>
+
+      <div id="successSummary" class="summary-list" style="text-align:left;"></div>
+
+      <div class="alert alert-info" style="text-align:left; font-size:0.84rem;">
+        Quer agilizar? Copie o resumo abaixo e envie uma mensagem avisando o Léo no WhatsApp.
+      </div>
+
+      <div class="success-actions">
+        <button id="btnCopySummary" class="btn btn-primary" type="button">Copiar resumo do cadastro</button>
+        <button id="btnNewPartner" class="btn" type="button">Enviar outro cadastro</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      writeBatch,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const LANG_LABELS = { en: "EN · Inglês", es: "ES · Espanhol", it: "IT · Italiano" };
+    const PHOTO_DEFAULT_HINT = "JPG, PNG ou WebP · Recorte quadrado automático (180×180, metadados da câmera removidos).";
+    const PHOTO_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+    const PHOTO_MAX_INPUT_BYTES = 12 * 1024 * 1024;
+    const PHOTO_MAX_DATA_URL_LEN = 55000;
+    const PHOTO_SAFE_DATA_URL_RE = /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+    const COOLDOWN_KEY = "lk_partner_signup_last_ms";
+    const COOLDOWN_MS = 30000;
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+
+    let loadedAtMs = Date.now();
+    let currentPhotoDataUrl = "";
+    let photoBusy = false;
+    let lastSummaryText = "";
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function safeGetStorage(k) {
+      try { return localStorage.getItem(k); } catch { return null; }
+    }
+    function safeSetStorage(k, v) {
+      try { localStorage.setItem(k, v); } catch {}
+    }
+
+    function initials(name) {
+      const cleaned = String(name || "")
+        .replace(/^(prof\.?|teacher|dra?\.?)\s+/i, "")
+        .trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (!parts.length) return "PR";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function formatBrPhone(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 13);
+      if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+      if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      if (d.length === 13 && d.startsWith("55")) return `+55 (${d.slice(2, 4)}) ${d.slice(4, 9)}-${d.slice(9)}`;
+      if (d.length === 12 && d.startsWith("55")) return `+55 (${d.slice(2, 4)}) ${d.slice(4, 8)}-${d.slice(8)}`;
+      return raw.trim();
+    }
+
+    function formatTaxId(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 14);
+      if (d.length <= 11) {
+        return d
+          .replace(/^(\d{3})(\d)/, "$1.$2")
+          .replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3")
+          .replace(/\.(\d{3})(\d)/, ".$1-$2");
+      }
+      return d
+        .replace(/^(\d{2})(\d)/, "$1.$2")
+        .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+        .replace(/\.(\d{3})(\d)/, ".$1/$2")
+        .replace(/(\d{4})(\d)/, "$1-$2");
+    }
+
+    function isValidCPF(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (d.length !== 11 || /^(\d) {10}$/.test(d)) return false;
+      let sum = 0;
+      for (let i = 0; i < 9; i++) sum += Number(d[i]) * (10 - i);
+      let r = (sum * 10) % 11;
+      if (r === 10) r = 0;
+      if (r !== Number(d[9])) return false;
+      sum = 0;
+      for (let i = 0; i < 10; i++) sum += Number(d[i]) * (11 - i);
+      r = (sum * 10) % 11;
+      if (r === 10) r = 0;
+      return r === Number(d[10]);
+    }
+
+    function isValidCNPJ(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (d.length !== 14 || /^(\d) {13}$/.test(d)) return false;
+      const w1 = [5,4,3,2,9,8,7,6,5,4,3,2];
+      const w2 = [6,5,4,3,2,9,8,7,6,5,4,3,2];
+      let s1 = 0; for (let i = 0; i < 12; i++) s1 += Number(d[i]) * w1[i];
+      let r1 = s1 % 11; if ((r1 < 2 ? 0 : 11 - r1) !== Number(d[12])) return false;
+      let s2 = 0; for (let i = 0; i < 13; i++) s2 += Number(d[i]) * w2[i];
+      let r2 = s2 % 11; return (r2 < 2 ? 0 : 11 - r2) === Number(d[13]);
+    }
+
+    function sanitizeSource() {
+      const raw = new URLSearchParams(window.location.search).get("origem") || "direto";
+      return raw.replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 60) || "direto";
+    }
+
+    function getChecked(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+    }
+
+    function showError(msgHtml, allowHtml = false) {
+      const el = $("formError");
+      if (allowHtml) el.innerHTML = msgHtml;
+      else el.textContent = msgHtml;
+      el.classList.remove("hidden");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function hideError() {
+      $("formError").classList.add("hidden");
+      $("formError").textContent = "";
+    }
+
+    function setPhotoStatus(msg, kind = "") {
+      const el = $("photoStatus");
+      el.textContent = msg;
+      el.className = kind ? `avatar-status is-${kind}` : "avatar-status";
+    }
+
+    function renderAvatar(el, dataUrl, displayName) {
+      if (!el) return;
+      el.textContent = "";
+      if (dataUrl && PHOTO_SAFE_DATA_URL_RE.test(dataUrl)) {
+        const img = document.createElement("img");
+        img.src = dataUrl;
+        img.alt = `Foto de ${displayName || "perfil"}`;
+        img.onerror = () => { el.textContent = initials(displayName); };
+        el.appendChild(img);
+      } else {
+        el.textContent = initials(displayName);
+      }
+    }
+
+    function syncAvatarUI() {
+      const disp = $("inpDisplayName").value.trim() || $("inpFullName").value.trim();
+      $("prevName").textContent = disp || "Seu nome de exibição";
+      renderAvatar($("prevAvatar"), currentPhotoDataUrl, disp);
+      $("btnPickPhoto").textContent = currentPhotoDataUrl ? "Alterar foto" : "Adicionar foto";
+      $("btnPickPhoto").disabled = photoBusy;
+      $("btnRemovePhoto").classList.toggle("hidden", !currentPhotoDataUrl);
+      $("btnRemovePhoto").disabled = photoBusy;
+      $("imgConsentHint").textContent = currentPhotoDataUrl
+        ? "Obrigatório — você selecionou uma foto de perfil."
+        : "Obrigatório caso você envie uma foto acima.";
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(objUrl);
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error("Não foi possível ler a imagem selecionada."));
+        };
+        img.src = objUrl;
+      });
+    }
+
+    async function compressSquareAvatar(file) {
+      if (!PHOTO_ALLOWED_TYPES.has(file.type)) {
+        throw new Error("Formato não suportado. Escolha uma foto JPG, PNG ou WebP.");
+      }
+      if (file.size > PHOTO_MAX_INPUT_BYTES) {
+        throw new Error("A imagem é muito grande (máximo de 12 MB antes da compressão).");
+      }
+      const img = await loadImageFromFile(file);
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      if (!w || !h) {
+        throw new Error("Dimensões de imagem inválidas.");
+      }
+      const side = Math.min(w, h);
+      const sx = Math.floor((w - side) / 2);
+      const sy = h > w * 1.15 ? Math.floor((h - side) * 0.3) : Math.floor((h - side) / 2);
+
+      const attempts = [
+        { size: 180, mime: "image/webp", q: 0.78 },
+        { size: 180, mime: "image/jpeg", q: 0.80 },
+        { size: 180, mime: "image/jpeg", q: 0.65 },
+        { size: 140, mime: "image/jpeg", q: 0.65 },
+        { size: 140, mime: "image/jpeg", q: 0.50 }
+      ];
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Seu navegador não suporta recorte de imagem.");
+
+      for (const att of attempts) {
+        canvas.width = att.size;
+        canvas.height = att.size;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, att.size, att.size);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, att.size, att.size);
+        const out = canvas.toDataURL(att.mime, att.q);
+        if (out.startsWith(`data:${att.mime};base64,`) && out.length <= PHOTO_MAX_DATA_URL_LEN && PHOTO_SAFE_DATA_URL_RE.test(out)) {
+          return out;
+        }
+      }
+      throw new Error("Não foi possível comprimir esta foto abaixo do limite. Tente outra imagem.");
+    }
+
+    // Live UI listeners
+    $("inpDisplayName").addEventListener("input", syncAvatarUI);
+    $("inpFullName").addEventListener("input", syncAvatarUI);
+    $("inpBio").addEventListener("input", () => {
+      $("bioCount").textContent = `${$("inpBio").value.length} / 500`;
+    });
+    $("inpExperience").addEventListener("input", () => {
+      $("expCount").textContent = `${$("inpExperience").value.length} / 500`;
+    });
+    $("inpWhatsapp").addEventListener("blur", () => {
+      if ($("inpWhatsapp").value.trim()) $("inpWhatsapp").value = formatBrPhone($("inpWhatsapp").value);
+    });
+    $("inpTaxId").addEventListener("input", (e) => {
+      e.target.value = formatTaxId(e.target.value);
+      const d = e.target.value.replace(/\D/g, "");
+      const b = $("taxBadge");
+      if (!d) { b.className = "badge hidden"; b.textContent = ""; return; }
+      if (d.length === 11) {
+        const ok = isValidCPF(d);
+        b.className = `badge ${ok ? "badge-ok" : "badge-warn"}`;
+        b.textContent = ok ? "CPF válido" : "Confira";
+      } else if (d.length === 14) {
+        const ok = isValidCNPJ(d);
+        b.className = `badge ${ok ? "badge-ok" : "badge-warn"}`;
+        b.textContent = ok ? "CNPJ válido" : "Confira";
+      } else {
+        b.className = "badge badge-warn";
+        b.textContent = `${d.length} díg.`;
+      }
+    });
+
+    // Photo pick / remove
+    $("btnPickPhoto").addEventListener("click", () => {
+      if (photoBusy) return;
+      $("inpPhoto").value = "";
+      $("inpPhoto").click();
+    });
+
+    $("inpPhoto").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || photoBusy) return;
+      photoBusy = true;
+      syncAvatarUI();
+      setPhotoStatus("Ajustando e comprimindo a foto...");
+      try {
+        const dataUrl = await compressSquareAvatar(file);
+        currentPhotoDataUrl = dataUrl;
+        const approxKb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+        setPhotoStatus(`Foto pronta (~${approxKb} KB). Marque a autorização de uso de imagem abaixo antes de enviar.`, "ok");
+      } catch (err) {
+        console.error(err);
+        setPhotoStatus(err?.message || "Não foi possível preparar a foto. Tente outra imagem.", "err");
+      } finally {
+        photoBusy = false;
+        $("inpPhoto").value = "";
+        syncAvatarUI();
+      }
+    });
+
+    $("btnRemovePhoto").addEventListener("click", () => {
+      if (photoBusy) return;
+      currentPhotoDataUrl = "";
+      setPhotoStatus(PHOTO_DEFAULT_HINT);
+      syncAvatarUI();
+    });
+
+    // Submit
+    $("partnerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      if (photoBusy) {
+        showError("Aguarde a compressão da foto terminar antes de enviar.");
+        return;
+      }
+
+      // Honeypot check
+      if (($("hpWebsite").value || "").trim()) {
+        return;
+      }
+
+      // Simple anti-bot delay (< 1.5s)
+      if (Date.now() - loadedAtMs < 1500) {
+        showError("Aguarde um instante e clique em enviar novamente.");
+        return;
+      }
+
+      // Cooldown check
+      const lastMs = Number(safeGetStorage(COOLDOWN_KEY) || "0");
+      if (lastMs && Date.now() - lastMs < COOLDOWN_MS) {
+        const waitSec = Math.ceil((COOLDOWN_MS - (Date.now() - lastMs)) / 1000);
+        showError(`Recebemos um envio agora há pouco. Aguarde ${waitSec}s antes de enviar outro.`);
+        return;
+      }
+
+      const displayName = $("inpDisplayName").value.trim();
+      const bio = $("inpBio").value.trim();
+      const languages = getChecked("languages");
+      const levels = getChecked("levels");
+      const audience = getChecked("audience");
+      const preferredShifts = getChecked("preferredShifts");
+      const preferredDays = getChecked("preferredDays");
+      const availabilityNote = $("inpAvailNote").value.trim();
+
+      const fullName = $("inpFullName").value.trim();
+      const rawPhone = $("inpWhatsapp").value.trim();
+      const phoneDigits = rawPhone.replace(/\D/g, "");
+      const whatsapp = formatBrPhone(rawPhone);
+      const email = $("inpEmail").value.trim().toLowerCase();
+      const experienceNote = $("inpExperience").value.trim();
+      const taxRaw = $("inpTaxId").value.replace(/\D/g, "");
+      const taxId = taxRaw ? formatTaxId($("inpTaxId").value) : "";
+      const pixKey = $("inpPixKey").value.trim();
+      const pixType = pixKey ? ($("inpPixType").value || "Outra") : "";
+      const consentPrivacy = $("chkConsentPrivacy").checked;
+      const consentImage = $("chkConsentImage").checked;
+      const source = sanitizeSource();
+
+      if (displayName.length < 2) {
+        showError("Informe como prefere aparecer (Nome de exibição).");
+        $("inpDisplayName").focus();
+        return;
+      }
+      if (!languages.length) {
+        showError("Selecione pelo menos um idioma que você leciona.");
+        return;
+      }
+      if (!levels.length) {
+        showError("Selecione pelo menos um nível CEFR atendido.");
+        return;
+      }
+      if (!audience.length) {
+        showError("Selecione pelo menos um perfil de público/foco.");
+        return;
+      }
+      if (!preferredShifts.length) {
+        showError("Selecione pelo menos um turno com disponibilidade.");
+        return;
+      }
+      if (fullName.length < 2) {
+        showError("Informe seu nome completo na seção de dados privados.");
+        $("inpFullName").focus();
+        return;
+      }
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        showError("Informe um WhatsApp válido com DDD (ex.: (21) 99999-9999).");
+        $("inpWhatsapp").focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("Informe um e-mail válido na seção de dados privados.");
+        $("inpEmail").focus();
+        return;
+      }
+      if (taxRaw && taxRaw.length !== 11 && taxRaw.length !== 14) {
+        showError("Confira o CPF (11 dígitos) ou CNPJ (14 dígitos), ou deixe o campo em branco.");
+        $("inpTaxId").focus();
+        return;
+      }
+      if (!consentPrivacy) {
+        showError("Marque a autorização de armazenamento e uso dos dados (LGPD) para enviar.");
+        $("chkConsentPrivacy").focus();
+        return;
+      }
+      if (currentPhotoDataUrl && !consentImage) {
+        showError("Como você anexou uma foto, marque a autorização de uso de imagem (ou clique em Remover foto).");
+        $("chkConsentImage").focus();
+        return;
+      }
+
+      const pubRef = doc(collection(db, "partnerTeachersPublic"));
+      const partnerId = pubRef.id;
+      const privRef = doc(db, "partnerTeachersPrivate", partnerId);
+
+      const pubPayload = {
+        partnerId,
+        displayName: displayName.slice(0, 80),
+        photoDataUrl: currentPhotoDataUrl ? currentPhotoDataUrl : "",
+        languages: languages.slice(0, 5),
+        levels: levels.slice(0, 8),
+        audience: audience.slice(0, 8),
+        bio: bio.slice(0, 500),
+        preferredShifts: preferredShifts.slice(0, 6),
+        preferredDays: preferredDays.slice(0, 7),
+        availabilityNote: availabilityNote.slice(0, 200),
+        status: "pendente",
+        published: false,
+        consentProfile: true,
+        consentImage: Boolean(consentImage),
+        source,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+
+      const privPayload = {
+        partnerId,
+        displayName: displayName.slice(0, 80),
+        fullName: fullName.slice(0, 120),
+        email: email.slice(0, 160),
+        whatsapp: whatsapp.slice(0, 30),
+        whatsappDigits: phoneDigits.slice(0, 15),
+        pixKey: pixKey.slice(0, 140),
+        pixType: pixType.slice(0, 30),
+        taxId: taxId.slice(0, 24),
+        experienceNote: experienceNote.slice(0, 500),
+        commissionNote: "",
+        internalNotes: "",
+        consentPrivacy: true,
+        consentImage: Boolean(consentImage),
+        status: "pendente",
+        source,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+
+      const btn = $("btnSubmit");
+      btn.disabled = true;
+      btn.textContent = "Enviando cadastro...";
+
+      try {
+        const batch = writeBatch(db);
+        batch.set(pubRef, pubPayload);
+        batch.set(privRef, privPayload);
+        await batch.commit();
+        safeSetStorage(COOLDOWN_KEY, String(Date.now()));
+
+        const langTxt = pubPayload.languages.map((c) => LANG_LABELS[c] || c).join(", ");
+        const summaryRows = [
+          ["Nome de exibição", pubPayload.displayName],
+          ["Idiomas", langTxt],
+          ["Níveis CEFR", pubPayload.levels.join(", ")],
+          ["Público", pubPayload.audience.join(", ")],
+          ["Turnos", pubPayload.preferredShifts.join(", ")],
+          ...(pubPayload.preferredDays.length ? [["Dias", pubPayload.preferredDays.join(", ")]] : []),
+          ["Foto", pubPayload.photoDataUrl ? "Enviada (recorte 180×180)" : "Não enviada (usará iniciais)"],
+          ["Status inicial", "Pendente (aguardando aprovação)"]
+        ];
+        $("sucDisplayName").textContent = pubPayload.displayName;
+        renderAvatar($("sucAvatar"), pubPayload.photoDataUrl, pubPayload.displayName);
+        $("successSummary").innerHTML = summaryRows
+          .map(([k, v]) => `<div class="summary-item"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`)
+          .join("");
+
+        lastSummaryText = [
+          `Cadastro de Professor(a) Parceiro(a) — LK English Classes`,
+          `• Nome: ${pubPayload.displayName}`,
+          `• Idiomas: ${langTxt}`,
+          `• Níveis: ${pubPayload.levels.join(", ")}`,
+          `• Público: ${pubPayload.audience.join(", ")}`,
+          `• Turnos: ${pubPayload.preferredShifts.join(", ")}${pubPayload.preferredDays.length ? ` (${pubPayload.preferredDays.join("/")})` : ""}`,
+          ...(pubPayload.availabilityNote ? [`• Horários: ${pubPayload.availabilityNote}`] : []),
+          `• Foto enviada: ${pubPayload.photoDataUrl ? "Sim" : "Não"}`
+        ].join("\n");
+
+        $("viewForm").classList.add("hidden");
+        $("viewSuccess").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Erro ao salvar cadastro de parceiro:", err);
+        const isPerm = err?.code === "permission-denied";
+        showError(
+          isPerm
+            ? "Não foi possível gravar o cadastro agora (<code>permission-denied</code>). Peça ao Léo para confirmar se as regras das coleções <code>partnerTeachersPublic</code> e <code>partnerTeachersPrivate</code> já foram publicadas no Firebase."
+            : "Não foi possível enviar seu cadastro agora. Confira sua conexão e tente novamente em instantes.",
+          true
+        );
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar cadastro de parceiro";
+      }
+    });
+
+    $("btnCopySummary").addEventListener("click", async () => {
+      if (!lastSummaryText) return;
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        $("btnCopySummary").textContent = "Resumo copiado ✓";
+        setTimeout(() => { $("btnCopySummary").textContent = "Copiar resumo do cadastro"; }, 2200);
+      } catch {
+        prompt("Copie o resumo:", lastSummaryText);
+      }
+    });
+
+    $("btnNewPartner").addEventListener("click", () => {
+      loadedAtMs = Date.now();
+      currentPhotoDataUrl = "";
+      $("partnerForm").reset();
+      $("bioCount").textContent = "0 / 500";
+      $("expCount").textContent = "0 / 500";
+      $("taxBadge").className = "badge hidden";
+      setPhotoStatus(PHOTO_DEFAULT_HINT);
+      syncAvatarUI();
+      hideError();
+      $("viewSuccess").classList.add("hidden");
+      $("viewForm").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    syncAvatarUI();
+  </script>
+</body>
+</html>
