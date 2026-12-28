@@ -693,6 +693,7 @@
         <button id="sideLevelingEnBtn" class="nav-btn active" type="button">📝 Leveling Test</button>
         <a id="sideLevelingEsLink" class="nav-btn hidden" href="./nivelamento-es.html">📝 Leveling Test (ES)</a>
         <div class="nav-divider"></div>
+        <a id="sideLicoesVkLink" class="nav-btn side-study-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
         <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
         <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
         <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
@@ -1677,6 +1678,8 @@ let timerInterval = null;
       const hasEn = studentLangs.includes("en");
       const hasEs = studentLangs.includes("es");
       $("sideLevelingEsLink").classList.toggle("hidden", !hasEs);
+      const sideVk = $("sideLicoesVkLink");
+      if (sideVk) sideVk.classList.toggle("hidden", !hasEn);
       $("sideLevelingEnBtn").textContent = hasEs ? "📝 Leveling Test (EN)" : "📝 Leveling Test";
       $("sideLevelingEnBtn").classList.toggle("hidden", !hasEn && hasEs);
       document.querySelectorAll('[data-lang-switch="es"]').forEach((el) => el.classList.toggle("hidden", !hasEs));
