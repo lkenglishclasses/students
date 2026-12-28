@@ -879,7 +879,7 @@
 
     function isValidCPF(raw) {
       const d = String(raw || "").replace(/\D/g, "");
-      if (d.length !== 11 || /^(\d) {10}$/.test(d)) return false;
+      if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
       let sum = 0;
       for (let i = 0; i < 9; i++) sum += Number(d[i]) * (10 - i);
       let r = (sum * 10) % 11;
@@ -894,7 +894,7 @@
 
     function isValidCNPJ(raw) {
       const d = String(raw || "").replace(/\D/g, "");
-      if (d.length !== 14 || /^(\d) {13}$/.test(d)) return false;
+      if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
       const w1 = [5,4,3,2,9,8,7,6,5,4,3,2];
       const w2 = [6,5,4,3,2,9,8,7,6,5,4,3,2];
       let s1 = 0; for (let i = 0; i < 12; i++) s1 += Number(d[i]) * w1[i];
