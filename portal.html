@@ -93,6 +93,9 @@
       gap: 12px;
       margin-top: 14px;
     }
+    .mat-shortcuts.has-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
     .mat-shortcut {
       display: flex;
       flex-direction: column;
@@ -890,7 +893,7 @@
       .nav-btn { width: 100%; margin-bottom: 0; padding: 10px 13px; font-size: 0.9rem; }
       .nav-divider { display: block; margin: 6px 4px; }
       .card { padding: 18px; }
-      .grid-2, .grid-stats, .grid-stats-4, .field-row, .kv-grid, .mat-shortcuts { grid-template-columns: 1fr; }
+      .grid-2, .grid-stats, .grid-stats-4, .field-row, .kv-grid, .mat-shortcuts, .mat-shortcuts.has-4 { grid-template-columns: 1fr; }
       .user-chip { display: none; }
     }
 
@@ -1149,6 +1152,7 @@
       <a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
       <a id="sideLevelingEsLink" class="nav-btn hidden" href="./nivelamento-es.html">📝 Leveling Test (ES)</a>
       <div class="nav-divider"></div>
+      <a id="sideLicoesVkLink" class="nav-btn student-mat-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
@@ -1219,7 +1223,7 @@
             <span id="sdCefrBadge" class="badge badge-neutral">Nível a definir</span>
           </div>
           <p class="card-sub" style="margin-bottom:0;">Acesse seus livros, aulas de conversação e leituras direto no Google Drive.</p>
-          <div class="mat-shortcuts">
+          <div id="sdMatShortcuts" class="mat-shortcuts has-4">
             <a class="mat-shortcut student-mat-link" href="./materiais.html?aba=gramatica">
               <span class="mat-shortcut-icon">📚</span>
               <span class="mat-shortcut-title">Livros de Gramática</span>
@@ -1234,6 +1238,11 @@
               <span class="mat-shortcut-icon">📖</span>
               <span class="mat-shortcut-title">Textos e Leitura</span>
               <span class="mat-shortcut-desc">Artigos, contos e livros recomendados para leitura.</span>
+            </a>
+            <a id="sdLicoesVkCard" class="mat-shortcut student-mat-link" href="./licoes-vk.html">
+              <span class="mat-shortcut-icon">🧩</span>
+              <span class="mat-shortcut-title">Lições VK (A1–B2+)</span>
+              <span class="mat-shortcut-desc">32 módulos interativos com Alertas BR e exercícios.</span>
             </a>
           </div>
         </div>
@@ -1432,12 +1441,12 @@
       <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
       <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
       <a class="nav-btn" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
-      <a class="nav-btn" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
       <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
       <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
       <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
       <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
       <a class="nav-btn" href="./avaliacoes-professor.html">🧾 Avaliações A/B/C</a>
+      <a class="nav-btn" href="./licoes-vk.html?painel=professor">🧩 Lições VK (A1–B2+)</a>
       </div>
     </aside>
 
@@ -2445,6 +2454,12 @@
       }
 
       document.querySelectorAll(".student-mat-link").forEach((el) => setLinkDisabled(el, disableStudy));
+      const sideVk = $("sideLicoesVkLink");
+      if (sideVk) sideVk.classList.toggle("hidden", !hasEn);
+      const sdVkCard = $("sdLicoesVkCard");
+      if (sdVkCard) sdVkCard.classList.toggle("hidden", !hasEn);
+      const sdMatGrid = $("sdMatShortcuts");
+      if (sdMatGrid) sdMatGrid.classList.toggle("has-4", hasEn);
 
       // Dynamic Placement Test buttons when accountStatus === "placement"
       const spActions = $("spPlacementActions");
