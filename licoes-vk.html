@@ -266,7 +266,7 @@
  background: rgba(255, 255, 255, 0.16);
  color: #fff;
  }
- .demo-note {
+ .teacher-note {
  background: var(--info-bg);
  border: 1px solid #c7d5ec;
  color: var(--primary);
@@ -578,18 +578,6 @@
  input[type="text"] { width: 120px; }
  }
 
- /* Faixa padrão Modo perfil de testes (Demo) */
- .demo-test-banner {
- background: #fff6dc;
- border-bottom: 1px solid #eed27c;
- color: #6b4700;
- font-size: 0.84rem;
- line-height: 1.4;
- padding: 8px 16px;
- text-align: center;
- font-weight: 500;
- }
- .demo-test-banner strong { color: #543700; }
  </style>
 </head>
 <body>
@@ -608,10 +596,9 @@
  <a class="btn btn-sm" href="./portal.html">Portal</a>
  </div>
  </header>
- <div id="demoTestBanner" class="demo-test-banner" role="status">⚠️ <strong>Modo perfil de testes:</strong> este é um modo perfil de testes com funcionalidades reduzidas. Use apenas dados fictícios.</div>
 
  <main class="shell">
- <!-- Sidebar Aluno (padrão lk-english-atualizado) -->
+ <!-- Sidebar Aluno (padrão LK) -->
  <aside id="sidebarStudent" class="sidebar">
  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="vkStudentNav">
  <span class="mobile-menu-lead">
@@ -644,6 +631,7 @@
  <a class="nav-btn" href="./avaliacoes.html">📋 Avaliações</a>
  <a class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
  <div class="nav-divider"></div>
+ <a class="nav-btn" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
  <button class="nav-btn active" type="button">🧩 Lições VK (A1–B2+)</button>
  <a class="nav-btn" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
  <a class="nav-btn" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
@@ -651,7 +639,7 @@
       </div>
  </aside>
 
- <!-- Sidebar Professor (menu demo LK · 3 blocos · 9 itens, sem links 404) -->
+ <!-- Sidebar Professor (padrão LK) -->
  <aside id="sidebarTeacher" class="sidebar hidden">
  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="vkTeacherNav">
  <span class="mobile-menu-lead">
@@ -684,7 +672,8 @@
       <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
       <a class="nav-btn" href="./avaliacoes-professor.html">📋 Avaliações A/B/C</a>
       <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
-      <button class="nav-btn active" type="button">🧩 Lições VK (A1–B2+)</button>
+      <a class="nav-btn" href="./vocab.html">🖼️ Vocab. &amp; Pronúncia</a>
+ <button class="nav-btn active" type="button">🧩 Lições VK (A1–B2+)</button>
       <div class="nav-divider"></div>
       <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
       <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
@@ -703,8 +692,8 @@
  </div>
  </div>
 
- <div id="teacherNote" class="demo-note hidden">
- <span><strong>Modo Professor / Homologação (demo):</strong> página estática isolada (sem Firebase nem exposição de chaves). Use o botão <em>Exportar JSON</em> para backup ou <em>Zerar progresso</em> para retestar.</span>
+ <div id="teacherNote" class="teacher-note hidden">
+ <span><strong>Modo Professor:</strong> visão docente com download do banco JSON (por unidade ou completo) e opção para zerar o progresso local salvo neste navegador.</span>
  <div style="display:flex; gap:6px; flex-wrap:wrap;">
  <button class="btn btn-sm btn-ghost" id="downloadAllBtn" type="button">Baixar JSON (32 u.)</button>
  <button class="btn btn-sm" id="resetProgressBtn" type="button">Zerar progresso</button>
@@ -720,7 +709,7 @@
  <div id="unitRoot"></div>
 
  <p class="page-footer">
- LK English Classes · Projeto VK Completo (Onda 4 · 32/32 módulos · A1–B2+) · Build estático UTF-8 sem CDN · 26/12/2026
+ LK English Classes · Lições VK Completo (32/32 módulos · A1–B2+) · Build estático UTF-8 sem CDN · 28/12/2026
  </p>
  </section>
  </main>
