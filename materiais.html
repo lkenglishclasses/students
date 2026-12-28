@@ -586,18 +586,20 @@
       </button>
       <div id="matStudentNav" class="sidebar-nav">
         <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
-        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
-        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
         <a class="nav-btn side-study-link" href="./agenda.html">📅 Agenda</a>
+        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
         <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link" href="./avaliacoes.html">📋 Avaliações</a>
         <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
         <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
-        <a class="nav-btn side-study-link" href="./avaliacoes.html">🧾 Avaliações</a>
-        <a class="nav-btn side-leveling-link" href="./nivelamento.html">📝 Leveling Test</a>
+        <a class="nav-btn side-leveling-link" href="./nivelamento.html">📝 Nivelamento</a>
         <div class="nav-divider"></div>
-        <a class="nav-btn side-study-link side-mat-link" data-side-tab="grammar" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
         <a class="nav-btn side-study-link side-mat-link" data-side-tab="conversation" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+        <a id="sideLicoesVkLink" class="nav-btn side-study-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
+        <a class="nav-btn side-study-link side-mat-link" data-side-tab="grammar" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
         <a class="nav-btn side-study-link side-mat-link" data-side-tab="reading" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+        <a class="nav-btn side-study-link" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
       </div>
     </aside>
 
@@ -1003,6 +1005,10 @@
           if (CEFR_MAP[lvl]) myLevel = lvl;
           myFolderUrl = safeUrl(data.driveFolderUrl || "");
           myFolderNote = String(data.driveFolderNote || "").trim();
+          const sideVk = $("sideLicoesVkLink");
+          if (sideVk && Array.isArray(data.languages) && data.languages.length && !data.languages.includes("en")) {
+            sideVk.classList.add("hidden");
+          }
         }
       } catch (err) {
         console.error(err);

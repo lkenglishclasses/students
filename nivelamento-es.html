@@ -676,7 +676,7 @@
           <span>Menu</span>
         </span>
         <span class="mobile-menu-right">
-          <span class="mobile-menu-current">📝 Leveling Test (ES)</span>
+          <span class="mobile-menu-current">📝 Nivelamento (ES)</span>
           <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
@@ -684,19 +684,21 @@
       </button>
       <div id="nivStudentNav" class="sidebar-nav">
         <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
-        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
-        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
         <a id="sideAgendaLink" class="nav-btn side-study-link" href="./agenda.html">📅 Agenda</a>
+        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
         <div class="nav-divider"></div>
+        <a class="nav-btn side-study-link" href="./avaliacoes.html">📋 Avaliações</a>
         <a class="nav-btn side-study-link" href="./index.html">📘 Exercícios / Homework</a>
         <a class="nav-btn side-study-link" href="./diario.html">📓 Meu Diário</a>
-        <a class="nav-btn side-study-link" href="./avaliacoes.html">🧾 Avaliações</a>
-        <a id="sideLevelingEnLink" class="nav-btn hidden" href="./nivelamento.html">📝 Leveling Test (EN)</a>
-        <button id="sideLevelingEsBtn" class="nav-btn active" type="button">📝 Leveling Test (ES)</button>
+        <a id="sideLevelingEnLink" class="nav-btn hidden" href="./nivelamento.html">📝 Nivelamento (EN)</a>
+        <button id="sideLevelingEsBtn" class="nav-btn active" type="button">📝 Nivelamento (ES)</button>
         <div class="nav-divider"></div>
-        <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
         <a class="nav-btn side-study-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+        <a id="sideLicoesVkLink" class="nav-btn side-study-link hidden" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
+        <a class="nav-btn side-study-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
         <a class="nav-btn side-study-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+        <a class="nav-btn side-study-link" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
       </div>
     </aside>
 
@@ -2373,7 +2375,9 @@ let timerInterval = null;
       const hasEn = studentLangs.includes("en");
       const hasEs = studentLangs.includes("es");
       $("sideLevelingEnLink").classList.toggle("hidden", !hasEn);
-      $("sideLevelingEsBtn").textContent = "📝 Leveling Test (ES)";
+      const sideVk = $("sideLicoesVkLink");
+      if (sideVk) sideVk.classList.toggle("hidden", !hasEn);
+      $("sideLevelingEsBtn").textContent = "📝 Nivelamento (ES)";
       $("sideLevelingEsBtn").classList.toggle("hidden", !hasEs && hasEn);
       document.querySelectorAll('[data-en-switch="1"]').forEach((el) => el.classList.toggle("hidden", !hasEn));
 

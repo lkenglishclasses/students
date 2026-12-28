@@ -1186,21 +1186,22 @@
       </button>
       <div id="portalStudentNav" class="sidebar-nav">
       <button class="nav-btn active" data-snav="dashboard" type="button">📊 Painel de Controle</button>
-      <button class="nav-btn" data-snav="account" type="button">👤 Minha Conta</button>
-      <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
       <a id="sideAgendaLink" class="nav-btn" href="./agenda.html">📅 Agenda</a>
+      <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+      <button class="nav-btn" data-snav="account" type="button">👤 Minha Conta</button>
       <div class="nav-divider"></div>
+      <a id="sideEvalLink" class="nav-btn" href="./avaliacoes.html">📋 Avaliações</a>
       <a id="sideExercisesLink" class="nav-btn" href="./index.html">📘 Exercícios / Homework</a>
       <a id="sideExercisesEsLink" class="nav-btn hidden" href="./exercicios-es.html">📘 Exercícios (ES)</a>
       <a id="sideDiaryLink" class="nav-btn" href="./diario.html">📓 Meu Diário</a>
-      <a id="sideEvalLink" class="nav-btn" href="./avaliacoes.html">🧾 Avaliações</a>
-      <a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Leveling Test</a>
-      <a id="sideLevelingEsLink" class="nav-btn hidden" href="./nivelamento-es.html">📝 Leveling Test (ES)</a>
+      <a id="sideLevelingLink" class="nav-btn" href="./nivelamento.html">📝 Nivelamento</a>
+      <a id="sideLevelingEsLink" class="nav-btn hidden" href="./nivelamento-es.html">📝 Nivelamento (ES)</a>
       <div class="nav-divider"></div>
+      <a class="nav-btn student-mat-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
       <a id="sideLicoesVkLink" class="nav-btn student-mat-link" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
-      <a class="nav-btn student-mat-link" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
       <a class="nav-btn student-mat-link" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+      <a class="nav-btn student-mat-link" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
       </div>
     </aside>
 
@@ -1248,7 +1249,7 @@
             <a id="sdPlacementEsBtn" class="btn hidden" href="./nivelamento-es.html">📝 Placement Test (ES)</a>
             <a id="sdAgendaBtn" class="btn" href="./agenda.html">📅 Minha Agenda</a>
             <a id="sdDiaryBtn" class="btn" href="./diario.html">📓 Meu Diário</a>
-            <a id="sdEvalBtn" class="btn" href="./avaliacoes.html">🧾 Avaliações</a>
+            <a id="sdEvalBtn" class="btn" href="./avaliacoes.html">📋 Avaliações</a>
             <button id="sdGoAccountBtn" class="btn" type="button">Ver meus dados e plano</button>
           </div>
         </div>
@@ -1486,18 +1487,19 @@
       <div id="portalTeacherNav" class="sidebar-nav">
       <button class="nav-btn active" type="button">👥 Alunos e Matrículas</button>
       <div class="nav-divider"></div>
-      <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
-      <a class="nav-btn" href="./nivelamento-professor.html">📝 Leveling Tests</a>
-      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
-      <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
-      <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
-      <a class="nav-btn" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
-      <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
-      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
       <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+      <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+      <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+      <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
+      <div class="nav-divider"></div>
+      <a class="nav-btn" href="./avaliacoes-professor.html">📋 Avaliações A/B/C</a>
       <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
-      <a class="nav-btn" href="./avaliacoes-professor.html">🧾 Avaliações A/B/C</a>
+      <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
       <a class="nav-btn" href="./licoes-vk.html?painel=professor">🧩 Lições VK (A1–B2+)</a>
+      <a class="nav-btn" href="./nivelamento-professor.html">📝 Nivelamentos</a>
+      <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+      <a class="nav-btn" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
       </div>
     </aside>
 
@@ -2661,20 +2663,20 @@
       const sideLevEs = $("sideLevelingEsLink");
       if (hasEn && hasEs) {
         sideLev.href = "./nivelamento.html";
-        sideLev.textContent = "📝 Leveling Test (EN)";
+        sideLev.textContent = "📝 Nivelamento (EN)";
         sideLevEs.href = "./nivelamento-es.html";
-        sideLevEs.textContent = "📝 Leveling Test (ES)";
+        sideLevEs.textContent = "📝 Nivelamento (ES)";
         sideLevEs.classList.remove("hidden");
         setLinkDisabled(sideLev, disableLeveling);
         setLinkDisabled(sideLevEs, disableLeveling);
       } else if (hasEs) {
         sideLev.href = "./nivelamento-es.html";
-        sideLev.textContent = "📝 Leveling Test (ES)";
+        sideLev.textContent = "📝 Nivelamento (ES)";
         sideLevEs.classList.add("hidden");
         setLinkDisabled(sideLev, disableLeveling);
       } else {
         sideLev.href = "./nivelamento.html";
-        sideLev.textContent = "📝 Leveling Test";
+        sideLev.textContent = "📝 Nivelamento";
         sideLevEs.classList.add("hidden");
         setLinkDisabled(sideLev, disableLeveling);
       }
