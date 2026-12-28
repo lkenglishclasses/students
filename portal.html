@@ -173,6 +173,8 @@
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-sm { padding: 7px 14px; font-size: 0.83rem; }
+    .btn-danger { color: var(--bad-text); border-color: #f2bdbd; background: #fff9f9; }
+    .btn-danger:hover { background: var(--bad-bg); }
 
     /* Pills / Badges */
     .badge {
@@ -473,18 +475,61 @@
       align-items: center;
       gap: 16px;
       margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .profile-head-meta {
+      min-width: 0;
+      flex: 1;
     }
     .avatar {
-      width: 60px;
-      height: 60px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: #e9eef8;
       color: var(--primary);
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid #dfe6f3;
+    }
+    .avatar-sm {
+      width: 52px;
+      height: 52px;
+      font-size: 1.05rem;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .avatar-actions .btn-sm {
+      padding: 5px 12px;
+      font-size: 0.78rem;
+    }
+    .avatar-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+    .avatar-hint.is-err { color: var(--bad-text); font-weight: 600; }
+    .avatar-hint.is-ok { color: var(--ok-text); font-weight: 600; }
+    .modal-head-lead {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
     }
 
     /* Forms */
@@ -1282,9 +1327,15 @@
             <h3>Informações gerais</h3>
             <div class="profile-head">
               <div id="spAvatar" class="avatar">LK</div>
-              <div>
+              <div class="profile-head-meta">
                 <div id="spFullName" style="font-weight:800; font-size:1.1rem;">—</div>
                 <div style="color:var(--muted); font-size:0.86rem;">Aluno(a) LK English Classes</div>
+                <div class="avatar-actions">
+                  <input id="pfPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                  <button id="btnChangePhoto" class="btn btn-sm" type="button">Adicionar foto</button>
+                  <button id="btnRemovePhoto" class="btn btn-sm btn-danger hidden" type="button">Remover foto</button>
+                </div>
+                <div id="pfPhotoStatus" class="avatar-hint">JPG, PNG ou WebP · Recorte quadrado automático (privada: visível só para você e o professor).</div>
               </div>
             </div>
             <form id="profileForm">
@@ -1520,9 +1571,12 @@
   <div id="studentModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-head">
-        <div>
-          <h2 id="mdName" style="color:var(--primary); font-size:1.3rem;">—</h2>
-          <div id="mdEmail" style="color:var(--muted); font-size:0.9rem;">—</div>
+        <div class="modal-head-lead">
+          <div id="mdAvatar" class="avatar avatar-sm">LK</div>
+          <div style="min-width:0;">
+            <h2 id="mdName" style="color:var(--primary); font-size:1.3rem;">—</h2>
+            <div id="mdEmail" style="color:var(--muted); font-size:0.9rem;">—</div>
+          </div>
         </div>
         <button id="btnCloseModal" class="btn btn-sm" type="button">Fechar</button>
       </div>
@@ -1591,6 +1645,7 @@
       getDoc,
       setDoc,
       updateDoc,
+      deleteDoc,
       collection,
       getDocs,
       query,
@@ -1671,6 +1726,15 @@
 
     let currentUser = null;
     let currentProfile = null;
+    const PHOTO_DEFAULT_HINT = "JPG, PNG ou WebP · Recorte quadrado automático (privada: visível só para você e o professor).";
+    const PHOTO_ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+    const PHOTO_MAX_INPUT_BYTES = 12 * 1024 * 1024;
+    const PHOTO_MAX_DATA_URL_LEN = 55000;
+    const PHOTO_SAFE_DATA_URL_RE = /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+    let currentPhotoDataUrl = "";
+    let photoLoadedForUid = "";
+    let photoBusy = false;
+    let teacherPhotoCache = {};
     const LANGUAGE_CATALOG = [
       {
         code: "en",
@@ -1916,6 +1980,153 @@
       return ((first?.[0] || "") + (last?.[0] || "")).toUpperCase() || "LK";
     }
 
+    function sanitizePhotoDataUrl(raw) {
+      const s = String(raw || "").trim();
+      return s.length <= 61440 && PHOTO_SAFE_DATA_URL_RE.test(s) ? s : "";
+    }
+
+    function setPhotoStatus(msg, kind = "") {
+      const el = $("pfPhotoStatus");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = kind ? `avatar-hint is-${kind}` : "avatar-hint";
+    }
+
+    function renderAvatarElement(el, dataUrl, first, last) {
+      if (!el) return;
+      const safe = sanitizePhotoDataUrl(dataUrl);
+      el.textContent = "";
+      if (safe) {
+        const img = document.createElement("img");
+        img.src = safe;
+        img.alt = `Foto de ${`${first || ""} ${last || ""}`.trim() || "perfil"}`;
+        img.onerror = () => {
+          el.textContent = initials(first, last);
+        };
+        el.appendChild(img);
+      } else {
+        el.textContent = initials(first, last);
+      }
+    }
+
+    function syncStudentAvatarUI() {
+      const p = currentProfile || {};
+      const safe = sanitizePhotoDataUrl(currentPhotoDataUrl);
+      renderAvatarElement($("spAvatar"), safe, p.firstName, p.lastName);
+      const btnChange = $("btnChangePhoto");
+      const btnRemove = $("btnRemovePhoto");
+      if (btnChange) {
+        btnChange.textContent = safe ? "Alterar foto" : "Adicionar foto";
+        btnChange.disabled = photoBusy;
+      }
+      if (btnRemove) {
+        btnRemove.classList.toggle("hidden", !safe);
+        btnRemove.disabled = photoBusy;
+      }
+    }
+
+    async function loadMyProfilePhoto(uid) {
+      if (!uid || photoLoadedForUid === uid) return;
+      try {
+        const snap = await getDoc(doc(db, "profilePhotos", uid));
+        if (!currentUser || currentUser.uid !== uid) return;
+        currentPhotoDataUrl = snap.exists() ? sanitizePhotoDataUrl(snap.data()?.dataUrl) : "";
+        photoLoadedForUid = uid;
+        syncStudentAvatarUI();
+      } catch (err) {
+        if (!currentUser || currentUser.uid !== uid) return;
+        currentPhotoDataUrl = "";
+        if (err?.code === "permission-denied") {
+          photoLoadedForUid = "";
+          setPhotoStatus("Envio de foto ainda não ativado pelo professor (regras do Firestore pendentes).");
+        } else {
+          photoLoadedForUid = uid;
+          console.warn("Não foi possível carregar profilePhotos:", err);
+        }
+        syncStudentAvatarUI();
+      }
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(objUrl);
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error("Não foi possível ler a imagem selecionada."));
+        };
+        img.src = objUrl;
+      });
+    }
+
+    async function compressSquareAvatar(file) {
+      if (!PHOTO_ALLOWED_TYPES.has(file.type)) {
+        throw new Error("Formato não suportado. Escolha uma foto JPG, PNG ou WebP.");
+      }
+      if (file.size > PHOTO_MAX_INPUT_BYTES) {
+        throw new Error("A imagem é muito grande (máximo de 12 MB antes da compressão).");
+      }
+      const img = await loadImageFromFile(file);
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      if (!w || !h) {
+        throw new Error("Dimensões de imagem inválidas.");
+      }
+      const side = Math.min(w, h);
+      const sx = Math.floor((w - side) / 2);
+      const sy = h > w * 1.15 ? Math.floor((h - side) * 0.3) : Math.floor((h - side) / 2);
+
+      const attempts = [
+        { size: 180, mime: "image/webp", q: 0.78 },
+        { size: 180, mime: "image/jpeg", q: 0.80 },
+        { size: 180, mime: "image/jpeg", q: 0.65 },
+        { size: 140, mime: "image/jpeg", q: 0.65 },
+        { size: 140, mime: "image/jpeg", q: 0.50 }
+      ];
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Seu navegador não suporta recorte de imagem.");
+
+      for (const att of attempts) {
+        canvas.width = att.size;
+        canvas.height = att.size;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, att.size, att.size);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, att.size, att.size);
+        const out = canvas.toDataURL(att.mime, att.q);
+        if (out.startsWith(`data:${att.mime};base64,`) && out.length <= PHOTO_MAX_DATA_URL_LEN && PHOTO_SAFE_DATA_URL_RE.test(out)) {
+          return out;
+        }
+      }
+      throw new Error("Não foi possível comprimir esta foto abaixo do limite. Tente outra imagem.");
+    }
+
+    async function loadTeacherStudentPhoto(uid, first, last) {
+      if (!uid) return;
+      if (Object.prototype.hasOwnProperty.call(teacherPhotoCache, uid)) {
+        renderAvatarElement($("mdAvatar"), teacherPhotoCache[uid], first, last);
+        return;
+      }
+      try {
+        const snap = await getDoc(doc(db, "profilePhotos", uid));
+        const dataUrl = snap.exists() ? sanitizePhotoDataUrl(snap.data()?.dataUrl) : "";
+        teacherPhotoCache[uid] = dataUrl;
+        if (selectedStudentUid === uid) {
+          renderAvatarElement($("mdAvatar"), dataUrl, first, last);
+        }
+      } catch (err) {
+        if (err?.code !== "permission-denied") {
+          console.warn("Erro ao carregar foto do aluno:", err);
+        }
+      }
+    }
+
     async function loadCalendarSnapshot() {
       try {
         const snap = await getDoc(doc(db, "calendarPublic", "snapshot"));
@@ -2020,6 +2231,9 @@
       $("studentPlacementBox").classList.toggle("hidden", !(showDash && st === "placement"));
       $("studentInactiveBox").classList.add("hidden");
       $("sSectionDashboard").classList.toggle("hidden", !(showDash && st !== "pending" && st !== "placement"));
+      if (!showDash && currentUser?.uid) {
+        loadMyProfilePhoto(currentUser.uid);
+      }
     }
 
     // Initialize static templates
@@ -2048,6 +2262,11 @@
 
       if (!user) {
         currentProfile = null;
+        currentPhotoDataUrl = "";
+        photoLoadedForUid = "";
+        photoBusy = false;
+        teacherPhotoCache = {};
+        setPhotoStatus(PHOTO_DEFAULT_HINT);
         currentCefrLevel = "";
         currentStudentAccess = null;
         currentLanguages = ["en"];
@@ -2062,6 +2281,13 @@
 
       $("topUserEmail").textContent = user.email || "";
       const isTeacher = (user.email || "").toLowerCase() === TEACHER_EMAIL;
+
+      if (photoLoadedForUid && photoLoadedForUid !== user.uid) {
+        currentPhotoDataUrl = "";
+        photoLoadedForUid = "";
+        photoBusy = false;
+        setPhotoStatus(PHOTO_DEFAULT_HINT);
+      }
 
       if (isTeacher) {
         setLinkDisabled($("topExercisesLink"), false);
@@ -2548,7 +2774,7 @@
    $("sdAvailSummary").innerHTML = formatAvailHtml(p.availability);
 
    // Profile tab
-   $("spAvatar").textContent = initials(p.firstName, p.lastName);
+   syncStudentAvatarUI();
    $("spFullName").innerHTML = `${escapeHtml(`${p.firstName || ""} ${p.lastName || ""}`.trim())}${stuVipBadge}`;
       $("spEmail").textContent = currentUser.email || p.email || "";
       const eb = $("spEmailBadge");
@@ -2634,6 +2860,76 @@
         alert("Não foi possível salvar o perfil.");
       } finally {
         $("btnSaveProfile").disabled = false;
+      }
+    });
+
+    // Student profile photo upload & removal (compressed square JPEG/WebP in profilePhotos/{uid})
+    $("btnChangePhoto").addEventListener("click", () => {
+      if (photoBusy) return;
+      $("pfPhotoInput").value = "";
+      $("pfPhotoInput").click();
+    });
+
+    $("pfPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !currentUser || photoBusy) return;
+      const uid = currentUser.uid;
+      photoBusy = true;
+      $("btnChangePhoto").disabled = true;
+      $("btnRemovePhoto").disabled = true;
+      $("btnChangePhoto").textContent = "Salvando...";
+      setPhotoStatus("Ajustando e comprimindo a imagem...");
+      try {
+        const dataUrl = await compressSquareAvatar(file);
+        await setDoc(doc(db, "profilePhotos", uid), {
+          uid,
+          dataUrl,
+          updatedAt: serverTimestamp()
+        });
+        if (!currentUser || currentUser.uid !== uid) return;
+        currentPhotoDataUrl = dataUrl;
+        photoLoadedForUid = uid;
+        const approxKb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+        setPhotoStatus(`Foto salva (~${approxKb} KB). Visível apenas para você e o professor.`, "ok");
+        showToast("Foto de perfil atualizada!");
+      } catch (err) {
+        console.error(err);
+        const msg = err?.code === "permission-denied"
+          ? "Permissão pendente: o professor ainda precisa publicar a regra profilePhotos no Firestore."
+          : (err?.message || "Não foi possível salvar a foto. Tente outra imagem.");
+        setPhotoStatus(msg, "err");
+      } finally {
+        photoBusy = false;
+        $("pfPhotoInput").value = "";
+        syncStudentAvatarUI();
+      }
+    });
+
+    $("btnRemovePhoto").addEventListener("click", async () => {
+      if (!currentUser || !currentPhotoDataUrl || photoBusy) return;
+      if (!confirm("Remover sua foto de perfil e voltar a exibir suas iniciais?")) return;
+      const uid = currentUser.uid;
+      photoBusy = true;
+      $("btnChangePhoto").disabled = true;
+      $("btnRemovePhoto").disabled = true;
+      $("btnRemovePhoto").textContent = "Removendo...";
+      try {
+        await deleteDoc(doc(db, "profilePhotos", uid));
+        if (!currentUser || currentUser.uid !== uid) return;
+        currentPhotoDataUrl = "";
+        photoLoadedForUid = uid;
+        setPhotoStatus(PHOTO_DEFAULT_HINT);
+        showToast("Foto removida.");
+      } catch (err) {
+        console.error(err);
+        const msg = err?.code === "permission-denied"
+          ? "Permissão pendente: o professor ainda precisa publicar a regra profilePhotos no Firestore."
+          : "Não foi possível remover a foto agora.";
+        setPhotoStatus(msg, "err");
+      } finally {
+        photoBusy = false;
+        $("btnRemovePhoto").textContent = "Remover foto";
+        syncStudentAvatarUI();
       }
     });
 
@@ -2835,6 +3131,8 @@
         : "";
       $("mdName").innerHTML = `${escapeHtml(mdFull)}${mdVipBadge}`;
       $("mdEmail").textContent = s.email || "";
+      renderAvatarElement($("mdAvatar"), "", s.firstName, s.lastName);
+      loadTeacherStudentPhoto(uid, s.firstName, s.lastName);
 
       const addr = s.address || {};
       const addrLine = [addr.street, addr.complement, addr.city, addr.state, addr.zip].filter(Boolean).join(" — ") || "—";
@@ -2959,7 +3257,10 @@
     $("tcSearch").addEventListener("input", renderTeacherTable);
     $("tcFilterStatus").addEventListener("change", renderTeacherTable);
     $("tcFilterLang").addEventListener("change", renderTeacherTable);
-    $("btnRefreshStudents").addEventListener("click", loadAllStudents);
+    $("btnRefreshStudents").addEventListener("click", () => {
+      teacherPhotoCache = {};
+      loadAllStudents();
+    });
 
     // CSV Export (Excel PT-BR friendly)
     function csvCell(v) {
