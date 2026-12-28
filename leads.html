@@ -275,6 +275,89 @@
     .muted-sm { font-size: 0.79rem; color: var(--muted); }
     .alert { border-radius: 12px; padding: 10px 13px; font-size: 0.87rem; margin-bottom: 12px; }
     .alert-bad { background: var(--bad-bg); color: var(--bad-text); border: 1px solid #f4c6c6; }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #f0d788; }
+    .alert-info { background: var(--info-bg); color: var(--info-text); border: 1px solid #cbd8f3; }
+
+    .pill-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.87rem;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(20, 44, 92, 0.08);
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e9eef8;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid #d5dff2;
+    }
+    .avatar-lg { width: 58px; height: 58px; font-size: 1.15rem; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .partner-cell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+    .modal-lead-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .lang-mini {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-right: 3px;
+    }
+    .lang-mini-en { background: #e8eefb; color: #142c5c; }
+    .lang-mini-es { background: #fff1db; color: #9a4a00; }
+    .lang-mini-it { background: #e7f6ec; color: #136c38; }
+    .badge-pendente { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-ativo { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-pausado { background: #ede9fe; color: #5b21b6; }
+    .badge-inativo { background: var(--bad-bg); color: var(--bad-text); }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-inline input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+    .partners-filters {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1080px) { .partners-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .partners-filters { grid-template-columns: 1fr; } }
 
     .links-grid {
       display: grid;
@@ -496,19 +579,28 @@
     </aside>
 
     <section style="min-width:0;">
-      <div class="grid-stats">
-        <div class="stat-card"><div class="stat-label">Total de leads</div><div id="stTotal" class="stat-value">0</div></div>
-        <div class="stat-card"><div class="stat-label">Novos</div><div id="stNovo" class="stat-value">0</div></div>
-        <div class="stat-card"><div class="stat-label">Contatados / Triagem</div><div id="stTriagem" class="stat-value">0</div></div>
-        <div class="stat-card"><div class="stat-label">Repassados (T1–T4)</div><div id="stRepassado" class="stat-value">0</div></div>
-        <div class="stat-card"><div class="stat-label">Matriculados</div><div id="stMatriculado" class="stat-value">0</div></div>
+      <div class="pill-tabs" role="tablist" aria-label="Seções de Triagem">
+        <button class="pill-tab active" data-ltab="tabLeads" type="button">🎯 Leads / Triagem <span id="tabLeadsBadge" class="badge badge-novo">0</span></button>
+        <button class="pill-tab" data-ltab="tabPartners" type="button">🤝 Teachers Parceiros <span id="tabPartnersBadge" class="badge badge-neutral">0</span> <span id="tabPartnersPendingBadge" class="badge badge-pendente hidden">0 pend.</span></button>
       </div>
 
       <div class="card">
         <details>
-          <summary style="cursor:pointer; font-weight:700; color:var(--primary); font-size:0.95rem;">Links da página de interesse com rastreamento de origem (clique para copiar)</summary>
+          <summary style="cursor:pointer; font-weight:700; color:var(--primary); font-size:0.95rem;">Links de divulgação e cadastro de parceiros (clique para copiar)</summary>
+          <div class="muted-sm" style="margin-top:10px; font-weight:700; color:var(--primary);">Captação de alunos (<code>interesse.html</code>)</div>
           <div id="sourceLinksGrid" class="links-grid"></div>
+          <div class="muted-sm" style="margin-top:14px; font-weight:700; color:var(--primary);">Cadastro de professores parceiros (<code>cadastro-parceiro.html</code>)</div>
+          <div id="partnerLinksGrid" class="links-grid"></div>
         </details>
+      </div>
+
+      <div id="tabLeads">
+      <div class="grid-stats">
+        <div class="stat-card"><div class="stat-label">Total de leads</div><div id="stTotal" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Novos</div><div id="stNovo" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Contatados / Triagem</div><div id="stTriagem" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Repassados (parceiros)</div><div id="stRepassado" class="stat-value">0</div></div>
+        <div class="stat-card"><div class="stat-label">Matriculados</div><div id="stMatriculado" class="stat-value">0</div></div>
       </div>
 
       <div class="card">
@@ -574,6 +666,66 @@
           </table>
         </div>
       </div>
+      </div>
+
+      <div id="tabPartners" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Teachers Parceiros (<code>partnerTeachersPublic</code> / <code>Private</code>)</h2>
+              <p class="card-sub">Aprove os cadastros vindos de <code>cadastro-parceiro.html</code>. Parceiros com status <strong>Ativo</strong> passam a aparecer automaticamente no menu <strong>Professor atribuído</strong> dos leads.</p>
+            </div>
+            <div class="toolbar-group">
+              <button id="btnCopyPartnerLink" class="btn btn-sm" type="button">Copiar link cadastro</button>
+              <a class="btn btn-sm" href="./cadastro-parceiro.html" target="_blank" rel="noopener noreferrer">Abrir cadastro ↗</a>
+              <button id="btnRefreshPartners" class="btn btn-sm btn-primary" type="button">Atualizar</button>
+            </div>
+          </div>
+
+          <div class="partners-filters">
+            <input id="pSearch" class="input" type="search" placeholder="Buscar nome, e-mail, bio, especialidade..." />
+            <select id="pFilterStatus" class="input">
+              <option value="">Status: todos</option>
+              <option value="pendente">Pendente</option>
+              <option value="ativo">Ativo</option>
+              <option value="pausado">Pausado</option>
+              <option value="inativo">Inativo</option>
+            </select>
+            <select id="pFilterLang" class="input">
+              <option value="">Idioma: todos</option>
+              <option value="en">EN · Inglês</option>
+              <option value="es">ES · Espanhol</option>
+              <option value="it">IT · Italiano</option>
+            </select>
+            <select id="pFilterPub" class="input">
+              <option value="">Visibilidade: todas</option>
+              <option value="yes">Publicado</option>
+              <option value="no">Oculto / Interno</option>
+            </select>
+          </div>
+
+          <div id="partnersLoadError" class="alert alert-warn hidden"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Professor(a)</th>
+                  <th>Idiomas &amp; Níveis</th>
+                  <th>Público</th>
+                  <th>Turnos &amp; Dias</th>
+                  <th>Contato</th>
+                  <th>Status / Visibilidade</th>
+                  <th style="text-align:right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="partnersBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">Carregando parceiros...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -630,11 +782,77 @@
           <div class="toolbar-group">
             <a id="mdWaLink" class="btn btn-sm btn-ok" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
             <button id="btnCopyHandoff" class="btn btn-sm" type="button">Copiar resumo p/ Teacher</button>
+            <a id="mdPartnerWaLink" class="btn btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Repassar no WA do Teacher ↗</a>
             <button id="btnDeleteLead" class="btn btn-sm btn-danger" type="button">Excluir</button>
           </div>
           <div class="toolbar-group">
             <button id="btnCancelModal" class="btn btn-sm" type="button">Cancelar</button>
             <button id="btnSaveLead" class="btn btn-primary btn-sm" type="submit">Salvar alterações</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Professor Parceiro -->
+  <div id="partnerModal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pmDisplayName">
+      <div class="modal-head">
+        <div class="modal-lead-row">
+          <div id="pmAvatar" class="avatar avatar-lg">PR</div>
+          <div style="min-width:0;">
+            <h2 id="pmDisplayName" style="color:var(--primary); font-size:1.25rem;">—</h2>
+            <div id="pmMeta" class="muted-sm">—</div>
+          </div>
+        </div>
+        <button id="btnClosePartnerModal" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+
+      <div class="muted-sm" style="font-weight:700; color:var(--primary); margin-bottom:6px;">Perfil de apresentação (público quando publicado)</div>
+      <div id="pmPublicDetails" class="detail-grid"></div>
+
+      <div class="muted-sm" style="font-weight:700; color:var(--warn-text); margin-bottom:6px;">🔒 Dados privados e operacionais (visível só para você)</div>
+      <div id="pmPrivateDetails" class="detail-grid" style="background:#fffdf5; border-color:#f0df9c;"></div>
+
+      <form id="partnerEditForm">
+        <div class="detail-grid" style="background:#fff; padding:0; border:none;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="fl" for="pmStatus">Status da parceria</label>
+            <select id="pmStatus" class="input">
+              <option value="pendente">Pendente (em revisão)</option>
+              <option value="ativo">Ativo (recebe indicações)</option>
+              <option value="pausado">Pausado (sem vagas agora)</option>
+              <option value="inativo">Inativo</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+            <label class="check-inline">
+              <input id="pmPublished" type="checkbox" />
+              <span>Publicar perfil para indicações</span>
+            </label>
+            <label id="pmRemovePhotoWrap" class="check-inline hidden" style="color:var(--bad-text); font-size:0.81rem;">
+              <input id="pmRemovePhoto" type="checkbox" />
+              <span>Remover foto deste perfil</span>
+            </label>
+          </div>
+          <div class="field full" style="margin-bottom:0;">
+            <label class="fl" for="pmCommissionNote">Acordo / Comissão combinada</label>
+            <input id="pmCommissionNote" class="input" type="text" maxlength="300" placeholder="Ex.: Repasse de 15% na 1ª mensalidade ou taxa fixa combinada" />
+          </div>
+          <div class="field full" style="margin-bottom:0;">
+            <label class="fl" for="pmInternalNotes">Observações internas</label>
+            <textarea id="pmInternalNotes" class="input" rows="2" placeholder="Anotações da entrevista, perfil de alunos que funciona melhor..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <div class="toolbar-group">
+            <a id="pmWaLink" class="btn btn-sm btn-ok" href="#" target="_blank" rel="noopener noreferrer">WhatsApp do Teacher ↗</a>
+            <button id="btnDeletePartner" class="btn btn-sm btn-danger" type="button">Excluir cadastro</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="btnCancelPartnerModal" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnSavePartner" class="btn btn-primary btn-sm" type="submit">Salvar parceiro</button>
           </div>
         </div>
       </form>
@@ -656,8 +874,10 @@
       collection,
       doc,
       getDocs,
+      setDoc,
       updateDoc,
       deleteDoc,
+      writeBatch,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -671,13 +891,21 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
-    const DEFAULT_TEACHERS = [
-      "Léo (LK English Classes)",
-      "Teacher 1",
-      "Teacher 2",
-      "Teacher 3",
-      "Teacher 4"
+    const LEO_TEACHER = "Léo (LK English Classes)";
+    const LEGACY_PLACEHOLDERS = ["Teacher 1", "Teacher 2", "Teacher 3", "Teacher 4"];
+    const PARTNER_STATUS_META = {
+      pendente: { label: "Pendente", cls: "badge-pendente" },
+      ativo: { label: "Ativo", cls: "badge-ativo" },
+      pausado: { label: "Pausado", cls: "badge-pausado" },
+      inativo: { label: "Inativo", cls: "badge-inativo" }
+    };
+    const PARTNER_LINK_PRESETS = [
+      { label: "Link geral (parceiros)", qs: "" },
+      { label: "WhatsApp / Rede", qs: "?origem=wa-parceiros" },
+      { label: "Indicação direta", qs: "?origem=indicacao" }
     ];
+    const LANG_SHORT = { en: "EN", es: "ES", it: "IT" };
+    const SAFE_PHOTO_RE = /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 
     const STATUS_META = {
       novo: { label: "Novo", cls: "badge-novo" },
@@ -705,7 +933,11 @@
     const $ = (id) => document.getElementById(id);
 
     let allLeads = [];
+    let allPartners = [];
+    let partnerPrivateMap = {};
+    let partnerLoadErrorMsg = "";
     let activeLeadId = null;
+    let activePartnerId = null;
     let toastTimer = null;
 
     function esc(s) {
@@ -744,6 +976,135 @@
         : `https://wa.me/${digits}`;
     }
 
+    function partnerInitials(name) {
+      const cleaned = String(name || "").replace(/^(prof\.?|teacher|dra?\.?)\s+/i, "").trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (!parts.length) return "PR";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function safePhoto(raw) {
+      const s = String(raw || "").trim();
+      return s.length <= 61440 && SAFE_PHOTO_RE.test(s) ? s : "";
+    }
+
+    function renderAvatarEl(el, dataUrl, displayName) {
+      if (!el) return;
+      const safe = safePhoto(dataUrl);
+      el.textContent = "";
+      if (safe) {
+        const img = document.createElement("img");
+        img.src = safe;
+        img.alt = `Foto de ${displayName || "parceiro"}`;
+        img.onerror = () => { el.textContent = partnerInitials(displayName); };
+        el.appendChild(img);
+      } else {
+        el.textContent = partnerInitials(displayName);
+      }
+    }
+
+    function toPartnerWaUrl(priv, msgText = "") {
+      let digits = String(priv?.whatsappDigits || priv?.whatsapp || "").replace(/\D/g, "");
+      if (digits.length === 10 || digits.length === 11) digits = "55" + digits;
+      if (!digits) return "";
+      return msgText
+        ? `https://wa.me/${digits}?text=${encodeURIComponent(msgText)}`
+        : `https://wa.me/${digits}`;
+    }
+
+    function getPartnerNamesForSelect() {
+      const active = allPartners
+        .filter((p) => (p.status || "pendente") === "ativo" && p.displayName)
+        .map((p) => p.displayName.trim())
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const others = allPartners
+        .filter((p) => (p.status || "pendente") !== "ativo" && p.displayName)
+        .map((p) => p.displayName.trim())
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const usePlaceholders = allPartners.length === 0;
+      return { active, others, placeholders: usePlaceholders ? LEGACY_PLACEHOLDERS : [] };
+    }
+
+    function findPartnerByDisplayName(name) {
+      const target = String(name || "").trim().toLowerCase();
+      if (!target) return null;
+      return allPartners.find((p) => String(p.displayName || "").trim().toLowerCase() === target) || null;
+    }
+
+    function buildHandoffText(l) {
+      if (!l) return "";
+      const goals = Array.isArray(l.goals) ? l.goals.join(", ") : "—";
+      const shifts = Array.isArray(l.preferredShifts) ? l.preferredShifts.join(", ") : "—";
+      const days = Array.isArray(l.preferredDays) && l.preferredDays.length ? l.preferredDays.join("/") : "flexível";
+      return [
+        `Lead LK English Classes — Triagem`,
+        `• Nome: ${l.name || "—"}`,
+        `• WhatsApp: ${l.whatsapp || "—"}`,
+        `• E-mail: ${l.email || "—"}`,
+        `• Nível aproximado: ${l.levelApprox || "—"}`,
+        `• Objetivo: ${goals}`,
+        `• Frequência: ${l.classesPerWeek || "—"}`,
+        `• Turnos/dias: ${shifts} (${days})`,
+        `• Aceita parceiro: ${l.allowPartnerReferral ? "Sim" : "Não — somente Léo"}`,
+        ...(l.notes ? [`• Obs. do aluno: ${l.notes}`] : [])
+      ].join("\n");
+    }
+
+    function syncModalPartnerWaBtn() {
+      const btn = $("mdPartnerWaLink");
+      if (!btn) return;
+      const l = allLeads.find((x) => x.id === activeLeadId);
+      const selVal = $("mdTeacherSel").value;
+      const chosenName = selVal === "__custom__" ? $("mdCustomTeacher").value.trim() : selVal;
+      const partner = findPartnerByDisplayName(chosenName);
+      const priv = partner ? partnerPrivateMap[partner.id] : null;
+      const url = priv ? toPartnerWaUrl(priv, `Oi, ${partner.displayName}! Segue um lead da LK English Classes para avaliação:\n\n${buildHandoffText(l)}`) : "";
+      if (url) {
+        btn.href = url;
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+        btn.href = "#";
+      }
+    }
+
+    function refreshLeadModalTeacherSelect(selectedName = "") {
+      const sel = $("mdTeacherSel");
+      const { active, others, placeholders } = getPartnerNamesForSelect();
+      const parts = [
+        `<option value="">Sem atribuição</option>`,
+        `<option value="${esc(LEO_TEACHER)}">${esc(LEO_TEACHER)}</option>`
+      ];
+      if (active.length) {
+        parts.push(`<optgroup label="Parceiros ativos">` + active.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("") + `</optgroup>`);
+      }
+      if (others.length) {
+        parts.push(`<optgroup label="Outros parceiros (pendente/pausado)">` + others.map((n) => {
+          const pObj = findPartnerByDisplayName(n);
+          const stLbl = (PARTNER_STATUS_META[pObj?.status] || PARTNER_STATUS_META.pendente).label;
+          return `<option value="${esc(n)}">${esc(n)} (${stLbl})</option>`;
+        }).join("") + `</optgroup>`);
+      }
+      if (placeholders.length) {
+        parts.push(`<optgroup label="Placeholders (sem parceiros cadastrados)">` + placeholders.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("") + `</optgroup>`);
+      }
+      parts.push(`<option value="__custom__">Outro (digitar nome)...</option>`);
+      sel.innerHTML = parts.join("");
+
+      const known = new Set([LEO_TEACHER, ...active, ...others, ...placeholders]);
+      if (!selectedName || known.has(selectedName)) {
+        sel.value = selectedName;
+        $("mdCustomTeacherWrap").classList.add("hidden");
+        $("mdCustomTeacher").value = "";
+      } else {
+        sel.value = "__custom__";
+        $("mdCustomTeacherWrap").classList.remove("hidden");
+        $("mdCustomTeacher").value = selectedName;
+      }
+      syncModalPartnerWaBtn();
+    }
+
     function renderSourceLinks() {
       const base = new URL("./interesse.html", window.location.href).href;
       $("sourceLinksGrid").innerHTML = SOURCE_PRESETS.map((p) => {
@@ -757,28 +1118,53 @@
             <button class="btn btn-sm" type="button" data-copy-url="${esc(full)}">Copiar</button>
           </div>`;
       }).join("");
+
+      const pBase = new URL("./cadastro-parceiro.html", window.location.href).href;
+      $("partnerLinksGrid").innerHTML = PARTNER_LINK_PRESETS.map((p) => {
+        const full = pBase + p.qs;
+        return `
+          <div class="link-chip">
+            <div style="min-width:0;">
+              <strong>${esc(p.label)}</strong>
+              <code>${esc(p.qs || "/cadastro-parceiro.html")}</code>
+            </div>
+            <button class="btn btn-sm" type="button" data-copy-url="${esc(full)}">Copiar</button>
+          </div>`;
+      }).join("");
     }
 
-    $("sourceLinksGrid").addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-copy-url]");
-      if (!btn) return;
+    async function copyUrlText(url) {
       try {
-        await navigator.clipboard.writeText(btn.dataset.copyUrl);
+        await navigator.clipboard.writeText(url);
         showToast("Link copiado!");
       } catch {
-        prompt("Copie o link:", btn.dataset.copyUrl);
+        prompt("Copie o link:", url);
       }
+    }
+
+    $("sourceLinksGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy-url]");
+      if (btn) copyUrlText(btn.dataset.copyUrl);
+    });
+    $("partnerLinksGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy-url]");
+      if (btn) copyUrlText(btn.dataset.copyUrl);
+    });
+    $("btnCopyPartnerLink").addEventListener("click", () => {
+      copyUrlText(new URL("./cadastro-parceiro.html", window.location.href).href);
     });
 
     function refreshTeacherFilterOptions() {
       const cur = $("fTeacher").value;
-      const custom = [...new Set(allLeads.map((l) => (l.assignedTeacher || "").trim()).filter((x) => x && !DEFAULT_TEACHERS.includes(x)))].sort();
-      const opts = [...DEFAULT_TEACHERS, ...custom];
+      const { active, others, placeholders } = getPartnerNamesForSelect();
+      const baseList = [LEO_TEACHER, ...active, ...others, ...placeholders];
+      const custom = [...new Set(allLeads.map((l) => (l.assignedTeacher || "").trim()).filter((x) => x && !baseList.includes(x)))].sort();
+      const opts = [...new Set([...baseList, ...custom])];
       $("fTeacher").innerHTML =
         `<option value="">Professor: todos</option>` +
         `<option value="__none__">Sem atribuição</option>` +
         opts.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-      $("fTeacher").value = cur;
+      $("fTeacher").value = opts.includes(cur) || cur === "__none__" ? cur : "";
     }
 
     function renderStats() {
@@ -787,6 +1173,7 @@
       $("stTriagem").textContent = allLeads.filter((l) => ["contatado", "em_triagem"].includes(l.status)).length;
       $("stRepassado").textContent = allLeads.filter((l) => l.status === "repassado").length;
       $("stMatriculado").textContent = allLeads.filter((l) => l.status === "matriculado").length;
+      $("tabLeadsBadge").textContent = allLeads.length;
     }
 
     function getFilteredLeads() {
@@ -886,6 +1273,166 @@
       }
     }
 
+    async function loadPartners() {
+      partnerLoadErrorMsg = "";
+      $("partnersLoadError").classList.add("hidden");
+      $("partnersBody").innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">Carregando parceiros...</td></tr>`;
+      try {
+        const [pubSnap, privSnap] = await Promise.all([
+          getDocs(collection(db, "partnerTeachersPublic")),
+          getDocs(collection(db, "partnerTeachersPrivate"))
+        ]);
+        partnerPrivateMap = {};
+        privSnap.forEach((d) => { partnerPrivateMap[d.id] = d.data() || {}; });
+        const rank = { pendente: 0, ativo: 1, pausado: 2, inativo: 3 };
+        allPartners = pubSnap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const ra = rank[a.status || "pendente"] ?? 2;
+            const rb = rank[b.status || "pendente"] ?? 2;
+            if (ra !== rb) return ra - rb;
+            return String(a.displayName || "").localeCompare(String(b.displayName || ""), "pt-BR");
+          });
+      } catch (err) {
+        console.warn("Erro ao carregar parceiros:", err);
+        allPartners = [];
+        partnerPrivateMap = {};
+        partnerLoadErrorMsg = `Não foi possível ler <code>partnerTeachersPublic</code> / <code>partnerTeachersPrivate</code> (${esc(err?.code || "erro")}). Confirme se você já publicou as regras atualizadas no Firebase <code>exercicios-lk</code>.`;
+        $("partnersLoadError").innerHTML = partnerLoadErrorMsg;
+        $("partnersLoadError").classList.remove("hidden");
+      }
+      refreshTeacherFilterOptions();
+      renderPartnersTable();
+    }
+
+    function renderPartnersTable() {
+      $("tabPartnersBadge").textContent = allPartners.length;
+      const pendCnt = allPartners.filter((p) => (p.status || "pendente") === "pendente").length;
+      const pendEl = $("tabPartnersPendingBadge");
+      pendEl.textContent = `${pendCnt} pend.`;
+      pendEl.classList.toggle("hidden", pendCnt === 0);
+
+      if (partnerLoadErrorMsg) {
+        $("partnersBody").innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">Publique as regras de parceiros para carregar a lista.</td></tr>`;
+        return;
+      }
+
+      const q = $("pSearch").value.trim().toLowerCase();
+      const fSt = $("pFilterStatus").value;
+      const fLg = $("pFilterLang").value;
+      const fPub = $("pFilterPub").value;
+
+      const rows = allPartners.filter((p) => {
+        const priv = partnerPrivateMap[p.id] || {};
+        if (fSt && (p.status || "pendente") !== fSt) return false;
+        if (fLg && !(Array.isArray(p.languages) && p.languages.includes(fLg))) return false;
+        if (fPub === "yes" && !p.published) return false;
+        if (fPub === "no" && p.published) return false;
+        if (q) {
+          const hay = [p.displayName, p.bio, p.availabilityNote, priv.fullName, priv.email, priv.whatsapp, priv.experienceNote, ...(p.audience || []), ...(p.levels || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!rows.length) {
+        $("partnersBody").innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:26px;">${allPartners.length ? "Nenhum parceiro corresponde aos filtros." : "Nenhum professor parceiro cadastrado ainda. Compartilhe o link <code>cadastro-parceiro.html</code>!"}</td></tr>`;
+        return;
+      }
+
+      $("partnersBody").innerHTML = rows.map((p) => {
+        const priv = partnerPrivateMap[p.id] || {};
+        const sm = PARTNER_STATUS_META[p.status] || PARTNER_STATUS_META.pendente;
+        const pubBadge = p.published
+          ? `<span class="badge badge-ok" style="margin-top:4px;">Publicado</span>`
+          : `<span class="badge badge-neutral" style="margin-top:4px;">Interno</span>`;
+        const langHtml = (Array.isArray(p.languages) ? p.languages : []).map((c) => `<span class="lang-mini lang-mini-${esc(c)}">${esc(LANG_SHORT[c] || c.toUpperCase())}</span>`).join("");
+        const lvls = Array.isArray(p.levels) ? p.levels.join(", ") : "—";
+        const aud = Array.isArray(p.audience) ? p.audience.join(", ") : "—";
+        const shifts = Array.isArray(p.preferredShifts) ? p.preferredShifts.join(", ") : "—";
+        const days = Array.isArray(p.preferredDays) && p.preferredDays.length ? p.preferredDays.join("/") : "";
+        const wa = toPartnerWaUrl(priv, `Oi, ${p.displayName}! Aqui é o Léo, da LK English Classes.`);
+        const photoSrc = safePhoto(p.photoDataUrl);
+        const avContent = photoSrc
+          ? `<img src="${esc(photoSrc)}" alt="${esc(p.displayName || "Parceiro")}" />`
+          : esc(partnerInitials(p.displayName));
+        return `
+          <tr>
+            <td>
+              <div class="partner-cell">
+                <div class="avatar">${avContent}</div>
+                <div style="min-width:0;">
+                  <strong>${esc(p.displayName || "—")}</strong>
+                  <div class="muted-sm">${esc(priv.fullName || "")}</div>
+                  <div class="muted-sm">${esc(fmtDateTime(p.createdAt))}</div>
+                </div>
+              </div>
+            </td>
+            <td><div>${langHtml || "—"}</div><div class="muted-sm">${esc(lvls)}</div></td>
+            <td><div class="muted-sm" style="color:var(--text);">${esc(aud)}</div></td>
+            <td><div>${esc(shifts)}</div><div class="muted-sm">${esc(days || p.availabilityNote || "")}</div></td>
+            <td>
+              <div><strong>${esc(priv.whatsapp || "—")}</strong></div>
+              <div class="muted-sm">${esc(priv.email || "")}</div>
+            </td>
+            <td><div><span class="badge ${sm.cls}">${sm.label}</span></div><div>${pubBadge}</div></td>
+            <td style="text-align:right; white-space:nowrap;">
+              <div class="toolbar-group" style="justify-content:flex-end;">
+                ${wa ? `<a class="btn btn-sm btn-ok" href="${wa}" target="_blank" rel="noopener noreferrer">WA</a>` : ""}
+                <button class="btn btn-sm" type="button" data-open-partner="${esc(p.id)}">Gerenciar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function openPartnerModal(id) {
+      const p = allPartners.find((x) => x.id === id);
+      if (!p) return;
+      const priv = partnerPrivateMap[id] || {};
+      activePartnerId = id;
+      renderAvatarEl($("pmAvatar"), p.photoDataUrl, p.displayName);
+      $("pmDisplayName").textContent = p.displayName || "—";
+      $("pmMeta").textContent = `Enviado em ${fmtDateTime(p.createdAt)} • Origem: ${p.source || "direto"} • Consent. LGPD: ${priv.consentPrivacy ? "Sim" : "Não"} • Consent. imagem: ${p.consentImage ? "Sim" : "Não"}`;
+
+      const langTxt = (Array.isArray(p.languages) ? p.languages : []).map((c) => LANG_SHORT[c] || c.toUpperCase()).join(", ") || "—";
+      $("pmPublicDetails").innerHTML = `
+        <div><div class="detail-label">Idiomas</div><div><strong>${esc(langTxt)}</strong></div></div>
+        <div><div class="detail-label">Níveis CEFR</div><div>${esc((p.levels || []).join(", ") || "—")}</div></div>
+        <div class="full"><div class="detail-label">Público / Foco</div><div>${esc((p.audience || []).join(", ") || "—")}</div></div>
+        <div><div class="detail-label">Turnos</div><div>${esc((p.preferredShifts || []).join(", ") || "—")}</div></div>
+        <div><div class="detail-label">Dias</div><div>${esc((p.preferredDays || []).join(", ") || "Não especificado")}</div></div>
+        <div class="full"><div class="detail-label">Detalhe de horários</div><div>${esc(p.availabilityNote || "—")}</div></div>
+        <div class="full"><div class="detail-label">Mini-bio pública</div><div>${esc(p.bio || "—")}</div></div>
+      `;
+
+      $("pmPrivateDetails").innerHTML = `
+        <div><div class="detail-label">Nome completo</div><div><strong>${esc(priv.fullName || "—")}</strong></div></div>
+        <div><div class="detail-label">E-mail</div><div>${esc(priv.email || "—")}</div></div>
+        <div><div class="detail-label">WhatsApp</div><div><strong>${esc(priv.whatsapp || "—")}</strong></div></div>
+        <div><div class="detail-label">CPF / CNPJ</div><div>${esc(priv.taxId || "—")}</div></div>
+        <div class="full"><div class="detail-label">Chave PIX</div><div>${esc(priv.pixKey ? `${priv.pixKey}${priv.pixType ? ` (${priv.pixType})` : ""}` : "Não informada ainda")}</div></div>
+        <div class="full"><div class="detail-label">Experiência / formação / referência</div><div>${esc(priv.experienceNote || "—")}</div></div>
+      `;
+
+      $("pmStatus").value = p.status || "pendente";
+      $("pmPublished").checked = Boolean(p.published);
+      $("pmRemovePhoto").checked = false;
+      $("pmRemovePhotoWrap").classList.toggle("hidden", !safePhoto(p.photoDataUrl));
+      $("pmCommissionNote").value = priv.commissionNote || "";
+      $("pmInternalNotes").value = priv.internalNotes || "";
+
+      const waUrl = toPartnerWaUrl(priv, `Oi, ${p.displayName}! Aqui é o Léo, da LK English Classes. Recebi seu cadastro de professor(a) parceiro(a)!`);
+      $("pmWaLink").classList.toggle("hidden", !waUrl);
+      $("pmWaLink").href = waUrl || "#";
+      $("partnerModal").classList.remove("hidden");
+    }
+
+    function closePartnerModal() {
+      activePartnerId = null;
+      $("partnerModal").classList.add("hidden");
+    }
+
     function openLeadModal(id) {
       const l = allLeads.find((x) => x.id === id);
       if (!l) return;
@@ -910,16 +1457,7 @@
       `;
 
       $("mdStatus").value = l.status || "novo";
-      const curTeacher = (l.assignedTeacher || "").trim();
-      if (!curTeacher || DEFAULT_TEACHERS.includes(curTeacher)) {
-        $("mdTeacherSel").value = curTeacher;
-        $("mdCustomTeacherWrap").classList.add("hidden");
-        $("mdCustomTeacher").value = "";
-      } else {
-        $("mdTeacherSel").value = "__custom__";
-        $("mdCustomTeacherWrap").classList.remove("hidden");
-        $("mdCustomTeacher").value = curTeacher;
-      }
+      refreshLeadModalTeacherSelect((l.assignedTeacher || "").trim());
       $("mdInternalNotes").value = l.internalNotes || "";
 
       const firstName = (l.name || "").split(/\s+/)[0] || "tudo bem";
@@ -938,7 +1476,9 @@
       const isCustom = $("mdTeacherSel").value === "__custom__";
       $("mdCustomTeacherWrap").classList.toggle("hidden", !isCustom);
       if (isCustom) $("mdCustomTeacher").focus();
+      syncModalPartnerWaBtn();
     });
+    $("mdCustomTeacher").addEventListener("input", syncModalPartnerWaBtn);
 
     $("leadsBody").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-open-lead]");
@@ -954,21 +1494,7 @@
     $("btnCopyHandoff").addEventListener("click", async () => {
       const l = allLeads.find((x) => x.id === activeLeadId);
       if (!l) return;
-      const goals = Array.isArray(l.goals) ? l.goals.join(", ") : "—";
-      const shifts = Array.isArray(l.preferredShifts) ? l.preferredShifts.join(", ") : "—";
-      const days = Array.isArray(l.preferredDays) && l.preferredDays.length ? l.preferredDays.join("/") : "flexível";
-      const text = [
-        `Lead LK English Classes — Triagem`,
-        `• Nome: ${l.name || "—"}`,
-        `• WhatsApp: ${l.whatsapp || "—"}`,
-        `• E-mail: ${l.email || "—"}`,
-        `• Nível aproximado: ${l.levelApprox || "—"}`,
-        `• Objetivo: ${goals}`,
-        `• Frequência: ${l.classesPerWeek || "—"}`,
-        `• Turnos/dias: ${shifts} (${days})`,
-        `• Aceita parceiro: ${l.allowPartnerReferral ? "Sim" : "Não — somente Léo"}`,
-        ...(l.notes ? [`• Obs. do aluno: ${l.notes}`] : [])
-      ].join("\n");
+      const text = buildHandoffText(l);
       try {
         await navigator.clipboard.writeText(text);
         showToast("Resumo copiado para repassar ao Teacher!");
@@ -1072,6 +1598,92 @@
       $(id).addEventListener("change", renderTable);
     });
     $("btnRefresh").addEventListener("click", loadLeads);
+    $("btnRefreshPartners").addEventListener("click", loadPartners);
+    ["pSearch", "pFilterStatus", "pFilterLang", "pFilterPub"].forEach((id) => {
+      $(id).addEventListener("input", renderPartnersTable);
+      $(id).addEventListener("change", renderPartnersTable);
+    });
+    document.querySelectorAll("[data-ltab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.ltab;
+        document.querySelectorAll("[data-ltab]").forEach((b) => b.classList.toggle("active", b === btn));
+        $("tabLeads").classList.toggle("hidden", target !== "tabLeads");
+        $("tabPartners").classList.toggle("hidden", target !== "tabPartners");
+      });
+    });
+    $("partnersBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-partner]");
+      if (btn) openPartnerModal(btn.dataset.openPartner);
+    });
+    $("btnClosePartnerModal").addEventListener("click", closePartnerModal);
+    $("btnCancelPartnerModal").addEventListener("click", closePartnerModal);
+    $("partnerModal").addEventListener("click", (e) => {
+      if (e.target === $("partnerModal")) closePartnerModal();
+    });
+    $("partnerEditForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activePartnerId) return;
+      const p = allPartners.find((x) => x.id === activePartnerId);
+      if (!p) return;
+      const nextStatus = $("pmStatus").value;
+      const nextPub = $("pmPublished").checked;
+      const removePhoto = $("pmRemovePhoto").checked;
+      if (nextPub && nextStatus !== "ativo") {
+        alert("Para publicar o perfil para indicações, altere o status para Ativo primeiro.");
+        return;
+      }
+      const pubUpd = {
+        status: nextStatus,
+        published: nextPub,
+        ...(removePhoto ? { photoDataUrl: "", consentImage: false } : {}),
+        updatedAt: serverTimestamp()
+      };
+      const privUpd = {
+        status: nextStatus,
+        commissionNote: $("pmCommissionNote").value.trim(),
+        internalNotes: $("pmInternalNotes").value.trim(),
+        ...(removePhoto ? { consentImage: false } : {}),
+        updatedAt: serverTimestamp()
+      };
+      $("btnSavePartner").disabled = true;
+      try {
+        const batch = writeBatch(db);
+        batch.set(doc(db, "partnerTeachersPublic", activePartnerId), pubUpd, { merge: true });
+        batch.set(doc(db, "partnerTeachersPrivate", activePartnerId), privUpd, { merge: true });
+        await batch.commit();
+        Object.assign(p, pubUpd, { updatedAt: new Date() });
+        partnerPrivateMap[activePartnerId] = { ...(partnerPrivateMap[activePartnerId] || {}), ...privUpd };
+        refreshTeacherFilterOptions();
+        renderPartnersTable();
+        closePartnerModal();
+        showToast("Parceiro atualizado!");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar dados do parceiro.");
+      } finally {
+        $("btnSavePartner").disabled = false;
+      }
+    });
+    $("btnDeletePartner").addEventListener("click", async () => {
+      if (!activePartnerId) return;
+      const p = allPartners.find((x) => x.id === activePartnerId);
+      if (!confirm(`Excluir definitivamente o cadastro do(a) parceiro(a) "${p?.displayName || ""}" (dados públicos e privados)?`)) return;
+      try {
+        const batch = writeBatch(db);
+        batch.delete(doc(db, "partnerTeachersPublic", activePartnerId));
+        batch.delete(doc(db, "partnerTeachersPrivate", activePartnerId));
+        await batch.commit();
+        allPartners = allPartners.filter((x) => x.id !== activePartnerId);
+        delete partnerPrivateMap[activePartnerId];
+        refreshTeacherFilterOptions();
+        renderPartnersTable();
+        closePartnerModal();
+        showToast("Parceiro excluído.");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao excluir cadastro de parceiro.");
+      }
+    });
 
     // Mobile collapsible sidebar
     const sidebar = $("leadsSidebar");
@@ -1115,7 +1727,7 @@
         return;
       }
       setOnlyView("viewApp");
-      await loadLeads();
+      await Promise.all([loadLeads(), loadPartners()]);
     });
   </script>
 </body>
