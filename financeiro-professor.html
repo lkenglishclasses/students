@@ -6,6 +6,8 @@
   <title>LK English Classes — Financeiro (Professor)</title>
   <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <style>
     :root {
       --bg: #f6f7fa;
@@ -777,8 +779,8 @@
         print-color-adjust: exact;
       }
       .topbar, .sidebar, .mobile-menu-toggle, .pill-tabs, .sub-tabs, .no-print, .toast, .modal-backdrop,
-      #viewLoading, #viewLogin, #tabPayments, #tabImport, #tabBilling, #tabCalendar, #tabSettings,
-      #recSubQueue, #recSubNfse, #recSubIssuer {
+      #viewLoading, #viewLogin, #tabPayments, #tabTranslations, #tabImport, #tabBilling, #tabCalendar, #tabSettings,
+      #recSubQueue, #recSubNfse, #recSubIssuer, #trQuotePrintArea {
         display: none !important;
       }
       body.printing-receipt #viewApp,
@@ -917,6 +919,154 @@
     }
     @media (max-width: 520px) {
       .tr-inst-grid, .tr-inst-paid-row { grid-template-columns: 1fr; }
+    }
+
+    /* === ORÇADOR POR ARQUIVO (WORD / PDF / XLSX / PPTX / SRT / VTT / MÍDIA) === */
+    .tr-dropzone {
+      border: 2px dashed #b8c9e6;
+      background: #f5f8ff;
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      margin-bottom: 12px;
+    }
+    .tr-dropzone:hover, .tr-dropzone.dragover {
+      background: #eaf1ff;
+      border-color: var(--primary);
+    }
+    .tr-opts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+    .tr-files-wrap {
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+    .tr-files-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .tr-files-table th {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1.5px solid var(--border);
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: #f8faff;
+    }
+    .tr-files-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .tr-files-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #edf2fb;
+      border: 1px solid #c9daf6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+    }
+    .tr-sintra-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1c3d7d;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .tr-sintra-link:hover { text-decoration: underline; }
+    .badge-orc { background: #e0f2fe; color: #075985; }
+    .badge-media { background: #fce7f3; color: #9d174d; }
+
+    /* === IMPRESSÃO DO ORÇAMENTO (A4 RETRATO) === */
+    #trQuotePrintArea { display: none; }
+    .quote-sheet {
+      background: #ffffff;
+      color: #111827;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+      padding: 4mm 2mm;
+    }
+    .qs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 2.5px solid #142c5c;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .qs-brand { display: flex; align-items: center; gap: 12px; }
+    .qs-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .qs-brand-name { font-size: 13pt; font-weight: 800; color: #142c5c; line-height: 1.2; }
+    .qs-issuer-meta { font-size: 8.5pt; color: #475569; margin-top: 2px; line-height: 1.35; }
+    .qs-title-box { text-align: right; }
+    .qs-doc-title { font-size: 13.5pt; font-weight: 800; color: #142c5c; letter-spacing: 0.02em; }
+    .qs-doc-num { font-size: 10.5pt; font-weight: 700; color: #075985; margin-top: 2px; }
+    .qs-doc-date { font-size: 8.5pt; color: #475569; margin-top: 3px; }
+    .qs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .qs-box { border: 1px solid #d7e0ef; border-radius: 10px; padding: 9px 12px; background: #fafcff; }
+    .qs-box-title { font-size: 7.5pt; text-transform: uppercase; font-weight: 800; color: #142c5c; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .qs-box-body { font-size: 9.2pt; line-height: 1.45; }
+    .qs-table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 9pt; }
+    .qs-table th {
+      background: #142c5c;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .qs-table td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .qs-table .num { text-align: right; white-space: nowrap; }
+    .qs-totals { margin-left: auto; max-width: 300px; font-size: 9.5pt; margin-bottom: 14px; }
+    .qs-tot-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid #edf2f7; }
+    .qs-tot-final {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: #edf2fb;
+      border-radius: 8px;
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #142c5c;
+      margin-top: 5px;
+    }
+    .qs-foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .qs-sig { margin-top: 18px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .qs-sig img { max-height: 18mm; max-width: 75mm; object-fit: contain; margin-bottom: -1mm; }
+    .qs-sig-line { width: 72mm; border-top: 1.2px solid #334155; margin-bottom: 3px; }
+    .qs-sig-name { font-size: 8.8pt; font-weight: 700; color: #0f172a; }
+    .qs-disclaimer { font-size: 7.8pt; color: #64748b; text-align: center; margin-top: 14px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+    @media print {
+      body.printing-quote #viewApp,
+      body.printing-quote .shell,
+      body.printing-quote .modal-backdrop,
+      body.printing-quote .topbar,
+      body.printing-quote .toast {
+        display: none !important;
+      }
+      body.printing-quote #trQuotePrintArea {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
     }
   </style>
 </head>
@@ -1138,11 +1288,63 @@
 
         <!-- SUB-TAB: SERVIÇOS & ORÇAMENTOS -->
         <div id="trSubJobs">
+          <div class="card" id="trQuickCounterCard">
+            <div class="toolbar" style="margin-bottom:8px;">
+              <div>
+                <h2 style="font-size:1.05rem;">📄 Orçador Rápido por Arquivo (contagem local e privada)</h2>
+                <p class="card-sub" style="margin-bottom:0;">Arraste 1 ou vários arquivos: <strong>.docx, .pdf, .xlsx, .xls, .ods, .pptx, .odt, .txt, .md, .csv, .srt, .vtt</strong> ou <strong>vídeo/áudio</strong> (<code>.mp4, .mov, .webm, .mp3, .wav, .m4a...</code>). Nada sai do seu navegador — apenas os números vão para o orçamento.</p>
+              </div>
+              <div class="toolbar-group">
+                <a class="btn btn-sm" href="https://sintra.org.br/valores" target="_blank" rel="noopener noreferrer">Tabela SINTRA ↗</a>
+              </div>
+            </div>
+
+            <div id="trQuickDrop" class="tr-dropzone" tabindex="0" role="button" aria-label="Selecionar ou arrastar arquivos para contagem">
+              <div style="font-size:1.05rem; font-weight:700; color:var(--primary);">Clique aqui ou arraste os arquivos do cliente</div>
+              <div class="muted-sm" style="margin-top:3px;">Suporta legendas (.srt/.vtt com duração e nº de falas) e leitura de duração de vídeo/áudio para transcrição.</div>
+              <input id="trQuickFileInput" type="file" multiple class="hidden" accept=".txt,.md,.csv,.srt,.vtt,.docx,.pptx,.odt,.xlsx,.xls,.ods,.pdf,.doc,.ppt,.mp4,.mov,.webm,.mkv,.avi,.m4v,.mp3,.wav,.m4a,.ogg,.aac,.flac" />
+            </div>
+
+            <div class="tr-opts-row">
+              <label class="check-item"><input id="trOptDocxHeaders" type="checkbox" /> <span>Incluir cabeçalhos/rodapés (.docx)</span></label>
+              <label class="check-item"><input id="trOptDocxNotes" type="checkbox" checked /> <span>Incluir notas de rodapé (.docx)</span></label>
+              <label class="check-item"><input id="trOptPptxNotes" type="checkbox" checked /> <span>Incluir notas do apresentador (.pptx)</span></label>
+              <label class="check-item"><input id="trOptIgnoreNums" type="checkbox" /> <span>Ignorar números isolados</span></label>
+              <button id="btnTrQuickAddManual" class="btn btn-xs" type="button">+ Linha manual</button>
+              <button id="btnTrQuickClear" class="btn btn-xs hidden" type="button">Limpar arquivos</button>
+            </div>
+
+            <div id="trQuickStatus" class="alert alert-info hidden" style="margin-bottom:10px;"></div>
+
+            <div id="trQuickFilesWrap" class="tr-files-wrap hidden">
+              <table class="tr-files-table">
+                <thead>
+                  <tr>
+                    <th>Arquivo / Descrição</th>
+                    <th>Formato</th>
+                    <th>Detalhes</th>
+                    <th style="width:120px;">Palavras</th>
+                    <th style="width:110px;">Minutos</th>
+                    <th style="text-align:right; width:56px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="trQuickFilesBody"></tbody>
+              </table>
+            </div>
+
+            <div id="trQuickSummaryBar" class="tr-files-summary hidden">
+              <div id="trQuickSummaryText"></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="btnTrQuickCreateQuote" class="btn btn-primary btn-sm" type="button">Criar Orçamento ORC com esta contagem →</button>
+              </div>
+            </div>
+          </div>
+
           <div class="card">
             <div class="toolbar">
               <div>
                 <h2>Serviços de Tradução &amp; Interpretação</h2>
-                <p class="card-sub" style="margin-bottom:0;">100% separado de alunos. Suporta tradução escrita (por palavra, lauda ou fechada), revisão e consecutiva/simultânea (por hora), com pagamento único ou dividido em parcelas (sinal + saldo) e recibos na série <code>TRAD-AAAA-XXXX</code>.</p>
+                <p class="card-sub" style="margin-bottom:0;">100% separado de alunos. Orçamentos e recibos seguem a sequência unificada <code>ORC-AAAA-XXXX</code>, com pagamento único ou dividido em parcelas (sinal + saldo) e emissão em 1 clique.</p>
               </div>
               <div class="toolbar-group">
                 <input id="trMonth" class="input" type="month" style="width:160px;" />
@@ -1170,7 +1372,10 @@
                   <option value="revisao">Revisão / Edição</option>
                   <option value="consecutiva_hora">Consecutiva / Interp. (hora)</option>
                   <option value="simultanea">Simultânea (hora/diária)</option>
-                  <option value="legendagem">Legendagem / Transcrição</option>
+                  <option value="legendagem">Legendagem (por palavra)</option>
+                  <option value="legendagem_minuto">Legendagem (por minuto)</option>
+                  <option value="transcricao_minuto">Transcrição de vídeo/áudio (minuto)</option>
+                  <option value="transcricao_palavra">Transcrição / Degravação (palavra)</option>
                   <option value="outro">Outro</option>
                 </select>
               </div>
@@ -1283,11 +1488,11 @@
               </div>
               <div class="toolbar-group">
                 <input id="recSearch" class="input" type="search" placeholder="Buscar aluno, nº ou CPF..." style="width:220px;" />
-                <select id="recFilterType" class="input" style="width:190px;">
+                <select id="recFilterType" class="input" style="width:198px;">
                   <option value="all">Todos</option>
                   <option value="mensalidade">Mensalidade (REC)</option>
                   <option value="pacote_avulso">Pacote avulso (REC)</option>
-                  <option value="traducao">Tradução (TRAD)</option>
+                  <option value="traducao">Tradução (ORC / TRAD)</option>
                   <option value="cancelado">Cancelados</option>
                   <option value="teste">Somente testes</option>
                 </select>
@@ -1333,7 +1538,7 @@
 
             <div class="tr-mode-switch">
               <button id="btnRcModeClass" class="tr-mode-btn active" type="button">📚 Aula (Série REC-AAAA-XXXX)</button>
-              <button id="btnRcModeTrad" class="tr-mode-btn" type="button">🌐 Tradução (Série TRAD-AAAA-XXXX)</button>
+              <button id="btnRcModeTrad" class="tr-mode-btn" type="button">🌐 Tradução (Série ORC-AAAA-XXXX)</button>
             </div>
 
             <div id="rcClassSelectWrap" class="field-row">
@@ -1607,7 +1812,7 @@
 
               <div class="tr-counter-box" style="margin-bottom:14px;">
                 <div class="tr-counter-pill">📚 Próximo Aulas: <strong id="rcNextSeqRec">—</strong></div>
-                <div class="tr-counter-pill">🌐 Próximo Traduções: <strong id="rcNextSeqTrad">—</strong></div>
+                <div class="tr-counter-pill">🌐 Próximo Orçamento / Recibo Traduções: <strong id="rcNextSeqOrc">—</strong></div>
                 <div class="tr-counter-pill">🧪 Próximo TESTE: <strong id="rcNextSeqTest">—</strong></div>
               </div>
 
@@ -2391,7 +2596,7 @@
       <div class="modal-head">
         <div>
           <h2 id="trModalTitle" style="color:var(--primary); font-size:1.15rem;">Nova Tradução / Orçamento</h2>
-          <p class="muted-sm">Calcule o valor, divida em parcelas (ex.: 25% + 75% ou 50% + 50%) e emita recibo TRAD por parcela paga.</p>
+          <p class="muted-sm">Anexe arquivos para contagem automática, preencha o valor/unidade conforme <a class="tr-sintra-link" href="https://sintra.org.br/valores" target="_blank" rel="noopener noreferrer">SINTRA ↗</a> e gere orçamento + pré-recibo na sequência <strong>ORC-AAAA-XXXX</strong>.</p>
         </div>
         <button id="btnCloseTrModal" class="btn btn-sm" type="button">Fechar</button>
       </div>
@@ -2428,7 +2633,10 @@
               <option value="revisao">Revisão / Edição</option>
               <option value="consecutiva_hora">Consecutiva / Interp. (por hora)</option>
               <option value="simultanea">Simultânea (hora / diária)</option>
-              <option value="legendagem">Legendagem / Transcrição</option>
+              <option value="legendagem">Legendagem (por palavra)</option>
+              <option value="legendagem_minuto">Legendagem (por minuto)</option>
+              <option value="transcricao_minuto">Transcrição de vídeo/áudio (por minuto)</option>
+              <option value="transcricao_palavra">Transcrição / Degravação (por palavra)</option>
               <option value="outro">Outro serviço</option>
             </select>
           </div>
@@ -2462,7 +2670,28 @@
         </div>
 
         <div class="field">
-          <label class="fl" for="trFilesDesc">Arquivos / Escopo / Observações para proposta e recibo</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+            <label class="fl" for="trFilesDesc" style="margin:0;">Arquivos / Escopo (opcional — ou anexe abaixo para contar automaticamente)</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btnTrModalPickFiles" class="btn btn-xs" type="button">📎 Anexar arquivos</button>
+              <button id="btnTrModalAddManualFile" class="btn btn-xs" type="button">+ Linha manual</button>
+            </div>
+          </div>
+          <input id="trModalFileInput" type="file" multiple class="hidden" accept=".txt,.md,.csv,.srt,.vtt,.docx,.pptx,.odt,.xlsx,.xls,.ods,.pdf,.doc,.ppt,.mp4,.mov,.webm,.mkv,.avi,.m4v,.mp3,.wav,.m4a,.ogg,.aac,.flac" />
+          <div id="trModalFilesWrap" class="tr-files-wrap hidden" style="margin-bottom:8px;">
+            <table class="tr-files-table">
+              <thead>
+                <tr>
+                  <th>Arquivo</th>
+                  <th>Tipo / Detalhe</th>
+                  <th style="width:105px;">Palavras</th>
+                  <th style="width:95px;">Minutos</th>
+                  <th style="width:40px;"></th>
+                </tr>
+              </thead>
+              <tbody id="trModalFilesBody"></tbody>
+            </table>
+          </div>
           <textarea id="trFilesDesc" class="input" rows="2" placeholder="Lista de arquivos, local/data do evento ou escopo detalhado..."></textarea>
         </div>
 
@@ -2478,8 +2707,11 @@
               <input id="trQuantity" class="input" type="number" min="0" step="1" value="0" />
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label class="fl" id="trUnitRateLabel" for="trUnitRate">Valor / palavra (R$)</label>
-              <input id="trUnitRate" class="input" type="number" min="0" step="0.01" value="0.12" />
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <label class="fl" id="trUnitRateLabel" for="trUnitRate" style="margin-bottom:4px;">Valor / palavra (R$)</label>
+                <a class="tr-sintra-link" href="https://sintra.org.br/valores" target="_blank" rel="noopener noreferrer" title="Abrir tabela de valores de referência do SINTRA">SINTRA ↗</a>
+              </div>
+              <input id="trUnitRate" class="input" type="number" min="0" step="0.001" placeholder="Preencher no ato" />
             </div>
             <div class="field" style="margin-bottom:0;">
               <label class="fl" for="trTotalAmount">Valor Total (R$) *</label>
@@ -2513,6 +2745,21 @@
             </div>
           </div>
 
+          <div class="field-row-3" style="margin-top:10px; padding-top:10px; border-top:1px dashed #c5d6f0;">
+            <div class="field" style="margin-bottom:0;">
+              <label class="fl" for="trAdjustPct">Ajuste % (urgência + / desconto -)</label>
+              <input id="trAdjustPct" class="input" type="number" step="0.5" placeholder="Ex.: 30 ou -10" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label class="fl" for="trMinCharge">Valor mínimo (R$, opcional)</label>
+              <input id="trMinCharge" class="input" type="number" min="0" step="0.01" placeholder="Ex.: 0,00" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label class="fl" for="trQuoteValidityDays">Validade do orçamento (dias)</label>
+              <input id="trQuoteValidityDays" class="input" type="number" min="1" max="180" value="15" />
+            </div>
+          </div>
+
           <div id="trCalcHint" class="muted-sm" style="margin-top:8px;"></div>
         </div>
 
@@ -2531,14 +2778,20 @@
           <div id="trInstSumAlert" class="muted-sm" style="margin-top:6px;"></div>
         </div>
 
+        <div id="trQuoteNumWrap" class="field" style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:9px 12px; margin-bottom:12px;">
+          <label class="check-item"><input id="trAssignOrcNow" type="checkbox" checked /> <span style="font-size:0.84rem;">Atribuir número sequencial oficial <strong>ORC-AAAA-XXXX</strong> (usado no orçamento e no recibo)</span></label>
+          <div id="trExistingOrcNote" class="muted-sm hidden"></div>
+        </div>
+
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="btnDeleteTr" class="btn btn-sm btn-danger hidden" type="button">Excluir serviço</button>
-            <button id="btnTrOpenQuoteFromEdit" class="btn btn-sm hidden" type="button">Gerar texto Orçamento</button>
+            <button id="btnTrOpenQuoteFromEdit" class="btn btn-sm hidden" type="button">Orçamento PDF / Texto</button>
+            <button id="btnTrOpenPreReceiptFromEdit" class="btn btn-sm btn-ok hidden" type="button">🧾 Pré-recibo</button>
           </div>
           <div style="display:flex; gap:8px; margin-left:auto;">
             <button id="btnCancelTr" class="btn btn-sm" type="button">Cancelar</button>
-            <button id="btnSaveTr" class="btn btn-primary btn-sm" type="submit">Salvar serviço</button>
+            <button id="btnSaveTr" class="btn btn-primary btn-sm" type="submit">Salvar &amp; Gerar Orçamento</button>
           </div>
         </div>
       </form>
@@ -2550,8 +2803,8 @@
     <div class="modal" style="max-width:680px;">
       <div class="modal-head">
         <div>
-          <h2 style="color:var(--primary); font-size:1.12rem;">Texto de Orçamento / Cobrança</h2>
-          <p class="muted-sm">Pronto para colar no WhatsApp ou enviar por e-mail.</p>
+          <h2 id="trQuoteModalTitle" style="color:var(--primary); font-size:1.12rem;">Orçamento / Cobrança</h2>
+          <p class="muted-sm">Envie por WhatsApp/e-mail, salve o PDF (A4 retrato) ou abra o pré-recibo pronto para gerar.</p>
         </div>
         <button id="btnCloseTrQuote" class="btn btn-sm" type="button">Fechar</button>
       </div>
@@ -2565,16 +2818,61 @@
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnTrqCopyBody" class="btn btn-primary btn-sm" type="button">Copiar mensagem</button>
+          <button id="btnTrqPrintPdf" class="btn btn-primary btn-sm" type="button">🖨️ Orçamento PDF</button>
+          <button id="btnTrqOpenPreReceipt" class="btn btn-ok btn-sm" type="button">🧾 Abrir Pré-Recibo</button>
+          <button id="btnTrqCopyBody" class="btn btn-sm" type="button">Copiar texto</button>
           <button id="btnTrqCopySubject" class="btn btn-sm" type="button">Copiar assunto</button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a id="btnTrqOpenWa" class="btn btn-ok btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
-          <a id="btnTrqOpenMail" class="btn btn-sm hidden" href="#">Abrir E-mail ↗</a>
+          <a id="btnTrqOpenWa" class="btn btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a id="btnTrqOpenMail" class="btn btn-sm hidden" href="#">E-mail ↗</a>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- MODAL: CONFIRMAÇÃO RÁPIDA DE PAGAMENTO -> GERAÇÃO IMEDIATA DO RECIBO ORC -->
+  <div id="trQuickPayModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-head">
+        <div>
+          <h2 style="color:var(--primary); font-size:1.1rem;">Confirmar pagamento e gerar recibo</h2>
+          <p id="trqpSub" class="muted-sm">Registra a baixa desta parcela e já emite o recibo oficial ORC na sequência.</p>
+        </div>
+        <button id="btnCloseTrqp" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <form id="trqpForm">
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="trqpPaidAt">Data do pagamento *</label>
+            <input id="trqpPaidAt" class="input" type="date" required />
+          </div>
+          <div class="field">
+            <label class="fl" for="trqpMethod">Forma de pagamento</label>
+            <select id="trqpMethod" class="input">
+              <option value="PIX">PIX</option>
+              <option value="Transferência">Transferência</option>
+              <option value="Cartão">Cartão</option>
+              <option value="PayPal">PayPal</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="fl" for="trqpNote">Referência / nota bancária (opcional)</label>
+          <input id="trqpNote" class="input" type="text" placeholder="Ex.: PIX PicPay PJ — comprovante recebido" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button id="btnCancelTrqp" class="btn btn-sm" type="button">Cancelar</button>
+          <button id="btnConfirmTrqp" class="btn btn-primary btn-sm" type="submit">Confirmar e Gerar ORC</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ÁREA EXCLUSIVA DE IMPRESSÃO DO ORÇAMENTO (A4 RETRATO) -->
+  <div id="trQuotePrintArea" aria-hidden="true"></div>
 
   <div id="toast" class="toast hidden"></div>
 
@@ -2659,6 +2957,8 @@
     let missingTranslationsErrText = "";
     let recCounterInfo = { year: new Date().getFullYear(), lastSeq: 0, lastTestSeq: 0 };
     let trCounterInfo = { year: new Date().getFullYear(), lastSeq: 0 };
+    let quoteCounterInfo = { year: new Date().getFullYear(), lastSeq: 0 };
+    let activeQuoteModalTrId = "";
     let rcEditorMode = "class"; // "class" | "translation"
     let rcCurrentTrClientId = "";
     let rcCurrentTranslationId = "";
@@ -3154,10 +3454,11 @@
         }
 
         try {
-          const [tcRes, trRes, trCntRes] = await Promise.allSettled([
+          const [tcRes, trRes, trCntRes, qCntRes] = await Promise.allSettled([
             getDocs(collection(db, "translationClients")),
             getDocs(collection(db, "translations")),
-            getDoc(doc(db, "settings", "translationReceiptCounter"))
+            getDoc(doc(db, "settings", "translationReceiptCounter")),
+            getDoc(doc(db, "settings", "quoteCounter"))
           ]);
           const trErrs = [];
           translationClientsMap = {};
@@ -3183,6 +3484,11 @@
           } else if (trCntRes.status === "rejected") {
             trErrs.push(`settings/translationReceiptCounter: ${trCntRes.reason?.code || trCntRes.reason?.message || trCntRes.reason}`);
           }
+          if (qCntRes.status === "fulfilled" && qCntRes.value.exists()) {
+            quoteCounterInfo = { year: new Date().getFullYear(), lastSeq: 0, ...(qCntRes.value.data() || {}) };
+          } else if (qCntRes.status === "rejected") {
+            trErrs.push(`settings/quoteCounter: ${qCntRes.reason?.code || qCntRes.reason?.message || qCntRes.reason}`);
+          }
           if (trErrs.length) {
             missingTranslationsAccess = true;
             missingTranslationsErrText = trErrs.join(" | ");
@@ -3200,7 +3506,7 @@
         const rWarn = $("recRulesWarn");
         if (rWarn) {
           if (missingReceiptsAccess) {
-            rWarn.innerHTML = `<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v3.txt</code> no Firebase Console (projeto <strong>exercicios-lk</strong> → Firestore Database → Regras → clique em <strong>Publicar</strong>) para ativar <code>receipts</code>, <code>settings/receiptIssuer</code>, <code>settings/receiptCounter</code> e <code>settings/translationReceiptCounter</code>.<br><span class="muted-sm">Detalhe técnico: ${esc(missingReceiptsErrText || "permission-denied")}</span>`;
+            rWarn.innerHTML = `<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v4.txt</code> no Firebase Console (projeto <strong>exercicios-lk</strong> → Firestore Database → Regras → clique em <strong>Publicar</strong>) para ativar <code>receipts</code>, <code>settings/receiptIssuer</code>, <code>settings/receiptCounter</code> e <code>settings/translationReceiptCounter</code>.<br><span class="muted-sm">Detalhe técnico: ${esc(missingReceiptsErrText || "permission-denied")}</span>`;
             rWarn.classList.remove("hidden");
           } else {
             rWarn.classList.add("hidden");
@@ -3210,7 +3516,7 @@
         const tWarn = $("trRulesWarn");
         if (tWarn) {
           if (missingTranslationsAccess) {
-            tWarn.innerHTML = `<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v3.txt</code> no Firebase Console (projeto <strong>exercicios-lk</strong> → Firestore Database → Regras → clique em <strong>Publicar</strong>) para ativar <code>translations</code>, <code>translationClients</code> e <code>settings/translationReceiptCounter</code>.<br><span class="muted-sm">Detalhe técnico: ${esc(missingTranslationsErrText || "permission-denied")}</span>`;
+            tWarn.innerHTML = `<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v4.txt</code> no Firebase Console (projeto <strong>exercicios-lk</strong> → Firestore Database → Regras → clique em <strong>Publicar</strong>) para ativar <code>translations</code>, <code>translationClients</code> e <code>settings/translationReceiptCounter</code>.<br><span class="muted-sm">Detalhe técnico: ${esc(missingTranslationsErrText || "permission-denied")}</span>`;
             tWarn.classList.remove("hidden");
           } else {
             tWarn.classList.add("hidden");
@@ -5963,10 +6269,10 @@
       $("rcCfgTrNfsePrefix").value = receiptCfg.trNfsePrefix || "Serviços de tradução";
       const cy = new Date().getFullYear();
       const nextRec = (Number(recCounterInfo.year) === cy ? Number(recCounterInfo.lastSeq || 0) : 0) + 1;
-      const nextTrad = (Number(trCounterInfo.year) === cy ? Number(trCounterInfo.lastSeq || 0) : 0) + 1;
+      const nextOrc = (Number(quoteCounterInfo.year) === cy ? Number(quoteCounterInfo.lastSeq || 0) : 0) + 1;
       const nextTest = Number(recCounterInfo.lastTestSeq || 0) + 1;
       if ($("rcNextSeqRec")) $("rcNextSeqRec").textContent = `REC-${cy}-${String(nextRec).padStart(4, "0")}`;
-      if ($("rcNextSeqTrad")) $("rcNextSeqTrad").textContent = `TRAD-${cy}-${String(nextTrad).padStart(4, "0")}`;
+      if ($("rcNextSeqOrc")) $("rcNextSeqOrc").textContent = `ORC-${cy}-${String(nextOrc).padStart(4, "0")}`;
       if ($("rcNextSeqTest")) $("rcNextSeqTest").textContent = `TEST-${String(nextTest).padStart(4, "0")}`;
     }
 
@@ -6034,14 +6340,16 @@
         (tr.installments || []).forEach((inst) => {
           if (inst.status !== "paid") return;
           if (getActiveReceiptForTrInstallment(tr.id, inst.id)) return;
+          const orcLbl = tr.quoteNumber ? `${tr.quoteNumber}` : "ORC";
           paidTrads.push({
             kind: "translation",
             sortKey: String(inst.paidAt || tr.deliveryDate || tr.competence || ""),
             trId: tr.id,
             instId: inst.id,
+            orcLbl,
             name: cl.name || tr.clientNameSnapshot || "Cliente de Tradução",
             subName: cl.contactName ? `Contato: ${cl.contactName}` : (cl.taxId ? formatDoc(cl.taxId) : ""),
-            badge: `<span class="badge badge-trad">Tradução • TRAD</span>`,
+            badge: `<span class="badge badge-orc">Tradução • ${esc(orcLbl)}</span>`,
             desc: `${tr.title || "Tradução"}${tr.langPair ? ` (${tr.langPair})` : ""} — ${inst.label || "Pagamento"}`,
             amount: Number(inst.amount || 0),
             paidAt: inst.paidAt,
@@ -6074,7 +6382,7 @@
           <td>${formatDateBR(q.paidAt)}<br><span class="muted-sm">${esc(q.method)}</span></td>
           <td style="text-align:right;">
             ${q.kind === "translation"
-              ? `<button class="btn btn-primary btn-sm" type="button" data-q-emit-tr="${esc(q.trId)}|${esc(q.instId)}">Emitir TRAD</button>`
+              ? `<button class="btn btn-primary btn-sm" type="button" data-q-emit-tr="${esc(q.trId)}|${esc(q.instId)}">Gerar ${esc(q.orcLbl || "ORC")}</button>`
               : `<button class="btn btn-primary btn-sm" type="button" data-q-emit="${esc(q.id)}">Emitir REC</button>`}
           </td>
         </tr>`).join("");
@@ -6093,7 +6401,7 @@
         if (ft === "cancelado" && r.status !== "cancelado") return false;
         if (ft === "teste" && !r.isTest) return false;
         if (!q) return true;
-        return `${r.receiptNumber || ""} ${r.payerName || ""} ${r.studentName || ""} ${r.payerCpf || ""} ${r.serviceDescription || ""}`.toLowerCase().includes(q);
+        return `${r.receiptNumber || ""} ${r.quoteNumber || ""} ${r.payerName || ""} ${r.studentName || ""} ${r.payerCpf || ""} ${r.serviceDescription || ""}`.toLowerCase().includes(q);
       });
 
       if (!list.length) {
@@ -6479,6 +6787,16 @@
       if (viewing) {
         issueBtn.disabled = true;
         issueBtn.textContent = viewing.status === "cancelado" ? "Snapshot cancelado" : "Já emitido (snapshot)";
+      } else if (isTrMode && !isPaid) {
+        if (trObj && trInst && trInst.status === "pending") {
+          issueBtn.disabled = false;
+          issueBtn.textContent = $("rcChkIsTest").checked
+            ? "🧪 Emitir TESTE (Pré-recibo)"
+            : (trObj.quoteNumber ? `✅ Confirmar Pagto & Gerar ${trObj.quoteNumber}` : "✅ Confirmar Pagto & Gerar ORC");
+        } else {
+          issueBtn.disabled = true;
+          issueBtn.textContent = "Parcela cancelada";
+        }
       } else if (!isPaid) {
         issueBtn.disabled = true;
         issueBtn.textContent = "Aguardando pagamento";
@@ -6487,9 +6805,10 @@
         issueBtn.textContent = "Já possui recibo emitido";
       } else {
         issueBtn.disabled = false;
+        const orcHint = (isTrMode && trObj?.quoteNumber) ? ` ${trObj.quoteNumber}` : " ORC";
         issueBtn.textContent = $("rcChkIsTest").checked
           ? "🧪 Emitir Recibo TESTE"
-          : (isTrMode ? "✅ Emitir Recibo TRAD" : "✅ Emitir Recibo REC");
+          : (isTrMode ? `✅ Gerar Recibo${orcHint}` : "✅ Emitir Recibo REC");
       }
     }
 
@@ -6552,7 +6871,7 @@
     // Issue official immutable receipt (transactional sequential numbering!)
     $("btnRecIssueOfficial").addEventListener("click", async () => {
       if (missingReceiptsAccess) {
-        alert(`Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v3.txt no Firebase Console (exercicios-lk).\n\nErro atual: ${missingReceiptsErrText || "permission-denied"}`);
+        alert(`Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v4.txt no Firebase Console (exercicios-lk).\n\nErro atual: ${missingReceiptsErrText || "permission-denied"}`);
         return;
       }
       const isTrMode = rcEditorMode === "translation";
@@ -6567,123 +6886,25 @@
       if (isTrMode) {
         const trObj = translations.find((x) => x.id === rcCurrentTranslationId);
         const trInst = trObj ? (trObj.installments || []).find((i) => i.id === rcCurrentInstallmentId) : null;
-        if (!trObj || !trInst || trInst.status !== "paid") {
-          alert("Só é possível emitir recibo TRAD para uma parcela de tradução já registrada como PAGA.");
+        if (!trObj || !trInst) {
+          alert("Selecione um orçamento/serviço e parcela de tradução.");
+          return;
+        }
+        if (trInst.status === "cancelled") {
+          alert("Não é possível gerar recibo para uma parcela cancelada.");
           return;
         }
         if (!isTest && getActiveReceiptForTrInstallment(trObj.id, trInst.id)) {
-          alert("Esta parcela de tradução já possui um recibo TRAD oficial emitido.");
+          alert("Esta parcela de tradução já possui um recibo oficial emitido.");
           return;
         }
-        const btn = $("btnRecIssueOfficial");
-        btn.disabled = true;
-        btn.textContent = "Emitindo...";
-        try {
-          const counterRef = doc(db, "settings", isTest ? "receiptCounter" : "translationReceiptCounter");
-          const curYear = Number(($("rcInpIssueDate").value || todayISO()).slice(0, 4)) || new Date().getFullYear();
-
-          const txResult = await runTransaction(db, async (tx) => {
-            const snap = await tx.get(counterRef);
-            const data = snap.exists() ? (snap.data() || {}) : {};
-            if (isTest) {
-              const nextTest = (Number(data.lastTestSeq) || 0) + 1;
-              tx.set(counterRef, { ...data, lastTestSeq: nextTest, updatedAt: serverTimestamp() }, { merge: true });
-              return { seq: nextTest, receiptNumber: `TEST-${String(nextTest).padStart(4, "0")}`, year: curYear };
-            }
-            const sameYr = Number(data.year) === curYear;
-            const nextSeq = sameYr ? ((Number(data.lastSeq) || 0) + 1) : 1;
-            tx.set(counterRef, { ...data, year: curYear, lastSeq: nextSeq, updatedAt: serverTimestamp() }, { merge: true });
-            return { seq: nextSeq, receiptNumber: `TRAD-${curYear}-${String(nextSeq).padStart(4, "0")}`, year: curYear };
-          });
-
-          if (isTest) recCounterInfo.lastTestSeq = txResult.seq;
-          else trCounterInfo = { year: txResult.year, lastSeq: txResult.seq };
-
-          const recId = `${txResult.receiptNumber.replace(/[^A-Za-z0-9_-]/g, "")}_${Date.now().toString(36)}`;
-          const methodKey = $("rcInpPayMethod").value || "pix";
-          const methodLabels = { pix: "PIX", transfer: "Transferência", card: "Cartão", cash: "Dinheiro", other: "Outra" };
-          const cl = translationClientsMap[trObj.clientId] || {};
-
-          const receiptDoc = {
-            receiptNumber: txResult.receiptNumber,
-            serie: isTest ? "TEST" : "TRAD",
-            seqNumber: txResult.seq,
-            isTest,
-            uid: "",
-            paymentId: "",
-            pacoteId: "",
-            translationId: trObj.id,
-            installmentId: trInst.id,
-            installmentLabel: trInst.label || "",
-            translationClientId: trObj.clientId || "",
-            tipo: "traducao",
-            competence: $("rcInpMonth").value || trObj.competence || "",
-            studentName: cl.name || trObj.clientNameSnapshot || payerName,
-            payerName,
-            payerCpf: $("rcInpPayerCpf").value.replace(/\D/g, "") ? formatDoc($("rcInpPayerCpf").value) : "",
-            payerPhone: $("rcInpPayerPhone").value.trim(),
-            payerEmail: $("rcInpPayerEmail").value.trim(),
-            serviceDescription: desc,
-            amount: Number($("rcInpAmount").value) || Number(trInst.amount) || 0,
-            amountExtenso: $("rcInpExtenso").value.trim() || valorPorExtensoRc($("rcInpAmount").value),
-            paidAt: trInst.paidAt || $("rcInpIssueDate").value || todayISO(),
-            issueDate: $("rcInpIssueDate").value || todayISO(),
-            paymentMethod: methodKey,
-            paymentMethodLabel: methodLabels[methodKey] || "PIX",
-            paymentCustomText: methodKey === "other" ? $("rcInpPayCustom").value.trim() : "",
-            upperPayer: $("rcChkUpperPayer").checked,
-            showSig: $("rcChkShowSig").checked,
-            showNfseFoot: $("rcChkShowNfseFoot").checked,
-            issuerSnapshot: {
-              brandName: receiptCfg.brandName || "",
-              cnpj: receiptCfg.cnpj || "",
-              receiverLine: receiptCfg.receiverLine || "",
-              pixKey: receiptCfg.pixKey || "",
-              pixBank: receiptCfg.pixBank || "",
-              phone: receiptCfg.phone || "",
-              address1: receiptCfg.address1 || "",
-              address2: receiptCfg.address2 || "",
-              city: receiptCfg.city || "",
-              signatureDataUrl: safeDataUrlImg(issuerSigDataUrl)
-            },
-            hideFromStudent: true,
-            status: "emitido",
-            cancelReason: "",
-            cancelledAt: "",
-            nfseNumber: $("rcInpNfseNumber").value.trim(),
-            nfseAccessKey: $("rcInpNfseKey").value.replace(/\D/g, ""),
-            nfsePdfUrl: $("rcInpNfsePdfUrl").value.trim(),
-            issuedAt: serverTimestamp(),
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          };
-
-          await setDoc(doc(db, "receipts", recId), receiptDoc);
-          receipts.unshift({ id: recId, ...receiptDoc });
-
-          if (!isTest) {
-            const nextInsts = (trObj.installments || []).map((i) => i.id === trInst.id
-              ? { ...i, receiptId: recId, receiptNumber: txResult.receiptNumber, receiptStatus: "emitido" }
-              : i
-            );
-            await updateDoc(doc(db, "translations", trObj.id), { installments: nextInsts, updatedAt: serverTimestamp() });
-            trObj.installments = nextInsts;
-          }
-
-          populateReceiptSettingsForm();
-          renderTranslationsTable();
-          renderReceiptsQueue();
-          renderReceiptsHistory();
-          openReceiptViewById(recId);
-          showToast(isTest ? `Recibo de teste ${txResult.receiptNumber} gerado!` : `Recibo de tradução ${txResult.receiptNumber} emitido!`);
-        } catch (err) {
-          console.error(err);
-          alert(`Erro ao emitir recibo TRAD: ${err?.code || err?.message || err}`);
-          renderReceiptPreview();
+        if (!isTest && trInst.status !== "paid") {
+          openTrQuickPayModal(trObj, trInst);
+          return;
         }
+        await issueTranslationReceipt(trObj, trInst, { isTest });
         return;
       }
-
       const pay = payments.find((x) => x.id === rcCurrentPaymentId);
       if (!pay || effectivePaymentStatus(pay) !== "paid") {
         alert("Só é possível emitir recibo para uma cobrança já registrada como PAGA.");
@@ -6992,7 +7213,10 @@
       revisao: "Revisão / Edição",
       consecutiva_hora: "Consecutiva (hora)",
       simultanea: "Simultânea",
-      legendagem: "Legendagem / Transcr.",
+      legendagem: "Legendagem (palavra)",
+      legendagem_minuto: "Legendagem (minuto)",
+      transcricao_minuto: "Transcrição (minuto)",
+      transcricao_palavra: "Transcrição (palavra)",
       outro: "Outro serviço"
     };
     const TR_STATUS_META = {
@@ -7041,10 +7265,17 @@
       if (trObj.serviceType === "consecutiva_hora") parts[0] = "serviços de tradução consecutiva / interpretação";
       else if (trObj.serviceType === "simultanea") parts[0] = "serviços de tradução simultânea / interpretação";
       else if (trObj.serviceType === "revisao") parts[0] = "serviços de revisão textual";
-      else if (trObj.serviceType === "legendagem") parts[0] = "serviços de legendagem / transcrição";
+      else if (trObj.serviceType === "legendagem" || trObj.serviceType === "legendagem_minuto") parts[0] = "serviços de legendagem";
+      else if (trObj.serviceType === "transcricao_minuto" || trObj.serviceType === "transcricao_palavra") parts[0] = "serviços de transcrição de áudio/vídeo";
       if (trObj.langPair) parts.push(`(${trObj.langPair})`);
       let txt = parts.join(" ");
       if (trObj.title) txt += ` — ${trObj.title}`;
+      if (trObj.quoteNumber) txt += ` (Ref.: ${trObj.quoteNumber})`;
+      if (["escrita_palavra", "revisao", "legendagem", "transcricao_palavra"].includes(trObj.serviceType) && trObj.quantity) {
+        txt += ` — ${Number(trObj.quantity).toLocaleString("pt-BR")} palavras`;
+      } else if (["legendagem_minuto", "transcricao_minuto"].includes(trObj.serviceType) && trObj.quantity) {
+        txt += ` — ${Number(trObj.quantity).toLocaleString("pt-BR")} min`;
+      }
       if (trInst && trInst.label && (trObj.installments || []).length > 1) {
         txt += ` — ${trInst.label}`;
       }
@@ -7058,12 +7289,15 @@
       if (trObj.serviceType === "consecutiva_hora") txt = "Serviços de tradução consecutiva / interpretação";
       else if (trObj.serviceType === "simultanea") txt = "Serviços de tradução simultânea / interpretação";
       else if (trObj.serviceType === "revisao") txt = "Serviços de revisão textual";
-      else if (trObj.serviceType === "legendagem") txt = "Serviços de legendagem / transcrição";
+      else if (trObj.serviceType === "legendagem" || trObj.serviceType === "legendagem_minuto") txt = "Serviços de legendagem";
+      else if (trObj.serviceType === "transcricao_minuto" || trObj.serviceType === "transcricao_palavra") txt = "Serviços de transcrição de áudio/vídeo";
       if (trObj.langPair) txt += ` (${trObj.langPair})`;
       if (trObj.title) txt += ` — ${trObj.title}`;
+      if (trObj.quoteNumber) txt += ` (Ref.: ${trObj.quoteNumber})`;
       if (trInst && trInst.label && (trObj.installments || []).length > 1) txt += ` — ${trInst.label}`;
-      if (trObj.serviceType === "escrita_palavra" && trObj.quantity) txt += `. Volume: ${trObj.quantity} palavras`;
-      if (trObj.serviceType === "escrita_lauda" && trObj.quantity) txt += `. Volume: ${trObj.quantity} laudas`;
+      if (["escrita_palavra", "revisao", "legendagem", "transcricao_palavra"].includes(trObj.serviceType) && trObj.quantity) txt += `. Volume: ${Number(trObj.quantity).toLocaleString("pt-BR")} palavras`;
+      if (["legendagem_minuto", "transcricao_minuto"].includes(trObj.serviceType) && trObj.quantity) txt += `. Duração: ${Number(trObj.quantity).toLocaleString("pt-BR")} minutos`;
+      if (trObj.serviceType === "escrita_lauda" && trObj.quantity) txt += `. Volume: ${Number(trObj.quantity).toLocaleString("pt-BR")} laudas`;
       if ((trObj.serviceType === "consecutiva_hora" || trObj.serviceType === "simultanea") && trObj.totalHours) txt += `. Carga horária: ${trObj.totalHours}h`;
       return `${txt}.`;
     }
@@ -7206,25 +7440,30 @@
           if (i.status === "paid") {
             const btn = rec
               ? `<button class="btn btn-xs" type="button" data-tr-view-rec="${esc(rec.id)}">${esc(rec.receiptNumber)}</button>`
-              : `<button class="btn btn-xs btn-primary" type="button" data-tr-emit-rec="${esc(tr.id)}|${esc(i.id)}">Emitir TRAD</button>`;
+              : `<button class="btn btn-xs btn-primary" type="button" data-tr-emit-rec="${esc(tr.id)}|${esc(i.id)}">Gerar ${esc(tr.quoteNumber ? "ORC" : "Recibo")}</button>`;
             return `<div style="font-size:0.74rem; margin-top:3px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span class="badge badge-ok">✓ ${esc(i.label)}: ${formatBRL(i.amount)}</span> ${btn}</div>`;
           }
           if (i.status === "cancelled") {
             return `<div style="font-size:0.74rem; margin-top:3px;"><span class="badge badge-neutral">Cancel. ${esc(i.label)}</span></div>`;
           }
-          return `<div style="font-size:0.74rem; margin-top:3px;"><span class="badge badge-warn">${esc(i.label)}: ${formatBRL(i.amount)}${i.dueDate ? ` (${formatDateBR(i.dueDate).slice(0,5)})` : ""}</span></div>`;
+          return `<div style="font-size:0.74rem; margin-top:3px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span class="badge badge-warn">${esc(i.label)}: ${formatBRL(i.amount)}${i.dueDate ? ` (${formatDateBR(i.dueDate).slice(0,5)})` : ""}</span> <button class="btn btn-xs" type="button" data-tr-emit-rec="${esc(tr.id)}|${esc(i.id)}" title="Abrir pré-recibo pronto para confirmar pagamento e gerar ORC">Pré-recibo</button></div>`;
         }).join("");
 
         let volInfo = "";
-        if (tr.serviceType === "escrita_palavra" && tr.quantity) volInfo = `${tr.quantity} pal. × ${formatBRL(tr.unitRate)}`;
-        else if (tr.serviceType === "escrita_lauda" && tr.quantity) volInfo = `${tr.quantity} lauda(s) × ${formatBRL(tr.unitRate)}`;
+        const rateStr = (tr.unitRate !== "" && tr.unitRate !== null && tr.unitRate !== undefined && Number(tr.unitRate) > 0) ? ` × ${formatBRL(tr.unitRate)}` : "";
+        if (["escrita_palavra", "revisao", "legendagem", "transcricao_palavra"].includes(tr.serviceType) && tr.quantity) volInfo = `${Number(tr.quantity).toLocaleString("pt-BR")} pal.${rateStr}`;
+        else if (["legendagem_minuto", "transcricao_minuto"].includes(tr.serviceType) && tr.quantity) volInfo = `${Number(tr.quantity).toLocaleString("pt-BR")} min${rateStr}`;
+        else if (tr.serviceType === "escrita_lauda" && tr.quantity) volInfo = `${Number(tr.quantity).toLocaleString("pt-BR")} lauda(s)${rateStr}`;
         else if ((tr.serviceType === "consecutiva_hora" || tr.serviceType === "simultanea") && tr.totalHours) volInfo = `${tr.totalHours}h (mín ${tr.minHours || 0}h)`;
+        const filesCount = Array.isArray(tr.filesBreakdown) ? tr.filesBreakdown.length : 0;
 
         return `
           <tr>
             <td>
               <strong>${esc(clName)}</strong>${cl?.personType ? ` <span class="badge badge-neutral" style="font-size:0.68rem;">${esc(cl.personType)}</span>` : ""}
+              ${tr.quoteNumber ? ` <span class="badge badge-orc" style="font-size:0.68rem;">${esc(tr.quoteNumber)}</span>` : ""}
               <br><span style="font-size:0.84rem;">${esc(tr.title || "—")}</span>
+              ${filesCount ? `<br><span class="muted-sm">📎 ${filesCount} arquivo(s)</span>` : ""}
             </td>
             <td>
               <span class="badge badge-trad">${esc(trTypeLabel(tr.serviceType))}</span>
@@ -7353,7 +7592,7 @@
     $("trClientForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (missingTranslationsAccess) {
-        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v3.txt no Firebase Console (exercicios-lk).");
+        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v4.txt no Firebase Console (exercicios-lk).");
         return;
       }
       const isNew = !editingTrClientId;
@@ -7419,18 +7658,30 @@
     function syncTrCalcUI() {
       const t = $("trServiceType").value;
       const isHour = t === "consecutiva_hora" || t === "simultanea";
-      const isWord = t === "escrita_palavra" || t === "revisao";
+      const isWord = ["escrita_palavra", "revisao", "legendagem", "transcricao_palavra"].includes(t);
       const isLauda = t === "escrita_lauda";
+      const isMin = t === "legendagem_minuto" || t === "transcricao_minuto";
       $("trCalcHourWrap").classList.toggle("hidden", !isHour);
       $("trCalcWordWrap").classList.toggle("hidden", false);
-      $("trQuantity").closest(".field").classList.toggle("hidden", isHour || (!isWord && !isLauda));
-      $("trUnitRate").closest(".field").classList.toggle("hidden", isHour || (!isWord && !isLauda));
+      $("trQuantity").closest(".field").classList.toggle("hidden", isHour || (!isWord && !isLauda && !isMin));
+      $("trUnitRate").closest(".field").classList.toggle("hidden", isHour || (!isWord && !isLauda && !isMin));
       if (isWord) {
         $("trQtyLabel").textContent = "Nº de palavras";
         $("trUnitRateLabel").textContent = "Valor / palavra (R$)";
+        $("trQuantity").step = "1";
       } else if (isLauda) {
         $("trQtyLabel").textContent = "Nº de laudas";
         $("trUnitRateLabel").textContent = "Valor / lauda (R$)";
+        $("trQuantity").step = "0.1";
+      } else if (isMin) {
+        $("trQtyLabel").textContent = "Duração (minutos)";
+        $("trUnitRateLabel").textContent = "Valor / minuto (R$)";
+        $("trQuantity").step = "0.1";
+      }
+      if (typeof trModalFiles !== "undefined" && trModalFiles.length && !editingTrId) {
+        const tot = computeFilesTotals(trModalFiles);
+        if (isWord) $("trQuantity").value = tot.totalWords;
+        else if (isMin) $("trQuantity").value = tot.totalMediaMinutes;
       }
       recalcTrTotal();
     }
@@ -7441,12 +7692,24 @@
         return;
       }
       const t = $("trServiceType").value;
-      if (t === "escrita_palavra" || t === "revisao" || t === "escrita_lauda") {
+      const adjPct = Number($("trAdjustPct").value) || 0;
+      const minCharge = Number($("trMinCharge").value) || 0;
+      let base = 0;
+      let baseDesc = "";
+
+      if (["escrita_palavra", "revisao", "legendagem", "transcricao_palavra", "escrita_lauda", "legendagem_minuto", "transcricao_minuto"].includes(t)) {
         const qty = Number($("trQuantity").value) || 0;
-        const rate = Number($("trUnitRate").value) || 0;
-        const tot = Math.round(qty * rate * 100) / 100;
-        $("trTotalAmount").value = tot.toFixed(2);
-        $("trCalcHint").textContent = `${qty} × ${formatBRL(rate)} = ${formatBRL(tot)}`;
+        const rawRate = $("trUnitRate").value.trim();
+        const unitLbl = t === "escrita_lauda" ? "lauda(s)" : (["legendagem_minuto", "transcricao_minuto"].includes(t) ? "min" : "palavras");
+        if (rawRate === "") {
+          $("trTotalAmount").value = "0.00";
+          $("trCalcHint").innerHTML = `${qty.toLocaleString("pt-BR")} ${unitLbl} — <strong>preencha o valor unitário (R$)</strong> no ato conforme <a class="tr-sintra-link" href="https://sintra.org.br/valores" target="_blank" rel="noopener noreferrer">sintra.org.br/valores ↗</a>.`;
+          syncInstallmentsByPercentIfUnpaid();
+          return;
+        }
+        const rate = Number(rawRate) || 0;
+        base = Math.round(qty * rate * 100) / 100;
+        baseDesc = `${qty.toLocaleString("pt-BR")} ${unitLbl} × ${formatBRL(rate)} = ${formatBRL(base)}`;
       } else if (t === "consecutiva_hora" || t === "simultanea") {
         const minH = Number($("trMinHours").value) || 0;
         const minVal = Number($("trMinHoursVal").value) || 0;
@@ -7454,12 +7717,22 @@
         const totalH = Number($("trTotalHours").value) || 0;
         let extraH = Math.max(0, totalH - minH);
         if ($("trCeilFraction").checked) extraH = Math.ceil(extraH - 1e-9);
-        const tot = Math.round((minVal + extraH * extraRate) * 100) / 100;
-        $("trTotalAmount").value = tot.toFixed(2);
-        $("trCalcHint").textContent = `Franquia (${minH}h): ${formatBRL(minVal)} + ${extraH}h extra × ${formatBRL(extraRate)} = ${formatBRL(tot)}`;
+        base = Math.round((minVal + extraH * extraRate) * 100) / 100;
+        baseDesc = `Franquia (${minH}h): ${formatBRL(minVal)} + ${extraH}h extra × ${formatBRL(extraRate)} = ${formatBRL(base)}`;
       } else {
         $("trCalcHint").textContent = "Informe o valor total fechado acima.";
+        return;
       }
+
+      let tot = adjPct ? Math.round(base * (1 + adjPct / 100) * 100) / 100 : base;
+      const parts = [baseDesc];
+      if (adjPct) parts.push(`${adjPct > 0 ? "+" : ""}${adjPct}% ajuste → ${formatBRL(tot)}`);
+      if (minCharge > 0 && tot < minCharge) {
+        tot = minCharge;
+        parts.push(`mínimo aplicado → ${formatBRL(tot)}`);
+      }
+      $("trTotalAmount").value = tot.toFixed(2);
+      $("trCalcHint").textContent = parts.join(" • ");
       syncInstallmentsByPercentIfUnpaid();
     }
 
@@ -7645,34 +7918,62 @@
       renderTrInstallmentsEditor();
     });
 
-    ["trServiceType", "trAutoCalc", "trQuantity", "trUnitRate", "trMinHours", "trMinHoursVal", "trExtraHourRate", "trTotalHours", "trCeilFraction"].forEach((id) => {
+    ["trServiceType", "trAutoCalc", "trQuantity", "trUnitRate", "trAdjustPct", "trMinCharge", "trMinHours", "trMinHoursVal", "trExtraHourRate", "trTotalHours", "trCeilFraction"].forEach((id) => {
       $(id).addEventListener("input", () => { if (id === "trServiceType") syncTrCalcUI(); else recalcTrTotal(); });
       $(id).addEventListener("change", () => { if (id === "trServiceType") syncTrCalcUI(); else recalcTrTotal(); });
     });
     $("trTotalAmount").addEventListener("input", () => { syncInstallmentsByPercentIfUnpaid(); });
 
-    function openTrModal(trId = "") {
+    function openTrModal(trId = "", prefillFiles = null) {
       editingTrId = trId || "";
       populateTrClientSelects();
       const tr = trId ? translations.find((x) => x.id === trId) : null;
-      $("trModalTitle").textContent = tr ? "Editar Tradução / Parcelas" : "Nova Tradução / Orçamento";
+      $("trModalTitle").textContent = tr
+        ? (tr.quoteNumber ? `Editar Orçamento ${tr.quoteNumber}` : "Editar Tradução / Parcelas")
+        : "Novo Orçamento / Tradução";
       $("trClientSelect").value = tr?.clientId || (translationClients[0]?.id || "");
       $("trStatus").value = tr?.status || "orcamento";
-      $("trServiceType").value = tr?.serviceType || "escrita_palavra";
+      $("trServiceType").value = tr?.serviceType || (prefillFiles && prefillFiles.every((f) => f.isMedia) ? "transcricao_minuto" : (prefillFiles && prefillFiles.some((f) => ["SRT", "VTT"].includes(f.formatLabel)) ? "legendagem" : "escrita_palavra"));
       $("trLangPair").value = tr?.langPair || "Inglês → Português";
       $("trCompetence").value = tr?.competence || $("trMonth").value || currentMonthStr();
-      $("trTitle").value = tr?.title || "";
+      $("trTitle").value = tr?.title || (prefillFiles && prefillFiles.length ? (prefillFiles.length === 1 ? prefillFiles[0].name.replace(/\.[^.]+$/, "") : `${prefillFiles[0].name.replace(/\.[^.]+$/, "")} + ${prefillFiles.length - 1} arq.`) : "");
       $("trDeliveryDate").value = tr?.deliveryDate || "";
-      $("trFilesDesc").value = tr?.filesDesc || "";
       $("trAutoCalc").checked = tr ? Boolean(tr.autoCalc) : true;
-      $("trQuantity").value = tr?.quantity ?? 0;
-      $("trUnitRate").value = tr?.unitRate ?? 0.12;
+      // Leave unit rate BLANK on new quotes so the teacher fills it in per SINTRA rules!
+      $("trUnitRate").value = (tr && tr.unitRate !== "" && tr.unitRate !== null && tr.unitRate !== undefined && Number(tr.unitRate) > 0) ? tr.unitRate : "";
+      $("trAdjustPct").value = (tr && tr.adjustPct) ? tr.adjustPct : "";
+      $("trMinCharge").value = (tr && tr.minCharge) ? tr.minCharge : "";
+      $("trQuoteValidityDays").value = tr?.quoteValidityDays || 15;
       $("trMinHours").value = tr?.minHours ?? 2;
       $("trMinHoursVal").value = tr?.minHoursVal ?? 1200;
       $("trExtraHourRate").value = tr?.extraHourRate ?? 600;
       $("trTotalHours").value = tr?.totalHours ?? 8;
       $("trCeilFraction").checked = tr ? tr.ceilFraction !== false : true;
       $("trTotalAmount").value = tr ? Number(tr.totalAmount || 0).toFixed(2) : "0.00";
+
+      trModalFiles = prefillFiles
+        ? prefillFiles.map((f) => ({ ...f }))
+        : (tr && Array.isArray(tr.filesBreakdown) ? tr.filesBreakdown.map((f) => ({ ...f })) : []);
+
+      if (tr) {
+        $("trFilesDesc").value = tr.filesDesc || "";
+        $("trQuantity").value = tr.quantity ?? 0;
+      } else {
+        $("trFilesDesc").value = "";
+        $("trQuantity").value = 0;
+        syncModalFilesToForm(true);
+      }
+      renderModalFilesTable();
+
+      const hasOrc = Boolean(tr?.quoteNumber);
+      $("trAssignOrcNow").checked = !hasOrc;
+      $("trAssignOrcNow").closest("label").classList.toggle("hidden", hasOrc);
+      if (hasOrc) {
+        $("trExistingOrcNote").innerHTML = `Número oficial vinculado: <strong>${esc(tr.quoteNumber)}</strong> (usado no orçamento PDF e no recibo).`;
+        $("trExistingOrcNote").classList.remove("hidden");
+      } else {
+        $("trExistingOrcNote").classList.add("hidden");
+      }
 
       trDraftInsts = (tr && Array.isArray(tr.installments) && tr.installments.length)
         ? tr.installments.map((i) => ({ ...i }))
@@ -7698,6 +7999,8 @@
 
       $("btnDeleteTr").classList.toggle("hidden", !tr);
       $("btnTrOpenQuoteFromEdit").classList.toggle("hidden", !tr);
+      $("btnTrOpenPreReceiptFromEdit").classList.toggle("hidden", !tr);
+      $("btnSaveTr").textContent = hasOrc ? "Salvar alterações" : "Salvar & Gerar Orçamento";
       syncTrCalcUI();
       renderTrInstallmentsEditor();
       $("trModal").classList.remove("hidden");
@@ -7708,10 +8011,21 @@
     $("btnCancelTr").addEventListener("click", closeTrModal);
     $("btnTrOpenQuoteFromEdit").addEventListener("click", () => { if (editingTrId) openTrQuoteModal(editingTrId); });
 
+    $("btnTrOpenPreReceiptFromEdit").addEventListener("click", () => {
+      if (!editingTrId) return;
+      const tr = translations.find((x) => x.id === editingTrId);
+      if (!tr || !tr.installments?.length) return;
+      const nextInst = tr.installments.find((i) => i.status === "paid" && !getActiveReceiptForTrInstallment(tr.id, i.id))
+        || tr.installments.find((i) => i.status === "pending")
+        || tr.installments[0];
+      closeTrModal();
+      openReceiptTabForTranslation(tr.id, nextInst.id);
+    });
+
     $("trForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (missingTranslationsAccess) {
-        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v3.txt no Firebase Console (exercicios-lk).");
+        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v4.txt no Firebase Console (exercicios-lk).");
         return;
       }
       const clientId = $("trClientSelect").value;
@@ -7736,39 +8050,74 @@
         }
       }
 
-      const cleanInsts = trDraftInsts.map((i) => ({
-        ...i,
-        percent: i.percent === "" ? 0 : Number(i.percent || 0),
-        amount: Math.round((Number(i.amount) || 0) * 100) / 100,
-        paidAt: i.status === "paid" ? (i.paidAt || todayISO()) : ""
-      }));
-      const nextStatus = computeAutoTranslationStatus($("trStatus").value, cleanInsts);
-      const payload = {
-        clientId,
-        clientNameSnapshot: trClientName(clientId),
-        serviceType: $("trServiceType").value,
-        langPair: $("trLangPair").value.trim(),
-        title: $("trTitle").value.trim(),
-        filesDesc: $("trFilesDesc").value.trim(),
-        competence: $("trCompetence").value || currentMonthStr(),
-        deliveryDate: $("trDeliveryDate").value || "",
-        autoCalc: $("trAutoCalc").checked,
-        quantity: Number($("trQuantity").value) || 0,
-        unitRate: Number($("trUnitRate").value) || 0,
-        minHours: Number($("trMinHours").value) || 0,
-        minHoursVal: Number($("trMinHoursVal").value) || 0,
-        extraHourRate: Number($("trExtraHourRate").value) || 0,
-        totalHours: Number($("trTotalHours").value) || 0,
-        ceilFraction: $("trCeilFraction").checked,
-        totalAmount: Math.round((Number($("trTotalAmount").value) || 0) * 100) / 100,
-        status: nextStatus,
-        installments: cleanInsts,
-        updatedAt: serverTimestamp()
-      };
-      if (isNew) payload.createdAt = serverTimestamp();
-
       $("btnSaveTr").disabled = true;
       try {
+        let quoteNumber = existing?.quoteNumber || "";
+        let quoteIssuedAt = existing?.quoteIssuedAt || "";
+        let allocatedNow = false;
+        if (!quoteNumber && $("trAssignOrcNow").checked) {
+          const orcRes = await allocateNextOrcNumber($("trDeliveryDate").value || todayISO());
+          quoteNumber = orcRes.quoteNumber;
+          quoteIssuedAt = todayISO();
+          allocatedNow = true;
+        }
+
+        const cleanInsts = trDraftInsts.map((i) => ({
+          ...i,
+          percent: i.percent === "" ? 0 : Number(i.percent || 0),
+          amount: Math.round((Number(i.amount) || 0) * 100) / 100,
+          paidAt: i.status === "paid" ? (i.paidAt || todayISO()) : ""
+        }));
+        const nextStatus = computeAutoTranslationStatus($("trStatus").value, cleanInsts);
+        const filesTotals = computeFilesTotals(trModalFiles);
+        const rawUnitRate = $("trUnitRate").value.trim();
+
+        const payload = {
+          clientId,
+          clientNameSnapshot: trClientName(clientId),
+          quoteNumber,
+          quoteIssuedAt,
+          quoteValidityDays: Math.max(1, parseInt($("trQuoteValidityDays").value, 10) || 15),
+          serviceType: $("trServiceType").value,
+          langPair: $("trLangPair").value.trim(),
+          title: $("trTitle").value.trim(),
+          filesDesc: $("trFilesDesc").value.trim(),
+          filesBreakdown: trModalFiles.map((f) => ({
+            id: f.id,
+            name: f.name,
+            ext: f.ext,
+            formatLabel: f.formatLabel,
+            words: Number(f.words) || 0,
+            charsWithSpaces: Number(f.charsWithSpaces) || 0,
+            cues: Number(f.cues) || 0,
+            durationSec: Number(f.durationSec) || 0,
+            pages: Number(f.pages) || 0,
+            slides: Number(f.slides) || 0,
+            sheets: Number(f.sheets) || 0,
+            isMedia: Boolean(f.isMedia),
+            isManual: Boolean(f.isManual)
+          })),
+          totalWords: filesTotals.totalWords,
+          totalMediaMinutes: filesTotals.totalMediaMinutes,
+          competence: $("trCompetence").value || currentMonthStr(),
+          deliveryDate: $("trDeliveryDate").value || "",
+          autoCalc: $("trAutoCalc").checked,
+          quantity: Number($("trQuantity").value) || 0,
+          unitRate: rawUnitRate === "" ? "" : (Number(rawUnitRate) || 0),
+          adjustPct: Number($("trAdjustPct").value) || 0,
+          minCharge: Number($("trMinCharge").value) || 0,
+          minHours: Number($("trMinHours").value) || 0,
+          minHoursVal: Number($("trMinHoursVal").value) || 0,
+          extraHourRate: Number($("trExtraHourRate").value) || 0,
+          totalHours: Number($("trTotalHours").value) || 0,
+          ceilFraction: $("trCeilFraction").checked,
+          totalAmount: Math.round((Number($("trTotalAmount").value) || 0) * 100) / 100,
+          status: nextStatus,
+          installments: cleanInsts,
+          updatedAt: serverTimestamp()
+        };
+        if (isNew) payload.createdAt = serverTimestamp();
+
         await setDoc(doc(db, "translations", docId), payload, { merge: true });
         for (const item of receiptsToCancel) {
           const cancelPatch = { status: "cancelado", cancelReason: item.reason, cancelledAt: new Date().toISOString(), updatedAt: serverTimestamp() };
@@ -7777,16 +8126,25 @@
         }
         if (isNew) translations.unshift({ id: docId, ...payload });
         else Object.assign(existing, payload);
+
+        populateReceiptSettingsForm();
         populateReceiptTrSelects();
         renderTranslationsTable();
         renderTrClientsTable();
         renderReceiptsQueue();
         renderReceiptsHistory();
         closeTrModal();
-        showToast(receiptsToCancel.length ? "Tradução atualizada e recibo estornado!" : "Serviço de tradução salvo!");
+        if (receiptsToCancel.length) {
+          showToast("Tradução atualizada e recibo estornado!");
+        } else if (allocatedNow) {
+          showToast(`Orçamento ${quoteNumber} salvo!`);
+          openTrQuoteModal(docId);
+        } else {
+          showToast("Serviço de tradução salvo!");
+        }
       } catch (err) {
         console.error(err);
-        alert(`Erro ao salvar tradução: ${err?.code || err?.message || err}`);
+        alert(`Erro ao salvar orçamento: ${err?.code || err?.message || err}`);
       } finally {
         $("btnSaveTr").disabled = false;
       }
@@ -7817,25 +8175,54 @@
     function openTrQuoteModal(trId) {
       const tr = translations.find((x) => x.id === trId);
       if (!tr) return;
+      activeQuoteModalTrId = tr.id;
       const cl = translationClientsMap[tr.clientId] || {};
       const greet = cl.contactName ? cl.contactName : (cl.name || "Prezado(a)");
+      const orcTag = tr.quoteNumber ? ` [${tr.quoteNumber}]` : "";
+      const valDays = Number(tr.quoteValidityDays) || 15;
+      const validUntilIso = addDaysISO(tr.quoteIssuedAt || todayISO(), valDays);
+
+      $("trQuoteModalTitle").textContent = tr.quoteNumber ? `Orçamento ${tr.quoteNumber}` : "Orçamento / Cobrança";
       const lines = [
         `Olá, ${greet}!`,
         ``,
-        `Segue o orçamento / resumo de pagamento da ${receiptCfg.brandName || "LK English Classes e Traduções"}:`,
-        ``,
-        `• Serviço: ${trTypeLabel(tr.serviceType)}${tr.langPair ? ` (${tr.langPair})` : ""}`,
-        `• Referência: ${tr.title || "—"}`
+        `Segue o orçamento${orcTag} da ${receiptCfg.brandName || "LK English Classes e Traduções"}:`,
+        ``
       ];
-      if (tr.filesDesc) lines.push(`• Escopo / Arquivos: ${tr.filesDesc}`);
-      if (tr.serviceType === "escrita_palavra" && tr.quantity) lines.push(`• Volume: ${tr.quantity} palavras × ${formatBRL(tr.unitRate)}`);
-      if (tr.serviceType === "escrita_lauda" && tr.quantity) lines.push(`• Volume: ${tr.quantity} lauda(s) × ${formatBRL(tr.unitRate)}`);
-      if ((tr.serviceType === "consecutiva_hora" || tr.serviceType === "simultanea") && tr.totalHours) {
+      if (tr.quoteNumber) lines.push(`• Nº do Orçamento: ${tr.quoteNumber}`);
+      lines.push(`• Serviço: ${trTypeLabel(tr.serviceType)}${tr.langPair ? ` (${tr.langPair})` : ""}`);
+      lines.push(`• Referência: ${tr.title || "—"}`);
+
+      if (Array.isArray(tr.filesBreakdown) && tr.filesBreakdown.length) {
+        lines.push(`• Arquivos analisados (${tr.filesBreakdown.length}):`);
+        tr.filesBreakdown.forEach((f) => {
+          const bits = [];
+          if (f.words) bits.push(`${Number(f.words).toLocaleString("pt-BR")} palavras`);
+          if (f.durationSec) bits.push(`duração ${formatSecondsHMS(f.durationSec)}`);
+          if (f.cues) bits.push(`${f.cues} legendas`);
+          if (f.pages) bits.push(`${f.pages} pág.`);
+          lines.push(`   - ${f.name}${bits.length ? ` (${bits.join(" • ")})` : ""}`);
+        });
+      } else if (tr.filesDesc) {
+        lines.push(`• Escopo / Arquivos: ${tr.filesDesc}`);
+      }
+
+      const rateVal = (tr.unitRate !== "" && tr.unitRate !== null && tr.unitRate !== undefined && Number(tr.unitRate) > 0) ? Number(tr.unitRate) : 0;
+      if (["escrita_palavra", "revisao", "legendagem", "transcricao_palavra"].includes(tr.serviceType) && tr.quantity) {
+        lines.push(`• Volume total: ${Number(tr.quantity).toLocaleString("pt-BR")} palavras${rateVal ? ` × ${formatBRL(rateVal)}` : ""}`);
+      } else if (["legendagem_minuto", "transcricao_minuto"].includes(tr.serviceType) && tr.quantity) {
+        lines.push(`• Duração total: ${Number(tr.quantity).toLocaleString("pt-BR")} min${rateVal ? ` × ${formatBRL(rateVal)}` : ""}`);
+      } else if (tr.serviceType === "escrita_lauda" && tr.quantity) {
+        lines.push(`• Volume total: ${Number(tr.quantity).toLocaleString("pt-BR")} lauda(s)${rateVal ? ` × ${formatBRL(rateVal)}` : ""}`);
+      } else if ((tr.serviceType === "consecutiva_hora" || tr.serviceType === "simultanea") && tr.totalHours) {
         lines.push(`• Franquia mínima (${tr.minHours || 0}h): ${formatBRL(tr.minHoursVal)} | Hora extra / fração: ${formatBRL(tr.extraHourRate)}`);
         lines.push(`• Carga horária estimada: ${tr.totalHours}h`);
       }
+      if (tr.adjustPct) lines.push(`• Ajuste aplicado: ${tr.adjustPct > 0 ? "+" : ""}${tr.adjustPct}%`);
       if (tr.deliveryDate) lines.push(`• Prazo / Data: ${formatDateBR(tr.deliveryDate)}`);
+      lines.push(`• Validade da proposta: ${valDays} dias (até ${formatDateBR(validUntilIso)})`);
       lines.push(`• Valor total: ${formatBRL(tr.totalAmount)}`);
+
       const insts = tr.installments || [];
       if (insts.length > 1) {
         lines.push(``, `Condição de pagamento:`);
@@ -7846,9 +8233,9 @@
       lines.push(``, `Dados para pagamento (PIX):`);
       lines.push(`• CNPJ / Chave Pix: ${receiptCfg.pixKey || "30628031000152"}`);
       lines.push(`• Favorecido: ${receiptCfg.receiverLine || "30.628.031 LEONARDO DA SILVA COSTA"} (${receiptCfg.pixBank || "PICPAY PJ"})`);
-      lines.push(``, `Qualquer dúvida, estou à disposição!`, `Léo Kostas — LK English Classes e Traduções`);
+      lines.push(``, `Qualquer dúvida, estou à disposição!`, `Léo Kostas — ${receiptCfg.brandName || "LK English Classes e Traduções"}`);
 
-      const subj = `Orçamento - ${trTypeLabel(tr.serviceType)}: ${tr.title || "LK Traduções"}`;
+      const subj = `Orçamento${orcTag} - ${trTypeLabel(tr.serviceType)}: ${tr.title || "LK Traduções"}`;
       const body = lines.join("\n");
       $("trqSubject").value = subj;
       $("trqBody").value = body;
@@ -7865,6 +8252,16 @@
     $("btnCloseTrQuote").addEventListener("click", () => $("trQuoteModal").classList.add("hidden"));
     $("btnTrqCopyBody").addEventListener("click", () => navigator.clipboard.writeText($("trqBody").value).then(() => showToast("Mensagem copiada!")).catch(() => {}));
     $("btnTrqCopySubject").addEventListener("click", () => navigator.clipboard.writeText($("trqSubject").value).then(() => showToast("Assunto copiado!")).catch(() => {}));
+    $("btnTrqPrintPdf").addEventListener("click", () => { if (activeQuoteModalTrId) printTranslationQuotePdf(activeQuoteModalTrId); });
+    $("btnTrqOpenPreReceipt").addEventListener("click", () => {
+      const tr = translations.find((x) => x.id === activeQuoteModalTrId);
+      if (!tr || !tr.installments?.length) return;
+      const targetInst = tr.installments.find((i) => i.status === "paid" && !getActiveReceiptForTrInstallment(tr.id, i.id))
+        || tr.installments.find((i) => i.status === "pending")
+        || tr.installments[0];
+      $("trQuoteModal").classList.add("hidden");
+      openReceiptTabForTranslation(tr.id, targetInst.id);
+    });
 
     function setRcEditorMode(mode, refreshSelect = true) {
       rcEditorMode = mode === "translation" ? "translation" : "class";
@@ -7951,11 +8348,15 @@
         hint.classList.remove("hidden");
       } else if (inst.status === "paid") {
         hint.className = "alert alert-ok";
-        hint.innerHTML = `Parcela <strong>PAGA</strong> em ${formatDateBR(inst.paidAt)} — pronta para emitir recibo oficial na série <strong>TRAD</strong>.`;
+        hint.innerHTML = `Parcela <strong>PAGA</strong> em ${formatDateBR(inst.paidAt)} — clique em <strong>Gerar Recibo ${esc(tr.quoteNumber || "ORC")}</strong> para emitir o snapshot oficial.`;
+        hint.classList.remove("hidden");
+      } else if (inst.status === "pending") {
+        hint.className = "alert alert-info";
+        hint.innerHTML = `<strong>Pré-recibo pronto (${esc(tr.quoteNumber || "ORC")}):</strong> todos os dados já estão preenchidos. Clique em <strong>Confirmar Pagto &amp; Gerar</strong> para dar baixa rápida e emitir o recibo oficial em 1 passo.`;
         hint.classList.remove("hidden");
       } else {
         hint.className = "alert alert-warn";
-        hint.innerHTML = `<strong>Emissão bloqueada:</strong> esta parcela ainda está <strong>${esc(inst.status === "cancelled" ? "Cancelada" : "Em aberto")}</strong>. Dê baixa em <strong>Traduções</strong> ou via <strong>Importar Extrato</strong> antes de emitir.`;
+        hint.innerHTML = `Esta parcela está <strong>Cancelada</strong>.`;
         hint.classList.remove("hidden");
       }
       renderReceiptPreview();
@@ -7988,7 +8389,7 @@
         const cl = translationClientsMap[tr.clientId] || {};
         (tr.installments || []).forEach((inst) => {
           rows.push([
-            tr.competence || "", cl.name || tr.clientNameSnapshot || "", cl.personType || "", cl.taxId ? formatDoc(cl.taxId) : "",
+            tr.quoteNumber || "", tr.competence || "", cl.name || tr.clientNameSnapshot || "", cl.personType || "", cl.taxId ? formatDoc(cl.taxId) : "",
             trTypeLabel(tr.serviceType), tr.langPair || "", tr.title || "", tr.deliveryDate ? formatDateBR(tr.deliveryDate) : "",
             inst.label || "", Number(inst.amount || 0).toFixed(2).replace(".", ","), inst.dueDate ? formatDateBR(inst.dueDate) : "",
             inst.status === "paid" ? "Pago" : (inst.status === "cancelled" ? "Cancelado" : "Em aberto"),
@@ -7996,7 +8397,7 @@
           ].map(csvCell).join(";"));
         });
       });
-      const headers = ["Competência", "Cliente", "PF/PJ", "CPF/CNPJ", "Tipo", "Idiomas", "Título", "Prazo", "Parcela", "Valor (R$)", "Vencimento", "Status Parcela", "Pago em", "Método", "Recibo TRAD", "NFS-e Nº", "Chave PicPay"];
+      const headers = ["Orçamento", "Competência", "Cliente", "PF/PJ", "CPF/CNPJ", "Tipo", "Idiomas", "Título", "Prazo", "Parcela", "Valor (R$)", "Vencimento", "Status Parcela", "Pago em", "Método", "Recibo ORC/TRAD", "NFS-e Nº", "Chave PicPay"];
       const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...rows].join("\r\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -8030,6 +8431,855 @@
       const a = document.createElement("a"); a.href = url; a.download = `financeiro-consolidado-${comp}.csv`; a.click();
       URL.revokeObjectURL(url);
     });
+
+
+    // =========================================================================
+    // ORÇADOR POR ARQUIVO (LOCAL/PRIVADO) + SEQUÊNCIA ORC-AAAA-XXXX + PRÉ-RECIBO
+    // =========================================================================
+    let trQuickFiles = [];
+    let trModalFiles = [];
+    let trqpContext = null;
+    const trFileObjMap = new Map(); // holds raw File only in memory for instant option re-count
+
+    function addDaysISO(iso, days) {
+      const base = (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) ? new Date(`${iso}T12:00:00`) : new Date();
+      base.setDate(base.getDate() + (Number(days) || 0));
+      return base.toISOString().slice(0, 10);
+    }
+
+    function formatSecondsHMS(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return h > 0
+        ? `${h}:${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`
+        : `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function countWordsUnicode(text) {
+      const s = String(text || "").trim();
+      if (!s) return 0;
+      let matches = s.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || [];
+      if ($("trOptIgnoreNums")?.checked) {
+        matches = matches.filter((tok) => !/^\d+$/.test(tok));
+      }
+      return matches.length;
+    }
+
+    function countCharsWS(text) {
+      return String(text || "").replace(/\s+/g, " ").trim().length;
+    }
+
+    function parseTimestampToSec(ts) {
+      const m = String(ts || "").trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{1,3})$/);
+      if (!m) return 0;
+      const h = Number(m[1] || 0);
+      const mn = Number(m[2] || 0);
+      const s = Number(m[3] || 0);
+      const ms = Number(String(m[4] || "0").padEnd(3, "0"));
+      return h * 3600 + mn * 60 + s + ms / 1000;
+    }
+
+    function parseSubtitleText(raw, isVtt = false) {
+      const text = String(raw || "").replace(/\uFEFF/g, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      const lines = text.split("\n");
+      let inMetaBlock = false;
+      let cues = 0;
+      let maxEndSec = 0;
+      const spoken = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (isVtt && i === 0 && /^WEBVTT/i.test(line)) continue;
+        if (!line) { inMetaBlock = false; continue; }
+        if (isVtt && /^(NOTE|STYLE|REGION)\b/i.test(line)) { inMetaBlock = true; continue; }
+        if (inMetaBlock) continue;
+        if (/^\d+$/.test(line)) continue;
+        const tsMatch = line.match(/^((?:\d+:)?\d{1,2}:\d{2}[,.]\d{1,3})\s*-->\s*((?:\d+:)?\d{1,2}:\d{2}[,.]\d{1,3})/);
+        if (tsMatch) {
+          cues++;
+          const endS = parseTimestampToSec(tsMatch[2]);
+          if (endS > maxEndSec) maxEndSec = endS;
+          continue;
+        }
+        const cleaned = line
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\{\\[^}]*\}/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (cleaned) spoken.push(cleaned);
+      }
+      return { text: spoken.join("\n"), cues, durationSec: maxEndSec };
+    }
+
+    function extractXmlParagraphs(xmlStr, localTagName = "p", textTagName = "t") {
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(xmlStr, "application/xml");
+      const paras = xml.getElementsByTagNameNS("*", localTagName);
+      const out = [];
+      for (let i = 0; i < paras.length; i++) {
+        const p = paras[i];
+        const parts = [];
+        const walk = (node) => {
+          for (let c = node.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType !== 1) continue;
+            const ln = c.localName || "";
+            if (ln === textTagName) {
+              parts.push(c.textContent || "");
+            } else if (ln === "tab" || ln === "br" || ln === "cr" || ln === "line-break" || ln === "s") {
+              parts.push(" ");
+            } else if (ln === "del" || ln === "delText") {
+              continue;
+            } else {
+              walk(c);
+            }
+          }
+        };
+        walk(p);
+        const line = parts.join("").replace(/\s+/g, " ").trim();
+        if (line) out.push(line);
+      }
+      return out.join("\n");
+    }
+
+    function extractOdtText(xmlStr) {
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(xmlStr, "application/xml");
+      const all = xml.getElementsByTagName("*");
+      const out = [];
+      for (let i = 0; i < all.length; i++) {
+        const el = all[i];
+        if (el.localName === "p" || el.localName === "h") {
+          const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+          if (t) out.push(t);
+        }
+      }
+      return out.join("\n");
+    }
+
+    function probeMediaDuration(file, isVideo) {
+      return new Promise((resolve) => {
+        const el = document.createElement(isVideo ? "video" : "audio");
+        el.preload = "metadata";
+        el.muted = true;
+        const url = URL.createObjectURL(file);
+        let settled = false;
+        const done = (dur, errMsg = "") => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { URL.revokeObjectURL(url); } catch {}
+          resolve({ durationSec: Number.isFinite(dur) && dur > 0 ? dur : 0, errMsg });
+        };
+        const timer = setTimeout(() => done(0, "Tempo esgotado ao ler metadados da mídia. Informe os minutos manualmente."), 7000);
+        el.onloadedmetadata = () => done(el.duration);
+        el.onerror = () => done(0, "Formato/codec não suportado pelo navegador. Informe os minutos manualmente.");
+        el.src = url;
+      });
+    }
+
+    async function parseUploadedQuoteFile(file, existingId = "") {
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const id = existingId || `f_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      trFileObjMap.set(id, file);
+      const base = {
+        id,
+        name: file.name,
+        ext,
+        formatLabel: ext.toUpperCase() || "ARQ",
+        sizeBytes: file.size,
+        words: 0,
+        charsWithSpaces: 0,
+        cues: 0,
+        durationSec: 0,
+        pages: 0,
+        slides: 0,
+        sheets: 0,
+        isMedia: false,
+        isManual: false,
+        warning: ""
+      };
+
+      const videoExts = ["mp4", "mov", "webm", "mkv", "avi", "m4v"];
+      const audioExts = ["mp3", "wav", "m4a", "ogg", "aac", "flac"];
+
+      try {
+        if (videoExts.includes(ext) || audioExts.includes(ext)) {
+          base.isMedia = true;
+          base.formatLabel = videoExts.includes(ext) ? "VÍDEO" : "ÁUDIO";
+          const res = await probeMediaDuration(file, videoExts.includes(ext));
+          base.durationSec = res.durationSec;
+          if (res.errMsg) base.warning = res.errMsg;
+          return base;
+        }
+        if (ext === "doc" || ext === "ppt") {
+          base.warning = `Formato antigo (.${ext}): salve como .${ext}x no Word/LibreOffice/Google Docs ou digite a contagem manualmente.`;
+          return base;
+        }
+        if (ext === "srt" || ext === "vtt") {
+          const raw = await file.text();
+          const parsed = parseSubtitleText(raw, ext === "vtt");
+          base.words = countWordsUnicode(parsed.text);
+          base.charsWithSpaces = countCharsWS(parsed.text);
+          base.cues = parsed.cues;
+          base.durationSec = parsed.durationSec;
+          return base;
+        }
+        if (["txt", "md", "csv"].includes(ext)) {
+          const raw = await file.text();
+          base.words = countWordsUnicode(raw);
+          base.charsWithSpaces = countCharsWS(raw);
+          return base;
+        }
+        if (["xlsx", "xls", "ods"].includes(ext)) {
+          if (typeof window.XLSX === "undefined") {
+            base.warning = "Biblioteca SheetJS indisponível (verifique conexão).";
+            return base;
+          }
+          const buf = await file.arrayBuffer();
+          const wb = window.XLSX.read(buf, { type: "array" });
+          const texts = [];
+          base.sheets = wb.SheetNames.length;
+          wb.SheetNames.forEach((sn) => {
+            const ws = wb.Sheets[sn];
+            if (!ws) return;
+            Object.keys(ws).forEach((addr) => {
+              if (addr.startsWith("!")) return;
+              const cell = ws[addr];
+              if (cell && cell.t === "s" && cell.v) texts.push(String(cell.v));
+            });
+          });
+          const joined = texts.join("\n");
+          base.words = countWordsUnicode(joined);
+          base.charsWithSpaces = countCharsWS(joined);
+          return base;
+        }
+        if (ext === "docx") {
+          if (typeof window.JSZip === "undefined") {
+            base.warning = "Biblioteca JSZip indisponível (verifique conexão).";
+            return base;
+          }
+          const zip = await window.JSZip.loadAsync(await file.arrayBuffer());
+          const texts = [];
+          const docFile = zip.file("word/document.xml");
+          if (docFile) texts.push(extractXmlParagraphs(await docFile.async("string"), "p", "t"));
+          if ($("trOptDocxHeaders")?.checked) {
+            const hfNames = Object.keys(zip.files).filter((k) => /^word\/(header|footer)\d*\.xml$/i.test(k));
+            for (const nm of hfNames) texts.push(extractXmlParagraphs(await zip.file(nm).async("string"), "p", "t"));
+          }
+          if ($("trOptDocxNotes")?.checked) {
+            for (const nm of ["word/footnotes.xml", "word/endnotes.xml"]) {
+              if (zip.file(nm)) texts.push(extractXmlParagraphs(await zip.file(nm).async("string"), "p", "t"));
+            }
+          }
+          const appFile = zip.file("docProps/app.xml");
+          if (appFile) {
+            const appXml = await appFile.async("string");
+            const mp = appXml.match(/<Pages>(\d+)<\/Pages>/i);
+            if (mp) base.pages = Number(mp[1]) || 0;
+          }
+          const joined = texts.join("\n");
+          base.words = countWordsUnicode(joined);
+          base.charsWithSpaces = countCharsWS(joined);
+          return base;
+        }
+        if (ext === "pptx") {
+          if (typeof window.JSZip === "undefined") {
+            base.warning = "Biblioteca JSZip indisponível (verifique conexão).";
+            return base;
+          }
+          const zip = await window.JSZip.loadAsync(await file.arrayBuffer());
+          const slideNames = Object.keys(zip.files)
+            .filter((k) => /^ppt\/slides\/slide\d+\.xml$/i.test(k))
+            .sort((a, b) => Number((a.match(/\d+/) || [0])[0]) - Number((b.match(/\d+/) || [0])[0]));
+          base.slides = slideNames.length;
+          const texts = [];
+          for (const sn of slideNames) texts.push(extractXmlParagraphs(await zip.file(sn).async("string"), "p", "t"));
+          if ($("trOptPptxNotes")?.checked) {
+            const noteNames = Object.keys(zip.files).filter((k) => /^ppt\/notesSlides\/notesSlide\d+\.xml$/i.test(k));
+            for (const nn of noteNames) texts.push(extractXmlParagraphs(await zip.file(nn).async("string"), "p", "t"));
+          }
+          const joined = texts.join("\n");
+          base.words = countWordsUnicode(joined);
+          base.charsWithSpaces = countCharsWS(joined);
+          return base;
+        }
+        if (ext === "odt") {
+          if (typeof window.JSZip === "undefined") {
+            base.warning = "Biblioteca JSZip indisponível (verifique conexão).";
+            return base;
+          }
+          const zip = await window.JSZip.loadAsync(await file.arrayBuffer());
+          const cFile = zip.file("content.xml");
+          if (cFile) {
+            const txt = extractOdtText(await cFile.async("string"));
+            base.words = countWordsUnicode(txt);
+            base.charsWithSpaces = countCharsWS(txt);
+          } else {
+            base.warning = "Arquivo .odt sem content.xml válido.";
+          }
+          return base;
+        }
+        if (ext === "pdf") {
+          if (typeof window.pdfjsLib === "undefined") {
+            base.warning = "Biblioteca PDF.js indisponível (verifique conexão).";
+            return base;
+          }
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+          base.pages = pdf.numPages || 0;
+          const pageTexts = [];
+          for (let p = 1; p <= base.pages; p++) {
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            pageTexts.push(tc.items.map((it) => `${it.str || ""}${it.hasEOL ? "\n" : " "}`).join(""));
+          }
+          const joined = pageTexts.join("\n");
+          base.words = countWordsUnicode(joined);
+          base.charsWithSpaces = countCharsWS(joined);
+          if (base.words === 0 || (base.pages > 0 && base.words / base.pages < 5)) {
+            base.warning = "Pouco ou nenhum texto extraído (pode ser PDF escaneado/imagem). Ajuste manualmente se necessário.";
+          }
+          return base;
+        }
+        base.warning = `Extensão .${ext || "?"} não suportada automaticamente — ajuste os campos manualmente.`;
+        return base;
+      } catch (err) {
+        console.error("Erro ao ler arquivo:", file.name, err);
+        base.warning = `Erro ao ler arquivo: ${err?.message || err}. Informe os dados manualmente.`;
+        return base;
+      }
+    }
+
+    async function reparseFilesForOptions() {
+      let changedQ = false;
+      for (let i = 0; i < trQuickFiles.length; i++) {
+        const raw = trFileObjMap.get(trQuickFiles[i].id);
+        if (raw && !trQuickFiles[i].isMedia && !trQuickFiles[i].isManual) {
+          trQuickFiles[i] = await parseUploadedQuoteFile(raw, trQuickFiles[i].id);
+          changedQ = true;
+        }
+      }
+      if (changedQ) renderQuickFilesTable();
+      let changedM = false;
+      for (let i = 0; i < trModalFiles.length; i++) {
+        const raw = trFileObjMap.get(trModalFiles[i].id);
+        if (raw && !trModalFiles[i].isMedia && !trModalFiles[i].isManual) {
+          trModalFiles[i] = await parseUploadedQuoteFile(raw, trModalFiles[i].id);
+          changedM = true;
+        }
+      }
+      if (changedM) {
+        renderModalFilesTable();
+        syncModalFilesToForm(true);
+      }
+    }
+
+    ["trOptDocxHeaders", "trOptDocxNotes", "trOptPptxNotes", "trOptIgnoreNums"].forEach((id) => {
+      $(id).addEventListener("change", () => { reparseFilesForOptions(); });
+    });
+
+    function computeFilesTotals(arr) {
+      const list = Array.isArray(arr) ? arr : [];
+      const totalWords = list.reduce((s, f) => s + (Number(f.words) || 0), 0);
+      const totalChars = list.reduce((s, f) => s + (Number(f.charsWithSpaces) || 0), 0);
+      const mediaSec = list.filter((f) => f.isMedia).reduce((s, f) => s + (Number(f.durationSec) || 0), 0);
+      const subSec = list.filter((f) => !f.isMedia && f.durationSec > 0).reduce((s, f) => s + (Number(f.durationSec) || 0), 0);
+      const totalDurSec = mediaSec > 0 ? mediaSec : subSec;
+      const totalMediaMinutes = Math.round((totalDurSec / 60) * 100) / 100;
+      return { totalWords, totalChars, totalDurSec, totalMediaMinutes, count: list.length };
+    }
+
+    function fileMetaText(f) {
+      const bits = [];
+      if (f.pages) bits.push(`${f.pages} pág.`);
+      if (f.slides) bits.push(`${f.slides} slide(s)`);
+      if (f.sheets) bits.push(`${f.sheets} aba(s)`);
+      if (f.cues) bits.push(`${f.cues} legendas`);
+      if (f.durationSec) bits.push(`⏱ ${formatSecondsHMS(f.durationSec)}`);
+      return bits.join(" • ") || (f.isManual ? "Manual" : "—");
+    }
+
+    function renderQuickFilesTable() {
+      const wrap = $("trQuickFilesWrap");
+      const tbody = $("trQuickFilesBody");
+      const bar = $("trQuickSummaryBar");
+      const clr = $("btnTrQuickClear");
+      if (!trQuickFiles.length) {
+        wrap.classList.add("hidden");
+        bar.classList.add("hidden");
+        clr.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      bar.classList.remove("hidden");
+      clr.classList.remove("hidden");
+      tbody.innerHTML = trQuickFiles.map((f, idx) => `
+        <tr>
+          <td>
+            <input class="input" style="padding:5px 8px; font-size:0.82rem;" data-qf-name="${idx}" value="${esc(f.name)}" />
+            ${f.warning ? `<div style="color:#8a5a00; font-size:0.74rem; margin-top:3px;">⚠ ${esc(f.warning)}</div>` : ""}
+          </td>
+          <td><span class="badge ${f.isMedia ? "badge-media" : "badge-neutral"}">${esc(f.formatLabel)}</span></td>
+          <td class="muted-sm">${esc(fileMetaText(f))}</td>
+          <td><input class="input" type="number" min="0" step="1" style="padding:5px 7px; font-size:0.82rem;" data-qf-words="${idx}" value="${Number(f.words || 0)}" /></td>
+          <td><input class="input" type="number" min="0" step="0.1" style="padding:5px 7px; font-size:0.82rem;" data-qf-min="${idx}" value="${f.durationSec ? (Math.round((f.durationSec / 60) * 100) / 100) : 0}" /></td>
+          <td style="text-align:right;"><button class="btn btn-xs btn-danger" type="button" data-qf-del="${idx}" title="Remover arquivo">×</button></td>
+        </tr>`).join("");
+      const tot = computeFilesTotals(trQuickFiles);
+      const durPart = tot.totalDurSec > 0 ? ` • Duração: <strong>${formatSecondsHMS(tot.totalDurSec)}</strong> (${tot.totalMediaMinutes.toLocaleString("pt-BR")} min)` : "";
+      $("trQuickSummaryText").innerHTML = `<strong>${tot.count}</strong> arquivo(s) • Total palavras: <strong>${tot.totalWords.toLocaleString("pt-BR")}</strong> • Caracteres c/ espaço: <strong>${tot.totalChars.toLocaleString("pt-BR")}</strong>${durPart}`;
+    }
+
+    function renderModalFilesTable() {
+      const wrap = $("trModalFilesWrap");
+      const tbody = $("trModalFilesBody");
+      if (!wrap || !tbody) return;
+      if (!trModalFiles.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      tbody.innerHTML = trModalFiles.map((f, idx) => `
+        <tr>
+          <td>
+            <input class="input" style="padding:4px 7px; font-size:0.8rem;" data-mf-name="${idx}" value="${esc(f.name)}" />
+            ${f.warning ? `<div style="color:#8a5a00; font-size:0.72rem; margin-top:2px;">⚠ ${esc(f.warning)}</div>` : ""}
+          </td>
+          <td class="muted-sm"><span class="badge ${f.isMedia ? "badge-media" : "badge-neutral"}">${esc(f.formatLabel)}</span> ${esc(fileMetaText(f))}</td>
+          <td><input class="input" type="number" min="0" step="1" style="padding:4px 6px; font-size:0.8rem;" data-mf-words="${idx}" value="${Number(f.words || 0)}" /></td>
+          <td><input class="input" type="number" min="0" step="0.1" style="padding:4px 6px; font-size:0.8rem;" data-mf-min="${idx}" value="${f.durationSec ? (Math.round((f.durationSec / 60) * 100) / 100) : 0}" /></td>
+          <td style="text-align:right;"><button class="btn btn-xs btn-danger" type="button" data-mf-del="${idx}">×</button></td>
+        </tr>`).join("");
+    }
+
+    function syncModalFilesToForm(forceDesc = false) {
+      if (!trModalFiles.length) return;
+      const tot = computeFilesTotals(trModalFiles);
+      const t = $("trServiceType").value;
+      if (["escrita_palavra", "revisao", "legendagem", "transcricao_palavra"].includes(t)) {
+        $("trQuantity").value = tot.totalWords;
+      } else if (["legendagem_minuto", "transcricao_minuto"].includes(t)) {
+        $("trQuantity").value = tot.totalMediaMinutes;
+      }
+      if (forceDesc || !$("trFilesDesc").value.trim()) {
+        $("trFilesDesc").value = trModalFiles.map((f) => {
+          const bits = [];
+          if (f.words) bits.push(`${Number(f.words).toLocaleString("pt-BR")} palavras`);
+          if (f.durationSec) bits.push(formatSecondsHMS(f.durationSec));
+          if (f.cues) bits.push(`${f.cues} legendas`);
+          return `${f.name}${bits.length ? ` (${bits.join(", ")})` : ""}`;
+        }).join("\n");
+      }
+      recalcTrTotal();
+    }
+
+    async function handleQuickFilesList(fileList) {
+      const files = [...(fileList || [])];
+      if (!files.length) return;
+      const st = $("trQuickStatus");
+      st.className = "alert alert-info";
+      st.textContent = `Analisando ${files.length} arquivo(s) localmente...`;
+      st.classList.remove("hidden");
+      for (const f of files) {
+        const res = await parseUploadedQuoteFile(f);
+        trQuickFiles.push(res);
+      }
+      st.classList.add("hidden");
+      renderQuickFilesTable();
+      showToast(`${files.length} arquivo(s) analisado(s)!`);
+    }
+
+    async function handleModalFilesList(fileList) {
+      const files = [...(fileList || [])];
+      if (!files.length) return;
+      for (const f of files) {
+        const res = await parseUploadedQuoteFile(f);
+        trModalFiles.push(res);
+      }
+      renderModalFilesTable();
+      syncModalFilesToForm(true);
+      showToast(`${files.length} arquivo(s) anexado(s) ao orçamento!`);
+    }
+
+    const qDrop = $("trQuickDrop");
+    const qInput = $("trQuickFileInput");
+    qDrop.addEventListener("click", () => qInput.click());
+    qDrop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); qInput.click(); } });
+    qInput.addEventListener("change", (e) => { handleQuickFilesList(e.target.files); qInput.value = ""; });
+    ["dragenter", "dragover"].forEach((ev) => qDrop.addEventListener(ev, (e) => { e.preventDefault(); qDrop.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach((ev) => qDrop.addEventListener(ev, (e) => { e.preventDefault(); qDrop.classList.remove("dragover"); }));
+    qDrop.addEventListener("drop", (e) => handleQuickFilesList(e.dataTransfer?.files));
+
+    $("trQuickFilesBody").addEventListener("input", (e) => {
+      if (e.target.dataset.qfName !== undefined) trQuickFiles[Number(e.target.dataset.qfName)].name = e.target.value;
+      if (e.target.dataset.qfWords !== undefined) trQuickFiles[Number(e.target.dataset.qfWords)].words = Number(e.target.value) || 0;
+      if (e.target.dataset.qfMin !== undefined) trQuickFiles[Number(e.target.dataset.qfMin)].durationSec = (Number(e.target.value) || 0) * 60;
+      const tot = computeFilesTotals(trQuickFiles);
+      const durPart = tot.totalDurSec > 0 ? ` • Duração: <strong>${formatSecondsHMS(tot.totalDurSec)}</strong> (${tot.totalMediaMinutes.toLocaleString("pt-BR")} min)` : "";
+      $("trQuickSummaryText").innerHTML = `<strong>${tot.count}</strong> arquivo(s) • Total palavras: <strong>${tot.totalWords.toLocaleString("pt-BR")}</strong> • Caracteres c/ espaço: <strong>${tot.totalChars.toLocaleString("pt-BR")}</strong>${durPart}`;
+    });
+    $("trQuickFilesBody").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-qf-del]");
+      if (del) {
+        const idx = Number(del.dataset.qfDel);
+        const removed = trQuickFiles[idx];
+        if (removed) trFileObjMap.delete(removed.id);
+        trQuickFiles.splice(idx, 1);
+        renderQuickFilesTable();
+      }
+    });
+    $("btnTrQuickAddManual").addEventListener("click", () => {
+      trQuickFiles.push({ id: `m_${Date.now().toString(36)}`, name: "Item manual", ext: "", formatLabel: "MANUAL", words: 0, charsWithSpaces: 0, cues: 0, durationSec: 0, pages: 0, slides: 0, sheets: 0, isMedia: false, isManual: true, warning: "" });
+      renderQuickFilesTable();
+    });
+    $("btnTrQuickClear").addEventListener("click", () => {
+      trQuickFiles.forEach((f) => trFileObjMap.delete(f.id));
+      trQuickFiles = [];
+      renderQuickFilesTable();
+    });
+    $("btnTrQuickCreateQuote").addEventListener("click", () => {
+      if (!trQuickFiles.length) return;
+      openTrModal("", trQuickFiles);
+    });
+
+    $("btnTrModalPickFiles").addEventListener("click", () => $("trModalFileInput").click());
+    $("trModalFileInput").addEventListener("change", (e) => { handleModalFilesList(e.target.files); $("trModalFileInput").value = ""; });
+    $("btnTrModalAddManualFile").addEventListener("click", () => {
+      trModalFiles.push({ id: `mm_${Date.now().toString(36)}`, name: "Item manual", ext: "", formatLabel: "MANUAL", words: 0, charsWithSpaces: 0, cues: 0, durationSec: 0, pages: 0, slides: 0, sheets: 0, isMedia: false, isManual: true, warning: "" });
+      renderModalFilesTable();
+    });
+    $("trModalFilesBody").addEventListener("input", (e) => {
+      if (e.target.dataset.mfName !== undefined) trModalFiles[Number(e.target.dataset.mfName)].name = e.target.value;
+      if (e.target.dataset.mfWords !== undefined) trModalFiles[Number(e.target.dataset.mfWords)].words = Number(e.target.value) || 0;
+      if (e.target.dataset.mfMin !== undefined) trModalFiles[Number(e.target.dataset.mfMin)].durationSec = (Number(e.target.value) || 0) * 60;
+      syncModalFilesToForm(false);
+    });
+    $("trModalFilesBody").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-mf-del]");
+      if (del) {
+        trModalFiles.splice(Number(del.dataset.mfDel), 1);
+        renderModalFilesTable();
+        syncModalFilesToForm(false);
+      }
+    });
+
+    async function allocateNextOrcNumber(refIsoDate) {
+      const counterRef = doc(db, "settings", "quoteCounter");
+      const curYear = Number((refIsoDate || todayISO()).slice(0, 4)) || new Date().getFullYear();
+      const txResult = await runTransaction(db, async (tx) => {
+        const snap = await tx.get(counterRef);
+        const data = snap.exists() ? (snap.data() || {}) : {};
+        const sameYr = Number(data.year) === curYear;
+        const nextSeq = sameYr ? ((Number(data.lastSeq) || 0) + 1) : 1;
+        tx.set(counterRef, { ...data, year: curYear, lastSeq: nextSeq, updatedAt: serverTimestamp() }, { merge: true });
+        return { seq: nextSeq, year: curYear, quoteNumber: `ORC-${curYear}-${String(nextSeq).padStart(4, "0")}` };
+      });
+      quoteCounterInfo = { year: txResult.year, lastSeq: txResult.seq };
+      return txResult;
+    }
+
+    async function issueTranslationReceipt(trObj, trInst, { isTest = false, overridePaid = null } = {}) {
+      const btn = $("btnRecIssueOfficial");
+      if (btn) { btn.disabled = true; btn.textContent = "Emitindo..."; }
+      try {
+        let paidAtVal = trInst.paidAt || $("rcInpIssueDate").value || todayISO();
+        let methodLabelRaw = trInst.paymentMethod || "PIX";
+        let noteRaw = trInst.receiptNote || "";
+        if (overridePaid) {
+          paidAtVal = overridePaid.paidAt || todayISO();
+          methodLabelRaw = overridePaid.paymentMethod || "PIX";
+          noteRaw = overridePaid.receiptNote || "";
+          const nextInstsPay = (trObj.installments || []).map((i) => i.id === trInst.id
+            ? { ...i, status: "paid", paidAt: paidAtVal, paymentMethod: methodLabelRaw, receiptNote: noteRaw }
+            : i
+          );
+          const nextTrStatus = computeAutoTranslationStatus(trObj.status, nextInstsPay);
+          await updateDoc(doc(db, "translations", trObj.id), { installments: nextInstsPay, status: nextTrStatus, updatedAt: serverTimestamp() });
+          trObj.installments = nextInstsPay;
+          trObj.status = nextTrStatus;
+          trInst = trObj.installments.find((i) => i.id === trInst.id);
+          $("rcInpPayMethod").value = mapPayMethodToRc(methodLabelRaw);
+          $("rcInpIssueDate").value = paidAtVal;
+        }
+
+        let seq = 0;
+        let receiptNumber = "";
+        let baseQuoteNum = trObj.quoteNumber || "";
+
+        if (isTest) {
+          const counterRef = doc(db, "settings", "receiptCounter");
+          const txRes = await runTransaction(db, async (tx) => {
+            const snap = await tx.get(counterRef);
+            const data = snap.exists() ? (snap.data() || {}) : {};
+            const nextTest = (Number(data.lastTestSeq) || 0) + 1;
+            tx.set(counterRef, { ...data, lastTestSeq: nextTest, updatedAt: serverTimestamp() }, { merge: true });
+            return nextTest;
+          });
+          recCounterInfo.lastTestSeq = txRes;
+          seq = txRes;
+          receiptNumber = `TEST-${String(txRes).padStart(4, "0")}`;
+        } else {
+          if (!baseQuoteNum) {
+            const orcRes = await allocateNextOrcNumber(paidAtVal);
+            baseQuoteNum = orcRes.quoteNumber;
+            seq = orcRes.seq;
+            await updateDoc(doc(db, "translations", trObj.id), { quoteNumber: baseQuoteNum, quoteIssuedAt: todayISO(), updatedAt: serverTimestamp() });
+            trObj.quoteNumber = baseQuoteNum;
+            trObj.quoteIssuedAt = todayISO();
+          } else {
+            const mSeq = baseQuoteNum.match(/(\d+)$/);
+            seq = mSeq ? Number(mSeq[1]) : 0;
+          }
+          const insts = trObj.installments || [];
+          const instIdx = insts.findIndex((i) => i.id === trInst.id);
+          receiptNumber = insts.length > 1 ? `${baseQuoteNum}-P${instIdx + 1}` : baseQuoteNum;
+        }
+
+        const payerName = $("rcInpPayerName").value.trim() || trClientName(trObj.clientId);
+        const desc = $("rcInpServiceDesc").value.trim() || defaultServiceDescForTr(trObj, trInst);
+        const recId = `${receiptNumber.replace(/[^A-Za-z0-9_-]/g, "")}_${Date.now().toString(36)}`;
+        const methodKey = $("rcInpPayMethod").value || mapPayMethodToRc(methodLabelRaw);
+        const methodLabels = { pix: "PIX", transfer: "Transferência", card: "Cartão", cash: "Dinheiro", other: "Outra" };
+        const cl = translationClientsMap[trObj.clientId] || {};
+
+        const receiptDoc = {
+          receiptNumber,
+          quoteNumber: baseQuoteNum,
+          serie: isTest ? "TEST" : "ORC",
+          seqNumber: seq,
+          isTest,
+          uid: "",
+          paymentId: "",
+          pacoteId: "",
+          translationId: trObj.id,
+          installmentId: trInst.id,
+          installmentLabel: trInst.label || "",
+          translationClientId: trObj.clientId || "",
+          tipo: "traducao",
+          competence: $("rcInpMonth").value || trObj.competence || "",
+          studentName: cl.name || trObj.clientNameSnapshot || payerName,
+          payerName,
+          payerCpf: $("rcInpPayerCpf").value.replace(/\D/g, "") ? formatDoc($("rcInpPayerCpf").value) : (cl.taxId ? formatDoc(cl.taxId) : ""),
+          payerPhone: $("rcInpPayerPhone").value.trim() || cl.phone || "",
+          payerEmail: $("rcInpPayerEmail").value.trim() || cl.email || "",
+          serviceDescription: desc,
+          amount: Number($("rcInpAmount").value) || Number(trInst.amount) || 0,
+          amountExtenso: $("rcInpExtenso").value.trim() || valorPorExtensoRc($("rcInpAmount").value || trInst.amount),
+          paidAt: paidAtVal,
+          issueDate: $("rcInpIssueDate").value || paidAtVal,
+          paymentMethod: methodKey,
+          paymentMethodLabel: methodLabels[methodKey] || "PIX",
+          paymentCustomText: methodKey === "other" ? $("rcInpPayCustom").value.trim() : "",
+          upperPayer: $("rcChkUpperPayer").checked,
+          showSig: $("rcChkShowSig").checked,
+          showNfseFoot: $("rcChkShowNfseFoot").checked,
+          issuerSnapshot: {
+            brandName: receiptCfg.brandName || "",
+            cnpj: receiptCfg.cnpj || "",
+            receiverLine: receiptCfg.receiverLine || "",
+            pixKey: receiptCfg.pixKey || "",
+            pixBank: receiptCfg.pixBank || "",
+            phone: receiptCfg.phone || "",
+            address1: receiptCfg.address1 || "",
+            address2: receiptCfg.address2 || "",
+            city: receiptCfg.city || "",
+            signatureDataUrl: safeDataUrlImg(issuerSigDataUrl)
+          },
+          hideFromStudent: true,
+          status: "emitido",
+          cancelReason: "",
+          cancelledAt: "",
+          nfseNumber: $("rcInpNfseNumber").value.trim(),
+          nfseAccessKey: $("rcInpNfseKey").value.replace(/\D/g, ""),
+          nfsePdfUrl: $("rcInpNfsePdfUrl").value.trim(),
+          issuedAt: serverTimestamp(),
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "receipts", recId), receiptDoc);
+        receipts.unshift({ id: recId, ...receiptDoc });
+
+        if (!isTest) {
+          const nextInsts = (trObj.installments || []).map((i) => i.id === trInst.id
+            ? { ...i, receiptId: recId, receiptNumber, receiptStatus: "emitido" }
+            : i
+          );
+          await updateDoc(doc(db, "translations", trObj.id), { installments: nextInsts, updatedAt: serverTimestamp() });
+          trObj.installments = nextInsts;
+        }
+
+        populateReceiptSettingsForm();
+        renderTranslationsTable();
+        renderReceiptsQueue();
+        renderReceiptsHistory();
+        openReceiptViewById(recId);
+        showToast(isTest ? `Recibo de teste ${receiptNumber} gerado!` : `Recibo ${receiptNumber} gerado com sucesso!`);
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao gerar recibo ORC: ${err?.code || err?.message || err}`);
+        renderReceiptPreview();
+      }
+    }
+
+    function openTrQuickPayModal(trObj, trInst) {
+      trqpContext = { trObj, trInst };
+      $("trqpSub").textContent = `${trObj.quoteNumber ? trObj.quoteNumber + " • " : ""}${trInst.label || "Pagamento"} — ${formatBRL(trInst.amount)}`;
+      $("trqpPaidAt").value = todayISO();
+      $("trqpMethod").value = trInst.paymentMethod || "PIX";
+      $("trqpNote").value = trInst.receiptNote || "";
+      $("trQuickPayModal").classList.remove("hidden");
+    }
+    function closeTrQuickPayModal() {
+      trqpContext = null;
+      $("trQuickPayModal").classList.add("hidden");
+    }
+    $("btnCloseTrqp").addEventListener("click", closeTrQuickPayModal);
+    $("btnCancelTrqp").addEventListener("click", closeTrQuickPayModal);
+    $("trqpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!trqpContext) return;
+      const { trObj, trInst } = trqpContext;
+      const overridePaid = {
+        paidAt: $("trqpPaidAt").value || todayISO(),
+        paymentMethod: $("trqpMethod").value || "PIX",
+        receiptNote: $("trqpNote").value.trim()
+      };
+      closeTrQuickPayModal();
+      await issueTranslationReceipt(trObj, trInst, { isTest: false, overridePaid });
+    });
+
+    function printTranslationQuotePdf(trId) {
+      const tr = translations.find((x) => x.id === trId);
+      if (!tr) return;
+      const cl = translationClientsMap[tr.clientId] || {};
+      const valDays = Number(tr.quoteValidityDays) || 15;
+      const issuedIso = tr.quoteIssuedAt || todayISO();
+      const validUntilIso = addDaysISO(issuedIso, valDays);
+      const files = Array.isArray(tr.filesBreakdown) ? tr.filesBreakdown : [];
+      const rateVal = (tr.unitRate !== "" && tr.unitRate !== null && tr.unitRate !== undefined && Number(tr.unitRate) > 0) ? Number(tr.unitRate) : 0;
+
+      const rowsHtml = files.length
+        ? files.map((f) => `
+            <tr>
+              <td><strong>${esc(f.name)}</strong><br><span style="color:#64748b;font-size:8pt;">${esc(f.formatLabel || "")}${f.pages ? ` • ${f.pages} pág.` : ""}${f.slides ? ` • ${f.slides} slide(s)` : ""}${f.cues ? ` • ${f.cues} legendas` : ""}</span></td>
+              <td class="num">${f.words ? Number(f.words).toLocaleString("pt-BR") : "—"}</td>
+              <td class="num">${f.durationSec ? formatSecondsHMS(f.durationSec) : "—"}</td>
+            </tr>`).join("")
+        : `<tr><td>${esc(tr.filesDesc || tr.title || "Serviço conforme especificado")}</td><td class="num">${tr.quantity && ["escrita_palavra", "revisao", "legendagem", "transcricao_palavra"].includes(tr.serviceType) ? Number(tr.quantity).toLocaleString("pt-BR") : "—"}</td><td class="num">${tr.quantity && ["legendagem_minuto", "transcricao_minuto"].includes(tr.serviceType) ? `${tr.quantity} min` : (tr.totalHours ? `${tr.totalHours}h` : "—")}</td></tr>`;
+
+      const insts = tr.installments || [];
+      const instHtml = insts.length
+        ? insts.map((i) => `<div>• <strong>${esc(i.label)}:</strong> ${formatBRL(i.amount)}${i.dueDate ? ` (venc. ${formatDateBR(i.dueDate)})` : ""}${i.status === "paid" ? " — PAGO" : ""}</div>`).join("")
+        : `<div>• Pagamento único: ${formatBRL(tr.totalAmount)}</div>`;
+
+      const sigSrc = safeDataUrlImg(issuerSigDataUrl);
+      const area = $("trQuotePrintArea");
+      area.innerHTML = `
+        <article class="quote-sheet">
+          <div class="qs-head">
+            <div class="qs-brand">
+              <img class="qs-logo" src="./logo-lk.jpg" alt="LK" onerror="this.style.display='none';" />
+              <div>
+                <div class="qs-brand-name">${esc(receiptCfg.brandName || "LK English Classes e Traduções")}</div>
+                <div class="qs-issuer-meta">
+                  CNPJ: ${esc(receiptCfg.cnpj || "30.628.031/0001-52")} • ${esc(receiptCfg.phone || "")}<br>
+                  ${esc(receiptCfg.address1 || "")} — ${esc(receiptCfg.address2 || "")}
+                </div>
+              </div>
+            </div>
+            <div class="qs-title-box">
+              <div class="qs-doc-title">ORÇAMENTO DE SERVIÇOS</div>
+              <div class="qs-doc-num">${esc(tr.quoteNumber || "PROPOSTA")}</div>
+              <div class="qs-doc-date">Emissão: ${formatDateBR(issuedIso)}<br>Válido até: ${formatDateBR(validUntilIso)} (${valDays} dias)</div>
+            </div>
+          </div>
+
+          <div class="qs-grid">
+            <div class="qs-box">
+              <div class="qs-box-title">Cliente / Tomador</div>
+              <div class="qs-box-body">
+                <strong>${esc(cl.name || tr.clientNameSnapshot || "—")}</strong>${cl.personType ? ` (${esc(cl.personType)})` : ""}<br>
+                ${cl.taxId ? `${cl.taxId.replace(/\D/g, "").length === 14 ? "CNPJ" : "CPF"}: ${esc(formatDoc(cl.taxId))}<br>` : ""}
+                ${cl.contactName ? `A/C: ${esc(cl.contactName)}<br>` : ""}
+                ${cl.email ? `${esc(cl.email)}<br>` : ""}
+                ${cl.phone ? `${esc(cl.phone)}` : ""}
+              </div>
+            </div>
+            <div class="qs-box">
+              <div class="qs-box-title">Detalhes do Serviço</div>
+              <div class="qs-box-body">
+                <strong>${esc(tr.title || "—")}</strong><br>
+                Modalidade: ${esc(trTypeLabel(tr.serviceType))}<br>
+                ${tr.langPair ? `Par de idiomas: ${esc(tr.langPair)}<br>` : ""}
+                ${tr.deliveryDate ? `Prazo / Data prevista: <strong>${formatDateBR(tr.deliveryDate)}</strong><br>` : ""}
+                ${rateVal ? `Tarifa aplicada: ${formatBRL(rateVal)} / unid.` : ""}
+              </div>
+            </div>
+          </div>
+
+          <table class="qs-table">
+            <thead>
+              <tr>
+                <th>Arquivo / Escopo</th>
+                <th class="num">Palavras</th>
+                <th class="num">Duração / Horas</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div class="qs-totals">
+            ${tr.adjustPct ? `<div class="qs-tot-row"><span>Ajuste (${tr.adjustPct > 0 ? "+" : ""}${tr.adjustPct}%)</span><span>aplicado</span></div>` : ""}
+            ${tr.minCharge > 0 ? `<div class="qs-tot-row"><span>Valor mínimo</span><span>${formatBRL(tr.minCharge)}</span></div>` : ""}
+            <div class="qs-tot-final"><span>VALOR TOTAL</span><span>${formatBRL(tr.totalAmount)}</span></div>
+          </div>
+
+          <div class="qs-foot-grid">
+            <div class="qs-box">
+              <div class="qs-box-title">Condições de Pagamento</div>
+              <div class="qs-box-body">${instHtml}</div>
+            </div>
+            <div class="qs-box">
+              <div class="qs-box-title">Dados para Pagamento (PIX)</div>
+              <div class="qs-box-body">
+                Chave Pix: <strong>${esc(receiptCfg.pixKey || "30628031000152")}</strong><br>
+                Favorecido: ${esc(receiptCfg.receiverLine || "30.628.031 LEONARDO DA SILVA COSTA")}<br>
+                Banco: ${esc(receiptCfg.pixBank || "PICPAY PJ")}
+              </div>
+            </div>
+          </div>
+
+          <div class="qs-sig">
+            ${sigSrc ? `<img src="${sigSrc}" alt="Assinatura" />` : `<div style="height:10mm;"></div>`}
+            <div class="qs-sig-line"></div>
+            <div class="qs-sig-name">${esc(receiptCfg.brandName || "LK English Classes e Traduções")}</div>
+          </div>
+
+          <div class="qs-disclaimer">
+            Orçamento sem valor de quitação fiscal. Após confirmação do pagamento, será emitido o respectivo recibo/NFS-e (Ref.: ${esc(tr.quoteNumber || "ORC")}).
+          </div>
+        </article>`;
+
+      const dynStyle = document.createElement("style");
+      dynStyle.id = "dynamicPrintPage";
+      dynStyle.textContent = "@page { size: A4 portrait; margin: 12mm; }";
+      document.head.appendChild(dynStyle);
+      document.body.classList.add("printing-quote");
+      const origTitle = document.title;
+      document.title = `Orcamento ${tr.quoteNumber || ""} - ${cl.name || tr.title || "LK"}`.trim();
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove("printing-quote");
+          const ds = document.getElementById("dynamicPrintPage");
+          if (ds) ds.remove();
+          document.title = origTitle;
+        }, 400);
+      }, 60);
+    }
 
     // Auth
     $("loginForm").addEventListener("submit", async (e) => {
