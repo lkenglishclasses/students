@@ -723,7 +723,6 @@
       <div class="nav-divider"></div>
       <button class="nav-btn active" type="button">📅 Agenda</button>
       <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
-      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
       <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
       <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
       <div class="nav-divider"></div>
@@ -1294,6 +1293,24 @@
       return Boolean(billingMap[uid]?.isVip);
     }
 
+    function isPackageStudent(uid) {
+      const bp = billingMap[uid];
+      const p = profilesMap[uid];
+      return Boolean(
+        bp?.modalidade === "pacote_avulso" ||
+        bp?.recorrente === false ||
+        String(p?.paymentPlan || "").toLowerCase().includes("pacote")
+      );
+    }
+
+    function isExpiredPackageOnDate(uid, isoDate) {
+      const bp = billingMap[uid];
+      if (!isPackageStudent(uid)) return false;
+      const endIso = String(bp?.agendaDataFim || "").trim();
+      if (!endIso || !/^\d{4}-\d{2}-\d{2}$/.test(endIso)) return false;
+      return String(isoDate || todayISO()) > endIso;
+    }
+
     function vipBadgeHtml(small = false) {
       const style = small
         ? `padding:0 5px; font-size:0.65rem; margin-left:3px; vertical-align:middle;`
@@ -1476,6 +1493,9 @@
       profiles.forEach((p) => {
         const st = p.accountStatus || "active";
         if (st === "pending" || st === "inactive") return;
+        if (isExpiredPackageOnDate(p.uid, todayISO())) return;
+        const isPkg = isPackageStudent(p.uid);
+        const pkgEnd = billingMap[p.uid]?.agendaDataFim || "";
         const av = p.availability || {};
         WEEKDAYS.forEach((w) => {
           (av[w.key] || []).forEach((h) => {
@@ -1487,7 +1507,9 @@
               full: `${p.firstName || ""} ${p.lastName || ""}`.trim(),
               dur,
               status: st,
-              isVip: isVipUid(p.uid)
+              isVip: isVipUid(p.uid),
+              isPkg,
+              pkgEnd
             });
           });
         });
@@ -1526,8 +1548,9 @@
           stus.forEach((s) => {
             const cls = (isBusy || privList.length) ? "chip-stu" : "chip-stu-warn";
             const durTxt = s.dur !== 60 ? ` (${formatDuration(s.dur)})` : "";
-            const title = `${s.full}${durTxt} — ${s.status === "paused" ? "pausado" : "ativo"}`;
-            chips.push(`<span class="mini-chip ${cls}" title="${esc(title)}">${esc(s.name)}${s.isVip ? vipBadgeHtml(true) : ""}</span>`);
+            const pkgTag = s.isPkg ? ` <span class="badge badge-info" style="padding:0 4px;font-size:0.62rem;margin-left:2px;">Avulso${s.pkgEnd ? ` até ${formatDateBR(s.pkgEnd).slice(0,5)}` : ""}</span>` : "";
+            const title = `${s.full}${durTxt} — ${s.isPkg ? `pacote avulso${s.pkgEnd ? ` até ${formatDateBR(s.pkgEnd)}` : ""}` : (s.status === "paused" ? "pausado" : "ativo")}`;
+            chips.push(`<span class="mini-chip ${cls}" title="${esc(title)}">${esc(s.name)}${s.isVip ? vipBadgeHtml(true) : ""}${pkgTag}</span>`);
           });
 
           const tdCls = (isBusy || privList.length) ? "cell-busy" : (isBlocked ? "cell-blocked" : "cell-free");
@@ -1575,10 +1598,11 @@
         }
 
         const dayStudents = profiles
-          .filter((p) => (p.accountStatus || "active") === "active" && Array.isArray(billingMap[p.uid]?.weekdays) && billingMap[p.uid].weekdays.includes(dk))
+          .filter((p) => (p.accountStatus || "active") === "active" && !isExpiredPackageOnDate(p.uid, iso) && Array.isArray(billingMap[p.uid]?.weekdays) && billingMap[p.uid].weekdays.includes(dk))
           .map((p) => {
             const dur = billingMap[p.uid]?.durationMinutes || 60;
-            const label = `${p.firstName || "Aluno"}${dur !== 60 ? ` (${formatDuration(dur)})` : ""}`;
+            const isPkg = isPackageStudent(p.uid);
+            const label = `${p.firstName || "Aluno"}${dur !== 60 ? ` (${formatDuration(dur)})` : ""}${isPkg ? " [Avulso]" : ""}`;
             return `${esc(label)}${isVipUid(p.uid) ? vipBadgeHtml(true) : ""}`;
           });
 

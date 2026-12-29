@@ -698,7 +698,6 @@
       <div class="nav-divider"></div>
       <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
       <button class="nav-btn active" type="button">🗂️ Cadastro / CSV</button>
-      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
       <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
       <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
       <div class="nav-divider"></div>
@@ -907,6 +906,7 @@
                 <div class="check-group" style="padding-top:8px;">
                   <label class="check-item"><input type="radio" name="crPlan" value="6 meses" /> 6 meses</label>
                   <label class="check-item"><input type="radio" name="crPlan" value="12 meses" checked /> 12 meses</label>
+                  <label class="check-item"><input type="radio" name="crPlan" value="Pacote avulso" /> Pacote avulso</label>
                 </div>
               </div>
               <div class="field">
@@ -1153,6 +1153,7 @@
             <div class="check-group" style="padding-top:8px;">
               <label class="check-item"><input type="radio" name="edPlan" value="6 meses" /> 6 meses</label>
               <label class="check-item"><input type="radio" name="edPlan" value="12 meses" /> 12 meses</label>
+              <label class="check-item"><input type="radio" name="edPlan" value="Pacote avulso" /> Pacote avulso</label>
             </div>
           </div>
           <div class="field">
@@ -2588,6 +2589,7 @@
     function parsePlan(val) {
       const s = normPlain(val);
       if (!s) return "";
+      if (s.includes("pacote") || s.includes("avuls")) return "Pacote avulso";
       if (s.includes("6")) return "6 meses";
       if (s.includes("12") || s.includes("anual")) return "12 meses";
       return cleanCell(val);

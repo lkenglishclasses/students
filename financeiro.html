@@ -543,20 +543,54 @@
       .user-chip { display: none; }
     }
 
-    /* Impressão do Recibo */
+    /* Impressão do Recibo (A4 Paisagem — snapshot oficial imutável) */
     #printReceipt { display: none; }
+    .receipt-sheet {
+      background: #ffffff;
+      width: 100%;
+      border: 1.5px solid #4a78c2;
+      border-radius: 24px;
+      padding: 13mm 15mm 10mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #111827;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+    .rc-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 10mm; }
+    .rc-top-spacer { flex: 1 1 0; min-width: 0; }
+    .rc-brand-title { flex: 0 1 auto; display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .rc-logo-wrap { width: 62px; height: 62px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: block; }
+    .rc-logo-wrap img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block; }
+    .rc-title { font-size: 13.5pt; font-weight: 800; color: #0f172a; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+    .rc-num-sub { font-size: 8.5pt; color: #475569; text-align: center; margin-top: 2px; font-weight: 600; }
+    .rc-value-wrap { flex: 1 1 0; display: flex; justify-content: flex-end; min-width: 0; }
+    .rc-value-box { border: 1.25px solid #cbd5e1; border-radius: 10px; padding: 7px 18px; font-size: 13.5pt; font-weight: 800; color: #0f172a; white-space: nowrap; background: #fff; }
+    .rc-body { font-size: 11.2pt; line-height: 1.6; color: #111827; margin-bottom: 4mm; }
+    .rc-body p { margin-bottom: 4.5mm; text-align: left; }
+    .rc-body strong { font-weight: 700; color: #0b1220; }
+    .rc-date { text-align: right; font-size: 11pt; color: #111827; margin: 2mm 0 5mm; }
+    .rc-sig-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: auto; width: 100%; }
+    .rc-sig-img-slot { height: 22mm; display: flex; align-items: flex-end; justify-content: center; margin-bottom: -1.5mm; }
+    .rc-sig-img-slot img { max-height: 23mm; max-width: 112mm; width: auto; height: auto; object-fit: contain; display: block; }
+    .rc-sig-line { width: 108mm; max-width: 80%; border-top: 1.4px solid #1e293b; margin-bottom: 3mm; }
+    .rc-issuer { font-size: 10.2pt; font-weight: 700; line-height: 1.38; color: #0f172a; width: 100%; }
+    .rc-nfse-foot { margin-top: 4.5mm; padding-top: 2.5mm; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 8.2pt; color: #475569; width: 100%; word-break: break-word; }
+    @page { size: A4 landscape; margin: 10mm; }
     @media print {
-      body * { visibility: hidden; }
-      #printReceipt, #printReceipt * { visibility: visible; }
-      #printReceipt {
-        display: block !important;
-        position: absolute;
-        left: 0; top: 0;
-        width: 100%;
-        padding: 32px;
-        background: #fff;
-        color: #111;
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
+      .topbar, .sidebar, .mobile-menu-toggle, .shell, .modal-backdrop, .toast, #viewLoading, #viewLogin { display: none !important; }
+      #printReceipt { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .receipt-sheet { height: 182mm !important; box-shadow: none !important; page-break-inside: avoid !important; break-inside: avoid !important; overflow: hidden !important; }
     }
   </style>
 </head>
@@ -683,6 +717,32 @@
         </div>
       </div>
 
+      <!-- Conta inativa/encerrada: exibe SOMENTE recibos já emitidos (sem PIX, sem agenda, sem materiais) -->
+      <div id="inactiveReceiptsBox" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin-bottom:2px;">Meus Recibos Emitidos</h3>
+            <p class="muted-sm">Mesmo com a conta encerrada/inativa, seus recibos oficiais permanecem disponíveis para consulta e download em PDF.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Nº Recibo</th>
+                <th>Tipo / Descrição</th>
+                <th>Valor</th>
+                <th>Pago em</th>
+                <th style="text-align:right;">PDF</th>
+              </tr>
+            </thead>
+            <tbody id="inactiveReceiptsBody">
+              <tr><td colspan="5" class="muted-sm">Carregando recibos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Conteúdo financeiro normal -->
       <div id="financeContent" class="hidden">
         <div class="grid-stats">
@@ -732,6 +792,33 @@
               </thead>
               <tbody id="historyBody">
                 <tr><td colspan="6" class="muted-sm">Carregando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recibos Oficiais Emitidos -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <h3 style="margin-bottom:2px;">Meus Recibos Oficiais</h3>
+              <p class="muted-sm">Cada recibo é liberado somente após confirmação do pagamento e emissão pelo professor (cópia imutável).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Nº Recibo</th>
+                  <th>Tipo / Referência</th>
+                  <th>Valor</th>
+                  <th>Pago em</th>
+                  <th>NFS-e</th>
+                  <th style="text-align:right;">Download</th>
+                </tr>
+              </thead>
+              <tbody id="receiptsBody">
+                <tr><td colspan="6" class="muted-sm">Nenhum recibo oficial emitido até o momento.</td></tr>
               </tbody>
             </table>
           </div>
@@ -803,6 +890,7 @@
     let billingProfile = null;
     let financeCfg = {};
     let payments = [];
+    let receipts = [];
 
     const $ = (id) => document.getElementById(id);
 
@@ -892,6 +980,39 @@
       if (pay.status === "cancelled") return "cancelled";
       if (pay.dueDate && pay.dueDate < todayISO()) return "overdue";
       return "pending";
+    }
+
+    const MONTHS_FULL_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+    function isPackagePay(pay) {
+      return Boolean(pay && (pay.modalidade === "pacote_avulso" || pay.recorrente === false));
+    }
+
+    function getIssuedReceiptForPayment(payId) {
+      if (!payId) return null;
+      return receipts.find((r) => r.paymentId === payId && r.status === "emitido" && r.hideFromStudent !== true) || null;
+    }
+
+    function formatDateExtensoPT(iso, city) {
+      const c = (city || "Rio de Janeiro").trim();
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return `${c}.`;
+      const [y, m, d] = iso.split("-").map(Number);
+      if (m < 1 || m > 12) return `${c}.`;
+      return `${c}, ${d} de ${MONTHS_FULL_PT[m - 1]} de ${y}.`;
+    }
+
+    function formatDocPT(raw) {
+      const d = String(raw || "").replace(/\D/g, "").slice(0, 14);
+      if (d.length <= 11) {
+        return d.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1-$2");
+      }
+      return d.replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
+    }
+
+    function safeDataUrlImg(raw) {
+      const s = String(raw || "").trim();
+      if (/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+      return "";
     }
 
     function statusBadge(st) {
@@ -1020,46 +1141,99 @@
       else alert(`Copie manualmente a chave PIX: ${key}`);
     }
 
-    function printReceipt(payId) {
-      const pay = payments.find((x) => x.id === payId);
-      if (!pay || pay.status !== "paid") return;
-      const datesTxt = Array.isArray(pay.classDates) && pay.classDates.length
-        ? [...pay.classDates].sort().map(formatDateShort).join(", ")
-        : "—";
+    function printReceiptDoc(receiptId) {
+      const r = receipts.find((x) => x.id === receiptId && x.status === "emitido" && x.hideFromStudent !== true);
+      if (!r) {
+        showToast("Recibo ainda não liberado pelo professor.");
+        return;
+      }
+      const iss = r.issuerSnapshot || {};
+      const dispName = r.upperPayer !== false
+        ? String(r.payerName || r.studentName || studentFullName()).toLocaleUpperCase("pt-BR")
+        : String(r.payerName || r.studentName || studentFullName());
+      const docClean = String(r.payerCpf || "").replace(/\D/g, "");
+      const docLabel = docClean.length === 14 ? "CNPJ" : "CPF";
+      const docClause = docClean ? ` - ${docLabel} <strong>${esc(formatDocPT(docClean))}</strong>` : "";
+      const extenso = String(r.amountExtenso || formatBRL(r.amount)).trim();
+      const desc = String(r.serviceDescription || "aulas particulares de inglês").trim().replace(/\.+$/, "");
+      const receiver = esc(iss.receiverLine || iss.brandName || "LK English Classes");
+      const m = String(r.paymentMethod || "pix").toLowerCase();
+      let p3 = "";
+      if (m === "pix") {
+        const keyPart = iss.pixKey ? ` através da chave Pix: <strong>${esc(iss.pixKey)}</strong>` : "";
+        const bankPart = iss.pixBank ? `, <strong>${esc(iss.pixBank)}</strong>` : "";
+        p3 = `Pagamento recebido por <strong>${receiver}</strong>${keyPart}${bankPart}.`;
+      } else if (m === "transfer") {
+        const bankPart = iss.pixBank ? ` (${esc(iss.pixBank)})` : "";
+        p3 = `Pagamento recebido por <strong>${receiver}</strong> através de transferência bancária${bankPart}.`;
+      } else if (m === "card") {
+        p3 = `Pagamento recebido por <strong>${receiver}</strong> através de cartão.`;
+      } else if (m === "cash") {
+        p3 = `Pagamento recebido por <strong>${receiver}</strong> em dinheiro.`;
+      } else {
+        const custom = String(r.paymentCustomText || r.paymentMethodLabel || "").trim().replace(/\.+$/, "");
+        p3 = `Pagamento recebido por <strong>${receiver}</strong>${custom ? ` ${esc(custom)}` : ""}.`;
+      }
 
+      const issuerLines = [
+        iss.brandName || "LK English Classes",
+        iss.cnpj ? `CNPJ: ${iss.cnpj}` : "",
+        iss.phone || "",
+        iss.address1 || "",
+        iss.address2 || ""
+      ].filter(Boolean);
+
+      const sigSrc = r.showSig !== false ? safeDataUrlImg(iss.signatureDataUrl) : "";
+      const sigHtml = sigSrc ? `<img src="${sigSrc}" alt="Assinatura" />` : "";
+      const nfseParts = [];
+      if (r.nfseNumber) nfseParts.push(`NFS-e nº ${esc(r.nfseNumber)}`);
+      if (r.nfseAccessKey) nfseParts.push(`Chave de acesso: ${esc(r.nfseAccessKey)}`);
+      const nfseHtml = (r.showNfseFoot !== false && nfseParts.length)
+        ? `<div class="rc-nfse-foot">Documento complementar à ${nfseParts.join(" — ")}</div>`
+        : "";
+      const dateLine = formatDateExtensoPT(r.issueDate || r.paidAt, iss.city);
+      const numTag = r.receiptNumber ? `<div class="rc-num-sub">Nº ${esc(r.receiptNumber)}${r.isTest ? " • TESTE" : ""}</div>` : "";
+
+      const origTitle = document.title;
+      document.title = `Recibo ${r.receiptNumber || ""} - ${dispName}`.trim();
       $("printReceipt").innerHTML = `
-        <div style="border-bottom:2px solid #142c5c; padding-bottom:14px; margin-bottom:22px; display:flex; justify-content:space-between; align-items:flex-end;">
+        <article class="receipt-sheet">
           <div>
-            <h2 style="color:#142c5c; margin:0; font-size:22px;">LK ENGLISH CLASSES</h2>
-            <div style="color:#555; font-size:13px;">Recibo de Pagamento — Aulas Particulares de Inglês Online</div>
+            <div class="rc-top">
+              <div class="rc-top-spacer"></div>
+              <div>
+                <div class="rc-brand-title">
+                  <span class="rc-logo-wrap"><img src="./logo-lk.jpg" alt="LK" onerror="this.parentElement.style.display='none';" /></span>
+                  <span class="rc-title">RECIBO DE PRESTAÇÃO DE SERVIÇO</span>
+                </div>
+                ${numTag}
+              </div>
+              <div class="rc-value-wrap">
+                <div class="rc-value-box">${esc(formatBRL(r.amount))}</div>
+              </div>
+            </div>
+            <div class="rc-body">
+              <p>Recebemos de <strong>${esc(dispName)}</strong>${docClause}, a importância de <strong>${esc(extenso)}</strong>, referente a <strong>${esc(desc)}</strong>.</p>
+              <p>Para maior clareza, firmamos o presente recibo, que comprova o recebimento integral do valor mencionado, concedendo <strong>quitação plena, geral e irrevogável</strong> pela quantia recebida.</p>
+              <p>${p3}</p>
+            </div>
+            <div class="rc-date">${esc(dateLine)}</div>
           </div>
-          <div style="text-align:right; font-size:12px; color:#555;">
-            Competência: <strong>${esc(formatCompetence(pay.competence))}</strong><br>
-            Ref.: ${esc(pay.id)}
+          <div class="rc-sig-wrap">
+            <div class="rc-sig-img-slot">${sigHtml}</div>
+            <div class="rc-sig-line"></div>
+            <div class="rc-issuer">${issuerLines.map(esc).join("<br>")}</div>
+            ${nfseHtml}
           </div>
-        </div>
-        <table style="width:100%; border-collapse:collapse; font-size:14px; margin-bottom:22px;">
-          <tr><td style="padding:8px 0; color:#555; width:200px;">Aluno(a):</td><td style="padding:8px 0;"><strong>${esc(studentFullName())}</strong></td></tr>
-          <tr><td style="padding:8px 0; color:#555;">E-mail:</td><td style="padding:8px 0;">${esc(currentUser?.email || "")}</td></tr>
-          ${pay.payerName ? `<tr><td style="padding:8px 0; color:#555;">Pagador / Responsável:</td><td style="padding:8px 0;">${esc(pay.payerName)}</td></tr>` : ""}
-          <tr><td style="padding:8px 0; color:#555;">Descrição:</td><td style="padding:8px 0;">${esc(pay.description || `Mensalidade ${formatCompetence(pay.competence)}`)}</td></tr>
-          <tr><td style="padding:8px 0; color:#555;">Quantidade / Duração:</td><td style="padding:8px 0;">${pay.classCount ?? "—"} aula(s) • ${formatDuration(pay.durationMinutes)}</td></tr>
-          <tr><td style="padding:8px 0; color:#555;">Datas previstas:</td><td style="padding:8px 0;">${esc(datesTxt)}</td></tr>
-          <tr><td style="padding:8px 0; color:#555;">Vencimento:</td><td style="padding:8px 0;">${formatDateBR(pay.dueDate)}</td></tr>
-          <tr><td style="padding:8px 0; color:#555;">Data do pagamento:</td><td style="padding:8px 0;"><strong>${formatDateBR(pay.paidAt)}</strong></td></tr>
-          <tr><td style="padding:8px 0; color:#555;">Forma de pagamento:</td><td style="padding:8px 0;">${esc(pay.paymentMethod || "PIX")}</td></tr>
-          ${pay.receiptNote ? `<tr><td style="padding:8px 0; color:#555;">Observação:</td><td style="padding:8px 0;">${esc(pay.receiptNote)}</td></tr>` : ""}
-          <tr style="border-top:2px solid #e5e8ef;">
-            <td style="padding:14px 0; font-size:16px;"><strong>Valor pago:</strong></td>
-            <td style="padding:14px 0; font-size:20px; color:#136c38;"><strong>${formatBRL(pay.amount)}</strong></td>
-          </tr>
-        </table>
-        <div style="font-size:12px; color:#666; border-top:1px solid #e5e8ef; padding-top:12px;">
-          ${financeCfg.pixHolder ? `Beneficiário: ${esc(financeCfg.pixHolder)}<br>` : ""}
-          Comprovante simples gerado pelo portal da LK English Classes em ${new Date().toLocaleString("pt-BR")}.
-        </div>
-      `;
+        </article>`;
       window.print();
+      setTimeout(() => { document.title = origTitle; }, 400);
+    }
+
+    function printReceipt(payId) {
+      const r = getIssuedReceiptForPayment(payId);
+      if (r) printReceiptDoc(r.id);
+      else showToast("O recibo oficial desta cobrança ainda não foi emitido pelo professor.");
     }
 
     function openDetailModal(payId) {
@@ -1069,18 +1243,22 @@
       $("dmTitle").textContent = `Mensalidade — ${formatCompetence(pay.competence)}`;
       $("dmSub").textContent = pay.description || "";
 
+      const linkedRec = getIssuedReceiptForPayment(pay.id);
+      const isPkg = isPackagePay(pay);
+      const pkgBadge = isPkg ? `<span class="badge badge-info" style="margin-left:6px;">Pacote avulso • ${Number(pay.aulasRealizadas || 0)}/${Number(pay.aulasContratadas || pay.classCount || 0)} aulas</span>` : "";
       const extraPaid = st === "paid" ? `
         <div class="alert alert-ok" style="margin-top:14px;">
           <strong>Pagamento confirmado</strong> em ${formatDateBR(pay.paidAt)} (${esc(pay.paymentMethod || "PIX")}).
           ${pay.receiptNote ? `<br>Referência: ${esc(pay.receiptNote)}` : ""}
+          ${linkedRec ? `<br>Recibo oficial: <strong>${esc(linkedRec.receiptNumber || "")}</strong>` : `<br><span class="muted-sm">Recibo oficial em emissão pelo professor.</span>`}
         </div>
-        <div class="actions-row" style="margin-top:10px;">
-          <button class="btn btn-primary btn-sm" type="button" data-print-receipt="${esc(pay.id)}">Imprimir / Salvar recibo</button>
-        </div>` : "";
+        ${linkedRec ? `<div class="actions-row" style="margin-top:10px;">
+          <button class="btn btn-primary btn-sm" type="button" data-print-receipt-doc="${esc(linkedRec.id)}">Imprimir / Salvar recibo (PDF)</button>
+        </div>` : ""}` : "";
 
       $("dmBody").innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          ${statusBadge(st)}
+          <div>${statusBadge(st)}${pkgBadge}</div>
           <div style="font-size:1.35rem; font-weight:800; color:var(--primary);">${formatBRL(pay.amount)}</div>
         </div>
         <div class="inv-meta-grid">
@@ -1117,16 +1295,45 @@
       $("financeContent").classList.add("hidden");
       $("hiddenBox").classList.add("hidden");
       $("vipBox").classList.add("hidden");
+      $("inactiveReceiptsBox").classList.add("hidden");
       $("blockedBadgeWrap").innerHTML = badgeHtml;
       $("blockedTitle").textContent = title;
       $("blockedText").textContent = text;
       $("blockedBox").classList.remove("hidden");
     }
 
+    function renderStudentReceiptsTable(tbodyId, withNfseCol = true) {
+      const tbody = $(tbodyId);
+      if (!tbody) return;
+      const visible = receipts.filter((r) => r.status === "emitido" && r.hideFromStudent !== true);
+      if (!visible.length) {
+        tbody.innerHTML = `<tr><td colspan="${withNfseCol ? 6 : 5}" class="muted-sm">Nenhum recibo oficial emitido até o momento.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = visible.map((r) => {
+        const tipoLbl = r.tipo === "pacote_avulso" ? `<span class="badge badge-info">Pacote avulso</span>` : `<span class="badge badge-neutral">Mensalidade</span>`;
+        const nfseCell = withNfseCol
+          ? `<td>${r.nfseNumber ? `<span class="badge badge-info">NFS-e ${esc(r.nfseNumber)}</span>` : `<span class="muted-sm">—</span>`}</td>`
+          : "";
+        return `
+          <tr>
+            <td><strong>${esc(r.receiptNumber || r.id)}</strong></td>
+            <td>${tipoLbl}<br><span class="muted-sm">${esc(r.serviceDescription || formatCompetence(r.competence))}</span></td>
+            <td><strong>${formatBRL(r.amount)}</strong></td>
+            <td>${formatDateBR(r.paidAt || r.issueDate)}</td>
+            ${nfseCell}
+            <td style="text-align:right;">
+              <button class="btn btn-sm btn-primary" type="button" data-print-receipt-doc="${esc(r.id)}">PDF / Imprimir</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
     function renderVipView() {
       $("financeContent").classList.add("hidden");
       $("blockedBox").classList.add("hidden");
       $("hiddenBox").classList.add("hidden");
+      $("inactiveReceiptsBox").classList.add("hidden");
       const infoEl = $("vipScheduleInfo");
       if (billingProfile?.weekdays?.length) {
         const dTxt = billingProfile.weekdays.map((d) => WEEKDAY_LABELS[d] || d).join(", ");
@@ -1146,6 +1353,7 @@
       $("blockedBox").classList.add("hidden");
       $("hiddenBox").classList.add("hidden");
       $("vipBox").classList.add("hidden");
+      $("inactiveReceiptsBox").classList.add("hidden");
       $("financeContent").classList.remove("hidden");
 
       const overdueList = payments.filter((x) => effectiveStatus(x) === "overdue");
@@ -1213,19 +1421,23 @@
               ? `Último mês pago — ${formatCompetence(featured.competence)}`
               : `Mensalidade — ${formatCompetence(featured.competence)}`;
 
+        const featRec = getIssuedReceiptForPayment(featured.id);
+        const featIsPkg = isPackagePay(featured);
+        const featPkgBadge = featIsPkg ? ` <span class="badge badge-info">Pacote avulso • ${Number(featured.aulasRealizadas || 0)}/${Number(featured.aulasContratadas || featured.classCount || 0)} aulas</span>` : "";
         const paidBox = st === "paid" ? `
           <div class="alert alert-ok" style="margin-top:14px; margin-bottom:0;">
             <strong>✓ Pagamento confirmado</strong> em ${formatDateBR(featured.paidAt)} via ${esc(featured.paymentMethod || "PIX")}.
             ${featured.receiptNote ? `<br><span class="muted-sm" style="color:#136c38;">Referência: ${esc(featured.receiptNote)}</span>` : ""}
+            ${featRec ? `<br><span class="muted-sm" style="color:#136c38;">Recibo oficial nº <strong>${esc(featRec.receiptNumber || "")}</strong> liberado.</span>` : `<br><span class="muted-sm" style="color:#136c38;">Recibo oficial aguardando liberação do professor.</span>`}
           </div>
-          <div class="actions-row">
-            <button class="btn btn-primary btn-sm" type="button" data-print-receipt="${esc(featured.id)}">Imprimir / Salvar recibo</button>
-          </div>` : "";
+          ${featRec ? `<div class="actions-row">
+            <button class="btn btn-primary btn-sm" type="button" data-print-receipt-doc="${esc(featRec.id)}">Imprimir / Salvar recibo (PDF)</button>
+          </div>` : ""}` : "";
 
         fc.innerHTML = `
           <div class="inv-head">
             <div>
-              <div style="margin-bottom:8px;">${statusBadge(st)}</div>
+              <div style="margin-bottom:8px;">${statusBadge(st)}${featPkgBadge}</div>
               <h2 style="margin-bottom:2px;">${titleLabel}</h2>
               <p class="muted-sm">${esc(featured.description || "")}</p>
             </div>
@@ -1252,6 +1464,8 @@
         }
       }
 
+      renderStudentReceiptsTable("receiptsBody", true);
+
       // Histórico
       if (!payments.length) {
         $("historyBody").innerHTML = `<tr><td colspan="6" class="muted-sm">Nenhuma cobrança registrada até o momento.</td></tr>`;
@@ -1263,12 +1477,15 @@
         const hols = Array.isArray(x.holidayConflicts) ? x.holidayConflicts : [];
         const holTag = hols.length ? `<br><span class="badge badge-warn" style="margin-top:3px;">⚠ ${hols.length} feriado(s)</span>` : "";
         const paidNote = (st === "paid" && x.paidAt) ? `<br><span class="muted-sm">em ${formatDateBR(x.paidAt)}</span>` : "";
-        const receiptBtn = st === "paid"
-          ? `<button class="btn btn-sm btn-primary" type="button" data-print-receipt="${esc(x.id)}">Recibo</button>`
-          : "";
+        const rec = getIssuedReceiptForPayment(x.id);
+        const isPkg = isPackagePay(x);
+        const pkgTag = isPkg ? `<br><span class="badge badge-info" style="margin-top:3px;">Pacote ${Number(x.aulasRealizadas || 0)}/${Number(x.aulasContratadas || x.classCount || 0)}</span>` : "";
+        const receiptBtn = (st === "paid" && rec)
+          ? `<button class="btn btn-sm btn-primary" type="button" data-print-receipt-doc="${esc(rec.id)}">Recibo</button>`
+          : (st === "paid" ? `<span class="muted-sm" style="padding:0 4px;" title="Aguardando emissão do recibo oficial pelo professor">Em emissão</span>` : "");
         return `
           <tr>
-            <td><strong>${formatCompetence(x.competence)}</strong>${holTag}</td>
+            <td><strong>${isPkg ? "Pacote avulso" : formatCompetence(x.competence)}</strong>${isPkg ? `<br><span class="muted-sm">${formatCompetence(x.competence)}</span>` : ""}${pkgTag}${holTag}</td>
             <td>${x.classCount ?? "—"} <span class="muted-sm">(${formatDuration(x.durationMinutes)})</span></td>
             <td><strong>${formatBRL(x.amount)}</strong></td>
             <td>${formatDateBR(x.dueDate)}</td>
@@ -1324,10 +1541,26 @@
       }
       if (st === "inactive") {
         renderBlocked(
-          `<span class="badge badge-bad">Acesso suspenso</span>`,
-          "Conta temporariamente inativa",
-          "Entre em contato com o professor para reativar suas aulas ou consultar informações financeiras anteriores."
+          `<span class="badge badge-neutral">Conta encerrada / inativa</span>`,
+          "Conta inativa — somente recibos emitidos",
+          "O acesso a pagamentos em aberto, PIX, agenda e materiais está bloqueado. Se você possui recibos já emitidos, eles aparecem logo abaixo para consulta e download em PDF."
         );
+        try {
+          const recSnap = await getDocs(query(
+            collection(db, "receipts"),
+            where("uid", "==", uid),
+            where("hideFromStudent", "==", false),
+            where("status", "==", "emitido")
+          ));
+          receipts = recSnap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => String(b.issueDate || b.paidAt || "").localeCompare(String(a.issueDate || a.paidAt || "")));
+        } catch (err) {
+          console.warn("Não foi possível consultar recibos:", err);
+          receipts = [];
+        }
+        renderStudentReceiptsTable("inactiveReceiptsBody", false);
+        $("inactiveReceiptsBox").classList.remove("hidden");
         return;
       }
 
@@ -1365,14 +1598,20 @@
         throw err;
       }
 
-      // Passo 2: lê configurações e mensalidades visíveis (sem orderBy para evitar índice composto)
-      const [cfgSnap, paySnap] = await Promise.all([
+      // Passo 2: lê configurações, mensalidades/pacotes visíveis e recibos oficiais emitidos (sem orderBy p/ evitar índice composto)
+      const [cfgSnap, paySnap, recSnap] = await Promise.all([
         getDoc(doc(db, "settings", "finance")),
         getDocs(query(
           collection(db, "payments"),
           where("uid", "==", uid),
           where("hideFromStudent", "==", false)
-        ))
+        )),
+        getDocs(query(
+          collection(db, "receipts"),
+          where("uid", "==", uid),
+          where("hideFromStudent", "==", false),
+          where("status", "==", "emitido")
+        )).catch(() => ({ docs: [] }))
       ]);
 
       financeCfg = cfgSnap.exists() ? cfgSnap.data() : {};
@@ -1383,6 +1622,9 @@
           if (cmpComp !== 0) return cmpComp;
           return String(b.dueDate || "").localeCompare(String(a.dueDate || ""));
         });
+      receipts = recSnap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => String(b.issueDate || b.paidAt || "").localeCompare(String(a.issueDate || a.paidAt || "")));
 
       renderFinanceView();
     }
@@ -1391,6 +1633,11 @@
     document.body.addEventListener("click", (e) => {
       if (e.target.closest("[data-copy-pix]")) {
         copyPixKey();
+        return;
+      }
+      const printDocBtn = e.target.closest("[data-print-receipt-doc]");
+      if (printDocBtn) {
+        printReceiptDoc(printDocBtn.dataset.printReceiptDoc);
         return;
       }
       const printBtn = e.target.closest("[data-print-receipt]");

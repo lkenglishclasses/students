@@ -815,7 +815,6 @@
         <div class="nav-divider"></div>
         <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
         <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
-        <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
         <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
         <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
         <div class="nav-divider"></div>
@@ -1032,6 +1031,12 @@
         </div>
 
         <div id="stuContextBar" class="stu-context-bar hidden"></div>
+
+        <div id="lgPackageWrap" class="hidden" style="background:#f4f8ff; border:1px solid #c9daf6; border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+          <label class="fl" for="lgPackage" style="color:var(--primary); margin-bottom:4px;">📦 Vincular ao Pacote Avulso (abate automaticamente a cota de aulas)</label>
+          <select id="lgPackage" class="input" style="font-size:0.84rem;"></select>
+          <div id="lgPackageHint" style="font-size:0.74rem; color:var(--muted); margin-top:4px;"></div>
+        </div>
 
         <div class="form-grid">
           <div>
@@ -1400,6 +1405,8 @@
     let studentsMap = {};
     let accessMap = {};
     let billingMap = {};
+    let paymentsMap = {};
+    let packagesList = [];
     let materials = [];
     let logs = [];
     let logsMap = {};
@@ -1554,6 +1561,106 @@
       return logs.find((l) => l.uid === uid && (!lessonType || l.lessonType === lessonType) && (!lang || getLogLang(l) === lang) && ATTENDANCE_META[l.attendance]?.given) || null;
     }
 
+    function isPackagePayment(p) {
+      return Boolean(p && (p.modalidade === "pacote_avulso" || p.recorrente === false));
+    }
+
+    function getStudentPackages(uid) {
+      return packagesList.filter((p) => p.uid === uid && p.status !== "cancelled");
+    }
+
+    function pickDefaultPackageForStudent(uid) {
+      const list = getStudentPackages(uid);
+      if (!list.length) return null;
+      const open = list.find((p) => (p.statusPacote || "") !== "concluido" && (Number(p.aulasRealizadas || 0) < Number(p.aulasContratadas || 0)));
+      return open || list[0];
+    }
+
+    function isExpiredPackageOnDate(uid, isoDate) {
+      const bp = billingMap[uid];
+      const isPkg = bp?.modalidade === "pacote_avulso" || bp?.recorrente === false || getStudentPackages(uid).length > 0;
+      if (!isPkg) return false;
+      const endIso = String(bp?.agendaDataFim || pickDefaultPackageForStudent(uid)?.agendaDataFim || "").trim();
+      if (!endIso || !/^\d{4}-\d{2}-\d{2}$/.test(endIso)) return false;
+      return String(isoDate || todayLocalIso()) > endIso;
+    }
+
+    function countUniqueGivenLogsForPackage(pacoteId) {
+      if (!pacoteId) return 0;
+      const seen = new Set();
+      logs.forEach((l) => {
+        if (l.pacoteId !== pacoteId) return;
+        if (!ATTENDANCE_META[l.attendance]?.given) return;
+        const uniq = l.externalKey ? `ext:${l.externalKey}` : `id:${l.id}`;
+        seen.add(uniq);
+      });
+      return seen.size;
+    }
+
+    async function syncPackageProgress(pacoteId) {
+      if (!pacoteId) return;
+      const pkg = paymentsMap[pacoteId];
+      if (!pkg || !isPackagePayment(pkg)) return;
+      const done = countUniqueGivenLogsForPackage(pacoteId);
+      const contracted = Math.max(1, Number(pkg.aulasContratadas ?? pkg.classCount ?? 1));
+      let nextStatus = "aguardando_pagamento";
+      if (pkg.status === "cancelled") {
+        nextStatus = "cancelado";
+      } else if (pkg.status === "paid") {
+        nextStatus = done >= contracted ? "concluido" : "ativo";
+      }
+      pkg.aulasRealizadas = done;
+      pkg.statusPacote = nextStatus;
+      try {
+        await setDoc(doc(db, "payments", pacoteId), {
+          aulasRealizadas: done,
+          statusPacote: nextStatus,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Não foi possível atualizar progresso do pacote:", pacoteId, err);
+      }
+    }
+
+    function populatePackageSelect(uid, selectedPkgId = "", isNew = false) {
+      const wrap = $("lgPackageWrap");
+      const sel = $("lgPackage");
+      const hint = $("lgPackageHint");
+      const pkgs = uid ? getStudentPackages(uid) : [];
+      if (!pkgs.length && !selectedPkgId) {
+        wrap.classList.add("hidden");
+        sel.innerHTML = `<option value="">— Nenhum pacote —</option>`;
+        sel.value = "";
+        return;
+      }
+      const opts = [`<option value="">— Não vincular a pacote avulso (aula regular) —</option>`];
+      pkgs.forEach((p) => {
+        const done = countUniqueGivenLogsForPackage(p.id);
+        const tot = Number(p.aulasContratadas ?? p.classCount ?? 0);
+        const endTxt = p.agendaDataFim ? ` • até ${formatDateBR(p.agendaDataFim)}` : "";
+        const stTxt = p.status === "paid" ? (done >= tot ? "Concluído" : "Ativo") : "Aguard. pagto";
+        opts.push(`<option value="${esc(p.id)}">Pacote ${esc(tot)} aulas (${done}/${tot} dadas • ${stTxt}${esc(endTxt)})</option>`);
+      });
+      if (selectedPkgId && !pkgs.some((p) => p.id === selectedPkgId) && paymentsMap[selectedPkgId]) {
+        const ex = paymentsMap[selectedPkgId];
+        opts.push(`<option value="${esc(selectedPkgId)}">Pacote ${esc(ex.aulasContratadas || ex.classCount || "?")} aulas (vinculado)</option>`);
+      }
+      sel.innerHTML = opts.join("");
+      if (selectedPkgId) {
+        sel.value = selectedPkgId;
+      } else if (isNew && (billingMap[uid]?.modalidade === "pacote_avulso" || billingMap[uid]?.recorrente === false)) {
+        const def = pickDefaultPackageForStudent(uid);
+        sel.value = def ? def.id : "";
+      } else {
+        sel.value = "";
+      }
+      const chosen = paymentsMap[sel.value];
+      hint.textContent = chosen
+        ? `Ao salvar como Presente/Atraso, o sistema atualiza automaticamente a contagem no Financeiro (mesmo se a aula for remarcada para o mês seguinte).`
+        : `Selecione um pacote acima para abater 1 aula da cota contratada.`;
+      wrap.classList.remove("hidden");
+    }
+
     function sortLogsDesc(arr) {
       return arr.sort((a, b) => {
         const da = `${a.date || ""} ${a.time || "00:00"}`;
@@ -1578,10 +1685,11 @@
       missingLogsRules = false;
       missingPrivateRules = false;
       try {
-        const [profRes, accRes, billRes, matRes, logsRes, privRes, calRes] = await Promise.allSettled([
+        const [profRes, accRes, billRes, payRes, matRes, logsRes, privRes, calRes] = await Promise.allSettled([
           getDocs(collection(db, "profiles")),
           getDocs(collection(db, "studentAccess")),
           getDocs(collection(db, "billingProfiles")),
+          getDocs(collection(db, "payments")),
           getDocs(collection(db, "materials")),
           getDocs(collection(db, "classLogs")),
           getDocs(collection(db, "classLogsPrivate")),
@@ -1626,6 +1734,19 @@
         billingMap = {};
         if (billRes.status === "fulfilled") {
           billRes.value.forEach((d) => { billingMap[d.id] = d.data() || {}; });
+        }
+
+        paymentsMap = {};
+        packagesList = [];
+        if (payRes.status === "fulfilled" && payRes.value) {
+          payRes.value.forEach((d) => {
+            const data = { id: d.id, ...(d.data() || {}) };
+            paymentsMap[d.id] = data;
+            if (data.modalidade === "pacote_avulso" || data.recorrente === false) {
+              packagesList.push(data);
+            }
+          });
+          packagesList.sort((a, b) => String(b.dataInicio || b.competence || b.dueDate || "").localeCompare(String(a.dataInicio || a.competence || a.dueDate || "")));
         }
 
         materials = [];
@@ -1789,6 +1910,7 @@
       const scheduled = [];
       students.forEach((s) => {
         if (s.accountStatus === "pending" || s.accountStatus === "inactive") return;
+        if (isExpiredPackageOnDate(s.uid, dateIso)) return;
         const slots = Array.isArray(s.availability?.[dayKey]) ? [...s.availability[dayKey]].sort() : [];
         slots.forEach((h) => {
           scheduled.push({ stu: s, time: String(h).slice(0, 5), dur: billingMap[s.uid]?.durationMinutes || 60 });
@@ -1916,6 +2038,7 @@
               <div style="display:flex; gap:4px; align-items:center; margin-top:2px;">
                 ${l.cefrLevel ? cefrBadge(l.cefrLevel) : `<span style="font-size:0.72rem; color:var(--muted);">Sem nível</span>`}
                 ${langBadge(lLang, true)}
+                ${l.pacoteId && paymentsMap[l.pacoteId] ? `<span class="badge badge-info" title="Aula vinculada a pacote avulso">📦 ${countUniqueGivenLogsForPackage(l.pacoteId)}/${esc(paymentsMap[l.pacoteId].aulasContratadas ?? paymentsMap[l.pacoteId].classCount ?? "?")}</span>` : (l.pacoteId ? `<span class="badge badge-info">📦 Pacote</span>` : "")}
                 ${hasPriv ? `<span title="Possui anotação/ata privada" style="font-size:0.75rem;">🔒</span>` : ""}
               </div>
             </td>
@@ -2112,6 +2235,12 @@
       if (lang === "en" && acc.maxUnitAllowed) parts.push(`Portal EN: <strong>Units ${esc(acc.startUnit || 1)}–${esc(acc.maxUnitAllowed)}</strong>`);
       parts.push(`Últ. Gram. (${esc(LANGUAGE_META[lang]?.short || "EN")}): <strong>${lastG?.unitNumber ? (lang === "en" ? `Unit ${lastG.unitNumber}` : `Lição ${lastG.unitNumber}`) : "—"}</strong>`);
       parts.push(`Últ. Conv.: <strong>${lastC ? esc(lastC.series || lastC.materialTitle || lastC.topic || "ok") : "—"}</strong>`);
+      const activePkg = pickDefaultPackageForStudent(uid);
+      if (activePkg) {
+        const done = countUniqueGivenLogsForPackage(activePkg.id);
+        const tot = Number(activePkg.aulasContratadas ?? activePkg.classCount ?? 0);
+        parts.push(`<span class="badge badge-info">📦 Pacote avulso: ${done}/${tot}${activePkg.agendaDataFim ? ` até ${formatDateBR(activePkg.agendaDataFim)}` : ""}</span>`);
+      }
       bar.innerHTML = parts.join(`<span style="color:#b8c7e4;">•</span>`);
       bar.classList.remove("hidden");
       syncUnlockLabel();
@@ -2224,6 +2353,7 @@
       $("lgPrivateDocLink").href = privDoc || "#";
       $("privDetails").open = Boolean(privTxt || privDoc);
 
+      populatePackageSelect(uid, log?.pacoteId || "", !log);
       syncLanguageUI();
       syncLessonTypeUI();
       syncAttendanceUI();
@@ -2428,6 +2558,7 @@
         }
       }
       populateMaterialOptions($("lgMaterial").value);
+      populatePackageSelect(uid, "", !editingId);
       updateStudentContextBar();
     });
 
@@ -2558,6 +2689,7 @@
         studentSummary: $("lgStudentSummary").value.trim().slice(0, 800),
         homeworkNote: $("lgHomework").value.trim().slice(0, 300),
         publishedToStudent: $("lgPublished").checked,
+        pacoteId: $("lgPackage").value || "",
         ...(existingLog?.externalKey ? { externalKey: existingLog.externalKey } : {}),
         ...(existingLog?.importSource ? { importSource: existingLog.importSource } : {}),
         updatedAt: serverTimestamp()
@@ -2627,12 +2759,17 @@
           accessMap[uid] = { ...curAcc, ...accPatch };
         }
 
+        const prevPkgId = existingLog?.pacoteId || "";
+        const nextPkgId = payload.pacoteId || "";
         const localObj = { id: savedId, ...payload };
         logsMap[savedId] = localObj;
         const idx = logs.findIndex((x) => x.id === savedId);
         if (idx >= 0) logs[idx] = localObj;
         else logs.push(localObj);
         sortLogsDesc(logs);
+
+        if (prevPkgId && prevPkgId !== nextPkgId) await syncPackageProgress(prevPkgId);
+        if (nextPkgId) await syncPackageProgress(nextPkgId);
 
         populateDropdowns();
         closeLogModal();
@@ -2663,8 +2800,10 @@
           delete privateNotesMap[editingId];
           delete privateDocsMap[editingId];
         }
+        const deletedPkgId = logsMap[editingId]?.pacoteId || "";
         delete logsMap[editingId];
         logs = logs.filter((l) => l.id !== editingId);
+        if (deletedPkgId) await syncPackageProgress(deletedPkgId);
         populateDropdowns();
         closeLogModal();
         renderAll();
@@ -3258,6 +3397,7 @@
           studentSummary: (row.summarySuggested || "").slice(0, 800),
           homeworkNote: (row.homeworkSuggested || "").slice(0, 300),
           publishedToStudent: false,
+          pacoteId: (pickDefaultPackageForStudent(stu.uid)?.id || ""),
           ...(row.rawEmail && row.rawEmail !== stu.email ? { sourceEmail: row.rawEmail } : {}),
           externalKey: row.externalKey,
           importSource: row.source,
@@ -3289,6 +3429,14 @@
           console.error(err);
           fail++;
         }
+      }
+      const touchedPkgs = new Set();
+      targets.forEach((r) => {
+        const pid = pickDefaultPackageForStudent(r.uid)?.id;
+        if (pid) touchedPkgs.add(pid);
+      });
+      for (const pid of touchedPkgs) {
+        await syncPackageProgress(pid);
       }
       sortLogsDesc(logs);
       populateDropdowns();

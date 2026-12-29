@@ -583,6 +583,239 @@
     @media (max-width: 560px) {
       .grid-stats, .rec-grid { grid-template-columns: 1fr; }
     }
+    /* === RECIBOS INTEGRADOS & PACOTE AVULSO === */
+    .sub-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #edf1f8;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 6px rgba(20, 44, 92, 0.08);
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .pkg-card {
+      border: 1px solid #d5e0f4;
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pkg-card.is-warn {
+      border-color: #f0cf65;
+      background: #fffdf2;
+    }
+    .pkg-card.is-done {
+      border-color: #b4e2c6;
+      background: #f5fbf7;
+    }
+    .pkg-bar {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pkg-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .pkg-card.is-done .pkg-bar > span { background: #136c38; }
+    .pkg-card.is-warn .pkg-bar > span { background: #c98a00; }
+    .sig-box {
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sig-preview-thumb {
+      max-height: 52px;
+      max-width: 180px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .copy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .copy-item {
+      background: #f9fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .copy-item.span-2 { grid-column: span 2; }
+    .copy-meta { min-width: 0; }
+    .copy-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .copy-val { font-size: 0.88rem; font-weight: 600; color: var(--text); word-break: break-word; margin-top: 2px; }
+    .btn-xs { padding: 4px 10px; font-size: 0.76rem; }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .action-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .preview-stage {
+      width: 100%;
+      max-width: 100%;
+      background: #e9edf5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 18px;
+    }
+    .receipt-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 277mm;
+      min-height: 168mm;
+      margin: 0 auto;
+      border: 1.5px solid #4a78c2;
+      border-radius: 26px;
+      box-shadow: 0 8px 28px rgba(20, 44, 92, 0.09);
+      padding: 16mm 18mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #111827;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+    .rc-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 10mm; }
+    .rc-top-spacer { flex: 1 1 0; min-width: 0; }
+    .rc-brand-title { flex: 0 1 auto; display: flex; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+    .rc-logo-wrap { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: block; }
+    .rc-logo-wrap img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block; }
+    .rc-title { font-size: 13.5pt; font-weight: 800; color: #0f172a; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+    .rc-num-sub { font-size: 8.5pt; color: #475569; text-align: center; margin-top: 2px; font-weight: 700; }
+    .rc-value-wrap { flex: 1 1 0; display: flex; justify-content: flex-end; min-width: 0; }
+    .rc-value-box { border: 1.25px solid #cbd5e1; border-radius: 10px; padding: 7px 18px; font-size: 13.5pt; font-weight: 800; color: #0f172a; white-space: nowrap; background: #fff; }
+    .rc-body { font-size: 11.2pt; line-height: 1.6; color: #111827; margin-bottom: 4mm; }
+    .rc-body p { margin-bottom: 4.5mm; text-align: left; }
+    .rc-body strong { font-weight: 700; color: #0b1220; }
+    .rc-date { text-align: right; font-size: 11pt; color: #111827; margin: 2mm 0 5mm; }
+    .rc-sig-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: auto; width: 100%; }
+    .rc-sig-img-slot { height: 22mm; display: flex; align-items: flex-end; justify-content: center; margin-bottom: -1.5mm; }
+    .rc-sig-img-slot img { max-height: 23mm; max-width: 112mm; width: auto; height: auto; object-fit: contain; display: block; }
+    .rc-sig-line { width: 108mm; max-width: 80%; border-top: 1.4px solid #1e293b; margin-bottom: 3mm; }
+    .rc-issuer { font-size: 10.2pt; font-weight: 700; line-height: 1.38; color: #0f172a; width: 100%; }
+    .rc-nfse-foot { margin-top: 4.5mm; padding-top: 2.5mm; border-top: 1px dashed #cbd5e1; text-align: center; font-size: 8.2pt; color: #475569; width: 100%; word-break: break-word; }
+    .rc-cancel-watermark {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #a12020;
+      color: #a12020;
+      font-weight: 800;
+      font-size: 8.5pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 960px) {
+      .copy-grid { grid-template-columns: 1fr; }
+      .copy-item.span-2 { grid-column: span 1; }
+      .rc-top { flex-direction: column; align-items: center; }
+      .rc-top-spacer { display: none; }
+      .rc-title { white-space: normal; text-align: center; }
+      .rc-value-wrap { justify-content: center; }
+    }
+    @page { size: A4 landscape; margin: 10mm; }
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .topbar, .sidebar, .mobile-menu-toggle, .pill-tabs, .sub-tabs, .no-print, .toast, .modal-backdrop,
+      #viewLoading, #viewLogin, #tabPayments, #tabImport, #tabBilling, #tabCalendar, #tabSettings,
+      #recSubQueue, #recSubNfse, #recSubIssuer {
+        display: none !important;
+      }
+      body.printing-receipt #viewApp,
+      body.printing-receipt .shell {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body.printing-receipt #tabReceipts,
+      body.printing-receipt #recSubEditor,
+      body.printing-receipt #rcPreviewWrap,
+      body.printing-receipt #rcPreviewStage {
+        display: block !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      body.printing-receipt .receipt-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        height: 182mm !important;
+        border: 1.5px solid #4a78c2 !important;
+        border-radius: 24px !important;
+        box-shadow: none !important;
+        padding: 13mm 15mm 10mm !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+      }
+      body.printing-receipt .rc-top { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
+      body.printing-receipt .rc-top-spacer { display: block !important; }
+    }
   </style>
 </head>
 <body>
@@ -649,7 +882,6 @@
       <div class="nav-divider"></div>
       <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
       <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
-      <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
       <button class="nav-btn active" type="button">💰 Financeiro</button>
       <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
       <div class="nav-divider"></div>
@@ -665,7 +897,8 @@
 
     <section>
       <div class="pill-tabs">
-        <button class="pill-tab active" data-tab="tabPayments" type="button">Mensalidades</button>
+        <button class="pill-tab active" data-tab="tabPayments" type="button">Mensalidades &amp; Pacotes</button>
+        <button class="pill-tab" data-tab="tabReceipts" type="button">🧾 Recibos <span id="tabRecQueueBadge" class="badge badge-ok hidden" style="margin-left:5px;">0</span></button>
         <button class="pill-tab" data-tab="tabImport" type="button">Importar Extrato</button>
         <button class="pill-tab" data-tab="tabBilling" type="button">Alunos & Regras</button>
         <button class="pill-tab" data-tab="tabCalendar" type="button">Feriados & Agenda</button>
@@ -693,15 +926,26 @@
           </div>
         </div>
 
+        <div id="pkgSummaryCard" class="card hidden">
+          <div class="toolbar" style="margin-bottom:6px;">
+            <div>
+              <h3 style="margin-bottom:2px;">📦 Pacotes Avulsos (não recorrentes)</h3>
+              <p class="muted-sm">Não entram na geração automática mensal. Acompanhe o saldo de aulas dadas (Diário) e alertas de reposição após a data final da agenda.</p>
+            </div>
+          </div>
+          <div id="pkgSummaryGrid" class="pkg-grid"></div>
+        </div>
+
         <div class="card">
           <div class="toolbar">
             <div>
-              <h2>Mensalidades por Competência</h2>
-              <p class="card-sub" style="margin-bottom:0;">Cálculo pelas datas reais do calendário, com alerta de feriados e baixa rápida de PIX.</p>
+              <h2>Mensalidades &amp; Pacotes Avulsos</h2>
+              <p class="card-sub" style="margin-bottom:0;">Cálculo pelas datas reais do calendário, alerta de feriados, pacotes não recorrentes e liberação de recibos após baixa.</p>
             </div>
             <div class="toolbar-group">
               <input id="pmMonth" class="input" type="month" style="width:168px;" />
               <button id="btnGenerateMonth" class="btn btn-primary btn-sm" type="button">Gerar cobranças do mês</button>
+              <button id="btnNewPackage" class="btn btn-ok btn-sm" type="button">+ Novo Pacote Avulso</button>
               <button id="btnNewPayment" class="btn btn-sm" type="button">+ Avulsa</button>
             </div>
           </div>
@@ -739,6 +983,355 @@
                 <tr><td colspan="6" class="muted-sm">Carregando...</td></tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB RECIBOS (INTEGRADA AO FINANCEIRO) -->
+      <div id="tabReceipts" class="hidden">
+        <div id="recRulesWarn" class="alert alert-warn hidden no-print"></div>
+
+        <div class="action-bar no-print">
+          <div class="sub-tabs" style="margin-bottom:0;">
+            <button class="sub-tab active" data-rec-sub="recSubQueue" type="button">Fila &amp; Emitidos</button>
+            <button class="sub-tab" data-rec-sub="recSubEditor" type="button">Emitir / Prévia</button>
+            <button class="sub-tab" data-rec-sub="recSubNfse" type="button">Atalho NFS-e</button>
+            <button class="sub-tab" data-rec-sub="recSubIssuer" type="button">Dados da LK &amp; Assinatura</button>
+          </div>
+          <div class="action-group">
+            <button id="btnRecNewPackageShortcut" class="btn btn-ok btn-sm" type="button">+ Novo Pacote Avulso</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 1: FILA & EMITIDOS -->
+        <div id="recSubQueue" class="no-print">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2>Cobranças Pagas Prontas para Emissão</h2>
+                <p class="card-sub" style="margin-bottom:0;">O recibo oficial só é liberado após o registro do pagamento (baixa manual ou conciliação CSV/XLSX).</p>
+              </div>
+              <span id="recQueueCountBadge" class="badge badge-info">0 pendentes</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Aluno(a) / Pagador</th>
+                    <th>Tipo / Referência</th>
+                    <th>Valor</th>
+                    <th>Pago em</th>
+                    <th style="text-align:right;">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="recQueueBody">
+                  <tr><td colspan="5" class="muted-sm">Nenhuma cobrança paga aguardando recibo.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2>Histórico de Recibos (Snapshots Imutáveis)</h2>
+                <p class="card-sub" style="margin-bottom:0;">Recibos emitidos não são recalculados se o plano mudar e nunca são excluídos fisicamente — correções usam cancelamento com motivo.</p>
+              </div>
+              <div class="toolbar-group">
+                <input id="recSearch" class="input" type="search" placeholder="Buscar aluno, nº ou CPF..." style="width:220px;" />
+                <select id="recFilterType" class="input" style="width:175px;">
+                  <option value="all">Todos</option>
+                  <option value="mensalidade">Mensalidade</option>
+                  <option value="pacote_avulso">Pacote avulso</option>
+                  <option value="cancelado">Cancelados</option>
+                  <option value="teste">Somente testes</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Nº Recibo</th>
+                    <th>Tomador / Aluno</th>
+                    <th>Tipo / Descrição</th>
+                    <th>Valor</th>
+                    <th>Status / NFS-e</th>
+                    <th style="text-align:right;">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="recHistoryBody">
+                  <tr><td colspan="6" class="muted-sm">Nenhum recibo emitido ainda.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: EMITIR / PRÉVIA -->
+        <div id="recSubEditor">
+          <div id="recViewBanner" class="alert alert-info hidden no-print"></div>
+
+          <div class="card no-print">
+            <div class="action-bar" style="margin-bottom:10px;">
+              <div>
+                <h2 id="recEditorHeading">Emitir Recibo de Prestação de Serviço</h2>
+                <p class="card-sub" style="margin-bottom:0;">Selecione um aluno e uma cobrança <strong>paga</strong>. Ao emitir, os dados ficam congelados em <code>receipts</code> com numeração sequencial transacional.</p>
+              </div>
+              <div class="action-group">
+                <button id="btnRecCopyWa" class="btn btn-sm" type="button">Copiar WhatsApp</button>
+                <a id="btnRecOpenWa" class="btn btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
+                <button id="btnRecPrintPdf" class="btn btn-sm" type="button">🖨️ Imprimir / PDF</button>
+                <button id="btnRecIssueOfficial" class="btn btn-primary btn-sm" type="button">✅ Emitir Recibo Oficial</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="rcSelStudent">1. Aluno(a)</label>
+                <select id="rcSelStudent" class="input">
+                  <option value="">— Selecione um aluno —</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="fl" for="rcSelPayment">2. Cobrança / Pacote vinculado</label>
+                <select id="rcSelPayment" class="input" disabled>
+                  <option value="">— Selecione um aluno primeiro —</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="rcPayStatusHint" class="alert alert-info hidden"></div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="rcInpPayerName">Nome no recibo (aluno ou pagador) *</label>
+                <input id="rcInpPayerName" class="input" type="text" placeholder="NOME COMPLETO DO ALUNO / RESPONSÁVEL" />
+              </div>
+              <div class="field">
+                <label class="fl" for="rcInpPayerCpf" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span>CPF ou CNPJ do pagador</span>
+                  <span id="rcCpfBadge" class="badge hidden"></span>
+                </label>
+                <input id="rcInpPayerCpf" class="input" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="18" />
+              </div>
+            </div>
+
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="rcInpAmount">Valor (R$) *</label>
+                <input id="rcInpAmount" class="input" type="number" min="0" step="0.01" value="0.00" />
+              </div>
+              <div class="field">
+                <label class="fl" for="rcInpMonth">Competência (mês)</label>
+                <input id="rcInpMonth" class="input" type="month" />
+              </div>
+              <div class="field">
+                <label class="fl" for="rcInpIssueDate">Data de recebimento / emissão *</label>
+                <input id="rcInpIssueDate" class="input" type="date" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="fl" for="rcInpExtenso" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span>Valor por extenso</span>
+                <label class="check-item" style="font-weight:500; font-size:0.78rem;">
+                  <input id="rcChkAutoExtenso" type="checkbox" checked /> Automático
+                </label>
+              </label>
+              <input id="rcInpExtenso" class="input" type="text" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="rcInpServiceDesc" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span>Referência após "referente a" *</span>
+                  <button id="btnRcResetDesc" class="btn btn-xs" type="button">Usar padrão</button>
+                </label>
+                <input id="rcInpServiceDesc" class="input" type="text" placeholder="aulas particulares de inglês - mês dez-2026" />
+              </div>
+              <div class="field">
+                <label class="fl" for="rcInpPayMethod">Forma de pagamento</label>
+                <select id="rcInpPayMethod" class="input">
+                  <option value="pix">Pix (chave + banco)</option>
+                  <option value="transfer">Transferência bancária / TED</option>
+                  <option value="card">Cartão de crédito / débito</option>
+                  <option value="cash">Dinheiro</option>
+                  <option value="other">Outra</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="rcWrapPayCustom" class="field hidden">
+              <label class="fl" for="rcInpPayCustom">Texto personalizado do recebimento</label>
+              <input id="rcInpPayCustom" class="input" type="text" placeholder="Ex.: transferência bancária para a conta PICPAY PJ." />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="fl" for="rcInpPayerPhone">Telefone do aluno/tomador (NFS-e / WhatsApp)</label>
+                <input id="rcInpPayerPhone" class="input" type="tel" placeholder="(21) 99999-9999" />
+              </div>
+              <div class="field">
+                <label class="fl" for="rcInpPayerEmail">E-mail do aluno/tomador (NFS-e)</label>
+                <input id="rcInpPayerEmail" class="input" type="email" placeholder="aluno@exemplo.com" />
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between; padding-top:4px;">
+              <div style="display:flex; flex-wrap:wrap; gap:10px 18px;">
+                <label class="check-item"><input id="rcChkUpperPayer" type="checkbox" checked /> <span class="muted-sm">Nome em MAIÚSCULAS</span></label>
+                <label class="check-item"><input id="rcChkShowSig" type="checkbox" checked /> <span class="muted-sm">Exibir assinatura</span></label>
+                <label class="check-item"><input id="rcChkShowNfseFoot" type="checkbox" checked /> <span class="muted-sm">Rodapé NFS-e</span></label>
+                <label class="check-item" title="Usa numeração TEST-XXXX sem consumir a numeração oficial REC-AAAA-XXXX"><input id="rcChkIsTest" type="checkbox" /> <span class="badge badge-warn">Recibo de teste</span></label>
+              </div>
+              <div class="action-group">
+                <button id="btnRcNewMode" class="btn btn-sm hidden" type="button">Voltar p/ modo emissão</button>
+                <button id="btnRcSaveStudentBilling" class="btn btn-ok btn-sm" type="button" disabled>Salvar CPF/nome na ficha</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="rcPreviewWrap">
+            <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; margin:4px 4px 8px; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:0.84rem; font-weight:700; color:var(--primary);">Pré-visualização do recibo (A4 Paisagem)</span>
+              <span class="muted-sm">Na impressão, escolha <strong>Salvar como PDF</strong> e desmarque <em>Cabeçalhos e rodapés</em>.</span>
+            </div>
+            <div id="rcPreviewStage" class="preview-stage">
+              <article id="receiptSheet" class="receipt-sheet">
+                <div>
+                  <div class="rc-top">
+                    <div class="rc-top-spacer"></div>
+                    <div>
+                      <div class="rc-brand-title">
+                        <span class="rc-logo-wrap"><img id="rcLogoImg" src="./logo-lk.jpg" alt="LK" /></span>
+                        <span class="rc-title">RECIBO DE PRESTAÇÃO DE SERVIÇO</span>
+                      </div>
+                      <div id="rcNumberSub" class="rc-num-sub">Prévia (não emitido)</div>
+                    </div>
+                    <div class="rc-value-wrap">
+                      <div id="rcAmountBox" class="rc-value-box">R$ 0,00</div>
+                    </div>
+                  </div>
+                  <div class="rc-body">
+                    <p id="rcP1"></p>
+                    <p>Para maior clareza, firmamos o presente recibo, que comprova o recebimento integral do valor mencionado, concedendo <strong>quitação plena, geral e irrevogável</strong> pela quantia recebida.</p>
+                    <p id="rcP3"></p>
+                  </div>
+                  <div id="rcDateLine" class="rc-date"></div>
+                </div>
+                <div class="rc-sig-wrap">
+                  <div class="rc-sig-img-slot">
+                    <img id="rcSigImg" alt="Assinatura" class="hidden" />
+                  </div>
+                  <div class="rc-sig-line"></div>
+                  <div id="rcIssuerBlock" class="rc-issuer"></div>
+                  <div id="rcCancelWatermark" class="rc-cancel-watermark hidden">RECIBO CANCELADO</div>
+                  <div id="rcNfseFoot" class="rc-nfse-foot hidden"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: ATALHO NFS-e NACIONAL -->
+        <div id="recSubNfse" class="hidden no-print">
+          <div class="card">
+            <div class="action-bar" style="margin-bottom:10px;">
+              <div>
+                <h2>Atalho para NFS-e Nacional (nfse.gov.br)</h2>
+                <p class="card-sub" style="margin-bottom:0;">Copie os dados do tomador/serviço em 1 clique e registre aqui a nota emitida (atualiza a cobrança e o recibo vinculado).</p>
+              </div>
+              <a class="btn btn-primary btn-sm" href="https://www.nfse.gov.br/EmissorNacional/" target="_blank" rel="noopener noreferrer">Abrir Emissor Nacional ↗</a>
+            </div>
+            <div id="rcNfseCopyGrid" class="copy-grid"></div>
+            <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+            <h3>Registrar NFS-e emitida</h3>
+            <div class="field-row-3">
+              <div class="field">
+                <label class="fl" for="rcInpNfseNumber">Nº da NFS-e</label>
+                <input id="rcInpNfseNumber" class="input" type="text" placeholder="Ex.: 37" />
+              </div>
+              <div class="field">
+                <label class="fl" for="rcInpNfsePdfUrl">Link do PDF (Drive, opcional)</label>
+                <input id="rcInpNfsePdfUrl" class="input" type="url" placeholder="https://drive.google.com/..." />
+              </div>
+              <div class="field" style="display:flex; align-items:flex-end; padding-bottom:6px;">
+                <label class="check-item"><input id="rcChkNfseFootSync" type="checkbox" checked /> <span>Exibir no rodapé</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="fl" for="rcInpNfseKey" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span>Chave de acesso da NFS-e (50 dígitos)</span>
+                <span id="rcNfseKeyBadge" class="badge hidden"></span>
+              </label>
+              <input id="rcInpNfseKey" class="input" type="text" inputmode="numeric" maxlength="60" placeholder="Cole aqui a chave numérica de 50 dígitos..." />
+            </div>
+            <div class="action-group">
+              <button id="btnRcSaveNfse" class="btn btn-primary btn-sm" type="button" disabled>Salvar NFS-e na cobrança / recibo</button>
+              <button id="btnRcCopyNfseKey" class="btn btn-sm" type="button">Copiar chave</button>
+            </div>
+            <div id="rcNfseNoPayNote" class="muted-sm" style="margin-top:8px;">Selecione uma cobrança ou recibo na sub-aba <strong>Fila &amp; Emitidos</strong> ou <strong>Emitir / Prévia</strong>.</div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: DADOS DA LK & ASSINATURA (settings/receiptConfig + settings/receiptIssuer) -->
+        <div id="recSubIssuer" class="hidden no-print">
+          <div class="card">
+            <h2>Assinatura do Professor (Sincronizada na Nuvem)</h2>
+            <p class="card-sub">Salva com acesso exclusivo do professor em <code>settings/receiptIssuer</code> (comprimida automaticamente). Funciona igual em outro computador ou celular.</p>
+            <div class="sig-box">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <img id="rcSigThumb" class="sig-preview-thumb hidden" alt="Prévia assinatura" />
+                <div>
+                  <strong style="font-size:0.86rem; color:var(--primary);">Estado da assinatura</strong>
+                  <div id="rcSigStatusText" class="muted-sm">Nenhuma assinatura salva no Firestore.</div>
+                </div>
+              </div>
+              <div class="action-group">
+                <button id="btnRcMigrateLsSig" class="btn btn-ok btn-sm hidden" type="button">Importar deste navegador → Nuvem</button>
+                <button id="btnRcPickSig" class="btn btn-primary btn-sm" type="button">Enviar PNG / JPG</button>
+                <button id="btnRcClearSig" class="btn btn-sm btn-danger hidden" type="button">Remover</button>
+                <input id="rcInpSigFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Dados Padrão da LK English Classes</h2>
+            <p class="card-sub">Salvo com acesso exclusivo do professor em <code>settings/receiptConfig</code>.</p>
+            <form id="rcSettingsForm">
+              <div class="field-row">
+                <div class="field"><label class="fl" for="rcCfgBrandName">Nome fantasia (rodapé) *</label><input id="rcCfgBrandName" class="input" type="text" required /></div>
+                <div class="field"><label class="fl" for="rcCfgCnpj">CNPJ *</label><input id="rcCfgCnpj" class="input" type="text" required /></div>
+              </div>
+              <div class="field"><label class="fl" for="rcCfgReceiverLine">Recebedor (após "Pagamento recebido por") *</label><input id="rcCfgReceiverLine" class="input" type="text" required /></div>
+              <div class="field-row-3">
+                <div class="field"><label class="fl" for="rcCfgPixKey">Chave Pix (no recibo)</label><input id="rcCfgPixKey" class="input" type="text" /></div>
+                <div class="field"><label class="fl" for="rcCfgPixBank">Banco / Instituição</label><input id="rcCfgPixBank" class="input" type="text" /></div>
+                <div class="field"><label class="fl" for="rcCfgPhone">Telefone</label><input id="rcCfgPhone" class="input" type="text" /></div>
+              </div>
+              <div class="field-row-3">
+                <div class="field"><label class="fl" for="rcCfgAddress1">Endereço (linha 1)</label><input id="rcCfgAddress1" class="input" type="text" /></div>
+                <div class="field"><label class="fl" for="rcCfgAddress2">Cidade / UF / CEP (linha 2)</label><input id="rcCfgAddress2" class="input" type="text" /></div>
+                <div class="field"><label class="fl" for="rcCfgCity">Cidade (data do recibo)</label><input id="rcCfgCity" class="input" type="text" /></div>
+              </div>
+              <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+              <h3>Padrões fiscais (NFS-e)</h3>
+              <div class="field-row-3">
+                <div class="field"><label class="fl" for="rcCfgNfseCtn">Código Tributação Nacional</label><input id="rcCfgNfseCtn" class="input" type="text" /></div>
+                <div class="field"><label class="fl" for="rcCfgNfseNbs">Código NBS</label><input id="rcCfgNfseNbs" class="input" type="text" /></div>
+                <div class="field"><label class="fl" for="rcCfgNfseLocal">Local da Prestação</label><input id="rcCfgNfseLocal" class="input" type="text" /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label class="fl" for="rcCfgServicePrefix">Descrição base (recibo)</label><input id="rcCfgServicePrefix" class="input" type="text" /></div>
+                <div class="field"><label class="fl" for="rcCfgNfsePrefix">Descrição base (NFS-e)</label><input id="rcCfgNfsePrefix" class="input" type="text" /></div>
+              </div>
+              <div class="action-group" style="margin-top:8px;">
+                <button id="btnRcSaveSettings" class="btn btn-primary btn-sm" type="submit">Salvar dados padrão da LK</button>
+                <span id="rcCfgSaveInfo" class="muted-sm"></span>
+              </div>
+            </form>
           </div>
         </div>
       </div>
@@ -1086,6 +1679,19 @@
           </label>
           <div class="muted-sm" style="margin-left:23px;">Exibe a tag VIP no painel e mantém o aluno fora da geração mensal e dos totais financeiros.</div>
         </div>
+        <div class="field-row" style="background:#f4f8ff; border:1px solid #c9daf6; border-radius:12px; padding:11px 14px; margin-bottom:14px;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="fl" for="bpModalidade">Modalidade de cobrança</label>
+            <select id="bpModalidade" class="input">
+              <option value="recorrente">Mensalidade recorrente (padrão)</option>
+              <option value="pacote_avulso">Pacote avulso (NÃO gera mês seguinte)</option>
+            </select>
+          </div>
+          <div class="field" id="bpAgendaFimWrap" style="margin-bottom:0;">
+            <label class="fl" for="bpAgendaDataFim">Data final na agenda (até o dia X)</label>
+            <input id="bpAgendaDataFim" class="input" type="date" />
+          </div>
+        </div>
         <div class="field">
           <label class="fl">Dias fixos de aula na semana *</label>
           <div class="check-group" id="bpWeekdaysBox"></div>
@@ -1200,7 +1806,7 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <a id="bpReceiptLink" class="btn btn-sm hidden" href="./recibo.html">🧾 Emitir recibo</a>
+          <button id="bpReceiptLink" class="btn btn-sm hidden" type="button">🧾 Ver / Emitir recibos</button>
           <div style="display:flex; gap:10px; margin-left:auto;">
             <button id="btnCancelBp" class="btn btn-sm" type="button">Cancelar</button>
             <button id="btnSaveBp" class="btn btn-primary btn-sm" type="submit">Salvar ficha</button>
@@ -1300,7 +1906,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="btnDeletePay" class="btn btn-sm btn-danger hidden" type="button">Excluir cobrança</button>
-            <a id="payReceiptLink" class="btn btn-sm hidden" href="./recibo.html">🧾 Emitir recibo / NFS-e</a>
+            <button id="payReceiptLink" class="btn btn-sm hidden" type="button">🧾 Ver / Emitir recibo / NFS-e</button>
           </div>
           <div style="display:flex; gap:8px; margin-left:auto;">
             <button id="btnCancelPay" class="btn btn-sm" type="button">Cancelar</button>
@@ -1352,6 +1958,86 @@
     </div>
   </div>
 
+  <!-- MODAL: NOVO PACOTE AVULSO -->
+  <div id="pkgModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-head">
+        <div>
+          <h2 style="color:var(--primary);">Novo Pacote Avulso (Não Recorrente)</h2>
+          <p class="muted-sm">Ex.: aluno contrata 4 aulas em um mês para entrevista. Não gera cobrança no mês seguinte e libera o recibo específico após baixa.</p>
+        </div>
+        <button id="btnClosePkg" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <form id="pkgForm">
+        <div class="field">
+          <label class="fl" for="pkgStudent">Aluno(a) *</label>
+          <select id="pkgStudent" class="input" required></select>
+          <div class="muted-sm" style="margin-top:3px;">Se for um aluno novo, cadastre antes em <a href="./alunos.html" style="color:var(--primary); font-weight:600;">Cadastro / CSV</a> com plano <em>Pacote avulso</em>.</div>
+        </div>
+        <div class="field-row-3">
+          <div class="field">
+            <label class="fl" for="pkgClasses">Aulas contratadas *</label>
+            <input id="pkgClasses" class="input" type="number" min="1" max="50" value="4" required />
+          </div>
+          <div class="field">
+            <label class="fl" for="pkgDuration">Duração (min)</label>
+            <input id="pkgDuration" class="input" type="number" min="15" step="15" value="60" required />
+          </div>
+          <div class="field">
+            <label class="fl" for="pkgAmount">Valor fechado (R$) *</label>
+            <input id="pkgAmount" class="input" type="number" min="0" step="0.01" required placeholder="Ex.: 240.00" />
+          </div>
+        </div>
+        <div class="field-row-3">
+          <div class="field">
+            <label class="fl" for="pkgDataInicio">Data de início</label>
+            <input id="pkgDataInicio" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label class="fl" for="pkgAgendaFim">Data final na agenda (dia X)</label>
+            <input id="pkgAgendaFim" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label class="fl" for="pkgDueDate">Vencimento *</label>
+            <input id="pkgDueDate" class="input" type="date" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="pkgObjetivo">Objetivo / observação (vai no recibo)</label>
+            <input id="pkgObjetivo" class="input" type="text" placeholder="Ex.: Preparação para entrevista de emprego" />
+          </div>
+          <div class="field">
+            <label class="fl" for="pkgPayerName">Pagador / Responsável (opcional)</label>
+            <input id="pkgPayerName" class="input" type="text" />
+          </div>
+        </div>
+        <div class="field" style="background:#f5fbf7; border:1px solid #b4e2c6; border-radius:12px; padding:11px 14px;">
+          <label class="check-item">
+            <input id="pkgAlreadyPaid" type="checkbox" />
+            <strong>Pagamento já recebido (libera emissão imediata do recibo)</strong>
+          </label>
+          <div id="pkgPaidFields" class="field-row hidden" style="margin-top:10px;">
+            <div class="field" style="margin-bottom:0;"><label class="fl" for="pkgPaidAt">Data do pagamento</label><input id="pkgPaidAt" class="input" type="date" /></div>
+            <div class="field" style="margin-bottom:0;"><label class="fl" for="pkgMethod">Forma</label>
+              <select id="pkgMethod" class="input"><option value="PIX">PIX</option><option value="Transferência">Transferência</option><option value="Cartão">Cartão</option><option value="Dinheiro">Dinheiro</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="check-item"><input id="pkgMarkNonRecurring" type="checkbox" checked /> <span class="muted-sm">Marcar perfil financeiro do aluno como <strong>Pacote avulso (não recorrente)</strong> para nunca gerar mensalidade automática</span></label>
+        </div>
+        <div class="field">
+          <label class="check-item"><input id="pkgHideStudent" type="checkbox" /> <span class="muted-sm">Ocultar este pacote/recibo do login do aluno</span></label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+          <button id="btnCancelPkg" class="btn btn-sm" type="button">Cancelar</button>
+          <button id="btnSavePkg" class="btn btn-primary btn-sm" type="submit">Salvar pacote avulso</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script type="module">
@@ -1371,6 +2057,7 @@
       setDoc,
       updateDoc,
       deleteDoc,
+      runTransaction,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1424,6 +2111,34 @@
     let editingPayId = null;
     let markingPayId = null;
     let genPreviewItems = [];
+    let receipts = [];
+    let missingReceiptsAccess = false;
+    const SIG_STORAGE_KEY = "lk_receipt_sig_dataurl_v1";
+    const BASE_PAGE_TITLE = document.title;
+    const DEFAULT_RECEIPT_CFG = {
+      brandName: "LK English Classes e Traduções",
+      cnpj: "30.628.031/0001-52",
+      receiverLine: "30.628.031 LEONARDO DA SILVA COSTA",
+      pixKey: "30628031000152",
+      pixBank: "PICPAY PJ",
+      phone: "(21) 98817-7890",
+      address1: "Rua Riachuelo, 32, 201 – Centro",
+      address2: "Rio de Janeiro - RJ, 20230-014",
+      city: "Rio de Janeiro",
+      nfseCtn: "08.02.01",
+      nfseNbs: "1.2205.13.00",
+      nfseLocal: "Rio de Janeiro / RJ",
+      servicePrefix: "aulas particulares de inglês",
+      nfsePrefix: "Aulas particulares de inglês"
+    };
+    let receiptCfg = { ...DEFAULT_RECEIPT_CFG };
+    let issuerSigDataUrl = "";
+    let rcCurrentUid = "";
+    let rcCurrentPaymentId = "";
+    let rcViewingReceiptId = "";
+    let rcPendingAutoOpen = false;
+    const MONTHS_FULL_RC = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+    const MONTHS_SHORT_RC = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
     const $ = (id) => document.getElementById(id);
 
@@ -1708,15 +2423,32 @@
     ).join("");
     $("cfgScriptUrl").value = localStorage.getItem(LS_SCRIPT_KEY) || "";
 
+    function switchMainTab(target) {
+      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      ["tabPayments", "tabReceipts", "tabImport", "tabBilling", "tabCalendar", "tabSettings"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== target);
+      });
+      if (target === "tabReceipts") {
+        renderReceiptsQueue();
+        renderReceiptsHistory();
+        renderReceiptPreview();
+        renderNfseCopyGrid();
+      }
+    }
+    function switchRecSub(subId) {
+      document.querySelectorAll("[data-rec-sub]").forEach((b) => b.classList.toggle("active", b.dataset.recSub === subId));
+      ["recSubQueue", "recSubEditor", "recSubNfse", "recSubIssuer"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== subId);
+      });
+      if (subId === "recSubNfse") renderNfseCopyGrid();
+      if (subId === "recSubEditor") renderReceiptPreview();
+    }
     // Tabs
     document.querySelectorAll("[data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-        ["tabPayments", "tabImport", "tabBilling", "tabCalendar", "tabSettings"].forEach((id) => {
-          $(id).classList.toggle("hidden", id !== target);
-        });
-      });
+      btn.addEventListener("click", () => switchMainTab(btn.dataset.tab));
+    });
+    document.querySelectorAll("[data-rec-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => switchRecSub(btn.dataset.recSub));
     });
 
     // Conditional fields
@@ -1726,6 +2458,9 @@
     function toggleBpFields() {
       $("bpCustomPrice").disabled = $("bpPriceMode").value !== "custom";
       $("bpDueDayWrap").style.opacity = $("bpDueRule").value === "fixed_day" ? "1" : "0.45";
+      const isPkg = $("bpModalidade").value === "pacote_avulso";
+      $("bpAgendaFimWrap").style.opacity = isPkg ? "1" : "0.45";
+      $("bpAgendaDataFim").disabled = !isPkg;
     }
     function togglePayPaidFields() {
       $("payPaidFields").classList.toggle("hidden", $("payStatus").value !== "paid");
@@ -1733,6 +2468,20 @@
     $("cfgDueRule").addEventListener("change", toggleCfgDueDay);
     $("bpPriceMode").addEventListener("change", toggleBpFields);
     $("bpDueRule").addEventListener("change", toggleBpFields);
+    $("bpModalidade").addEventListener("change", () => {
+      if ($("bpModalidade").value === "pacote_avulso") $("bpEnabled").checked = false;
+      toggleBpFields();
+    });
+    $("bpReceiptLink").addEventListener("click", () => {
+      const uid = editingBpUid;
+      closeBpModal();
+      if (uid) openReceiptTabForStudent(uid);
+    });
+    $("payReceiptLink").addEventListener("click", () => {
+      const pid = editingPayId;
+      closePayModal();
+      if (pid) openReceiptTabForPayment(pid);
+    });
     $("payStatus").addEventListener("change", togglePayPaidFields);
     $("bpWeekdaysBox").addEventListener("change", updateBpHint);
     $("bpIsVip").addEventListener("change", () => {
@@ -1757,6 +2506,7 @@
     // Load all Firestore data
     async function loadAll() {
       try {
+        missingReceiptsAccess = false;
         const [cfgSnap, profSnap, bpSnap, paySnap, calSnap] = await Promise.all([
           getDoc(doc(db, "settings", "finance")),
           getDocs(collection(db, "profiles")),
@@ -1782,10 +2532,46 @@
           calendarSnap = { updatedAt: "", busyByDate: {}, recurringBusy: {}, holidays: [], ...calSnap.data() };
         }
 
+        try {
+          const [rCfgSnap, rIssSnap, rColSnap] = await Promise.all([
+            getDoc(doc(db, "settings", "receiptConfig")).catch(() => null),
+            getDoc(doc(db, "settings", "receiptIssuer")).catch(() => null),
+            getDocs(collection(db, "receipts"))
+          ]);
+          if (rCfgSnap && rCfgSnap.exists()) receiptCfg = { ...DEFAULT_RECEIPT_CFG, ...(rCfgSnap.data() || {}) };
+          if (rIssSnap && rIssSnap.exists()) issuerSigDataUrl = rIssSnap.data()?.signatureDataUrl || "";
+          receipts = rColSnap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (Number(b.seqNumber || 0) - Number(a.seqNumber || 0)) || String(b.issueDate || "").localeCompare(String(a.issueDate || "")));
+        } catch (rErr) {
+          console.warn("Regras de recibos pendentes:", rErr);
+          missingReceiptsAccess = true;
+          receipts = [];
+        }
+
+        const rWarn = $("recRulesWarn");
+        if (rWarn) {
+          if (missingReceiptsAccess) {
+            rWarn.innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v2.txt</code> no Firebase Console (<code>exercicios-lk</code>) para ativar <code>receipts</code>, <code>settings/receiptIssuer</code> e <code>settings/receiptCounter</code>.";
+            rWarn.classList.remove("hidden");
+          } else {
+            rWarn.classList.add("hidden");
+          }
+        }
+
         renderSettings();
         renderCalendar();
         renderBillingTable();
         renderPaymentsTable();
+        populateReceiptStudentsSelect();
+        populateReceiptSettingsForm();
+        syncReceiptSignatureUI();
+        renderReceiptsQueue();
+        renderReceiptsHistory();
+        if (!rcPendingAutoOpen) {
+          rcPendingAutoOpen = true;
+          applyInitialTabFromUrl();
+        }
         if (typeof rebuildStatementMatches === "function" && impRawTxs.length) {
           rebuildStatementMatches();
         }
@@ -2081,9 +2867,11 @@
           : bp?.payerName
             ? `<strong>${esc(bp.payerName)}</strong>${bp.payerRelation ? ` <span class="muted-sm">(${esc(bp.payerRelation)})</span>` : ""}${cpfLine}`
             : `<span class="muted-sm">Próprio aluno</span>${cpfLine}`;
+        const isPkgBp = isPackageStudentProfile(p.uid);
         const flags = [];
+        if (isPkgBp) flags.push(`<span class="badge badge-info" style="margin-top:3px;">📦 Pacote avulso${bp?.agendaDataFim ? ` até ${formatDateBR(bp.agendaDataFim)}` : ""}</span>`);
         if (bp?.hideFromStudent) flags.push(`<span class="badge badge-warn" style="margin-top:3px;">Oculto do aluno</span>`);
-        if (bp?.billingEnabled === false && !isVip) flags.push(`<span class="badge badge-neutral" style="margin-top:3px;">Fora da cobrança</span>`);
+        if (bp?.billingEnabled === false && !isVip && !isPkgBp) flags.push(`<span class="badge badge-neutral" style="margin-top:3px;">Fora da cobrança</span>`);
         const visBadge = flags.length ? `<br>${flags.join(" ")}` : "";
         const vipNameBadge = isVip ? ` <span class="badge badge-vip" style="margin-left:4px;">★VIP</span>` : "";
 
@@ -2131,7 +2919,8 @@
       $("bpPayerCpf").value = bp.payerCpf ? formatDoc(bp.payerCpf) : "";
       renderBpCpfBadge();
       $("bpPayerRelation").value = bp.payerRelation || "";
-      $("bpReceiptLink").href = `./recibo.html?uid=${encodeURIComponent(uid)}`;
+      $("bpModalidade").value = isPackageStudentProfile(uid) ? "pacote_avulso" : "recorrente";
+      $("bpAgendaDataFim").value = bp.agendaDataFim || "";
       $("bpReceiptLink").classList.remove("hidden");
       $("bpPayerPhone").value = bp.payerPhone || "";
       $("bpPayerEmail").value = bp.payerEmail || "";
@@ -2155,7 +2944,9 @@
       if (!editingBpUid) return;
       const weekdays = [...document.querySelectorAll('input[name="bpWeekday"]:checked')].map((el) => el.value);
       const isVip = $("bpIsVip").checked;
-      const billingEnabled = isVip ? false : $("bpEnabled").checked;
+      const modalidade = $("bpModalidade").value || "recorrente";
+      const isPkg = modalidade === "pacote_avulso";
+      const billingEnabled = (isVip || isPkg) ? false : $("bpEnabled").checked;
       if (billingEnabled && !weekdays.length) {
         alert("Selecione pelo menos 1 dia fixo de aula.");
         return;
@@ -2186,6 +2977,9 @@
         payerAliases: $("bpPayerAliases").value.split(",").map((s) => s.trim()).filter(Boolean),
         preferredMethod: $("bpPreferredMethod").value,
         notes: $("bpNotes").value.trim(),
+        modalidade,
+        recorrente: !isPkg,
+        agendaDataFim: isPkg ? ($("bpAgendaDataFim").value || "") : "",
         hideFromStudent: hideFlag,
         updatedAt: serverTimestamp()
       };
@@ -2234,6 +3028,7 @@
       $("pmStatOverdue").textContent = formatBRL(overTotal);
       $("pmStatCount").textContent = monthItems.length;
 
+      renderPackageSummaryBox();
       const filtered = monthItems
         .filter((x) => {
           const st = effectivePaymentStatus(x);
@@ -2287,8 +3082,18 @@
         const payBtn = (st === "pending" || st === "overdue")
           ? `<button class="btn btn-sm btn-ok" data-mark-paid="${esc(x.id)}" type="button">Pagar</button>`
           : "";
-        const receiptBtn = st !== "cancelled"
-          ? `<a class="btn btn-sm" href="./recibo.html?paymentId=${encodeURIComponent(x.id)}" title="Emitir recibo e registrar NFS-e">Recibo</a>`
+        const isPkg = isPackagePayment(x);
+        const linkedRec = getActiveReceiptForPayment(x.id);
+        const pkgDone = Number(x.aulasRealizadas || 0);
+        const pkgTot = Number(x.aulasContratadas ?? x.classCount ?? 0);
+        const pkgOverdueAlert = isPkg && x.agendaDataFim && todayISO() > x.agendaDataFim && pkgDone < pkgTot && st !== "cancelled";
+        const pkgTag = isPkg
+          ? `<br><span class="badge ${pkgOverdueAlert ? "badge-warn" : (pkgDone >= pkgTot && pkgTot > 0 ? "badge-ok" : "badge-info")}" style="margin-top:3px;">📦 Pacote ${pkgDone}/${pkgTot}${pkgOverdueAlert ? ` • repor ${pkgTot - pkgDone}` : ""}</span>`
+          : "";
+        const receiptBtn = st === "paid"
+          ? (linkedRec
+              ? `<button class="btn btn-sm" type="button" data-open-rec-view="${esc(linkedRec.id)}" title="Ver / Imprimir recibo ${esc(linkedRec.receiptNumber || "")}">Ver Recibo</button>`
+              : `<button class="btn btn-sm btn-primary" type="button" data-open-rec-pay="${esc(x.id)}" title="Pagamento registrado — clique para emitir o recibo oficial">Emitir Recibo</button>`)
           : "";
         const safeNfsePdf = safeHttpUrl(x.nfsePdfUrl);
         const nfseBadge = (x.nfseNumber && safeNfsePdf)
@@ -2301,8 +3106,8 @@
 
         return `
           <tr>
-            <td><strong>${esc(studentName(x.uid))}</strong>${hideBadge}${payerInfo}</td>
-            <td>${x.classCount ?? "—"} aulas <span class="muted-sm">(${formatDuration(x.durationMinutes)})</span>${holBadge}</td>
+            <td><strong>${esc(studentName(x.uid))}</strong>${hideBadge}${pkgTag}${payerInfo}</td>
+            <td>${isPkg ? `${pkgDone}/${pkgTot}` : (x.classCount ?? "—")} aulas <span class="muted-sm">(${formatDuration(x.durationMinutes)})</span>${holBadge}</td>
             <td><strong>${formatBRL(x.amount)}</strong></td>
             <td>${formatDateBR(x.dueDate)}</td>
             <td>${statusBadge(st)}${paidInfo}${nfseBadge}</td>
@@ -2326,6 +3131,10 @@
     $("pmTableBody").addEventListener("click", (e) => {
       const mpBtn = e.target.closest("[data-mark-paid]");
       if (mpBtn) { openMarkPaidModal(mpBtn.dataset.markPaid); return; }
+      const recPayBtn = e.target.closest("[data-open-rec-pay]");
+      if (recPayBtn) { openReceiptTabForPayment(recPayBtn.dataset.openRecPay); return; }
+      const recViewBtn = e.target.closest("[data-open-rec-view]");
+      if (recViewBtn) { openReceiptViewById(recViewBtn.dataset.openRecView); return; }
       const edBtn = e.target.closest("[data-edit-pay]");
       if (edBtn) openPayModal(edBtn.dataset.editPay);
     });
@@ -2335,7 +3144,8 @@
       const comp = $("pmMonth").value || currentMonthStr();
       const activeStudents = profiles.filter((p) => {
         const bp = billingMap[p.uid];
-        return (p.accountStatus || "active") === "active" && (!bp || (bp.billingEnabled !== false && !bp.isVip));
+        const isPkg = isPackageStudentProfile(p.uid);
+        return (p.accountStatus || "active") === "active" && !isPkg && (!bp || (bp.billingEnabled !== false && !bp.isVip));
       });
 
       genPreviewItems = activeStudents.map((p) => {
@@ -2479,6 +3289,8 @@
             paymentMethod: "",
             receiptNote: "",
             payerName: it.payerName,
+            modalidade: "recorrente",
+            recorrente: true,
             hideFromStudent: it.hideFromStudent,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
@@ -2525,12 +3337,18 @@
         updatedAt: serverTimestamp()
       };
       try {
-        await updateDoc(doc(db, "payments", markingPayId), updates);
         const item = payments.find((p) => p.id === markingPayId);
+        if (item && isPackagePayment(item)) {
+          const done = Number(item.aulasRealizadas || 0);
+          const tot = Number(item.aulasContratadas ?? item.classCount ?? 0);
+          updates.statusPacote = (tot > 0 && done >= tot) ? "concluido" : "ativo";
+        }
+        await updateDoc(doc(db, "payments", markingPayId), updates);
         if (item) Object.assign(item, updates);
         renderPaymentsTable();
+        renderReceiptsQueue();
         closeMpModal();
-        showToast("Pagamento confirmado!");
+        showToast("Pagamento confirmado! Recibo liberado na aba Recibos.");
       } catch (err) {
         console.error(err);
         alert("Erro ao confirmar pagamento.");
@@ -2596,8 +3414,7 @@
           holEl.textContent = `Aulas previstas em feriado: ${x.holidayConflicts.map((h) => `${formatDateBR(h.date)} (${h.name})`).join(", ")}.`;
           holEl.classList.remove("hidden");
         }
-        rcLink.href = `./recibo.html?paymentId=${encodeURIComponent(x.id)}`;
-        rcLink.classList.remove("hidden");
+        rcLink.classList.toggle("hidden", effectivePaymentStatus(x) !== "paid");
         if (x.nfseNumber || x.nfseAccessKey || x.nfsePdfUrl) {
           const nfParts = [];
           if (x.nfseNumber) nfParts.push(`<strong>NFS-e nº ${esc(x.nfseNumber)}</strong>`);
@@ -2660,12 +3477,43 @@
         payload.createdAt = serverTimestamp();
       }
       try {
+        // Estorno: se cobrança estava paga e voltou para pending/cancelled, cancela logicamente o recibo emitido!
+        const activeRec = (!isNew && existing.status === "paid" && st !== "paid") ? getActiveReceiptForPayment(editingPayId) : null;
+        let estornoReason = "";
+        if (activeRec) {
+          estornoReason = prompt(`Esta cobrança possui o recibo ${activeRec.receiptNumber || activeRec.id} emitido.\nInforme o motivo obrigatório para cancelar/estornar o recibo vinculado:`, "Estorno / reversão de baixa");
+          if (!estornoReason || !estornoReason.trim()) {
+            $("btnSavePay").disabled = false;
+            return;
+          }
+          estornoReason = estornoReason.trim();
+        }
+        if (!isNew && isPackagePayment(existing)) {
+          const done = Number(existing.aulasRealizadas || 0);
+          const tot = Number(existing.aulasContratadas ?? payload.classCount ?? 0);
+          payload.statusPacote = st === "cancelled" ? "cancelado" : (st === "paid" ? (tot > 0 && done >= tot ? "concluido" : "ativo") : "aguardando_pagamento");
+        }
+        if (activeRec) {
+          payload.receiptStatus = "cancelado";
+        }
         await setDoc(doc(db, "payments", docId), payload, { merge: true });
+        if (activeRec) {
+          const cancelPatch = {
+            status: "cancelado",
+            cancelReason: estornoReason,
+            cancelledAt: new Date().toISOString(),
+            updatedAt: serverTimestamp()
+          };
+          await updateDoc(doc(db, "receipts", activeRec.id), cancelPatch);
+          Object.assign(activeRec, cancelPatch, { cancelledAt: cancelPatch.cancelledAt });
+        }
         if (isNew) payments.push({ id: docId, ...payload });
         else Object.assign(existing, payload);
         renderPaymentsTable();
+        renderReceiptsQueue();
+        renderReceiptsHistory();
         closePayModal();
-        showToast("Cobrança salva!");
+        showToast(activeRec ? "Estorno salvo e recibo vinculado cancelado!" : "Cobrança salva!");
       } catch (err) {
         console.error(err);
         alert("Erro ao salvar cobrança.");
@@ -2676,6 +3524,10 @@
 
     $("btnDeletePay").addEventListener("click", async () => {
       if (!editingPayId) return;
+      if (receipts.some((r) => r.paymentId === editingPayId)) {
+        alert("Esta cobrança possui recibo vinculado no histórico auditável e não pode ser excluída fisicamente. Altere o status para 'Isento / Cancelado' para manter o registro.");
+        return;
+      }
       if (!confirm("Excluir definitivamente esta cobrança?")) return;
       try {
         await deleteDoc(doc(db, "payments", editingPayId));
@@ -3714,6 +4566,12 @@
               updatedAt: serverTimestamp()
             };
             if (r.action === "settle_update" || r.action === "update_paid") upd.amount = Number(r.amount) || 0;
+            const tgtPayObj = payments.find((x) => x.id === r.targetPayId);
+            if (tgtPayObj && isPackagePayment(tgtPayObj)) {
+              const done = Number(tgtPayObj.aulasRealizadas || 0);
+              const tot = Number(tgtPayObj.aulasContratadas ?? tgtPayObj.classCount ?? 0);
+              upd.statusPacote = (tot > 0 && done >= tot) ? "concluido" : "ativo";
+            }
             await updateDoc(doc(db, "payments", r.targetPayId), upd);
             const inMem = payments.find((x) => x.id === r.targetPayId);
             if (inMem) Object.assign(inMem, upd);
@@ -3808,6 +4666,1240 @@
       resBox.classList.remove("hidden");
       showToast("Importação do extrato concluída!");
     });
+
+    // =========================================================================
+    // PACOTE AVULSO (NÃO RECORRENTE) + RECIBOS INTEGRADOS (SNAPSHOT IMUTÁVEL)
+    // =========================================================================
+    function isPackagePayment(p) {
+      return Boolean(p && (p.modalidade === "pacote_avulso" || p.recorrente === false));
+    }
+
+    function isPackageStudentProfile(uid) {
+      const bp = billingMap[uid];
+      const p = profilesMap[uid];
+      return Boolean(
+        bp?.modalidade === "pacote_avulso" ||
+        bp?.recorrente === false ||
+        String(p?.paymentPlan || "").toLowerCase().includes("pacote")
+      );
+    }
+
+    function getActiveReceiptForPayment(payId) {
+      if (!payId) return null;
+      return receipts.find((r) => r.paymentId === payId && r.status === "emitido") || null;
+    }
+
+    function renderPackageSummaryBox() {
+      const box = $("pkgSummaryCard");
+      const grid = $("pkgSummaryGrid");
+      if (!box || !grid) return;
+      const pkgs = payments
+        .filter((x) => isPackagePayment(x) && x.status !== "cancelled")
+        .sort((a, b) => String(b.dataInicio || b.competence || b.dueDate || "").localeCompare(String(a.dataInicio || a.competence || a.dueDate || "")));
+      if (!pkgs.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      const today = todayISO();
+      grid.innerHTML = pkgs.map((x) => {
+        const done = Number(x.aulasRealizadas || 0);
+        const tot = Math.max(1, Number(x.aulasContratadas ?? x.classCount ?? 1));
+        const pct = Math.min(100, Math.round((done / tot) * 100));
+        const isPaid = x.status === "paid";
+        const isDone = isPaid && done >= tot;
+        const overdueEnd = Boolean(x.agendaDataFim && today > x.agendaDataFim && done < tot);
+        const stu = profilesMap[x.uid];
+        const isStuInactive = (stu?.accountStatus || "active") === "inactive";
+        const linkedRec = getActiveReceiptForPayment(x.id);
+        const cls = isDone ? "is-done" : (overdueEnd ? "is-warn" : "");
+        const stBadge = !isPaid
+          ? `<span class="badge badge-warn">Aguardando pagto</span>`
+          : (isDone ? `<span class="badge badge-ok">Concluído (${done}/${tot})</span>` : (overdueEnd ? `<span class="badge badge-warn">⚠ Repor ${tot - done} aula(s)</span>` : `<span class="badge badge-info">Ativo (${done}/${tot})</span>`));
+
+        const actBtns = [];
+        if (!isPaid) actBtns.push(`<button class="btn btn-xs btn-ok" type="button" data-pkg-pay="${esc(x.id)}">Pagar</button>`);
+        if (isPaid) {
+          actBtns.push(linkedRec
+            ? `<button class="btn btn-xs" type="button" data-pkg-rec-view="${esc(linkedRec.id)}">Ver Recibo</button>`
+            : `<button class="btn btn-xs btn-primary" type="button" data-pkg-rec-emit="${esc(x.id)}">Emitir Recibo</button>`);
+        }
+        if (isDone && !isStuInactive && stu) {
+          actBtns.push(`<button class="btn btn-xs" type="button" data-pkg-inactivate="${esc(x.uid)}" title="Preserva histórico e recibos emitidos">Inativar aluno</button>`);
+        }
+        if (isStuInactive) {
+          actBtns.push(`<span class="badge badge-neutral">Aluno inativo</span>`);
+        }
+        actBtns.push(`<button class="btn btn-xs" type="button" data-pkg-edit="${esc(x.id)}">Editar</button>`);
+
+        return `
+          <div class="pkg-card ${cls}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong>${esc(studentName(x.uid))}</strong>
+                <div class="muted-sm">${formatBRL(x.amount)} • ${tot} aula(s) (${formatDuration(x.durationMinutes)})</div>
+              </div>
+              ${stBadge}
+            </div>
+            <div class="pkg-bar"><span style="width:${pct}%;"></span></div>
+            <div class="muted-sm">
+              ${x.agendaDataFim ? `Agenda até <strong>${formatDateBR(x.agendaDataFim)}</strong>` : "Sem data final na agenda"}
+              ${x.objetivo ? ` • ${esc(x.objetivo)}` : ""}
+            </div>
+            ${overdueEnd ? `<div style="font-size:0.77rem; color:#8a5a00; font-weight:600;">Prazo ${formatDateBR(x.agendaDataFim)} ultrapassado com ${tot - done} aula(s) pendente(s) de reposição — pacote mantido aberto.</div>` : ""}
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;">${actBtns.join("")}</div>
+          </div>`;
+      }).join("");
+      box.classList.remove("hidden");
+    }
+
+    $("pkgSummaryGrid").addEventListener("click", async (e) => {
+      const pBtn = e.target.closest("[data-pkg-pay]");
+      if (pBtn) { openMarkPaidModal(pBtn.dataset.pkgPay); return; }
+      const rEmit = e.target.closest("[data-pkg-rec-emit]");
+      if (rEmit) { openReceiptTabForPayment(rEmit.dataset.pkgRecEmit); return; }
+      const rView = e.target.closest("[data-pkg-rec-view]");
+      if (rView) { openReceiptViewById(rView.dataset.pkgRecView); return; }
+      const edBtn = e.target.closest("[data-pkg-edit]");
+      if (edBtn) { openPayModal(edBtn.dataset.pkgEdit); return; }
+      const inBtn = e.target.closest("[data-pkg-inactivate]");
+      if (inBtn) {
+        const uid = inBtn.dataset.pkgInactivate;
+        if (!confirm(`Marcar ${studentName(uid)} como INATIVO após concluir o pacote avulso?\n\nO aluno continuará acessando seus recibos emitidos em financeiro.html, mas PIX, agenda e materiais ficarão bloqueados.`)) return;
+        try {
+          await updateDoc(doc(db, "profiles", uid), {
+            accountStatus: "inactive",
+            statusNote: "Pacote avulso concluído",
+            updatedAt: serverTimestamp()
+          });
+          if (profilesMap[uid]) profilesMap[uid].accountStatus = "inactive";
+          renderPackageSummaryBox();
+          renderBillingTable();
+          showToast("Aluno marcado como inativo! Histórico e recibos preservados.");
+        } catch (err) {
+          console.error(err);
+          alert("Erro ao inativar aluno.");
+        }
+      }
+    });
+
+    // Novo Pacote Avulso Modal
+    function openPkgModal(preUid = "") {
+      $("pkgForm").reset();
+      $("pkgStudent").innerHTML = profiles.map((p) => {
+        const pkgLbl = isPackageStudentProfile(p.uid) ? " [Avulso]" : "";
+        return `<option value="${esc(p.uid)}">${esc(studentName(p.uid))}${pkgLbl} (${esc(p.email || "")})</option>`;
+      }).join("");
+      if (preUid && profilesMap[preUid]) $("pkgStudent").value = preUid;
+      const uid = $("pkgStudent").value;
+      const bp = billingMap[uid] || {};
+      const today = todayISO();
+      const dEnd = new Date(); dEnd.setDate(dEnd.getDate() + 28);
+      const endIso = toISO(dEnd.getFullYear(), dEnd.getMonth() + 1, dEnd.getDate());
+      $("pkgClasses").value = 4;
+      $("pkgDuration").value = bp.durationMinutes || 60;
+      $("pkgAmount").value = (Number(financeCfg.price1x || 60) * 4).toFixed(2);
+      $("pkgDataInicio").value = today;
+      $("pkgAgendaFim").value = endIso;
+      $("pkgDueDate").value = today;
+      $("pkgPaidAt").value = today;
+      $("pkgPayerName").value = bp.payerName || "";
+      $("pkgHideStudent").checked = Boolean(bp.hideFromStudent);
+      $("pkgMarkNonRecurring").checked = true;
+      $("pkgAlreadyPaid").checked = false;
+      $("pkgPaidFields").classList.add("hidden");
+      $("pkgModal").classList.remove("hidden");
+    }
+    function closePkgModal() { $("pkgModal").classList.add("hidden"); }
+    $("btnNewPackage").addEventListener("click", () => openPkgModal(""));
+    $("btnRecNewPackageShortcut").addEventListener("click", () => openPkgModal(rcCurrentUid || ""));
+    $("btnClosePkg").addEventListener("click", closePkgModal);
+    $("btnCancelPkg").addEventListener("click", closePkgModal);
+    $("pkgAlreadyPaid").addEventListener("change", () => {
+      $("pkgPaidFields").classList.toggle("hidden", !$("pkgAlreadyPaid").checked);
+    });
+    $("pkgStudent").addEventListener("change", () => {
+      const uid = $("pkgStudent").value;
+      const bp = billingMap[uid] || {};
+      $("pkgDuration").value = bp.durationMinutes || 60;
+      $("pkgPayerName").value = bp.payerName || "";
+      $("pkgHideStudent").checked = Boolean(bp.hideFromStudent);
+    });
+    $("pkgForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const uid = $("pkgStudent").value;
+      if (!uid) return;
+      $("btnSavePkg").disabled = true;
+      const classes = Math.max(1, parseInt($("pkgClasses").value, 10) || 4);
+      const dur = Math.max(15, parseInt($("pkgDuration").value, 10) || 60);
+      const amount = Number($("pkgAmount").value) || 0;
+      const dStart = $("pkgDataInicio").value || todayISO();
+      const dEnd = $("pkgAgendaFim").value || "";
+      const dueDate = $("pkgDueDate").value || dStart;
+      const objTxt = $("pkgObjetivo").value.trim();
+      const paid = $("pkgAlreadyPaid").checked;
+      const docId = `${uid}_pkg_${Date.now().toString(36)}`;
+      const comp = dStart.slice(0, 7);
+      const desc = `Pacote avulso de ${classes} aula(s) (${formatDuration(dur)})${dEnd ? ` — até ${formatDateBR(dEnd)}` : ""}${objTxt ? ` — ${objTxt}` : ""}`;
+
+      const payload = {
+        uid,
+        competence: comp,
+        description: desc,
+        classCount: classes,
+        durationMinutes: dur,
+        unitPrice: Number((amount / classes).toFixed(2)),
+        classDates: [],
+        holidayConflicts: [],
+        amount,
+        dueDate,
+        status: paid ? "paid" : "pending",
+        paidAt: paid ? ($("pkgPaidAt").value || todayISO()) : "",
+        paymentMethod: paid ? $("pkgMethod").value : "",
+        receiptNote: paid ? `Pacote avulso (${classes} aulas)` : "",
+        payerName: $("pkgPayerName").value.trim(),
+        hideFromStudent: $("pkgHideStudent").checked,
+        modalidade: "pacote_avulso",
+        recorrente: false,
+        pacoteId: docId,
+        aulasContratadas: classes,
+        aulasRealizadas: 0,
+        dataInicio: dStart,
+        agendaDataFim: dEnd,
+        statusPacote: paid ? "ativo" : "aguardando_pagamento",
+        objetivo: objTxt,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "payments", docId), payload);
+        payments.push({ id: docId, ...payload });
+        if ($("pkgMarkNonRecurring").checked) {
+          const bpPrev = billingMap[uid] || {};
+          const bpPatch = {
+            uid,
+            modalidade: "pacote_avulso",
+            recorrente: false,
+            billingEnabled: false,
+            agendaDataFim: dEnd,
+            activePackageId: docId,
+            durationMinutes: dur,
+            hideFromStudent: $("pkgHideStudent").checked,
+            updatedAt: serverTimestamp()
+          };
+          await setDoc(doc(db, "billingProfiles", uid), bpPatch, { merge: true });
+          billingMap[uid] = { ...bpPrev, ...bpPatch };
+        }
+        closePkgModal();
+        renderPaymentsTable();
+        renderBillingTable();
+        renderReceiptsQueue();
+        showToast(paid ? "Pacote criado como PAGO! Recibo pronto para emissão." : "Pacote avulso criado (não recorrente)!");
+        if (paid) openReceiptTabForPayment(docId);
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao criar pacote avulso: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnSavePkg").disabled = false;
+      }
+    });
+
+    // =========================================================================
+    // RECIBOS — FORMATAÇÃO, EXTENSO, ASSINATURA NA NUVEM, TRANSAÇÃO E NFS-e
+    // =========================================================================
+    const UNID_RC = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
+    const DEZ_RC = ["dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+    const DEZ_N_RC = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+    const CENT_RC = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+
+    function trioExtensoRc(n) {
+      if (n === 0) return "";
+      if (n === 100) return "cem";
+      const c = Math.floor(n / 100), r = n % 100, parts = [];
+      if (c > 0) parts.push(CENT_RC[c]);
+      if (r >= 10 && r <= 19) parts.push(DEZ_RC[r - 10]);
+      else {
+        const d = Math.floor(r / 10), u = r % 10;
+        if (d > 0) parts.push(DEZ_N_RC[d]);
+        if (u > 0) parts.push(UNID_RC[u]);
+      }
+      return parts.join(" e ");
+    }
+
+    function inteiroExtensoRc(n) {
+      if (n === 0) return "zero";
+      const sing = ["", "mil", "milhão", "bilhão"], plur = ["", "mil", "milhões", "bilhões"];
+      const grupos = [];
+      let tmp = Math.floor(n);
+      while (tmp > 0) { grupos.push(tmp % 1000); tmp = Math.floor(tmp / 1000); }
+      const partes = [];
+      for (let i = grupos.length - 1; i >= 0; i--) {
+        const val = grupos[i];
+        if (val === 0) continue;
+        let txt = (i === 1 && val === 1) ? "mil" : (trioExtensoRc(val) + (i > 0 ? " " + (val === 1 ? sing[i] : plur[i]) : ""));
+        partes.push({ i, val, txt });
+      }
+      if (!partes.length) return "zero";
+      let res = partes[0].txt;
+      for (let idx = 1; idx < partes.length; idx++) {
+        const { i, val, txt } = partes[idx];
+        if (idx === partes.length - 1 && (val < 100 || (i === 0 && val % 100 === 0))) res += " e " + txt;
+        else res += (idx < partes.length - 1 ? ", " : " ") + txt;
+      }
+      return res;
+    }
+
+    function valorPorExtensoRc(valor) {
+      const n = Number(valor);
+      if (!Number.isFinite(n) || n <= 0) return "zero reais";
+      const totalCents = Math.round(Math.abs(n) * 100);
+      const reais = Math.floor(totalCents / 100), centavos = totalCents % 100, partes = [];
+      if (reais > 0) {
+        const txtR = inteiroExtensoRc(reais);
+        partes.push(reais >= 1000000 && reais % 1000000 === 0 ? `${txtR} de reais` : `${txtR} ${reais === 1 ? "real" : "reais"}`);
+      }
+      if (centavos > 0) partes.push(`${trioExtensoRc(centavos)} ${centavos === 1 ? "centavo" : "centavos"}`);
+      return partes.length ? partes.join(" e ") : "zero reais";
+    }
+
+    function formatDateExtensoRc(iso, city) {
+      const c = (city || "Rio de Janeiro").trim();
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return `${c}.`;
+      const [y, m, d] = iso.split("-").map(Number);
+      return (m >= 1 && m <= 12) ? `${c}, ${d} de ${MONTHS_FULL_RC[m - 1]} de ${y}.` : `${c}.`;
+    }
+
+    function monthLabelShortRc(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "";
+      const [y, m] = ym.split("-").map(Number);
+      return `${MONTHS_SHORT_RC[m - 1]}-${y}`;
+    }
+
+    function monthLabelSlashRc(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "";
+      const [y, m] = ym.split("-");
+      return `${m}/${y}`;
+    }
+
+    function defaultServiceDescForPayment(pay, ym) {
+      if (pay && isPackagePayment(pay)) {
+        const qty = Number(pay.aulasContratadas ?? pay.classCount ?? 0);
+        const per = (pay.dataInicio && pay.agendaDataFim)
+          ? ` — período previsto: ${formatDateBR(pay.dataInicio)} a ${formatDateBR(pay.agendaDataFim)}`
+          : (pay.agendaDataFim ? ` — até ${formatDateBR(pay.agendaDataFim)}` : "");
+        const obj = pay.objetivo ? ` — ${pay.objetivo}` : "";
+        return `pacote avulso de ${qty} aula(s) de inglês (sem caráter recorrente)${per}${obj}`;
+      }
+      const base = (receiptCfg.servicePrefix || "aulas particulares de inglês").trim();
+      const ml = monthLabelShortRc(ym);
+      return ml ? `${base} - mês ${ml}` : base;
+    }
+
+    function defaultNfseDescRc(pay, ym) {
+      if (pay && isPackagePayment(pay)) {
+        const qty = Number(pay.aulasContratadas ?? pay.classCount ?? 0);
+        return `Pacote avulso de ${qty} aula(s) de inglês (sem caráter recorrente)${pay.objetivo ? ` — ${pay.objetivo}` : ""}`;
+      }
+      const base = (receiptCfg.nfsePrefix || "Aulas particulares de inglês").trim();
+      const ml = monthLabelSlashRc(ym);
+      return ml ? `${base} - mês ${ml}` : base;
+    }
+
+    function formatNumBRRc(val) {
+      const n = Number(val);
+      return Number.isFinite(n) ? n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "0,00";
+    }
+
+    function mapPayMethodToRc(methodStr) {
+      const m = String(methodStr || "").toLowerCase();
+      if (m.includes("pix") || m.includes("itaú") || m.includes("itau") || m.includes("nubank") || m.includes("next")) return "pix";
+      if (m.includes("transf") || m.includes("ted")) return "transfer";
+      if (m.includes("cart")) return "card";
+      if (m.includes("dinh")) return "cash";
+      return "pix";
+    }
+
+    function safeDataUrlImg(raw) {
+      const s = String(raw || "").trim();
+      return /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(s) ? s : "";
+    }
+
+    // Compress signature image via Canvas so it stays tiny (< 180 KB) for Firestore + snapshots
+    function compressSignatureFile(fileOrDataUrl) {
+      return new Promise((resolve, reject) => {
+        const startLoad = (src) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 600, maxH = 190;
+            let w = img.width || 400, h = img.height || 120;
+            const scale = Math.min(1, maxW / w, maxH / h);
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            let out = canvas.toDataURL("image/png");
+            if (out.length > 220000) out = canvas.toDataURL("image/webp", 0.85);
+            if (out.length > 280000) reject(new Error("Imagem ainda muito grande após compressão. Recorte a assinatura e tente novamente."));
+            else resolve(out);
+          };
+          img.onerror = () => reject(new Error("Não foi possível carregar a imagem da assinatura."));
+          img.src = src;
+        };
+        if (typeof fileOrDataUrl === "string") startLoad(fileOrDataUrl);
+        else {
+          const reader = new FileReader();
+          reader.onload = () => startLoad(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Erro ao ler arquivo."));
+          reader.readAsDataURL(fileOrDataUrl);
+        }
+      });
+    }
+
+    function syncReceiptSignatureUI() {
+      const thumb = $("rcSigThumb");
+      const status = $("rcSigStatusText");
+      const btnClear = $("btnRcClearSig");
+      const btnMig = $("btnRcMigrateLsSig");
+      const lsSig = localStorage.getItem(SIG_STORAGE_KEY) || "";
+      const safeCloud = safeDataUrlImg(issuerSigDataUrl);
+
+      if (safeCloud) {
+        thumb.src = safeCloud;
+        thumb.classList.remove("hidden");
+        status.textContent = "Assinatura sincronizada no Firestore (settings/receiptIssuer) — disponível em qualquer dispositivo.";
+        btnClear.classList.remove("hidden");
+      } else {
+        thumb.removeAttribute("src");
+        thumb.classList.add("hidden");
+        status.textContent = "Nenhuma assinatura salva no Firestore ainda.";
+        btnClear.classList.add("hidden");
+      }
+      if (lsSig && lsSig !== issuerSigDataUrl) {
+        btnMig.classList.remove("hidden");
+      } else {
+        btnMig.classList.add("hidden");
+      }
+      renderReceiptPreview();
+    }
+
+    $("btnRcPickSig").addEventListener("click", () => $("rcInpSigFile").click());
+    $("rcInpSigFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressSignatureFile(file);
+        await setDoc(doc(db, "settings", "receiptIssuer"), {
+          signatureDataUrl: compressed,
+          signatureUpdatedAt: new Date().toISOString(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        issuerSigDataUrl = compressed;
+        syncReceiptSignatureUI();
+        showToast("Assinatura salva na nuvem (settings/receiptIssuer)!");
+      } catch (err) {
+        console.error(err);
+        alert(err?.message || "Erro ao salvar assinatura.");
+      } finally {
+        $("rcInpSigFile").value = "";
+      }
+    });
+    $("btnRcMigrateLsSig").addEventListener("click", async () => {
+      const lsSig = localStorage.getItem(SIG_STORAGE_KEY) || "";
+      if (!lsSig) return;
+      try {
+        const compressed = await compressSignatureFile(lsSig);
+        await setDoc(doc(db, "settings", "receiptIssuer"), {
+          signatureDataUrl: compressed,
+          signatureUpdatedAt: new Date().toISOString(),
+          migratedFromLocalStorage: true,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        issuerSigDataUrl = compressed;
+        syncReceiptSignatureUI();
+        showToast("Assinatura migrada do navegador para o Firestore!");
+      } catch (err) {
+        console.error(err);
+        alert(err?.message || "Erro ao migrar assinatura.");
+      }
+    });
+    $("btnRcClearSig").addEventListener("click", async () => {
+      if (!confirm("Remover a assinatura salva no Firestore? Recibos já emitidos continuam preservando o snapshot congelado.")) return;
+      try {
+        await setDoc(doc(db, "settings", "receiptIssuer"), {
+          signatureDataUrl: "",
+          signatureUpdatedAt: new Date().toISOString(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        issuerSigDataUrl = "";
+        syncReceiptSignatureUI();
+        showToast("Assinatura removida.");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao remover assinatura.");
+      }
+    });
+
+    function populateReceiptSettingsForm() {
+      $("rcCfgBrandName").value = receiptCfg.brandName || "";
+      $("rcCfgCnpj").value = receiptCfg.cnpj || "";
+      $("rcCfgReceiverLine").value = receiptCfg.receiverLine || "";
+      $("rcCfgPixKey").value = receiptCfg.pixKey || "";
+      $("rcCfgPixBank").value = receiptCfg.pixBank || "";
+      $("rcCfgPhone").value = receiptCfg.phone || "";
+      $("rcCfgAddress1").value = receiptCfg.address1 || "";
+      $("rcCfgAddress2").value = receiptCfg.address2 || "";
+      $("rcCfgCity").value = receiptCfg.city || "";
+      $("rcCfgNfseCtn").value = receiptCfg.nfseCtn || "";
+      $("rcCfgNfseNbs").value = receiptCfg.nfseNbs || "";
+      $("rcCfgNfseLocal").value = receiptCfg.nfseLocal || "";
+      $("rcCfgServicePrefix").value = receiptCfg.servicePrefix || "";
+      $("rcCfgNfsePrefix").value = receiptCfg.nfsePrefix || "";
+    }
+
+    $("rcSettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("btnRcSaveSettings").disabled = true;
+      const next = {
+        brandName: $("rcCfgBrandName").value.trim(),
+        cnpj: $("rcCfgCnpj").value.trim(),
+        receiverLine: $("rcCfgReceiverLine").value.trim(),
+        pixKey: $("rcCfgPixKey").value.trim(),
+        pixBank: $("rcCfgPixBank").value.trim(),
+        phone: $("rcCfgPhone").value.trim(),
+        address1: $("rcCfgAddress1").value.trim(),
+        address2: $("rcCfgAddress2").value.trim(),
+        city: $("rcCfgCity").value.trim(),
+        nfseCtn: $("rcCfgNfseCtn").value.trim(),
+        nfseNbs: $("rcCfgNfseNbs").value.trim(),
+        nfseLocal: $("rcCfgNfseLocal").value.trim(),
+        servicePrefix: $("rcCfgServicePrefix").value.trim(),
+        nfsePrefix: $("rcCfgNfsePrefix").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "settings", "receiptConfig"), next, { merge: true });
+        receiptCfg = { ...receiptCfg, ...next };
+        $("rcCfgSaveInfo").textContent = "Salvo em settings/receiptConfig!";
+        renderReceiptPreview();
+        renderNfseCopyGrid();
+        showToast("Dados padrão da LK salvos!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar configurações do emissor: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnRcSaveSettings").disabled = false;
+      }
+    });
+
+    // Queue & History
+    function renderReceiptsQueue() {
+      const paidWithoutRec = payments
+        .filter((p) => effectivePaymentStatus(p) === "paid" && !getActiveReceiptForPayment(p.id))
+        .sort((a, b) => String(b.paidAt || b.competence || "").localeCompare(String(a.paidAt || a.competence || "")));
+
+      const b1 = $("tabRecQueueBadge");
+      const b2 = $("recQueueCountBadge");
+      if (b1) {
+        b1.textContent = String(paidWithoutRec.length);
+        b1.classList.toggle("hidden", paidWithoutRec.length === 0);
+      }
+      if (b2) b2.textContent = `${paidWithoutRec.length} pendente(s)`;
+
+      const tbody = $("recQueueBody");
+      if (!tbody) return;
+      if (!paidWithoutRec.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted-sm">Tudo em dia! Todas as cobranças pagas já possuem recibo emitido (ou não há baixas recentes).</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = paidWithoutRec.map((p) => {
+        const isPkg = isPackagePayment(p);
+        const typeBadge = isPkg ? `<span class="badge badge-info">Pacote avulso</span>` : `<span class="badge badge-neutral">Mensalidade</span>`;
+        return `
+          <tr>
+            <td><strong>${esc(studentName(p.uid))}</strong>${p.payerName ? `<br><span class="muted-sm">Pagador: ${esc(p.payerName)}</span>` : ""}</td>
+            <td>${typeBadge}<br><span class="muted-sm">${esc(p.description || formatCompetence(p.competence))}</span></td>
+            <td><strong>${formatBRL(p.amount)}</strong></td>
+            <td>${formatDateBR(p.paidAt)}<br><span class="muted-sm">${esc(p.paymentMethod || "PIX")}</span></td>
+            <td style="text-align:right;">
+              <button class="btn btn-primary btn-sm" type="button" data-q-emit="${esc(p.id)}">Emitir Recibo</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderReceiptsHistory() {
+      const tbody = $("recHistoryBody");
+      if (!tbody) return;
+      const q = $("recSearch").value.trim().toLowerCase();
+      const ft = $("recFilterType").value;
+
+      const list = receipts.filter((r) => {
+        if (ft === "mensalidade" && r.tipo !== "mensalidade") return false;
+        if (ft === "pacote_avulso" && r.tipo !== "pacote_avulso") return false;
+        if (ft === "cancelado" && r.status !== "cancelado") return false;
+        if (ft === "teste" && !r.isTest) return false;
+        if (!q) return true;
+        return `${r.receiptNumber || ""} ${r.payerName || ""} ${r.studentName || ""} ${r.payerCpf || ""} ${r.serviceDescription || ""}`.toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted-sm">Nenhum recibo encontrado para este filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((r) => {
+        const isCancel = r.status === "cancelado";
+        const typeBadge = r.tipo === "pacote_avulso" ? `<span class="badge badge-info">Pacote avulso</span>` : `<span class="badge badge-neutral">Mensalidade</span>`;
+        const testTag = r.isTest ? ` <span class="badge badge-warn">Teste</span>` : "";
+        const stBadge = isCancel ? `<span class="badge badge-bad">Cancelado</span>` : `<span class="badge badge-ok">Emitido</span>`;
+        const reasonTxt = (isCancel && r.cancelReason) ? `<br><span class="muted-sm">Motivo: ${esc(r.cancelReason)}</span>` : "";
+        const nfseTxt = r.nfseNumber ? `<br><span class="badge badge-info" style="margin-top:3px;">NFS-e ${esc(r.nfseNumber)}</span>` : "";
+        return `
+          <tr>
+            <td><strong>${esc(r.receiptNumber || r.id)}</strong>${testTag}<br><span class="muted-sm">${formatDateBR(r.issueDate || r.paidAt)}</span></td>
+            <td><strong>${esc(r.payerName || r.studentName || "—")}</strong>${r.payerCpf ? `<br><span class="muted-sm">${esc(formatDoc(r.payerCpf))}</span>` : ""}</td>
+            <td>${typeBadge}<br><span class="muted-sm">${esc(r.serviceDescription || formatCompetence(r.competence))}</span></td>
+            <td><strong>${formatBRL(r.amount)}</strong></td>
+            <td>${stBadge}${nfseTxt}${reasonTxt}</td>
+            <td style="text-align:right;">
+              <div class="row-actions">
+                <button class="btn btn-sm" type="button" data-rh-view="${esc(r.id)}">Ver / PDF</button>
+                <button class="btn btn-sm" type="button" data-rh-nfse="${esc(r.id)}">NFS-e</button>
+                ${!isCancel ? `<button class="btn btn-sm btn-danger" type="button" data-rh-cancel="${esc(r.id)}">Cancelar</button>` : ""}
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    $("recSearch").addEventListener("input", renderReceiptsHistory);
+    $("recFilterType").addEventListener("change", renderReceiptsHistory);
+    $("recQueueBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-q-emit]");
+      if (btn) openReceiptTabForPayment(btn.dataset.qEmit);
+    });
+    $("recHistoryBody").addEventListener("click", async (e) => {
+      const vBtn = e.target.closest("[data-rh-view]");
+      if (vBtn) { openReceiptViewById(vBtn.dataset.rhView); return; }
+      const nBtn = e.target.closest("[data-rh-nfse]");
+      if (nBtn) { openReceiptViewById(nBtn.dataset.rhNfse, "recSubNfse"); return; }
+      const cBtn = e.target.closest("[data-rh-cancel]");
+      if (cBtn) {
+        const r = receipts.find((x) => x.id === cBtn.dataset.rhCancel);
+        if (!r || r.status === "cancelado") return;
+        const reason = prompt(`Cancelar logicamente o recibo ${r.receiptNumber || r.id}?\n\nInforme o motivo obrigatório (ele será mantido no histórico auditável e deixará de aparecer ao aluno):`);
+        if (!reason || !reason.trim()) return;
+        const cancelPatch = {
+          status: "cancelado",
+          cancelReason: reason.trim(),
+          cancelledAt: new Date().toISOString(),
+          updatedAt: serverTimestamp()
+        };
+        try {
+          await updateDoc(doc(db, "receipts", r.id), cancelPatch);
+          Object.assign(r, cancelPatch, { cancelledAt: cancelPatch.cancelledAt });
+          if (r.paymentId) {
+            await updateDoc(doc(db, "payments", r.paymentId), { receiptStatus: "cancelado", updatedAt: serverTimestamp() }).catch(() => null);
+            const pay = payments.find((p) => p.id === r.paymentId);
+            if (pay) pay.receiptStatus = "cancelado";
+          }
+          renderReceiptsHistory();
+          renderReceiptsQueue();
+          renderPaymentsTable();
+          if (rcViewingReceiptId === r.id) renderReceiptPreview();
+          showToast("Recibo cancelado logicamente (histórico preservado).");
+        } catch (err) {
+          console.error(err);
+          alert(`Erro ao cancelar recibo: ${err?.code || err?.message || err}`);
+        }
+      }
+    });
+
+    // Receipt Editor & Snapshot Viewer
+    function populateReceiptStudentsSelect() {
+      const opts = profiles.map((s) => {
+        const vip = billingMap[s.uid]?.isVip ? " ★VIP" : "";
+        const pkg = isPackageStudentProfile(s.uid) ? " [Avulso]" : "";
+        return `<option value="${esc(s.uid)}">${esc(studentName(s.uid))}${vip}${pkg} (${esc(s.email || "")})</option>`;
+      }).join("");
+      $("rcSelStudent").innerHTML = `<option value="">— Selecione um aluno —</option>${opts}`;
+      if (rcCurrentUid) $("rcSelStudent").value = rcCurrentUid;
+    }
+
+    function populateReceiptPaymentsSelect(uid, prePayId = "") {
+      const sel = $("rcSelPayment");
+      if (!uid) {
+        sel.innerHTML = `<option value="">— Selecione um aluno primeiro —</option>`;
+        sel.disabled = true;
+        rcCurrentPaymentId = "";
+        return;
+      }
+      const list = payments
+        .filter((p) => p.uid === uid)
+        .sort((a, b) => String(b.paidAt || b.competence || b.dueDate || "").localeCompare(String(a.paidAt || a.competence || a.dueDate || "")));
+      if (!list.length) {
+        sel.innerHTML = `<option value="">— Sem cobranças lançadas —</option>`;
+        sel.disabled = true;
+        rcCurrentPaymentId = "";
+        return;
+      }
+      sel.innerHTML = `<option value="">— Selecione uma cobrança —</option>` + list.map((p) => {
+        const st = effectivePaymentStatus(p);
+        const stLbl = st === "paid" ? "Pago" : (st === "overdue" ? "Atraso" : (st === "cancelled" ? "Cancelado" : "Em aberto"));
+        const tag = isPackagePayment(p) ? "Pacote" : monthLabelShortRc(p.competence);
+        const rec = getActiveReceiptForPayment(p.id);
+        return `<option value="${esc(p.id)}">${esc(tag)} • ${esc(formatBRL(p.amount))} • ${stLbl}${rec ? ` • ✓ ${esc(rec.receiptNumber)}` : ""}</option>`;
+      }).join("");
+      sel.disabled = false;
+      if (prePayId && list.some((p) => p.id === prePayId)) {
+        sel.value = prePayId;
+        applyReceiptPayment(prePayId);
+      }
+    }
+
+    function applyReceiptStudent(uid, prePayId = "") {
+      rcViewingReceiptId = "";
+      rcCurrentUid = uid || "";
+      $("recViewBanner").classList.add("hidden");
+      $("btnRcNewMode").classList.add("hidden");
+      if (!uid) {
+        populateReceiptPaymentsSelect("");
+        renderReceiptPreview();
+        return;
+      }
+      const s = profilesMap[uid] || {};
+      const bp = billingMap[uid] || {};
+      $("rcInpPayerName").value = bp.payerName || studentName(uid);
+      $("rcInpPayerCpf").value = bp.payerCpf ? formatDoc(bp.payerCpf) : "";
+      $("rcInpPayerPhone").value = bp.payerPhone || s.phone || "";
+      $("rcInpPayerEmail").value = bp.payerEmail || s.email || "";
+      if (!$("rcInpMonth").value) $("rcInpMonth").value = currentMonthStr();
+      if (!$("rcInpIssueDate").value) $("rcInpIssueDate").value = todayISO();
+      $("rcInpServiceDesc").value = defaultServiceDescForPayment(null, $("rcInpMonth").value);
+      populateReceiptPaymentsSelect(uid, prePayId);
+      renderReceiptPreview();
+    }
+
+    function applyReceiptPayment(payId) {
+      rcViewingReceiptId = "";
+      rcCurrentPaymentId = payId || "";
+      $("recViewBanner").classList.add("hidden");
+      $("btnRcNewMode").classList.add("hidden");
+      const hint = $("rcPayStatusHint");
+      if (!payId) {
+        hint.classList.add("hidden");
+        renderReceiptPreview();
+        return;
+      }
+      const p = payments.find((x) => x.id === payId);
+      if (!p) return;
+      const st = effectivePaymentStatus(p);
+      $("rcInpAmount").value = Number(p.amount || 0).toFixed(2);
+      if (p.competence && /^\d{4}-\d{2}$/.test(p.competence)) $("rcInpMonth").value = p.competence;
+      $("rcInpIssueDate").value = p.paidAt || todayISO();
+      $("rcInpPayMethod").value = mapPayMethodToRc(p.paymentMethod || billingMap[p.uid]?.preferredMethod);
+      $("rcInpServiceDesc").value = defaultServiceDescForPayment(p, p.competence);
+      $("rcInpNfseNumber").value = p.nfseNumber || "";
+      $("rcInpNfseKey").value = p.nfseAccessKey || "";
+      $("rcInpNfsePdfUrl").value = p.nfsePdfUrl || "";
+
+      const existingRec = getActiveReceiptForPayment(p.id);
+      if (st === "paid" && existingRec) {
+        hint.className = "alert alert-info";
+        hint.innerHTML = `Esta cobrança já possui o recibo oficial <strong>${esc(existingRec.receiptNumber)}</strong> emitido (snapshot congelado). Clique em <button class="btn btn-xs btn-primary" type="button" id="btnHintOpenExisting">Abrir recibo emitido</button> para imprimir.`;
+        hint.classList.remove("hidden");
+        const b = $("btnHintOpenExisting");
+        if (b) b.onclick = () => openReceiptViewById(existingRec.id);
+      } else if (st === "paid") {
+        hint.className = "alert alert-ok";
+        hint.innerHTML = `Cobrança <strong>PAGA</strong> em ${formatDateBR(p.paidAt)}${isPackagePayment(p) ? " • <strong>Pacote avulso (não recorrente)</strong>" : ""}. Pronto para emitir o recibo oficial!`;
+        hint.classList.remove("hidden");
+      } else {
+        hint.className = "alert alert-warn";
+        hint.innerHTML = `<strong>Emissão bloqueada:</strong> esta cobrança ainda está <strong>${st === "overdue" ? "Em atraso" : (st === "cancelled" ? "Cancelada" : "Em aberto")}</strong>. Registre o pagamento integral primeiro em <em>Mensalidades &amp; Pacotes</em>.`;
+        hint.classList.remove("hidden");
+      }
+      renderReceiptPreview();
+    }
+
+    function openReceiptTabForStudent(uid) {
+      switchMainTab("tabReceipts");
+      switchRecSub("recSubEditor");
+      $("rcSelStudent").value = uid;
+      applyReceiptStudent(uid);
+    }
+
+    function openReceiptTabForPayment(payId) {
+      const p = payments.find((x) => x.id === payId);
+      if (!p) return;
+      switchMainTab("tabReceipts");
+      switchRecSub("recSubEditor");
+      $("rcSelStudent").value = p.uid;
+      applyReceiptStudent(p.uid, p.id);
+    }
+
+    function openReceiptViewById(receiptId, targetSub = "recSubEditor") {
+      const r = receipts.find((x) => x.id === receiptId);
+      if (!r) return;
+      rcViewingReceiptId = r.id;
+      rcCurrentUid = r.uid || "";
+      rcCurrentPaymentId = r.paymentId || "";
+      switchMainTab("tabReceipts");
+      switchRecSub(targetSub);
+
+      $("rcInpPayerName").value = r.payerName || r.studentName || "";
+      $("rcInpPayerCpf").value = r.payerCpf ? formatDoc(r.payerCpf) : "";
+      $("rcInpPayerPhone").value = r.payerPhone || "";
+      $("rcInpPayerEmail").value = r.payerEmail || "";
+      $("rcInpAmount").value = Number(r.amount || 0).toFixed(2);
+      $("rcInpMonth").value = r.competence || "";
+      $("rcInpIssueDate").value = r.issueDate || r.paidAt || "";
+      $("rcChkAutoExtenso").checked = false;
+      $("rcInpExtenso").value = r.amountExtenso || valorPorExtensoRc(r.amount);
+      $("rcInpServiceDesc").value = r.serviceDescription || "";
+      $("rcInpPayMethod").value = r.paymentMethod || "pix";
+      $("rcInpPayCustom").value = r.paymentCustomText || "";
+      $("rcChkUpperPayer").checked = r.upperPayer !== false;
+      $("rcChkShowSig").checked = r.showSig !== false;
+      $("rcChkShowNfseFoot").checked = r.showNfseFoot !== false;
+      $("rcInpNfseNumber").value = r.nfseNumber || "";
+      $("rcInpNfseKey").value = r.nfseAccessKey || "";
+      $("rcInpNfsePdfUrl").value = r.nfsePdfUrl || "";
+
+      const b = $("recViewBanner");
+      b.className = r.status === "cancelado" ? "alert alert-bad" : "alert alert-info";
+      b.innerHTML = r.status === "cancelado"
+        ? `<strong>Visualizando Snapshot CANCELADO — ${esc(r.receiptNumber)}</strong> • Motivo: ${esc(r.cancelReason || "—")}`
+        : `<strong>Visualizando Snapshot Imutável — ${esc(r.receiptNumber)}${r.isTest ? " (TESTE)" : ""}</strong> • Este recibo não sofre alterações mesmo se o plano mudar.`;
+      b.classList.remove("hidden");
+      $("btnRcNewMode").classList.remove("hidden");
+      $("rcPayStatusHint").classList.add("hidden");
+      renderReceiptPreview();
+      renderNfseCopyGrid();
+    }
+
+    $("btnRcNewMode").addEventListener("click", () => {
+      rcViewingReceiptId = "";
+      $("rcChkAutoExtenso").checked = true;
+      $("recViewBanner").classList.add("hidden");
+      $("btnRcNewMode").classList.add("hidden");
+      if (rcCurrentPaymentId) applyReceiptPayment(rcCurrentPaymentId);
+      else renderReceiptPreview();
+    });
+
+    function renderReceiptPreview() {
+      const viewing = rcViewingReceiptId ? receipts.find((x) => x.id === rcViewingReceiptId) : null;
+      const iss = viewing?.issuerSnapshot || { ...receiptCfg, signatureDataUrl: issuerSigDataUrl };
+      const pay = rcCurrentPaymentId ? payments.find((x) => x.id === rcCurrentPaymentId) : null;
+      const isPaid = Boolean(pay && effectivePaymentStatus(pay) === "paid");
+
+      // Badges
+      const docClean = $("rcInpPayerCpf").value.replace(/\D/g, "");
+      const cb = $("rcCpfBadge");
+      if (!docClean) cb.className = "badge hidden";
+      else if (docClean.length === 11) { cb.className = `badge ${isValidCPF(docClean) ? "badge-ok" : "badge-warn"}`; cb.textContent = isValidCPF(docClean) ? "CPF válido" : "Confira"; }
+      else if (docClean.length === 14) { cb.className = `badge ${isValidCNPJ(docClean) ? "badge-ok" : "badge-warn"}`; cb.textContent = isValidCNPJ(docClean) ? "CNPJ válido" : "Confira"; }
+      else { cb.className = "badge badge-warn"; cb.textContent = `${docClean.length} díg.`; }
+
+      const nk = $("rcInpNfseKey").value.replace(/\D/g, "");
+      const kb = $("rcNfseKeyBadge");
+      if (!nk) kb.className = "badge hidden";
+      else if (nk.length === 50) { kb.className = "badge badge-ok"; kb.textContent = "50 dígitos OK"; }
+      else { kb.className = "badge badge-warn"; kb.textContent = `${nk.length}/50 díg.`; }
+
+      const amount = Number($("rcInpAmount").value || 0);
+      if (!viewing && $("rcChkAutoExtenso").checked) $("rcInpExtenso").value = valorPorExtensoRc(amount);
+      $("rcInpExtenso").readOnly = !viewing && $("rcChkAutoExtenso").checked;
+
+      const rawName = ($("rcInpPayerName").value || "").trim();
+      const dispName = rawName ? ($("rcChkUpperPayer").checked ? rawName.toLocaleUpperCase("pt-BR") : rawName) : "NOME DO ALUNO(A) / PAGADOR";
+      const docLabel = docClean.length === 14 ? "CNPJ" : "CPF";
+      const docClause = docClean ? ` - ${docLabel} <strong>${esc(formatDoc(docClean))}</strong>` : "";
+      const extenso = ($("rcInpExtenso").value || valorPorExtensoRc(amount)).trim();
+      const desc = ($("rcInpServiceDesc").value || defaultServiceDescForPayment(pay, $("rcInpMonth").value)).trim().replace(/\.+$/, "");
+
+      $("rcAmountBox").textContent = formatBRL(amount);
+      $("rcNumberSub").textContent = viewing
+        ? `Nº ${viewing.receiptNumber}${viewing.isTest ? " • TESTE" : ""}`
+        : ($("rcChkIsTest").checked ? "Prévia (TESTE — sem numeração oficial)" : "Prévia (ainda não emitido)");
+      $("rcP1").innerHTML = `Recebemos de <strong>${esc(dispName)}</strong>${docClause}, a importância de <strong>${esc(extenso)}</strong>, referente a <strong>${esc(desc)}</strong>.`;
+
+      const method = $("rcInpPayMethod").value;
+      $("rcWrapPayCustom").classList.toggle("hidden", method !== "other");
+      const receiver = esc(iss.receiverLine || DEFAULT_RECEIPT_CFG.receiverLine);
+      if (method === "pix") {
+        const kp = iss.pixKey ? ` através da chave Pix: <strong>${esc(iss.pixKey)}</strong>` : "";
+        const bp = iss.pixBank ? `, <strong>${esc(iss.pixBank)}</strong>` : "";
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong>${kp}${bp}.`;
+      } else if (method === "transfer") {
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong> através de transferência bancária${iss.pixBank ? ` (${esc(iss.pixBank)})` : ""}.`;
+      } else if (method === "card") {
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong> através de cartão.`;
+      } else if (method === "cash") {
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong> em dinheiro.`;
+      } else {
+        const custom = ($("rcInpPayCustom").value || "").trim().replace(/\.+$/, "");
+        $("rcP3").innerHTML = `Pagamento recebido por <strong>${receiver}</strong>${custom ? ` ${esc(custom)}` : ""}.`;
+      }
+
+      $("rcDateLine").textContent = formatDateExtensoRc($("rcInpIssueDate").value, iss.city);
+      const issuerLines = [iss.brandName, iss.cnpj ? `CNPJ: ${iss.cnpj}` : "", iss.phone, iss.address1, iss.address2].filter(Boolean);
+      $("rcIssuerBlock").innerHTML = issuerLines.map(esc).join("<br>");
+
+      const sigSrc = $("rcChkShowSig").checked ? safeDataUrlImg(iss.signatureDataUrl) : "";
+      if (sigSrc) { $("rcSigImg").src = sigSrc; $("rcSigImg").classList.remove("hidden"); }
+      else { $("rcSigImg").removeAttribute("src"); $("rcSigImg").classList.add("hidden"); }
+
+      $("rcCancelWatermark").classList.toggle("hidden", !(viewing && viewing.status === "cancelado"));
+
+      const nfseNum = ($("rcInpNfseNumber").value || "").trim();
+      const nfseKey = ($("rcInpNfseKey").value || "").replace(/\D/g, "");
+      if ($("rcChkShowNfseFoot").checked && (nfseNum || nfseKey)) {
+        const parts = [];
+        if (nfseNum) parts.push(`NFS-e nº ${esc(nfseNum)}`);
+        if (nfseKey) parts.push(`Chave de acesso: ${esc(nfseKey)}`);
+        $("rcNfseFoot").innerHTML = `Documento complementar à ${parts.join(" — ")}`;
+        $("rcNfseFoot").classList.remove("hidden");
+      } else {
+        $("rcNfseFoot").classList.add("hidden");
+      }
+
+      // WhatsApp button
+      const waNum = waDigits($("rcInpPayerPhone").value);
+      const waBtn = $("btnRecOpenWa");
+      if (waNum) {
+        waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(buildReceiptWaMsg())}`;
+        waBtn.classList.remove("hidden");
+      } else {
+        waBtn.classList.add("hidden");
+      }
+
+      // Button states
+      $("btnRcSaveStudentBilling").disabled = !rcCurrentUid;
+      $("btnRcSaveNfse").disabled = !(rcCurrentPaymentId || rcViewingReceiptId);
+      $("rcNfseNoPayNote").classList.toggle("hidden", Boolean(rcCurrentPaymentId || rcViewingReceiptId));
+      const issueBtn = $("btnRecIssueOfficial");
+      if (viewing) {
+        issueBtn.disabled = true;
+        issueBtn.textContent = viewing.status === "cancelado" ? "Snapshot cancelado" : "Já emitido (snapshot)";
+      } else if (!isPaid) {
+        issueBtn.disabled = true;
+        issueBtn.textContent = "Aguardando pagamento";
+      } else if (getActiveReceiptForPayment(pay.id) && !$("rcChkIsTest").checked) {
+        issueBtn.disabled = true;
+        issueBtn.textContent = "Já possui recibo emitido";
+      } else {
+        issueBtn.disabled = false;
+        issueBtn.textContent = $("rcChkIsTest").checked ? "🧪 Emitir Recibo TESTE" : "✅ Emitir Recibo Oficial";
+      }
+    }
+
+    function buildReceiptWaMsg() {
+      const fullName = ($("rcInpPayerName").value || "").trim();
+      const firstName = fullName ? fullName.split(/\s+/)[0] : "aluno(a)";
+      const nice = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+      const amt = formatBRL($("rcInpAmount").value || 0);
+      const desc = ($("rcInpServiceDesc").value || defaultServiceDescForPayment(null, $("rcInpMonth").value)).trim().replace(/\.+$/, "");
+      const nf = ($("rcInpNfseNumber").value || "").trim();
+      const docTxt = nf ? `o Recibo de Prestação de Serviço e a NFS-e nº ${nf}` : `o Recibo de Prestação de Serviço`;
+      return `Olá, ${nice}! Tudo bem? Seguem ${docTxt}, referentes a ${desc} (${amt}). Qualquer dúvida, estou à disposição!`;
+    }
+
+    function renderNfseCopyGrid() {
+      const pay = rcCurrentPaymentId ? payments.find((x) => x.id === rcCurrentPaymentId) : null;
+      const docFmt = formatDoc($("rcInpPayerCpf").value);
+      const docOnly = $("rcInpPayerCpf").value.replace(/\D/g, "");
+      const nameVal = ($("rcInpPayerName").value || "").trim().toLocaleUpperCase("pt-BR");
+      const phoneVal = ($("rcInpPayerPhone").value || "").trim();
+      const emailVal = ($("rcInpPayerEmail").value || "").trim();
+      const compSlash = monthLabelSlashRc($("rcInpMonth").value);
+      const amountVal = formatNumBRRc($("rcInpAmount").value || 0);
+      const nfseDesc = defaultNfseDescRc(pay, $("rcInpMonth").value);
+
+      const items = [
+        { lbl: "CPF/CNPJ (formatado)", val: docFmt || "—", copy: docFmt },
+        { lbl: "CPF/CNPJ (só números)", val: docOnly || "—", copy: docOnly },
+        { lbl: "Nome do Tomador", val: nameVal || "—", copy: nameVal, span: true },
+        { lbl: "Telefone do Tomador", val: phoneVal || "—", copy: phoneVal },
+        { lbl: "E-mail do Tomador", val: emailVal || "—", copy: emailVal },
+        { lbl: "Competência", val: compSlash || "—", copy: compSlash },
+        { lbl: "Valor do Serviço (R$)", val: amountVal, copy: amountVal },
+        { lbl: "Código Tributação Nacional", val: receiptCfg.nfseCtn || "08.02.01", copy: receiptCfg.nfseCtn || "08.02.01" },
+        { lbl: "Código NBS", val: receiptCfg.nfseNbs || "1.2205.13.00", copy: receiptCfg.nfseNbs || "1.2205.13.00" },
+        { lbl: "Local da Prestação", val: receiptCfg.nfseLocal || "Rio de Janeiro / RJ", copy: receiptCfg.nfseLocal || "Rio de Janeiro / RJ", span: true },
+        { lbl: "Descrição do Serviço (NFS-e)", val: nfseDesc, copy: nfseDesc, span: true }
+      ];
+      $("rcNfseCopyGrid").innerHTML = items.map((it, idx) => `
+        <div class="copy-item ${it.span ? "span-2" : ""}">
+          <div class="copy-meta"><div class="copy-lbl">${esc(it.lbl)}</div><div class="copy-val">${esc(it.val)}</div></div>
+          <button class="btn btn-xs" type="button" data-nfse-copy="${idx}" ${it.copy ? "" : "disabled"}>Copiar</button>
+        </div>`).join("");
+      $("rcNfseCopyGrid").querySelectorAll("[data-nfse-copy]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const it = items[Number(b.dataset.nfseCopy)];
+          if (it?.copy) navigator.clipboard.writeText(it.copy).then(() => showToast(`${it.lbl} copiado!`)).catch(() => {});
+        });
+      });
+    }
+
+    // Issue official immutable receipt (transactional sequential numbering!)
+    $("btnRecIssueOfficial").addEventListener("click", async () => {
+      if (missingReceiptsAccess) {
+        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v2.txt no Firebase Console (exercicios-lk).");
+        return;
+      }
+      const pay = payments.find((x) => x.id === rcCurrentPaymentId);
+      if (!pay || effectivePaymentStatus(pay) !== "paid") {
+        alert("Só é possível emitir recibo para uma cobrança já registrada como PAGA.");
+        return;
+      }
+      const isTest = $("rcChkIsTest").checked;
+      if (!isTest && getActiveReceiptForPayment(pay.id)) {
+        alert("Esta cobrança já possui um recibo oficial emitido.");
+        return;
+      }
+      const payerName = $("rcInpPayerName").value.trim();
+      const desc = $("rcInpServiceDesc").value.trim();
+      if (!payerName || !desc) {
+        alert("Preencha o nome do pagador e a descrição do serviço.");
+        return;
+      }
+      const btn = $("btnRecIssueOfficial");
+      btn.disabled = true;
+      btn.textContent = "Emitindo...";
+      try {
+        const counterRef = doc(db, "settings", "receiptCounter");
+        const curYear = Number(($("rcInpIssueDate").value || todayISO()).slice(0, 4)) || new Date().getFullYear();
+
+        const txResult = await runTransaction(db, async (tx) => {
+          const snap = await tx.get(counterRef);
+          const data = snap.exists() ? (snap.data() || {}) : {};
+          if (isTest) {
+            const nextTest = (Number(data.lastTestSeq) || 0) + 1;
+            tx.set(counterRef, { ...data, lastTestSeq: nextTest, updatedAt: serverTimestamp() }, { merge: true });
+            return { seq: nextTest, receiptNumber: `TEST-${String(nextTest).padStart(4, "0")}` };
+          }
+          const sameYr = Number(data.year) === curYear;
+          const nextSeq = sameYr ? ((Number(data.lastSeq) || 0) + 1) : 1;
+          tx.set(counterRef, { ...data, year: curYear, lastSeq: nextSeq, updatedAt: serverTimestamp() }, { merge: true });
+          return { seq: nextSeq, receiptNumber: `REC-${curYear}-${String(nextSeq).padStart(4, "0")}` };
+        });
+
+        const recId = `${txResult.receiptNumber.replace(/[^A-Za-z0-9_-]/g, "")}_${Date.now().toString(36)}`;
+        const bp = billingMap[pay.uid] || {};
+        const methodKey = $("rcInpPayMethod").value || "pix";
+        const methodLabels = { pix: "PIX", transfer: "Transferência", card: "Cartão", cash: "Dinheiro", other: "Outra" };
+
+        const receiptDoc = {
+          receiptNumber: txResult.receiptNumber,
+          seqNumber: txResult.seq,
+          isTest,
+          uid: pay.uid,
+          paymentId: pay.id,
+          pacoteId: isPackagePayment(pay) ? (pay.pacoteId || pay.id) : "",
+          tipo: isPackagePayment(pay) ? "pacote_avulso" : "mensalidade",
+          competence: $("rcInpMonth").value || pay.competence || "",
+          studentName: studentName(pay.uid),
+          payerName,
+          payerCpf: $("rcInpPayerCpf").value.replace(/\D/g, "") ? formatDoc($("rcInpPayerCpf").value) : "",
+          payerPhone: $("rcInpPayerPhone").value.trim(),
+          payerEmail: $("rcInpPayerEmail").value.trim(),
+          serviceDescription: desc,
+          amount: Number($("rcInpAmount").value) || Number(pay.amount) || 0,
+          amountExtenso: $("rcInpExtenso").value.trim() || valorPorExtensoRc($("rcInpAmount").value),
+          paidAt: pay.paidAt || $("rcInpIssueDate").value || todayISO(),
+          issueDate: $("rcInpIssueDate").value || todayISO(),
+          paymentMethod: methodKey,
+          paymentMethodLabel: methodLabels[methodKey] || "PIX",
+          paymentCustomText: methodKey === "other" ? $("rcInpPayCustom").value.trim() : "",
+          aulasContratadas: isPackagePayment(pay) ? Number(pay.aulasContratadas ?? pay.classCount ?? 0) : Number(pay.classCount ?? 0),
+          dataInicio: pay.dataInicio || "",
+          agendaDataFim: pay.agendaDataFim || "",
+          upperPayer: $("rcChkUpperPayer").checked,
+          showSig: $("rcChkShowSig").checked,
+          showNfseFoot: $("rcChkShowNfseFoot").checked,
+          issuerSnapshot: {
+            brandName: receiptCfg.brandName || "",
+            cnpj: receiptCfg.cnpj || "",
+            receiverLine: receiptCfg.receiverLine || "",
+            pixKey: receiptCfg.pixKey || "",
+            pixBank: receiptCfg.pixBank || "",
+            phone: receiptCfg.phone || "",
+            address1: receiptCfg.address1 || "",
+            address2: receiptCfg.address2 || "",
+            city: receiptCfg.city || "",
+            signatureDataUrl: safeDataUrlImg(issuerSigDataUrl)
+          },
+          hideFromStudent: Boolean(isTest ? true : (pay.hideFromStudent ?? bp.hideFromStudent ?? false)),
+          status: "emitido",
+          cancelReason: "",
+          cancelledAt: "",
+          nfseNumber: $("rcInpNfseNumber").value.trim(),
+          nfseAccessKey: $("rcInpNfseKey").value.replace(/\D/g, ""),
+          nfsePdfUrl: $("rcInpNfsePdfUrl").value.trim(),
+          issuedAt: serverTimestamp(),
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "receipts", recId), receiptDoc);
+        receipts.unshift({ id: recId, ...receiptDoc });
+
+        if (!isTest) {
+          const payPatch = {
+            receiptId: recId,
+            receiptNumber: txResult.receiptNumber,
+            receiptStatus: "emitido",
+            updatedAt: serverTimestamp()
+          };
+          await updateDoc(doc(db, "payments", pay.id), payPatch);
+          Object.assign(pay, payPatch);
+        }
+
+        renderPaymentsTable();
+        renderReceiptsQueue();
+        renderReceiptsHistory();
+        openReceiptViewById(recId);
+        showToast(isTest ? `Recibo de teste ${txResult.receiptNumber} gerado!` : `Recibo oficial ${txResult.receiptNumber} emitido e liberado ao aluno!`);
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao emitir recibo: ${err?.code || err?.message || err}`);
+        renderReceiptPreview();
+      }
+    });
+
+    // Save CPF/name in billingProfiles
+    $("btnRcSaveStudentBilling").addEventListener("click", async () => {
+      if (!rcCurrentUid) return;
+      const payerName = $("rcInpPayerName").value.trim();
+      const payerCpf = $("rcInpPayerCpf").value.replace(/\D/g, "") ? formatDoc($("rcInpPayerCpf").value) : "";
+      $("btnRcSaveStudentBilling").disabled = true;
+      try {
+        await setDoc(doc(db, "billingProfiles", rcCurrentUid), { payerName, payerCpf, updatedAt: serverTimestamp() }, { merge: true });
+        billingMap[rcCurrentUid] = { ...(billingMap[rcCurrentUid] || {}), payerName, payerCpf };
+        renderBillingTable();
+        showToast("CPF e nome do pagador salvos na ficha!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar na ficha: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnRcSaveStudentBilling").disabled = false;
+      }
+    });
+
+    // Save NFS-e on payment AND linked receipt (respecting rules whitelist!)
+    $("btnRcSaveNfse").addEventListener("click", async () => {
+      if (!rcCurrentPaymentId && !rcViewingReceiptId) return;
+      const nfseNumber = $("rcInpNfseNumber").value.trim();
+      const nfseAccessKey = $("rcInpNfseKey").value.replace(/\D/g, "");
+      const nfsePdfUrl = $("rcInpNfsePdfUrl").value.trim();
+      if (nfseAccessKey && nfseAccessKey.length !== 50) {
+        if (!confirm(`A chave tem ${nfseAccessKey.length} dígitos (padrão nacional: 50). Salvar mesmo assim?`)) return;
+      }
+      $("btnRcSaveNfse").disabled = true;
+      try {
+        const nfPatch = { nfseNumber, nfseAccessKey, nfsePdfUrl, updatedAt: serverTimestamp() };
+        if (rcCurrentPaymentId) {
+          await updateDoc(doc(db, "payments", rcCurrentPaymentId), nfPatch);
+          const p = payments.find((x) => x.id === rcCurrentPaymentId);
+          if (p) Object.assign(p, nfPatch);
+        }
+        const linkedRecId = rcViewingReceiptId || getActiveReceiptForPayment(rcCurrentPaymentId)?.id || "";
+        if (linkedRecId) {
+          await updateDoc(doc(db, "receipts", linkedRecId), nfPatch);
+          const r = receipts.find((x) => x.id === linkedRecId);
+          if (r) Object.assign(r, nfPatch);
+        }
+        renderPaymentsTable();
+        renderReceiptsHistory();
+        renderReceiptPreview();
+        showToast("Dados da NFS-e salvos!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar NFS-e: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnRcSaveNfse").disabled = false;
+      }
+    });
+
+    // Bind live receipt preview inputs
+    [
+      "rcInpPayerName", "rcInpAmount", "rcInpMonth", "rcInpIssueDate", "rcInpExtenso",
+      "rcInpServiceDesc", "rcInpPayMethod", "rcInpPayCustom", "rcInpPayerPhone",
+      "rcInpPayerEmail", "rcInpNfseNumber", "rcInpNfsePdfUrl", "rcChkAutoExtenso",
+      "rcChkUpperPayer", "rcChkShowSig", "rcChkShowNfseFoot", "rcChkIsTest"
+    ].forEach((id) => {
+      $(id).addEventListener("input", renderReceiptPreview);
+      $(id).addEventListener("change", renderReceiptPreview);
+    });
+    $("rcInpPayerCpf").addEventListener("input", (e) => { e.target.value = formatDoc(e.target.value); renderReceiptPreview(); });
+    $("rcInpNfseKey").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 50); renderReceiptPreview(); });
+    $("rcSelStudent").addEventListener("change", (e) => applyReceiptStudent(e.target.value));
+    $("rcSelPayment").addEventListener("change", (e) => applyReceiptPayment(e.target.value));
+    $("btnRcResetDesc").addEventListener("click", () => {
+      const p = payments.find((x) => x.id === rcCurrentPaymentId);
+      $("rcInpServiceDesc").value = defaultServiceDescForPayment(p, $("rcInpMonth").value);
+      renderReceiptPreview();
+    });
+    $("btnRecCopyWa").addEventListener("click", () => {
+      navigator.clipboard.writeText(buildReceiptWaMsg()).then(() => showToast("Mensagem WhatsApp copiada!")).catch(() => {});
+    });
+    $("btnRcCopyNfseKey").addEventListener("click", () => {
+      const k = $("rcInpNfseKey").value.replace(/\D/g, "");
+      if (!k) { showToast("Preencha a chave primeiro."); return; }
+      navigator.clipboard.writeText(k).then(() => showToast("Chave NFS-e copiada!")).catch(() => {});
+    });
+    $("btnRecPrintPdf").addEventListener("click", () => {
+      const viewing = rcViewingReceiptId ? receipts.find((x) => x.id === rcViewingReceiptId) : null;
+      const nameClean = ($("rcInpPayerName").value || "Aluno").trim().replace(/[\\/:*?"<>|]+/g, " ");
+      const numPart = viewing ? viewing.receiptNumber : (monthLabelShortRc($("rcInpMonth").value) || "previa");
+      document.title = `Recibo - ${nameClean} (${numPart})`;
+      document.body.classList.add("printing-receipt");
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove("printing-receipt");
+        document.title = BASE_PAGE_TITLE;
+      }, 450);
+    });
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("printing-receipt");
+      document.title = BASE_PAGE_TITLE;
+    });
+
+    $("rcLogoImg").addEventListener("error", () => {
+      $("rcLogoImg").parentElement.style.display = "none";
+    });
+    $("rcInpMonth").value = currentMonthStr();
+    $("rcInpIssueDate").value = todayISO();
+    $("rcInpServiceDesc").value = defaultServiceDescForPayment(null, $("rcInpMonth").value);
+
+    // Deep-link support (?tab=recibos / #recibos / paymentId / uid / receiptId / sub)
+    function applyInitialTabFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = (params.get("tab") || "").toLowerCase();
+      const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      if (tabParam === "recibos" || hash === "recibos") {
+        const recId = params.get("receiptId") || "";
+        const payId = params.get("paymentId") || "";
+        const uid = params.get("uid") || "";
+        const sub = params.get("sub") || "";
+        if (recId && receipts.some((r) => r.id === recId)) {
+          openReceiptViewById(recId, sub || "recSubEditor");
+        } else if (payId && payments.some((p) => p.id === payId)) {
+          openReceiptTabForPayment(payId);
+        } else if (uid && profilesMap[uid]) {
+          openReceiptTabForStudent(uid);
+        } else {
+          switchMainTab("tabReceipts");
+          if (sub && ["recSubQueue", "recSubEditor", "recSubNfse", "recSubIssuer"].includes(sub)) switchRecSub(sub);
+          else switchRecSub("recSubQueue");
+        }
+      }
+    }
+
 
     // Auth
     $("loginForm").addEventListener("submit", async (e) => {
