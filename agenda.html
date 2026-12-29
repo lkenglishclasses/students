@@ -657,6 +657,180 @@
       .user-chip { display: none; }
       .class-actions { width: 100%; }
     }
+
+    /* === ALERTAS 30 MIN ANTES DA AULA (POP-UP + NOTIFICATION API) === */
+    .alert30-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      box-shadow: 0 2px 10px rgba(20, 44, 92, 0.04);
+    }
+    .alert30-lead {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      min-width: 0;
+    }
+    .alert30-lead strong { color: var(--primary); }
+    .alert30-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .alert30-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .alert30-opt input { accent-color: var(--primary); cursor: pointer; }
+    .alert30-banner {
+      background: #fff6dc;
+      border: 1.5px solid #e6c665;
+      border-left: 5px solid #c98a00;
+      color: #543700;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(180, 120, 0, 0.12);
+    }
+    .alert30-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+    .alert30-pulse {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #d97706;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55);
+      animation: alert30Pulse 1.8s infinite;
+    }
+    @keyframes alert30Pulse {
+      0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(217, 119, 6, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+    }
+    .alert30-banner-title { font-size: 0.92rem; font-weight: 800; color: #543700; line-height: 1.25; }
+    .alert30-banner-sub { font-size: 0.81rem; color: #7a5200; margin-top: 2px; }
+    .alert30-banner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .alert30-x {
+      background: transparent;
+      border: 1px solid rgba(107, 71, 0, 0.25);
+      color: #6b4700;
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .alert30-x:hover { background: rgba(107, 71, 0, 0.1); }
+    #classAlertModal.modal-backdrop {
+      z-index: 1200;
+      background: rgba(15, 25, 45, 0.58);
+      backdrop-filter: blur(2px);
+    }
+    .alert30-modal-card {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      max-width: 470px;
+      width: 100%;
+      padding: 24px 22px 20px;
+      box-shadow: 0 22px 60px rgba(20, 44, 92, 0.28);
+      animation: alert30Pop 0.22s ease-out;
+    }
+    @keyframes alert30Pop {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .alert30-modal-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .alert30-bell {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #edf2fb;
+      border: 1px solid #c9daf6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+    .alert30-modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 6px;
+      line-height: 1.25;
+    }
+    .alert30-modal-meta {
+      background: #f5f8ff;
+      border: 1px solid #dbe6fa;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .alert30-modal-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .alert30-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .alert30-modal-actions .btn-primary { margin-right: auto; }
+    @media (max-width: 640px) {
+      .alert30-bar { flex-direction: column; align-items: stretch; }
+      .alert30-controls { justify-content: flex-start; }
+      .alert30-modal-actions { flex-direction: column-reverse; }
+      .alert30-modal-actions .btn,
+      .alert30-modal-actions a.btn { width: 100%; justify-content: center; margin-right: 0; }
+    }
+    @media print {
+      .alert30-bar, .alert30-banner, #classAlertModal { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -764,6 +938,34 @@
         <div id="policyNotice" class="alert alert-info hidden"></div>
         <div id="minorReadOnlyBanner" class="alert alert-warn hidden"></div>
         <div id="apiConfigBanner" class="alert alert-warn hidden"></div>
+
+        <div id="classAlertBar" class="alert30-bar" aria-label="Configuração de alertas 30 minutos antes da aula">
+          <div class="alert30-lead">
+            <strong>🔔 Alerta 30 min antes:</strong>
+            <span id="alertPermBadge" class="badge badge-neutral">Verificando...</span>
+            <span class="muted-sm" style="font-size:0.78rem;">Avisa 30 min antes com pop-up e botão do Meet enquanto esta aba estiver aberta.</span>
+          </div>
+          <div class="alert30-controls">
+            <label class="alert30-opt" title="Tocar um som suave quando o alerta disparar"><input id="chkAlertSound" type="checkbox" checked /> <span>Som</span></label>
+            <button id="btnTestClassAlert" class="btn btn-sm" type="button">Testar</button>
+            <button id="btnEnableClassAlerts" class="btn btn-primary btn-sm" type="button">Ativar notificações</button>
+          </div>
+        </div>
+
+        <div id="classAlertBanner" class="alert30-banner hidden" role="status" aria-live="polite">
+          <div class="alert30-banner-left">
+            <span class="alert30-pulse" aria-hidden="true"></span>
+            <div>
+              <div id="cabTitle" class="alert30-banner-title"></div>
+              <div id="cabSub" class="alert30-banner-sub"></div>
+            </div>
+          </div>
+          <div class="alert30-banner-actions">
+            <a id="cabMeetLink" class="btn btn-primary btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Entrar no Meet ↗</a>
+            <button id="cabOpenModal" class="btn btn-sm" type="button">Ver aviso</button>
+            <button id="cabDismiss" class="alert30-x" type="button" title="Fechar aviso desta aula" aria-label="Fechar aviso">×</button>
+          </div>
+        </div>
 
         <div class="grid-stats">
           <div class="card" style="margin-bottom:0;">
@@ -951,6 +1153,27 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ALERTA 30 MIN ANTES DA AULA -->
+  <div id="classAlertModal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="camTitle">
+    <div class="alert30-modal-card">
+      <div class="alert30-modal-top">
+        <div class="alert30-bell" aria-hidden="true">🔔</div>
+        <div style="min-width:0; flex:1;">
+          <span id="camBadge" class="badge badge-warn">Aula em 30 min</span>
+          <div id="camTitle" class="alert30-modal-title"></div>
+        </div>
+        <button id="camCloseX" class="alert30-x" type="button" aria-label="Fechar alerta" title="Minimizar alerta">×</button>
+      </div>
+      <div id="camMeta" class="alert30-modal-meta"></div>
+      <div id="camNote" class="alert30-modal-note hidden"></div>
+      <div class="alert30-modal-actions">
+        <a id="camMeetLink" class="btn btn-primary btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Entrar no Google Meet ↗</a>
+        <button id="camSnoozeBtn" class="btn btn-sm" type="button">Lembrar em 5 min</button>
+        <button id="camDismissBtn" class="btn btn-sm" type="button">Ok, entendi</button>
+      </div>
     </div>
   </div>
 
@@ -1436,6 +1659,7 @@
     // Render Blocked
     function renderBlocked(badgeHtml, title, text) {
       $("agendaContent").classList.add("hidden");
+      if (typeof hideClassAlertUI30 === "function") hideClassAlertUI30();
       $("blockedBadgeWrap").innerHTML = badgeHtml;
       $("blockedTitle").textContent = title;
       $("blockedText").textContent = text;
@@ -1497,6 +1721,7 @@
     function renderAgendaView() {
       $("blockedBox").classList.add("hidden");
       $("agendaContent").classList.remove("hidden");
+      if (typeof checkClassAlerts30 === "function") queueMicrotask(() => { syncAlertUi30(); checkClassAlerts30(); });
 
       const canMod = canModifySchedule();
       const minCancel = Number(scheduleCfg.minCancelHours ?? 12);
@@ -2277,12 +2502,436 @@
 
     $("btnLogout").addEventListener("click", () => signOut(auth));
 
+
+    // =========================================================================
+    // ALERTAS 30 MIN ANTES DA AULA (POP-UP VISUAL + NOTIFICATION API + SOM)
+    // =========================================================================
+    const ALERT30_PREFIX = "lk_alert30_stu_";
+    const ALERT30_LEAD_MIN = 30;
+    const ALERT30_GRACE_MIN = 10;
+    const ALERT30_SNOOZE_MIN = 5;
+    let alert30ActiveEvent = null;
+    let alert30ModalEvent = null;
+    let alert30AudioCtx = null;
+
+    function readAlertMap30(suffix) {
+      try {
+        const raw = localStorage.getItem(ALERT30_PREFIX + suffix);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === "object") ? obj : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function writeAlertMap30(suffix, mapObj) {
+      try {
+        const cutoff = Date.now() - 48 * 3600 * 1000;
+        const clean = {};
+        for (const [k, v] of Object.entries(mapObj || {})) {
+          if (typeof v === "number" && v > cutoff) clean[k] = v;
+        }
+        localStorage.setItem(ALERT30_PREFIX + suffix, JSON.stringify(clean));
+      } catch {}
+    }
+
+    function unlockAlertAudio30() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!alert30AudioCtx) alert30AudioCtx = new AC();
+        if (alert30AudioCtx.state === "suspended") alert30AudioCtx.resume().catch(() => {});
+      } catch {}
+    }
+
+    function playAlertChime30() {
+      if (!$("chkAlertSound")?.checked) return;
+      try {
+        unlockAlertAudio30();
+        const ctx = alert30AudioCtx;
+        if (!ctx || ctx.state !== "running") return;
+        const now = ctx.currentTime;
+        const notes = [
+          { freq: 523.25, t: 0.0, dur: 0.2 },
+          { freq: 659.25, t: 0.22, dur: 0.34 }
+        ];
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.freq, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + n.t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.dur + 0.02);
+        });
+      } catch {}
+    }
+
+    function formatAlertCountdown30(diffMin) {
+      if (diffMin > 0.5) return `Começa em ${Math.ceil(diffMin)} min`;
+      if (diffMin >= -0.5) return "Começa agora!";
+      return `Iniciada há ${Math.max(1, Math.floor(-diffMin))} min`;
+    }
+
+    function formatAlertEventMeta30(ev) {
+      let dateTxt = "";
+      if (ev.dateIso && /^\d{4}-\d{2}-\d{2}$/.test(ev.dateIso)) {
+        const { y, m, d } = parseISO(ev.dateIso);
+        const dt = new Date(y, m - 1, d);
+        dateTxt = `${DAY_NAMES_ALL[dt.getDay()]}, ${formatDateBR(ev.dateIso).slice(0, 5)}`;
+      }
+      const range = ev.end ? `${ev.start}–${ev.end}` : ev.start;
+      return [dateTxt, range ? `às ${range}` : ""].filter(Boolean).join(" • ");
+    }
+
+    function syncAlertUi30() {
+      const badge = $("alertPermBadge");
+      const btn = $("btnEnableClassAlerts");
+      if (!badge || !btn) return;
+      if (!("Notification" in window)) {
+        badge.className = "badge badge-neutral";
+        badge.textContent = "Só pop-up na página";
+        btn.textContent = "Notif. indisponível";
+        btn.disabled = true;
+        btn.title = "Este navegador não oferece suporte à Notification API.";
+        return;
+      }
+      const perm = Notification.permission;
+      if (perm === "granted") {
+        badge.className = "badge badge-ok";
+        badge.textContent = "Notificações ativas";
+        btn.textContent = "Notificações ativas ✓";
+        btn.className = "btn btn-sm";
+        btn.disabled = false;
+      } else if (perm === "denied") {
+        badge.className = "badge badge-warn";
+        badge.textContent = "Bloqueadas no navegador";
+        btn.textContent = "Como liberar";
+        btn.className = "btn btn-sm";
+        btn.disabled = false;
+      } else {
+        badge.className = "badge badge-info";
+        badge.textContent = "Só pop-up na página";
+        btn.textContent = "Ativar notificações";
+        btn.className = "btn btn-primary btn-sm";
+        btn.disabled = false;
+      }
+    }
+
+    function sendBrowserNotification30(ev, diffMin) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        const prefix = ev.isTest ? "[TESTE] " : "";
+        const title = `${prefix}${formatAlertCountdown30(diffMin)}`;
+        const meta = formatAlertEventMeta30(ev);
+        const body = `${ev.title}${meta ? ` (${meta})` : ""}${ev.meetUrl ? "\nClique para abrir o Google Meet." : ""}`;
+        const n = new Notification(title, {
+          body,
+          tag: ev.isTest ? `test_${Date.now()}` : ev.key,
+          requireInteraction: !ev.isTest
+        });
+        n.onclick = () => {
+          window.focus();
+          if (ev.meetUrl && !ev.isTest) window.open(ev.meetUrl, "_blank", "noopener,noreferrer");
+          n.close();
+        };
+      } catch {}
+    }
+
+    function openClassAlertModal30(ev, diffMin) {
+      alert30ModalEvent = ev;
+      const badge = $("camBadge");
+      const titleEl = $("camTitle");
+      const metaEl = $("camMeta");
+      const noteEl = $("camNote");
+      const meetEl = $("camMeetLink");
+      const snoozeBtn = $("camSnoozeBtn");
+      if (!$("classAlertModal") || !badge || !titleEl || !metaEl) return;
+
+      if (ev.isTest) {
+        badge.className = "badge badge-info";
+        badge.textContent = `TESTE • ${formatAlertCountdown30(diffMin)}`;
+      } else if (diffMin <= 0.5) {
+        badge.className = "badge badge-ok";
+        badge.textContent = formatAlertCountdown30(diffMin);
+      } else {
+        badge.className = "badge badge-warn";
+        badge.textContent = formatAlertCountdown30(diffMin);
+      }
+      titleEl.textContent = ev.title;
+      metaEl.innerHTML = `<strong>${esc(formatAlertEventMeta30(ev) || "Em breve")}</strong><br><span class="muted-sm">${ev.meetUrl ? "Link do Google Meet disponível — pronto para entrar." : "Sem link do Meet anexado a este evento."}</span>`;
+
+      if (ev.isTest) {
+        noteEl.textContent = "Este é apenas um alerta de teste para conferir o pop-up, o som e a notificação do navegador.";
+        noteEl.classList.remove("hidden");
+        snoozeBtn.classList.add("hidden");
+        meetEl.href = "#";
+        meetEl.dataset.isTest = "1";
+        meetEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+        snoozeBtn.classList.remove("hidden");
+        meetEl.dataset.isTest = "0";
+        if (ev.meetUrl) {
+          meetEl.href = ev.meetUrl;
+          meetEl.classList.remove("hidden");
+        } else {
+          meetEl.href = "#";
+          meetEl.classList.add("hidden");
+        }
+      }
+      $("classAlertModal").classList.remove("hidden");
+    }
+
+    function closeClassAlertModal30(markDismissed = false) {
+      if (markDismissed && alert30ModalEvent && !alert30ModalEvent.isTest) {
+        const dismissed = readAlertMap30("dismissed_v1");
+        dismissed[alert30ModalEvent.key] = Date.now();
+        writeAlertMap30("dismissed_v1", dismissed);
+      }
+      alert30ModalEvent = null;
+      $("classAlertModal")?.classList.add("hidden");
+    }
+
+    function renderClassAlertBanner30(ev, diffMin) {
+      const ban = $("classAlertBanner");
+      if (!ban) return;
+      if (!ev) {
+        ban.classList.add("hidden");
+        return;
+      }
+      const bannerOff = readAlertMap30("banner_off_v1");
+      if (bannerOff[ev.key]) {
+        ban.classList.add("hidden");
+        return;
+      }
+      $("cabTitle").textContent = `${formatAlertCountdown30(diffMin)} — ${ev.title}`;
+      $("cabSub").textContent = formatAlertEventMeta30(ev);
+      const meetEl = $("cabMeetLink");
+      if (ev.meetUrl) {
+        meetEl.href = ev.meetUrl;
+        meetEl.classList.remove("hidden");
+      } else {
+        meetEl.href = "#";
+        meetEl.classList.add("hidden");
+      }
+      ban.classList.remove("hidden");
+    }
+
+    function hideClassAlertUI30() {
+      alert30ActiveEvent = null;
+      $("classAlertBanner")?.classList.add("hidden");
+      if (alert30ModalEvent && !alert30ModalEvent.isTest) {
+        closeClassAlertModal30(false);
+      }
+    }
+
+    
+    function collectAlertEvents30() {
+      if (!Array.isArray(upcomingClasses) || !upcomingClasses.length) return [];
+      const list = [];
+      for (const cls of upcomingClasses) {
+        if (!cls) continue;
+        let startMs = cls.startIso ? new Date(cls.startIso).getTime() : NaN;
+        if (!Number.isFinite(startMs) && cls.date && /^\d{2}:\d{2}$/.test(String(cls.start || ""))) {
+          const { y, m, d } = parseISO(cls.date);
+          const [hh, mm] = String(cls.start).split(":").map(Number);
+          startMs = new Date(y, m - 1, d, hh, mm, 0).getTime();
+        }
+        if (!Number.isFinite(startMs)) continue;
+        const title = String(cls.title || "Sua aula começa em breve").trim();
+        list.push({
+          key: `${cls.date || ""}_${cls.start || ""}_${title.slice(0, 60)}`,
+          title,
+          dateIso: cls.date || "",
+          start: String(cls.start || "").trim(),
+          end: String(cls.end || "").trim(),
+          meetUrl: safeMeetUrl(cls.meetLink),
+          startMs,
+          isTest: false
+        });
+      }
+      return list;
+    }
+
+
+    function checkClassAlerts30() {
+      if (!auth.currentUser || $("viewStudent").classList.contains("hidden") || $("agendaContent").classList.contains("hidden")) { hideClassAlertUI30(); return; }
+      const events = collectAlertEvents30();
+      const now = Date.now();
+      const candidates = [];
+      for (const ev of events) {
+        const diffMin = (ev.startMs - now) / 60000;
+        if (diffMin >= -ALERT30_GRACE_MIN && diffMin <= ALERT30_LEAD_MIN) {
+          candidates.push({ ev, diffMin });
+        }
+      }
+      if (!candidates.length) {
+        hideClassAlertUI30();
+        return;
+      }
+      // Prioriza aulas que ainda vão começar (menor diffMin > 0), depois as já iniciadas recentemente
+      candidates.sort((a, b) => {
+        const aUp = a.diffMin > 0 ? 0 : 1;
+        const bUp = b.diffMin > 0 ? 0 : 1;
+        if (aUp !== bUp) return aUp - bUp;
+        return aUp === 0 ? (a.diffMin - b.diffMin) : (b.diffMin - a.diffMin);
+      });
+      const chosen = candidates[0];
+      alert30ActiveEvent = chosen.ev;
+      renderClassAlertBanner30(chosen.ev, chosen.diffMin);
+
+      // Mantém contagem regressiva viva se o modal desta aula já estiver aberto
+      if (alert30ModalEvent && !alert30ModalEvent.isTest && alert30ModalEvent.key === chosen.ev.key && !$("classAlertModal").classList.contains("hidden")) {
+        const b = $("camBadge");
+        if (b) {
+          b.textContent = formatAlertCountdown30(chosen.diffMin);
+          b.className = `badge ${chosen.diffMin <= 0.5 ? "badge-ok" : "badge-warn"}`;
+        }
+        return;
+      }
+
+      const dismissed = readAlertMap30("dismissed_v1");
+      const snooze = readAlertMap30("snooze_v1");
+      const notified = readAlertMap30("notif_v1");
+      const snoozeUntil = Number(snooze[chosen.ev.key] || 0);
+      const canPopup = (chosen.diffMin > 0 || (snoozeUntil > 0 && now >= snoozeUntil && chosen.diffMin > -5));
+
+      if (canPopup && !dismissed[chosen.ev.key] && now >= snoozeUntil) {
+        openClassAlertModal30(chosen.ev, chosen.diffMin);
+        if (!notified[chosen.ev.key]) {
+          notified[chosen.ev.key] = now;
+          writeAlertMap30("notif_v1", notified);
+          sendBrowserNotification30(chosen.ev, chosen.diffMin);
+          playAlertChime30();
+        }
+      }
+    }
+
+    // Bind controles de alerta 30 min
+    const chkSound30 = $("chkAlertSound");
+    if (chkSound30) {
+      chkSound30.checked = localStorage.getItem(ALERT30_PREFIX + "sound_v1") !== "0";
+      chkSound30.addEventListener("change", () => {
+        localStorage.setItem(ALERT30_PREFIX + "sound_v1", chkSound30.checked ? "1" : "0");
+        if (chkSound30.checked) { unlockAlertAudio30(); showToast("Som suave ativado para o alerta de 30 min."); }
+      });
+    }
+
+    $("btnEnableClassAlerts")?.addEventListener("click", async () => {
+      unlockAlertAudio30();
+      if (!("Notification" in window)) {
+        showToast("Seu navegador não suporta notificações do sistema; o pop-up na página seguirá ativo.");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        showToast("Notificações já estão ativas neste navegador!");
+        return;
+      }
+      if (Notification.permission === "denied") {
+        alert("As notificações estão bloqueadas para este site.\n\nPara liberar, clique no ícone de cadeado/ajustes ao lado do endereço do site no navegador, altere 'Notificações' para 'Permitir' e recarregue a página.");
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        syncAlertUi30();
+        if (perm === "granted") {
+          showToast("Notificações do navegador ativadas!");
+        } else {
+          showToast("Permissão não concedida — o pop-up visual na página continua funcionando.");
+        }
+      } catch {
+        showToast("Não foi possível solicitar permissão de notificação neste navegador.");
+      }
+    });
+
+    $("btnTestClassAlert")?.addEventListener("click", () => {
+      unlockAlertAudio30();
+      const d = new Date(Date.now() + 25 * 60 * 1000);
+      const st = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      const endD = new Date(d.getTime() + 60 * 60 * 1000);
+      const en = `${String(endD.getHours()).padStart(2, "0")}:${String(endD.getMinutes()).padStart(2, "0")}`;
+      const evTest = {
+        key: "__test__",
+        title: "Sua aula de inglês (Teste)",
+        dateIso: toISO(d.getFullYear(), d.getMonth() + 1, d.getDate()),
+        start: st,
+        end: en,
+        meetUrl: "https://meet.google.com/",
+        startMs: d.getTime(),
+        isTest: true
+      };
+      openClassAlertModal30(evTest, 25);
+      sendBrowserNotification30(evTest, 25);
+      playAlertChime30();
+    });
+
+    $("camMeetLink")?.addEventListener("click", (e) => {
+      if ($("camMeetLink").dataset.isTest === "1") {
+        e.preventDefault();
+        showToast("Link do Google Meet simulado (apenas teste).");
+        closeClassAlertModal30(false);
+      }
+    });
+    $("camDismissBtn")?.addEventListener("click", () => closeClassAlertModal30(true));
+    $("camCloseX")?.addEventListener("click", () => closeClassAlertModal30(true));
+    $("camSnoozeBtn")?.addEventListener("click", () => {
+      if (alert30ModalEvent && !alert30ModalEvent.isTest) {
+        const snooze = readAlertMap30("snooze_v1");
+        const notified = readAlertMap30("notif_v1");
+        snooze[alert30ModalEvent.key] = Date.now() + ALERT30_SNOOZE_MIN * 60 * 1000;
+        delete notified[alert30ModalEvent.key];
+        writeAlertMap30("snooze_v1", snooze);
+        writeAlertMap30("notif_v1", notified);
+        showToast(`Ok! Vou lembrar novamente em ${ALERT30_SNOOZE_MIN} min.`);
+      }
+      closeClassAlertModal30(false);
+    });
+    $("classAlertModal")?.addEventListener("click", (e) => {
+      if (e.target === $("classAlertModal")) closeClassAlertModal30(true);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && $("classAlertModal") && !$("classAlertModal").classList.contains("hidden")) {
+        closeClassAlertModal30(true);
+      }
+    });
+    $("cabOpenModal")?.addEventListener("click", () => {
+      if (!alert30ActiveEvent) return;
+      const diffMin = (alert30ActiveEvent.startMs - Date.now()) / 60000;
+      openClassAlertModal30(alert30ActiveEvent, diffMin);
+    });
+    $("cabDismiss")?.addEventListener("click", () => {
+      if (alert30ActiveEvent && !alert30ActiveEvent.isTest) {
+        const bannerOff = readAlertMap30("banner_off_v1");
+        bannerOff[alert30ActiveEvent.key] = Date.now();
+        writeAlertMap30("banner_off_v1", bannerOff);
+        const dismissed = readAlertMap30("dismissed_v1");
+        dismissed[alert30ActiveEvent.key] = Date.now();
+        writeAlertMap30("dismissed_v1", dismissed);
+      }
+      $("classAlertBanner")?.classList.add("hidden");
+    });
+
+    syncAlertUi30();
+    if (!window._lkAlert30Timer) {
+      window._lkAlert30Timer = setInterval(checkClassAlerts30, 25000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) checkClassAlerts30();
+      });
+      window.addEventListener("focus", checkClassAlerts30);
+    }
+
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       $("topUserEmail").classList.toggle("hidden", !user);
       $("btnLogout").classList.toggle("hidden", !user);
 
       if (!user) {
+        hideClassAlertUI30();
         setOnlyView("viewLogin");
         return;
       }
