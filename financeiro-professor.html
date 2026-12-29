@@ -816,6 +816,108 @@
       body.printing-receipt .rc-top { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; }
       body.printing-receipt .rc-top-spacer { display: block !important; }
     }
+
+    /* === MÓDULO TRADUÇÕES & PARCELAS === */
+    .consol-bar {
+      background: linear-gradient(135deg, #f0f5ff 0%, #f8faff 100%);
+      border: 1px solid #cddaf2;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      font-size: 0.87rem;
+    }
+    .consol-metrics { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+    .consol-item strong { color: var(--primary); font-size: 0.96rem; }
+    .consol-total strong { color: var(--ok-text); font-size: 1.02rem; }
+    .tr-mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #f3f6fb;
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 12px;
+    }
+    .tr-mode-btn {
+      flex: 1 1 170px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .tr-mode-btn.active {
+      background: #fff;
+      color: var(--primary);
+      border-color: #d0dbef;
+      box-shadow: 0 2px 6px rgba(20,44,92,0.06);
+    }
+    .tr-calc-box {
+      background: #f4f8ff;
+      border: 1px solid #c9daf6;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .tr-inst-card {
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .tr-inst-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tr-inst-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.9fr 0.9fr 0.9fr;
+      gap: 8px;
+      align-items: end;
+    }
+    .tr-inst-paid-row {
+      display: grid;
+      grid-template-columns: 0.9fr 0.9fr 1.6fr;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #d6dfee;
+    }
+    .tr-counter-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .tr-counter-pill {
+      background: #f4f6fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+    }
+    .tr-counter-pill strong { color: var(--primary); }
+    .badge-trad { background: #ede9fe; color: #5b21b6; }
+    @media (max-width: 780px) {
+      .tr-inst-grid, .tr-inst-paid-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .tr-inst-grid, .tr-inst-paid-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -898,6 +1000,7 @@
     <section>
       <div class="pill-tabs">
         <button class="pill-tab active" data-tab="tabPayments" type="button">Mensalidades &amp; Pacotes</button>
+        <button class="pill-tab" data-tab="tabTranslations" type="button">🌐 Traduções</button>
         <button class="pill-tab" data-tab="tabReceipts" type="button">🧾 Recibos <span id="tabRecQueueBadge" class="badge badge-ok hidden" style="margin-left:5px;">0</span></button>
         <button class="pill-tab" data-tab="tabImport" type="button">Importar Extrato</button>
         <button class="pill-tab" data-tab="tabBilling" type="button">Alunos & Regras</button>
@@ -923,6 +1026,18 @@
           <div class="card" style="margin-bottom:0;">
             <div class="stat-label">Cobranças lançadas</div>
             <div id="pmStatCount" class="stat-val">0</div>
+          </div>
+        </div>
+
+        <div id="consolBar" class="consol-bar">
+          <div class="consol-metrics">
+            <span class="consol-item">📚 Aulas recebidas (<span id="consolMonthLbl">—</span>): <strong id="consolClassesVal">R$ 0,00</strong></span>
+            <span class="consol-item">🌐 Traduções recebidas: <strong id="consolTradVal">R$ 0,00</strong></span>
+            <span class="consol-item consol-total">💰 Total Geral do mês: <strong id="consolTotalVal">R$ 0,00</strong></span>
+          </div>
+          <div class="toolbar-group">
+            <button id="btnGoTranslations" class="btn btn-sm" type="button">Abrir Traduções →</button>
+            <button id="btnExportConsolidatedCsv" class="btn btn-sm" type="button">CSV Consolidado</button>
           </div>
         </div>
 
@@ -987,6 +1102,135 @@
         </div>
       </div>
 
+      <!-- TAB: TRADUÇÕES (EXCLUSIVO PROFESSOR — PF/PJ SEPARADO DE ALUNOS) -->
+      <div id="tabTranslations" class="hidden">
+        <div id="trRulesWarn" class="alert alert-warn hidden no-print"></div>
+
+        <div class="grid-stats">
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">Recebido em Traduções</div>
+            <div id="trStatReceived" class="stat-val ok">R$ 0,00</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">A receber / Sinais pend.</div>
+            <div id="trStatPending" class="stat-val warn">R$ 0,00</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">Em orçto. / Andamento</div>
+            <div id="trStatPipeline" class="stat-val">R$ 0,00</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="stat-label">Projetos no filtro</div>
+            <div id="trStatCount" class="stat-val">0</div>
+          </div>
+        </div>
+
+        <div class="action-bar no-print">
+          <div class="sub-tabs" style="margin-bottom:0;">
+            <button class="sub-tab active" data-tr-sub="trSubJobs" type="button">Serviços &amp; Orçamentos</button>
+            <button class="sub-tab" data-tr-sub="trSubClients" type="button">Clientes de Tradução (PF/PJ)</button>
+          </div>
+          <div class="action-group">
+            <button id="btnNewTrClientTop" class="btn btn-sm" type="button">+ Novo Cliente</button>
+            <button id="btnNewTranslation" class="btn btn-primary btn-sm" type="button">+ Nova Tradução / Orçamento</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB: SERVIÇOS & ORÇAMENTOS -->
+        <div id="trSubJobs">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2>Serviços de Tradução &amp; Interpretação</h2>
+                <p class="card-sub" style="margin-bottom:0;">100% separado de alunos. Suporta tradução escrita (por palavra, lauda ou fechada), revisão e consecutiva/simultânea (por hora), com pagamento único ou dividido em parcelas (sinal + saldo) e recibos na série <code>TRAD-AAAA-XXXX</code>.</p>
+              </div>
+              <div class="toolbar-group">
+                <input id="trMonth" class="input" type="month" style="width:160px;" />
+                <button id="btnTrMonthAll" class="btn btn-sm" type="button" title="Alternar entre mês específico e todos os períodos">Todos</button>
+                <button id="btnExportTrCsv" class="btn btn-sm" type="button">Exportar CSV</button>
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-top:8px;">
+              <div class="toolbar-group">
+                <input id="trSearch" class="input" type="search" placeholder="Buscar cliente, título, idiomas..." style="width:230px;" />
+                <select id="trFilterStatus" class="input" style="width:175px;">
+                  <option value="all">Todos os status</option>
+                  <option value="orcamento">Orçamento</option>
+                  <option value="aprovado">Aprovado / Em andamento</option>
+                  <option value="entregue">Entregue</option>
+                  <option value="pago">Pago</option>
+                  <option value="cancelado">Cancelado</option>
+                </select>
+                <select id="trFilterType" class="input" style="width:210px;">
+                  <option value="all">Todos os tipos</option>
+                  <option value="escrita_palavra">Escrita (por palavra)</option>
+                  <option value="escrita_lauda">Escrita (por lauda)</option>
+                  <option value="escrita_fechada">Escrita (valor fechado)</option>
+                  <option value="revisao">Revisão / Edição</option>
+                  <option value="consecutiva_hora">Consecutiva / Interp. (hora)</option>
+                  <option value="simultanea">Simultânea (hora/diária)</option>
+                  <option value="legendagem">Legendagem / Transcrição</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Cliente / Projeto</th>
+                    <th>Tipo / Idiomas</th>
+                    <th>Total / Parcelas</th>
+                    <th>Prazo / Comp.</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="trJobsBody">
+                  <tr><td colspan="6" class="muted-sm">Nenhum serviço de tradução cadastrado ainda.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB: CLIENTES DE TRADUÇÃO -->
+        <div id="trSubClients" class="hidden">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2>Clientes de Tradução (PF / PJ)</h2>
+                <p class="card-sub" style="margin-bottom:0;">Cadastro exclusivo para traduções (não aparece em Alunos nem no portal de estudantes). Salve apelidos PIX para a importação do PicPay PJ reconhecer automaticamente.</p>
+              </div>
+              <div class="toolbar-group">
+                <input id="trClientSearch" class="input" type="search" placeholder="Buscar nome, CPF/CNPJ, e-mail..." style="width:240px;" />
+                <button id="btnNewTrClient" class="btn btn-primary btn-sm" type="button">+ Cadastrar Cliente</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Cliente / Razão Social</th>
+                    <th>PF/PJ &amp; Documento</th>
+                    <th>Contato</th>
+                    <th>Apelidos PIX</th>
+                    <th>Projetos</th>
+                    <th style="text-align:right;">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="trClientsBody">
+                  <tr><td colspan="6" class="muted-sm">Nenhum cliente de tradução cadastrado ainda.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- TAB RECIBOS (INTEGRADA AO FINANCEIRO) -->
       <div id="tabReceipts" class="hidden">
         <div id="recRulesWarn" class="alert alert-warn hidden no-print"></div>
@@ -1039,10 +1283,11 @@
               </div>
               <div class="toolbar-group">
                 <input id="recSearch" class="input" type="search" placeholder="Buscar aluno, nº ou CPF..." style="width:220px;" />
-                <select id="recFilterType" class="input" style="width:175px;">
+                <select id="recFilterType" class="input" style="width:190px;">
                   <option value="all">Todos</option>
-                  <option value="mensalidade">Mensalidade</option>
-                  <option value="pacote_avulso">Pacote avulso</option>
+                  <option value="mensalidade">Mensalidade (REC)</option>
+                  <option value="pacote_avulso">Pacote avulso (REC)</option>
+                  <option value="traducao">Tradução (TRAD)</option>
                   <option value="cancelado">Cancelados</option>
                   <option value="teste">Somente testes</option>
                 </select>
@@ -1086,7 +1331,12 @@
               </div>
             </div>
 
-            <div class="field-row">
+            <div class="tr-mode-switch">
+              <button id="btnRcModeClass" class="tr-mode-btn active" type="button">📚 Aula (Série REC-AAAA-XXXX)</button>
+              <button id="btnRcModeTrad" class="tr-mode-btn" type="button">🌐 Tradução (Série TRAD-AAAA-XXXX)</button>
+            </div>
+
+            <div id="rcClassSelectWrap" class="field-row">
               <div class="field">
                 <label class="fl" for="rcSelStudent">1. Aluno(a)</label>
                 <select id="rcSelStudent" class="input">
@@ -1097,6 +1347,21 @@
                 <label class="fl" for="rcSelPayment">2. Cobrança / Pacote vinculado</label>
                 <select id="rcSelPayment" class="input" disabled>
                   <option value="">— Selecione um aluno primeiro —</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="rcTradSelectWrap" class="field-row hidden">
+              <div class="field">
+                <label class="fl" for="rcSelTrClient">1. Cliente de Tradução (PF/PJ)</label>
+                <select id="rcSelTrClient" class="input">
+                  <option value="">— Todos os clientes —</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="fl" for="rcSelTrInstallment">2. Serviço / Parcela vinculada</label>
+                <select id="rcSelTrInstallment" class="input">
+                  <option value="">— Selecione serviço/parcela —</option>
                 </select>
               </div>
             </div>
@@ -1183,7 +1448,7 @@
                 <label class="check-item"><input id="rcChkUpperPayer" type="checkbox" checked /> <span class="muted-sm">Nome em MAIÚSCULAS</span></label>
                 <label class="check-item"><input id="rcChkShowSig" type="checkbox" checked /> <span class="muted-sm">Exibir assinatura</span></label>
                 <label class="check-item"><input id="rcChkShowNfseFoot" type="checkbox" checked /> <span class="muted-sm">Rodapé NFS-e</span></label>
-                <label class="check-item" title="Usa numeração TEST-XXXX sem consumir a numeração oficial REC-AAAA-XXXX"><input id="rcChkIsTest" type="checkbox" /> <span class="badge badge-warn">Recibo de teste</span></label>
+                <label class="check-item" title="Usa numeração TEST-XXXX sem consumir REC-AAAA-XXXX nem TRAD-AAAA-XXXX"><input id="rcChkIsTest" type="checkbox" /> <span class="badge badge-warn">Recibo de teste</span></label>
               </div>
               <div class="action-group">
                 <button id="btnRcNewMode" class="btn btn-sm hidden" type="button">Voltar p/ modo emissão</button>
@@ -1317,7 +1582,7 @@
                 <div class="field"><label class="fl" for="rcCfgCity">Cidade (data do recibo)</label><input id="rcCfgCity" class="input" type="text" /></div>
               </div>
               <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-              <h3>Padrões fiscais (NFS-e)</h3>
+              <h3>Padrões fiscais — Aulas (NFS-e)</h3>
               <div class="field-row-3">
                 <div class="field"><label class="fl" for="rcCfgNfseCtn">Código Tributação Nacional</label><input id="rcCfgNfseCtn" class="input" type="text" /></div>
                 <div class="field"><label class="fl" for="rcCfgNfseNbs">Código NBS</label><input id="rcCfgNfseNbs" class="input" type="text" /></div>
@@ -1327,6 +1592,25 @@
                 <div class="field"><label class="fl" for="rcCfgServicePrefix">Descrição base (recibo)</label><input id="rcCfgServicePrefix" class="input" type="text" /></div>
                 <div class="field"><label class="fl" for="rcCfgNfsePrefix">Descrição base (NFS-e)</label><input id="rcCfgNfsePrefix" class="input" type="text" /></div>
               </div>
+              <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+              <h3 style="color:#5b21b6;">Padrões fiscais — Traduções (NFS-e Nacional &amp; Recibo)</h3>
+              <p class="muted-sm" style="margin:4px 0 10px;">Pré-preenchido com <strong>CTN 17.02.05</strong> (item 17.02 da LC 116/2003) e <strong>NBS 1.1411.00.00</strong> — confirme a correspondência vigente na tabela oficial e no Painel de Códigos NBS do MDIC antes de emitir a nota.</p>
+              <div class="field-row-3">
+                <div class="field"><label class="fl" for="rcCfgTrNfseCtn">CTN (Tradução)</label><input id="rcCfgTrNfseCtn" class="input" type="text" placeholder="17.02.05" /></div>
+                <div class="field"><label class="fl" for="rcCfgTrNfseNbs">Código NBS (Tradução)</label><input id="rcCfgTrNfseNbs" class="input" type="text" placeholder="1.1411.00.00" /></div>
+                <div class="field"><label class="fl" for="rcCfgTrNfseLocal">Local da Prestação (Tradução)</label><input id="rcCfgTrNfseLocal" class="input" type="text" placeholder="Rio de Janeiro / RJ" /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label class="fl" for="rcCfgTrServicePrefix">Descrição base (recibo de tradução)</label><input id="rcCfgTrServicePrefix" class="input" type="text" placeholder="serviços de tradução" /></div>
+                <div class="field"><label class="fl" for="rcCfgTrNfsePrefix">Descrição base (NFS-e de tradução)</label><input id="rcCfgTrNfsePrefix" class="input" type="text" placeholder="Serviços de tradução" /></div>
+              </div>
+
+              <div class="tr-counter-box" style="margin-bottom:14px;">
+                <div class="tr-counter-pill">📚 Próximo Aulas: <strong id="rcNextSeqRec">—</strong></div>
+                <div class="tr-counter-pill">🌐 Próximo Traduções: <strong id="rcNextSeqTrad">—</strong></div>
+                <div class="tr-counter-pill">🧪 Próximo TESTE: <strong id="rcNextSeqTest">—</strong></div>
+              </div>
+
               <div class="action-group" style="margin-top:8px;">
                 <button id="btnRcSaveSettings" class="btn btn-primary btn-sm" type="submit">Salvar dados padrão da LK</button>
                 <span id="rcCfgSaveInfo" class="muted-sm"></span>
@@ -2038,6 +2322,260 @@
     </div>
   </div>
 
+  <!-- MODAL: CLIENTE DE TRADUÇÃO (PF/PJ) -->
+  <div id="trClientModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:720px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="trClientModalTitle" style="color:var(--primary); font-size:1.12rem;">Novo Cliente de Tradução</h2>
+          <p class="muted-sm">Cadastro exclusivo para traduções (separado de alunos).</p>
+        </div>
+        <button id="btnCloseTrClient" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <form id="trClientForm">
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="trcPersonType">Tipo de pessoa</label>
+            <select id="trcPersonType" class="input">
+              <option value="PJ">PJ — Empresa</option>
+              <option value="PF">PF — Pessoa Física</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="fl" for="trcTaxId">CPF / CNPJ <span id="trcDocBadge" class="badge hidden" style="margin-left:6px;"></span></label>
+            <input id="trcTaxId" class="input" type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0001-00" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="trcName">Nome completo / Razão Social *</label>
+            <input id="trcName" class="input" type="text" required placeholder="Ex.: Empresa XYZ Ltda. ou Maria Silva" />
+          </div>
+          <div class="field">
+            <label class="fl" for="trcContactName">Pessoa de contato / Nome fantasia</label>
+            <input id="trcContactName" class="input" type="text" placeholder="Ex.: Nome do contato (Eventos)" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="trcEmail">E-mail</label>
+            <input id="trcEmail" class="input" type="email" placeholder="contato@empresa.com.br" />
+          </div>
+          <div class="field">
+            <label class="fl" for="trcPhone">WhatsApp / Telefone</label>
+            <input id="trcPhone" class="input" type="tel" placeholder="(21) 99999-9999" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="fl" for="trcAliases">Nomes / Apelidos PIX reconhecidos no extrato PicPay PJ <span class="muted-sm">(separe por vírgula)</span></label>
+          <input id="trcAliases" class="input" type="text" placeholder="Ex.: NOME NO BANCO, RAZAO SOCIAL" />
+        </div>
+        <div class="field">
+          <label class="fl" for="trcNotes">Observações internas</label>
+          <textarea id="trcNotes" class="input" rows="2" placeholder="Ex.: emite nota no encerramento, paga em até 30 dias..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <button id="btnDeleteTrClient" class="btn btn-sm btn-danger hidden" type="button">Excluir cliente</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button id="btnCancelTrClient" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnSaveTrClient" class="btn btn-primary btn-sm" type="submit">Salvar cliente</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SERVIÇO DE TRADUÇÃO / ORÇAMENTO + PARCELAS -->
+  <div id="trModal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2 id="trModalTitle" style="color:var(--primary); font-size:1.15rem;">Nova Tradução / Orçamento</h2>
+          <p class="muted-sm">Calcule o valor, divida em parcelas (ex.: 25% + 75% ou 50% + 50%) e emita recibo TRAD por parcela paga.</p>
+        </div>
+        <button id="btnCloseTrModal" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <form id="trForm">
+        <div class="field-row">
+          <div class="field">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <label class="fl" for="trClientSelect" style="margin:0;">Cliente de Tradução *</label>
+              <button id="btnTrQuickAddClient" class="btn btn-xs" type="button">+ Novo cliente</button>
+            </div>
+            <select id="trClientSelect" class="input" required>
+              <option value="">— Selecione um cliente —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="fl" for="trStatus">Status do serviço</label>
+            <select id="trStatus" class="input">
+              <option value="orcamento">Orçamento (proposta enviada)</option>
+              <option value="aprovado">Aprovado / Em andamento</option>
+              <option value="entregue">Entregue (aguardando saldo/nota)</option>
+              <option value="pago">Pago (quitado)</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row-3">
+          <div class="field">
+            <label class="fl" for="trServiceType">Tipo de serviço *</label>
+            <select id="trServiceType" class="input">
+              <option value="escrita_palavra">Escrita (por palavra)</option>
+              <option value="escrita_lauda">Escrita (por lauda)</option>
+              <option value="escrita_fechada">Escrita (valor fechado)</option>
+              <option value="revisao">Revisão / Edição</option>
+              <option value="consecutiva_hora">Consecutiva / Interp. (por hora)</option>
+              <option value="simultanea">Simultânea (hora / diária)</option>
+              <option value="legendagem">Legendagem / Transcrição</option>
+              <option value="outro">Outro serviço</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="fl" for="trLangPair">Par de idiomas</label>
+            <input id="trLangPair" class="input" type="text" list="trLangPairList" placeholder="Ex.: Inglês → Português" />
+            <datalist id="trLangPairList">
+              <option value="Inglês → Português"></option>
+              <option value="Português → Inglês"></option>
+              <option value="Inglês → Espanhol"></option>
+              <option value="Espanhol → Inglês"></option>
+              <option value="Português → Espanhol"></option>
+              <option value="Espanhol → Português"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label class="fl" for="trCompetence">Competência (ref. relatório)</label>
+            <input id="trCompetence" class="input" type="month" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="fl" for="trTitle">Título / Referência curta *</label>
+            <input id="trTitle" class="input" type="text" required placeholder="Ex.: Resumo TCC / Contratos / Visita Técnica" />
+          </div>
+          <div class="field">
+            <label class="fl" for="trDeliveryDate">Prazo de entrega / Data do evento</label>
+            <input id="trDeliveryDate" class="input" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl" for="trFilesDesc">Arquivos / Escopo / Observações para proposta e recibo</label>
+          <textarea id="trFilesDesc" class="input" rows="2" placeholder="Lista de arquivos, local/data do evento ou escopo detalhado..."></textarea>
+        </div>
+
+        <div class="tr-calc-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="color:var(--primary); font-size:0.88rem;">🧮 Cálculo do Valor Total</strong>
+            <label class="check-item" style="margin:0;"><input id="trAutoCalc" type="checkbox" checked /> <span class="muted-sm">Calcular automaticamente</span></label>
+          </div>
+
+          <div id="trCalcWordWrap" class="field-row-3">
+            <div class="field" style="margin-bottom:0;">
+              <label class="fl" id="trQtyLabel" for="trQuantity">Nº de palavras</label>
+              <input id="trQuantity" class="input" type="number" min="0" step="1" value="0" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label class="fl" id="trUnitRateLabel" for="trUnitRate">Valor / palavra (R$)</label>
+              <input id="trUnitRate" class="input" type="number" min="0" step="0.01" value="0.12" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label class="fl" for="trTotalAmount">Valor Total (R$) *</label>
+              <input id="trTotalAmount" class="input" type="number" min="0" step="0.01" value="0.00" required />
+            </div>
+          </div>
+
+          <div id="trCalcHourWrap" class="hidden" style="margin-top:8px;">
+            <div class="field-row-3" style="margin-bottom:8px;">
+              <div class="field" style="margin-bottom:0;">
+                <label class="fl" for="trMinHours">Franquia mínima (h)</label>
+                <input id="trMinHours" class="input" type="number" min="0" step="0.5" value="2" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label class="fl" for="trMinHoursVal">Valor da franquia (R$)</label>
+                <input id="trMinHoursVal" class="input" type="number" min="0" step="0.01" value="1200.00" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label class="fl" for="trExtraHourRate">Hora extra / fração (R$)</label>
+                <input id="trExtraHourRate" class="input" type="number" min="0" step="0.01" value="600.00" />
+              </div>
+            </div>
+            <div class="field-row" style="align-items:end;">
+              <div class="field" style="margin-bottom:0;">
+                <label class="fl" for="trTotalHours">Carga horária total (h)</label>
+                <input id="trTotalHours" class="input" type="number" min="0" step="0.25" value="8" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label class="check-item" style="padding-bottom:8px;"><input id="trCeilFraction" type="checkbox" checked /> <span class="muted-sm">Fração de hora conta como hora extra cheia</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div id="trCalcHint" class="muted-sm" style="margin-top:8px;"></div>
+        </div>
+
+        <div style="border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="color:var(--primary); font-size:0.88rem;">💳 Condição de Pagamento &amp; Parcelas</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-xs" type="button" data-tr-split="100">Único (100%)</button>
+              <button class="btn btn-xs" type="button" data-tr-split="25,75">25% + 75%</button>
+              <button class="btn btn-xs" type="button" data-tr-split="50,50">50% + 50%</button>
+              <button class="btn btn-xs" type="button" data-tr-split="30,70">30% + 70%</button>
+              <button id="btnTrAddInstallment" class="btn btn-xs btn-ok" type="button">+ Parcela</button>
+            </div>
+          </div>
+          <div id="trInstallmentsList"></div>
+          <div id="trInstSumAlert" class="muted-sm" style="margin-top:6px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnDeleteTr" class="btn btn-sm btn-danger hidden" type="button">Excluir serviço</button>
+            <button id="btnTrOpenQuoteFromEdit" class="btn btn-sm hidden" type="button">Gerar texto Orçamento</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button id="btnCancelTr" class="btn btn-sm" type="button">Cancelar</button>
+            <button id="btnSaveTr" class="btn btn-primary btn-sm" type="submit">Salvar serviço</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GERADOR DE TEXTO DE ORÇAMENTO (WHATSAPP / E-MAIL) -->
+  <div id="trQuoteModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-head">
+        <div>
+          <h2 style="color:var(--primary); font-size:1.12rem;">Texto de Orçamento / Cobrança</h2>
+          <p class="muted-sm">Pronto para colar no WhatsApp ou enviar por e-mail.</p>
+        </div>
+        <button id="btnCloseTrQuote" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <div class="field">
+        <label class="fl" for="trqSubject">Assunto (E-mail)</label>
+        <input id="trqSubject" class="input" type="text" readonly />
+      </div>
+      <div class="field">
+        <label class="fl" for="trqBody">Mensagem pronta (WhatsApp / E-mail)</label>
+        <textarea id="trqBody" class="input" rows="12" style="font-size:0.86rem; line-height:1.45;"></textarea>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnTrqCopyBody" class="btn btn-primary btn-sm" type="button">Copiar mensagem</button>
+          <button id="btnTrqCopySubject" class="btn btn-sm" type="button">Copiar assunto</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="btnTrqOpenWa" class="btn btn-ok btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
+          <a id="btnTrqOpenMail" class="btn btn-sm hidden" href="#">Abrir E-mail ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script type="module">
@@ -2113,6 +2651,18 @@
     let genPreviewItems = [];
     let receipts = [];
     let missingReceiptsAccess = false;
+    let missingReceiptsErrText = "";
+    let translationClients = [];
+    let translationClientsMap = {};
+    let translations = [];
+    let missingTranslationsAccess = false;
+    let missingTranslationsErrText = "";
+    let recCounterInfo = { year: new Date().getFullYear(), lastSeq: 0, lastTestSeq: 0 };
+    let trCounterInfo = { year: new Date().getFullYear(), lastSeq: 0 };
+    let rcEditorMode = "class"; // "class" | "translation"
+    let rcCurrentTrClientId = "";
+    let rcCurrentTranslationId = "";
+    let rcCurrentInstallmentId = "";
     const SIG_STORAGE_KEY = "lk_receipt_sig_dataurl_v1";
     const BASE_PAGE_TITLE = document.title;
     const DEFAULT_RECEIPT_CFG = {
@@ -2129,7 +2679,12 @@
       nfseNbs: "1.2205.13.00",
       nfseLocal: "Rio de Janeiro / RJ",
       servicePrefix: "aulas particulares de inglês",
-      nfsePrefix: "Aulas particulares de inglês"
+      nfsePrefix: "Aulas particulares de inglês",
+      trNfseCtn: "17.02.05",
+      trNfseNbs: "1.1411.00.00",
+      trNfseLocal: "Rio de Janeiro / RJ",
+      trServicePrefix: "serviços de tradução",
+      trNfsePrefix: "Serviços de tradução"
     };
     let receiptCfg = { ...DEFAULT_RECEIPT_CFG };
     let issuerSigDataUrl = "";
@@ -2425,15 +2980,25 @@
 
     function switchMainTab(target) {
       document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
-      ["tabPayments", "tabReceipts", "tabImport", "tabBilling", "tabCalendar", "tabSettings"].forEach((id) => {
+      ["tabPayments", "tabTranslations", "tabReceipts", "tabImport", "tabBilling", "tabCalendar", "tabSettings"].forEach((id) => {
         $(id).classList.toggle("hidden", id !== target);
       });
+      if (target === "tabTranslations") {
+        renderTranslationsTable();
+        renderTrClientsTable();
+      }
       if (target === "tabReceipts") {
         renderReceiptsQueue();
         renderReceiptsHistory();
         renderReceiptPreview();
         renderNfseCopyGrid();
       }
+    }
+    function switchTrSub(subId) {
+      document.querySelectorAll("[data-tr-sub]").forEach((b) => b.classList.toggle("active", b.dataset.trSub === subId));
+      ["trSubJobs", "trSubClients"].forEach((id) => $(id).classList.toggle("hidden", id !== subId));
+      if (subId === "trSubClients") renderTrClientsTable();
+      else renderTranslationsTable();
     }
     function switchRecSub(subId) {
       document.querySelectorAll("[data-rec-sub]").forEach((b) => b.classList.toggle("active", b.dataset.recSub === subId));
@@ -2450,6 +3015,10 @@
     document.querySelectorAll("[data-rec-sub]").forEach((btn) => {
       btn.addEventListener("click", () => switchRecSub(btn.dataset.recSub));
     });
+    document.querySelectorAll("[data-tr-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTrSub(btn.dataset.trSub));
+    });
+    $("btnGoTranslations").addEventListener("click", () => switchMainTab("tabTranslations"));
 
     // Conditional fields
     function toggleCfgDueDay() {
@@ -2507,6 +3076,9 @@
     async function loadAll() {
       try {
         missingReceiptsAccess = false;
+        missingReceiptsErrText = "";
+        missingTranslationsAccess = false;
+        missingTranslationsErrText = "";
         const [cfgSnap, profSnap, bpSnap, paySnap, calSnap] = await Promise.all([
           getDoc(doc(db, "settings", "finance")),
           getDocs(collection(db, "profiles")),
@@ -2533,29 +3105,115 @@
         }
 
         try {
-          const [rCfgSnap, rIssSnap, rColSnap] = await Promise.all([
-            getDoc(doc(db, "settings", "receiptConfig")).catch(() => null),
-            getDoc(doc(db, "settings", "receiptIssuer")).catch(() => null),
+          const [rCfgRes, rIssRes, rCntRes, rColRes] = await Promise.allSettled([
+            getDoc(doc(db, "settings", "receiptConfig")),
+            getDoc(doc(db, "settings", "receiptIssuer")),
+            getDoc(doc(db, "settings", "receiptCounter")),
             getDocs(collection(db, "receipts"))
           ]);
-          if (rCfgSnap && rCfgSnap.exists()) receiptCfg = { ...DEFAULT_RECEIPT_CFG, ...(rCfgSnap.data() || {}) };
-          if (rIssSnap && rIssSnap.exists()) issuerSigDataUrl = rIssSnap.data()?.signatureDataUrl || "";
-          receipts = rColSnap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => (Number(b.seqNumber || 0) - Number(a.seqNumber || 0)) || String(b.issueDate || "").localeCompare(String(a.issueDate || "")));
+          const recErrs = [];
+          if (rCfgRes.status === "fulfilled" && rCfgRes.value.exists()) {
+            const merged = { ...DEFAULT_RECEIPT_CFG, ...(rCfgRes.value.data() || {}) };
+            if (!merged.trNfseCtn) merged.trNfseCtn = DEFAULT_RECEIPT_CFG.trNfseCtn;
+            if (!merged.trNfseNbs) merged.trNfseNbs = DEFAULT_RECEIPT_CFG.trNfseNbs;
+            if (!merged.trNfseLocal) merged.trNfseLocal = DEFAULT_RECEIPT_CFG.trNfseLocal;
+            if (!merged.trServicePrefix) merged.trServicePrefix = DEFAULT_RECEIPT_CFG.trServicePrefix;
+            if (!merged.trNfsePrefix) merged.trNfsePrefix = DEFAULT_RECEIPT_CFG.trNfsePrefix;
+            receiptCfg = merged;
+          } else if (rCfgRes.status === "rejected") {
+            recErrs.push(`settings/receiptConfig: ${rCfgRes.reason?.code || rCfgRes.reason?.message || rCfgRes.reason}`);
+          }
+          if (rIssRes.status === "fulfilled" && rIssRes.value.exists()) {
+            issuerSigDataUrl = rIssRes.value.data()?.signatureDataUrl || "";
+          } else if (rIssRes.status === "rejected") {
+            recErrs.push(`settings/receiptIssuer: ${rIssRes.reason?.code || rIssRes.reason?.message || rIssRes.reason}`);
+          }
+          if (rCntRes.status === "fulfilled" && rCntRes.value.exists()) {
+            recCounterInfo = { year: new Date().getFullYear(), lastSeq: 0, lastTestSeq: 0, ...(rCntRes.value.data() || {}) };
+          } else if (rCntRes.status === "rejected") {
+            recErrs.push(`settings/receiptCounter: ${rCntRes.reason?.code || rCntRes.reason?.message || rCntRes.reason}`);
+          }
+          if (rColRes.status === "fulfilled") {
+            receipts = rColRes.value.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => String(b.issueDate || "").localeCompare(String(a.issueDate || "")) || (Number(b.seqNumber || 0) - Number(a.seqNumber || 0)));
+          } else {
+            recErrs.push(`receipts: ${rColRes.reason?.code || rColRes.reason?.message || rColRes.reason}`);
+            receipts = [];
+          }
+          if (recErrs.length) {
+            missingReceiptsAccess = true;
+            missingReceiptsErrText = recErrs.join(" | ");
+            console.warn("Regras de recibos com erro:", missingReceiptsErrText);
+          }
         } catch (rErr) {
           console.warn("Regras de recibos pendentes:", rErr);
           missingReceiptsAccess = true;
+          missingReceiptsErrText = `${rErr?.code || "erro"}: ${rErr?.message || rErr}`;
           receipts = [];
+        }
+
+        try {
+          const [tcRes, trRes, trCntRes] = await Promise.allSettled([
+            getDocs(collection(db, "translationClients")),
+            getDocs(collection(db, "translations")),
+            getDoc(doc(db, "settings", "translationReceiptCounter"))
+          ]);
+          const trErrs = [];
+          translationClientsMap = {};
+          if (tcRes.status === "fulfilled") {
+            translationClients = tcRes.value.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR"));
+            translationClients.forEach((c) => { translationClientsMap[c.id] = c; });
+          } else {
+            translationClients = [];
+            trErrs.push(`translationClients: ${tcRes.reason?.code || tcRes.reason?.message || tcRes.reason}`);
+          }
+          if (trRes.status === "fulfilled") {
+            translations = trRes.value.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => String(b.competence || b.deliveryDate || "").localeCompare(String(a.competence || a.deliveryDate || "")) || String(b.title || "").localeCompare(String(a.title || ""), "pt-BR"));
+          } else {
+            translations = [];
+            trErrs.push(`translations: ${trRes.reason?.code || trRes.reason?.message || trRes.reason}`);
+          }
+          if (trCntRes.status === "fulfilled" && trCntRes.value.exists()) {
+            trCounterInfo = { year: new Date().getFullYear(), lastSeq: 0, ...(trCntRes.value.data() || {}) };
+          } else if (trCntRes.status === "rejected") {
+            trErrs.push(`settings/translationReceiptCounter: ${trCntRes.reason?.code || trCntRes.reason?.message || trCntRes.reason}`);
+          }
+          if (trErrs.length) {
+            missingTranslationsAccess = true;
+            missingTranslationsErrText = trErrs.join(" | ");
+            console.warn("Regras de traduções com erro:", missingTranslationsErrText);
+          }
+        } catch (tErr) {
+          console.warn("Regras de traduções pendentes:", tErr);
+          missingTranslationsAccess = true;
+          missingTranslationsErrText = `${tErr?.code || "erro"}: ${tErr?.message || tErr}`;
+          translationClients = [];
+          translationClientsMap = {};
+          translations = [];
         }
 
         const rWarn = $("recRulesWarn");
         if (rWarn) {
           if (missingReceiptsAccess) {
-            rWarn.innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v2.txt</code> no Firebase Console (<code>exercicios-lk</code>) para ativar <code>receipts</code>, <code>settings/receiptIssuer</code> e <code>settings/receiptCounter</code>.";
+            rWarn.innerHTML = `<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v3.txt</code> no Firebase Console (projeto <strong>exercicios-lk</strong> → Firestore Database → Regras → clique em <strong>Publicar</strong>) para ativar <code>receipts</code>, <code>settings/receiptIssuer</code>, <code>settings/receiptCounter</code> e <code>settings/translationReceiptCounter</code>.<br><span class="muted-sm">Detalhe técnico: ${esc(missingReceiptsErrText || "permission-denied")}</span>`;
             rWarn.classList.remove("hidden");
           } else {
             rWarn.classList.add("hidden");
+          }
+        }
+
+        const tWarn = $("trRulesWarn");
+        if (tWarn) {
+          if (missingTranslationsAccess) {
+            tWarn.innerHTML = `<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v3.txt</code> no Firebase Console (projeto <strong>exercicios-lk</strong> → Firestore Database → Regras → clique em <strong>Publicar</strong>) para ativar <code>translations</code>, <code>translationClients</code> e <code>settings/translationReceiptCounter</code>.<br><span class="muted-sm">Detalhe técnico: ${esc(missingTranslationsErrText || "permission-denied")}</span>`;
+            tWarn.classList.remove("hidden");
+          } else {
+            tWarn.classList.add("hidden");
           }
         }
 
@@ -2563,11 +3221,16 @@
         renderCalendar();
         renderBillingTable();
         renderPaymentsTable();
+        renderTranslationsTable();
+        renderTrClientsTable();
+        populateTrClientSelects();
         populateReceiptStudentsSelect();
+        populateReceiptTrSelects();
         populateReceiptSettingsForm();
         syncReceiptSignatureUI();
         renderReceiptsQueue();
         renderReceiptsHistory();
+        renderConsolidatedBar();
         if (!rcPendingAutoOpen) {
           rcPendingAutoOpen = true;
           applyInitialTabFromUrl();
@@ -3029,6 +3692,7 @@
       $("pmStatCount").textContent = monthItems.length;
 
       renderPackageSummaryBox();
+      if (typeof renderConsolidatedBar === "function") renderConsolidatedBar();
       const filtered = monthItems
         .filter((x) => {
           const st = effectivePaymentStatus(x);
@@ -4108,13 +4772,41 @@
       if (exactKeyPay) {
         return {
           ...tx, own, refund, isNonClass,
+          linkKind: "student",
           uid: exactKeyPay.uid,
+          translationId: "",
+          installmentId: "",
           confidence: "exact",
-          reason: "Chave PicPay já importada",
+          reason: "Chave PicPay já importada (Aula)",
           state: "imported",
           targetPayId: exactKeyPay.id,
           action: "skip",
           targetMonth: exactKeyPay.competence || tx.month,
+          selected: false
+        };
+      }
+      let exactKeyTr = null;
+      for (const tr of translations) {
+        for (const inst of (tr.installments || [])) {
+          if (!inst.picpayTxKey) continue;
+          const matchKey = inst.picpayTxKey === tx.key || (txPrefix && impKeyBasePrefix(inst.picpayTxKey) === txPrefix && (!inst.picpayPayer || impNorm(inst.picpayPayer) === impNorm(tx.payerDisplay)));
+          if (matchKey) { exactKeyTr = { tr, inst }; break; }
+        }
+        if (exactKeyTr) break;
+      }
+      if (exactKeyTr) {
+        return {
+          ...tx, own, refund, isNonClass,
+          linkKind: "translation",
+          uid: "",
+          translationId: exactKeyTr.tr.id,
+          installmentId: exactKeyTr.inst.id,
+          confidence: "exact",
+          reason: `Chave PicPay já importada (Tradução: ${exactKeyTr.tr.title || ""})`,
+          state: "imported",
+          targetPayId: "",
+          action: "skip",
+          targetMonth: exactKeyTr.tr.competence || tx.month,
           selected: false
         };
       }
@@ -4180,9 +4872,34 @@
         }
       }
 
+      if (!isNonClass && m.confidence !== "exact") {
+        const tm = impMatchTranslation(tx);
+        if (tm && tm.translationId) {
+          return {
+            ...tx, own, refund, isNonClass,
+            linkKind: "translation",
+            uid: "",
+            translationId: tm.translationId,
+            installmentId: tm.installmentId,
+            confidence: tm.confidence,
+            reason: tm.reason,
+            manualLink: false,
+            isVip: false,
+            state: tm.state,
+            targetPayId: "",
+            action: tm.action,
+            targetMonth: tm.competence || tx.month,
+            selected: tm.selected
+          };
+        }
+      }
+
       return {
         ...tx, own, refund, isNonClass,
+        linkKind: uid ? "student" : "",
         uid,
+        translationId: "",
+        installmentId: "",
         confidence: m.confidence,
         reason: extraReason || m.reason,
         manualLink: false,
@@ -4226,7 +4943,7 @@
     }
 
     function impUpdateSummary() {
-      const selected = impRows.filter((r) => r.selected && r.uid && r.action !== "skip");
+      const selected = impRows.filter((r) => r.selected && r.action !== "skip" && (r.linkKind === "translation" ? Boolean(r.translationId && r.installmentId) : Boolean(r.uid)));
       const selSum = selected.reduce((a, r) => a + Number(r.amount || 0), 0);
       const cntPaid = impRows.filter((r) => r.state === "already_paid" || r.state === "imported").length;
       const cntIgn = impRows.filter((r) => r.isNonClass).length;
@@ -4248,13 +4965,25 @@
       const stFilter = $("impStatusFilter").value;
       const showIgn = $("impShowIgnored").checked;
 
-      const studentOptsBase = `<option value="">— Selecionar aluno —</option>` +
+      const trOpenOpts = [];
+      translations.forEach((tr) => {
+        if (tr.status === "cancelado") return;
+        const cl = trClientName(tr.clientId);
+        (tr.installments || []).forEach((inst) => {
+          if (inst.status !== "pending") return;
+          trOpenOpts.push(`<option value="tr:${esc(tr.id)}:${esc(inst.id)}">[TRAD] ${esc(cl)} — ${esc(tr.title)} • ${esc(inst.label)} (${formatBRL(inst.amount)})</option>`);
+        });
+      });
+      const studentOptsBase = `<option value="">— Selecionar aluno ou tradução —</option>` +
+        `<optgroup label="Alunos (Aulas)">` +
         profiles.map((p) => {
           const bp = billingMap[p.uid];
           const vip = bp?.isVip ? " ★VIP" : "";
           const stTag = (p.accountStatus || "active") === "active" ? "" : " [inativo/susp.]";
           return `<option value="${esc(p.uid)}">${esc(studentName(p.uid))}${vip}${stTag}</option>`;
-        }).join("");
+        }).join("") +
+        `</optgroup>` +
+        (trOpenOpts.length ? `<optgroup label="Traduções (Parcelas em aberto)">${trOpenOpts.join("")}</optgroup>` : "");
 
       const visibleIdx = [];
       impRows.forEach((r, idx) => {
@@ -4273,15 +5002,22 @@
           const r = impRows[idx];
           const disabledRow = r.state === "imported" || r.isNonClass;
           const rowCls = (r.isNonClass || r.state === "imported" || r.state === "already_paid") ? "imp-row-dim" : "";
-          const stuOpts = studentOptsBase.replace(`value="${esc(r.uid)}"`, `value="${esc(r.uid)}" selected`);
-          const targetPay = r.targetPayId ? payments.find((x) => x.id === r.targetPayId) : null;
-          const actionOpts = [
-            `<option value="skip"${r.action === "skip" ? " selected" : ""}>Ignorar</option>`,
-            targetPay && targetPay.status !== "paid" ? `<option value="settle"${r.action === "settle" ? " selected" : ""}>Baixar aberta</option>` : "",
-            targetPay && targetPay.status !== "paid" ? `<option value="settle_update"${r.action === "settle_update" ? " selected" : ""}>Atualizar R$ e baixar</option>` : "",
-            targetPay && targetPay.status === "paid" && !targetPay.picpayTxKey ? `<option value="update_paid"${r.action === "update_paid" ? " selected" : ""}>Atualizar Pago existente</option>` : "",
-            `<option value="create_paid"${r.action === "create_paid" ? " selected" : ""}>Lançar como Pago (novo)</option>`
-          ].join("");
+          const selVal = (r.linkKind === "translation" && r.translationId && r.installmentId) ? `tr:${r.translationId}:${r.installmentId}` : (r.uid || "");
+          const stuOpts = selVal ? studentOptsBase.replace(`value="${esc(selVal)}"`, `value="${esc(selVal)}" selected`) : studentOptsBase;
+          const targetPay = (r.linkKind !== "translation" && r.targetPayId) ? payments.find((x) => x.id === r.targetPayId) : null;
+          const actionOpts = r.linkKind === "translation"
+            ? [
+                `<option value="skip"${r.action === "skip" ? " selected" : ""}>Ignorar</option>`,
+                `<option value="settle_tr"${r.action === "settle_tr" ? " selected" : ""}>Baixar parcela tradução</option>`,
+                `<option value="settle_tr_update"${r.action === "settle_tr_update" ? " selected" : ""}>Atualizar R$ e baixar</option>`
+              ].join("")
+            : [
+                `<option value="skip"${r.action === "skip" ? " selected" : ""}>Ignorar</option>`,
+                targetPay && targetPay.status !== "paid" ? `<option value="settle"${r.action === "settle" ? " selected" : ""}>Baixar aberta</option>` : "",
+                targetPay && targetPay.status !== "paid" ? `<option value="settle_update"${r.action === "settle_update" ? " selected" : ""}>Atualizar R$ e baixar</option>` : "",
+                targetPay && targetPay.status === "paid" && !targetPay.picpayTxKey ? `<option value="update_paid"${r.action === "update_paid" ? " selected" : ""}>Atualizar Pago existente</option>` : "",
+                `<option value="create_paid"${r.action === "create_paid" ? " selected" : ""}>Lançar como Pago (novo)</option>`
+              ].join("");
 
           return `<tr class="${rowCls}">
             <td><input type="checkbox" data-imp-chk="${idx}" ${r.selected ? "checked" : ""} ${disabledRow ? "disabled" : ""} style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer;" /></td>
@@ -4435,7 +5171,8 @@
 
     $("btnImpCheckReady").addEventListener("click", () => {
       impRows.forEach((r) => {
-        if (!r.isNonClass && r.uid && r.action !== "skip" && ["match_open", "create_ready"].includes(r.state)) {
+        const hasTgt = r.linkKind === "translation" ? Boolean(r.translationId && r.installmentId) : Boolean(r.uid);
+        if (!r.isNonClass && hasTgt && r.action !== "skip" && ["match_open", "create_ready"].includes(r.state)) {
           r.selected = true;
         }
       });
@@ -4458,8 +5195,9 @@
       const t = e.target;
       if (t.dataset.impChk !== undefined) {
         const r = impRows[Number(t.dataset.impChk)];
-        if (t.checked && (!r.uid || r.action === "skip")) {
-          alert("Selecione um aluno e uma ação (Baixar aberta / Lançar como Pago) antes de marcar.");
+        const hasTgt = r.linkKind === "translation" ? Boolean(r.translationId && r.installmentId) : Boolean(r.uid);
+        if (t.checked && (!hasTgt || r.action === "skip")) {
+          alert("Selecione um aluno/tradução e uma ação antes de marcar.");
           t.checked = false;
           return;
         }
@@ -4508,12 +5246,36 @@
       };
       if (t.dataset.impStu !== undefined) {
         const r = impRows[Number(t.dataset.impStu)];
-        r.uid = t.value;
-        r.manualLink = Boolean(r.uid);
-        if (!r.uid) {
-          r.selected = false; r.action = "skip"; r.targetPayId = ""; r.state = "unmatched"; r.reason = "";
+        const val = t.value || "";
+        if (val.startsWith("tr:")) {
+          const [, trId, instId] = val.split(":");
+          const tr = translations.find((x) => x.id === trId);
+          const inst = (tr?.installments || []).find((i) => i.id === instId);
+          r.linkKind = "translation";
+          r.uid = "";
+          r.translationId = trId;
+          r.installmentId = instId;
+          r.targetPayId = "";
+          r.manualLink = true;
+          if (tr && inst) {
+            const sameAmt = Math.abs(Number(inst.amount || 0) - r.amount) < 0.05;
+            r.state = sameAmt ? "match_open" : "diff_open";
+            r.action = sameAmt ? "settle_tr" : "settle_tr_update";
+            r.targetMonth = tr.competence || r.month;
+            r.reason = `Tradução: ${tr.title} — ${inst.label}`;
+            r.selected = true;
+          }
         } else {
-          syncRowTargetForStudentMonth(r, true);
+          r.linkKind = val ? "student" : "";
+          r.translationId = "";
+          r.installmentId = "";
+          r.uid = val;
+          r.manualLink = Boolean(r.uid);
+          if (!r.uid) {
+            r.selected = false; r.action = "skip"; r.targetPayId = ""; r.state = "unmatched"; r.reason = "";
+          } else {
+            syncRowTargetForStudentMonth(r, true);
+          }
         }
         renderImportPreview();
         return;
@@ -4531,14 +5293,14 @@
         const r = impRows[Number(t.dataset.impAct)];
         r.action = t.value;
         if (r.action === "skip") r.selected = false;
-        else if (r.uid) r.selected = true;
+        else if (r.linkKind === "translation" ? Boolean(r.translationId && r.installmentId) : Boolean(r.uid)) r.selected = true;
         impUpdateSummary();
       }
     });
 
     $("btnApplyImport").addEventListener("click", async () => {
       if (impApplying) return;
-      const toApply = impRows.filter((r) => r.selected && r.uid && r.action !== "skip");
+      const toApply = impRows.filter((r) => r.selected && r.action !== "skip" && (r.linkKind === "translation" ? Boolean(r.translationId && r.installmentId) : Boolean(r.uid)));
       if (!toApply.length) return;
       const sum = toApply.reduce((a, r) => a + Number(r.amount || 0), 0);
       if (!confirm(`Aplicar ${toApply.length} lançamento(s) (${formatBRL(sum)}) no Financeiro?`)) return;
@@ -4552,9 +5314,46 @@
 
       for (let i = 0; i < toApply.length; i++) {
         const r = toApply[i];
-        $("impApplyProgress").textContent = `Aplicando ${i + 1}/${toApply.length}: ${studentName(r.uid)} (${formatBRL(r.amount)})...`;
+        const labelTarget = r.linkKind === "translation"
+          ? `Tradução: ${translations.find((x) => x.id === r.translationId)?.title || r.translationId}`
+          : studentName(r.uid);
+        $("impApplyProgress").textContent = `Aplicando ${i + 1}/${toApply.length}: ${labelTarget} (${formatBRL(r.amount)})...`;
         try {
           const noteText = `PicPay PJ (${r.bank || "PIX"}) ${formatDateBR(r.date)}${r.time ? ` ${r.time}` : ""} — ${r.payerDisplay}`;
+          if (r.linkKind === "translation" && (r.action === "settle_tr" || r.action === "settle_tr_update") && r.translationId && r.installmentId) {
+            const trObj = translations.find((x) => x.id === r.translationId);
+            if (!trObj) throw new Error("Tradução não encontrada");
+            const nextInsts = (trObj.installments || []).map((inst) => ({ ...inst }));
+            const idx = nextInsts.findIndex((x) => x.id === r.installmentId);
+            if (idx < 0) throw new Error("Parcela não encontrada");
+            nextInsts[idx].status = "paid";
+            nextInsts[idx].paidAt = r.date;
+            nextInsts[idx].paymentMethod = "PIX";
+            nextInsts[idx].receiptNote = noteText;
+            nextInsts[idx].picpayTxKey = r.key;
+            nextInsts[idx].picpayPayer = r.payerDisplay;
+            if (r.action === "settle_tr_update") nextInsts[idx].amount = Number(r.amount) || nextInsts[idx].amount;
+            const nextStatus = computeAutoTranslationStatus(trObj.status, nextInsts);
+            await updateDoc(doc(db, "translations", trObj.id), {
+              installments: nextInsts,
+              status: nextStatus,
+              updatedAt: serverTimestamp()
+            });
+            trObj.installments = nextInsts;
+            trObj.status = nextStatus;
+            settled++;
+            if (saveAliases && r.payerDisplay && trObj.clientId && translationClientsMap[trObj.clientId]) {
+              const cl = translationClientsMap[trObj.clientId];
+              const existing = Array.isArray(cl.payerAliases) ? [...cl.payerAliases] : [];
+              if (!existing.some((a) => impNorm(a) === impNorm(r.payerDisplay)) && impNorm(cl.name) !== impNorm(r.payerDisplay)) {
+                existing.push(r.payerDisplay);
+                await setDoc(doc(db, "translationClients", cl.id), { payerAliases: existing, updatedAt: serverTimestamp() }, { merge: true });
+                cl.payerAliases = existing;
+                aliasSaved++;
+              }
+            }
+            continue;
+          }
           if ((r.action === "settle" || r.action === "settle_update" || r.action === "update_paid") && r.targetPayId) {
             const upd = {
               status: "paid",
@@ -5157,6 +5956,18 @@
       $("rcCfgNfseLocal").value = receiptCfg.nfseLocal || "";
       $("rcCfgServicePrefix").value = receiptCfg.servicePrefix || "";
       $("rcCfgNfsePrefix").value = receiptCfg.nfsePrefix || "";
+      $("rcCfgTrNfseCtn").value = receiptCfg.trNfseCtn || "17.02.05";
+      $("rcCfgTrNfseNbs").value = receiptCfg.trNfseNbs || "1.1411.00.00";
+      $("rcCfgTrNfseLocal").value = receiptCfg.trNfseLocal || "Rio de Janeiro / RJ";
+      $("rcCfgTrServicePrefix").value = receiptCfg.trServicePrefix || "serviços de tradução";
+      $("rcCfgTrNfsePrefix").value = receiptCfg.trNfsePrefix || "Serviços de tradução";
+      const cy = new Date().getFullYear();
+      const nextRec = (Number(recCounterInfo.year) === cy ? Number(recCounterInfo.lastSeq || 0) : 0) + 1;
+      const nextTrad = (Number(trCounterInfo.year) === cy ? Number(trCounterInfo.lastSeq || 0) : 0) + 1;
+      const nextTest = Number(recCounterInfo.lastTestSeq || 0) + 1;
+      if ($("rcNextSeqRec")) $("rcNextSeqRec").textContent = `REC-${cy}-${String(nextRec).padStart(4, "0")}`;
+      if ($("rcNextSeqTrad")) $("rcNextSeqTrad").textContent = `TRAD-${cy}-${String(nextTrad).padStart(4, "0")}`;
+      if ($("rcNextSeqTest")) $("rcNextSeqTest").textContent = `TEST-${String(nextTest).padStart(4, "0")}`;
     }
 
     $("rcSettingsForm").addEventListener("submit", async (e) => {
@@ -5177,6 +5988,11 @@
         nfseLocal: $("rcCfgNfseLocal").value.trim(),
         servicePrefix: $("rcCfgServicePrefix").value.trim(),
         nfsePrefix: $("rcCfgNfsePrefix").value.trim(),
+        trNfseCtn: $("rcCfgTrNfseCtn").value.trim(),
+        trNfseNbs: $("rcCfgTrNfseNbs").value.trim(),
+        trNfseLocal: $("rcCfgTrNfseLocal").value.trim(),
+        trServicePrefix: $("rcCfgTrServicePrefix").value.trim(),
+        trNfsePrefix: $("rcCfgTrNfsePrefix").value.trim(),
         updatedAt: serverTimestamp()
       };
       try {
@@ -5196,38 +6012,72 @@
 
     // Queue & History
     function renderReceiptsQueue() {
-      const paidWithoutRec = payments
+      const paidClasses = payments
         .filter((p) => effectivePaymentStatus(p) === "paid" && !getActiveReceiptForPayment(p.id))
-        .sort((a, b) => String(b.paidAt || b.competence || "").localeCompare(String(a.paidAt || a.competence || "")));
+        .map((p) => ({
+          kind: "class",
+          sortKey: String(p.paidAt || p.competence || ""),
+          id: p.id,
+          name: studentName(p.uid),
+          subName: p.payerName ? `Pagador: ${p.payerName}` : "",
+          badge: isPackagePayment(p) ? `<span class="badge badge-info">Pacote avulso</span>` : `<span class="badge badge-neutral">Mensalidade</span>`,
+          desc: p.description || formatCompetence(p.competence),
+          amount: Number(p.amount || 0),
+          paidAt: p.paidAt,
+          method: p.paymentMethod || "PIX"
+        }));
+
+      const paidTrads = [];
+      translations.forEach((tr) => {
+        if (tr.status === "cancelado") return;
+        const cl = translationClientsMap[tr.clientId] || {};
+        (tr.installments || []).forEach((inst) => {
+          if (inst.status !== "paid") return;
+          if (getActiveReceiptForTrInstallment(tr.id, inst.id)) return;
+          paidTrads.push({
+            kind: "translation",
+            sortKey: String(inst.paidAt || tr.deliveryDate || tr.competence || ""),
+            trId: tr.id,
+            instId: inst.id,
+            name: cl.name || tr.clientNameSnapshot || "Cliente de Tradução",
+            subName: cl.contactName ? `Contato: ${cl.contactName}` : (cl.taxId ? formatDoc(cl.taxId) : ""),
+            badge: `<span class="badge badge-trad">Tradução • TRAD</span>`,
+            desc: `${tr.title || "Tradução"}${tr.langPair ? ` (${tr.langPair})` : ""} — ${inst.label || "Pagamento"}`,
+            amount: Number(inst.amount || 0),
+            paidAt: inst.paidAt,
+            method: inst.paymentMethod || "PIX"
+          });
+        });
+      });
+
+      const queue = [...paidClasses, ...paidTrads].sort((a, b) => b.sortKey.localeCompare(a.sortKey));
 
       const b1 = $("tabRecQueueBadge");
       const b2 = $("recQueueCountBadge");
       if (b1) {
-        b1.textContent = String(paidWithoutRec.length);
-        b1.classList.toggle("hidden", paidWithoutRec.length === 0);
+        b1.textContent = String(queue.length);
+        b1.classList.toggle("hidden", queue.length === 0);
       }
-      if (b2) b2.textContent = `${paidWithoutRec.length} pendente(s)`;
+      if (b2) b2.textContent = `${queue.length} pendente(s)`;
 
       const tbody = $("recQueueBody");
       if (!tbody) return;
-      if (!paidWithoutRec.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="muted-sm">Tudo em dia! Todas as cobranças pagas já possuem recibo emitido (ou não há baixas recentes).</td></tr>`;
+      if (!queue.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted-sm">Tudo em dia! Todas as cobranças de aulas e parcelas de tradução pagas já possuem recibo emitido (ou não há baixas recentes).</td></tr>`;
         return;
       }
-      tbody.innerHTML = paidWithoutRec.map((p) => {
-        const isPkg = isPackagePayment(p);
-        const typeBadge = isPkg ? `<span class="badge badge-info">Pacote avulso</span>` : `<span class="badge badge-neutral">Mensalidade</span>`;
-        return `
-          <tr>
-            <td><strong>${esc(studentName(p.uid))}</strong>${p.payerName ? `<br><span class="muted-sm">Pagador: ${esc(p.payerName)}</span>` : ""}</td>
-            <td>${typeBadge}<br><span class="muted-sm">${esc(p.description || formatCompetence(p.competence))}</span></td>
-            <td><strong>${formatBRL(p.amount)}</strong></td>
-            <td>${formatDateBR(p.paidAt)}<br><span class="muted-sm">${esc(p.paymentMethod || "PIX")}</span></td>
-            <td style="text-align:right;">
-              <button class="btn btn-primary btn-sm" type="button" data-q-emit="${esc(p.id)}">Emitir Recibo</button>
-            </td>
-          </tr>`;
-      }).join("");
+      tbody.innerHTML = queue.map((q) => `
+        <tr>
+          <td><strong>${esc(q.name)}</strong>${q.subName ? `<br><span class="muted-sm">${esc(q.subName)}</span>` : ""}</td>
+          <td>${q.badge}<br><span class="muted-sm">${esc(q.desc)}</span></td>
+          <td><strong>${formatBRL(q.amount)}</strong></td>
+          <td>${formatDateBR(q.paidAt)}<br><span class="muted-sm">${esc(q.method)}</span></td>
+          <td style="text-align:right;">
+            ${q.kind === "translation"
+              ? `<button class="btn btn-primary btn-sm" type="button" data-q-emit-tr="${esc(q.trId)}|${esc(q.instId)}">Emitir TRAD</button>`
+              : `<button class="btn btn-primary btn-sm" type="button" data-q-emit="${esc(q.id)}">Emitir REC</button>`}
+          </td>
+        </tr>`).join("");
     }
 
     function renderReceiptsHistory() {
@@ -5239,6 +6089,7 @@
       const list = receipts.filter((r) => {
         if (ft === "mensalidade" && r.tipo !== "mensalidade") return false;
         if (ft === "pacote_avulso" && r.tipo !== "pacote_avulso") return false;
+        if (ft === "traducao" && r.tipo !== "traducao") return false;
         if (ft === "cancelado" && r.status !== "cancelado") return false;
         if (ft === "teste" && !r.isTest) return false;
         if (!q) return true;
@@ -5252,7 +6103,9 @@
 
       tbody.innerHTML = list.map((r) => {
         const isCancel = r.status === "cancelado";
-        const typeBadge = r.tipo === "pacote_avulso" ? `<span class="badge badge-info">Pacote avulso</span>` : `<span class="badge badge-neutral">Mensalidade</span>`;
+        const typeBadge = r.tipo === "traducao"
+          ? `<span class="badge badge-trad">Tradução</span>`
+          : (r.tipo === "pacote_avulso" ? `<span class="badge badge-info">Pacote avulso</span>` : `<span class="badge badge-neutral">Mensalidade</span>`);
         const testTag = r.isTest ? ` <span class="badge badge-warn">Teste</span>` : "";
         const stBadge = isCancel ? `<span class="badge badge-bad">Cancelado</span>` : `<span class="badge badge-ok">Emitido</span>`;
         const reasonTxt = (isCancel && r.cancelReason) ? `<br><span class="muted-sm">Motivo: ${esc(r.cancelReason)}</span>` : "";
@@ -5278,6 +6131,12 @@
     $("recSearch").addEventListener("input", renderReceiptsHistory);
     $("recFilterType").addEventListener("change", renderReceiptsHistory);
     $("recQueueBody").addEventListener("click", (e) => {
+      const trBtn = e.target.closest("[data-q-emit-tr]");
+      if (trBtn) {
+        const [trId, instId] = trBtn.dataset.qEmitTr.split("|");
+        openReceiptTabForTranslation(trId, instId);
+        return;
+      }
       const btn = e.target.closest("[data-q-emit]");
       if (btn) openReceiptTabForPayment(btn.dataset.qEmit);
     });
@@ -5301,7 +6160,14 @@
         try {
           await updateDoc(doc(db, "receipts", r.id), cancelPatch);
           Object.assign(r, cancelPatch, { cancelledAt: cancelPatch.cancelledAt });
-          if (r.paymentId) {
+          if (r.tipo === "traducao" && r.translationId && r.installmentId) {
+            const trObj = translations.find((x) => x.id === r.translationId);
+            if (trObj && Array.isArray(trObj.installments)) {
+              const nextInsts = trObj.installments.map((inst) => inst.id === r.installmentId ? { ...inst, receiptStatus: "cancelado" } : inst);
+              await updateDoc(doc(db, "translations", trObj.id), { installments: nextInsts, updatedAt: serverTimestamp() }).catch(() => null);
+              trObj.installments = nextInsts;
+            }
+          } else if (r.paymentId) {
             await updateDoc(doc(db, "payments", r.paymentId), { receiptStatus: "cancelado", updatedAt: serverTimestamp() }).catch(() => null);
             const pay = payments.find((p) => p.id === r.paymentId);
             if (pay) pay.receiptStatus = "cancelado";
@@ -5309,6 +6175,7 @@
           renderReceiptsHistory();
           renderReceiptsQueue();
           renderPaymentsTable();
+          renderTranslationsTable();
           if (rcViewingReceiptId === r.id) renderReceiptPreview();
           showToast("Recibo cancelado logicamente (histórico preservado).");
         } catch (err) {
@@ -5445,8 +6312,21 @@
       const r = receipts.find((x) => x.id === receiptId);
       if (!r) return;
       rcViewingReceiptId = r.id;
-      rcCurrentUid = r.uid || "";
-      rcCurrentPaymentId = r.paymentId || "";
+      if (r.tipo === "traducao") {
+        setRcEditorMode("translation", false);
+        rcCurrentUid = "";
+        rcCurrentPaymentId = "";
+        rcCurrentTrClientId = r.translationClientId || "";
+        rcCurrentTranslationId = r.translationId || "";
+        rcCurrentInstallmentId = r.installmentId || "";
+      } else {
+        setRcEditorMode("class", false);
+        rcCurrentUid = r.uid || "";
+        rcCurrentPaymentId = r.paymentId || "";
+        rcCurrentTrClientId = "";
+        rcCurrentTranslationId = "";
+        rcCurrentInstallmentId = "";
+      }
       switchMainTab("tabReceipts");
       switchRecSub(targetSub);
 
@@ -5486,15 +6366,23 @@
       $("rcChkAutoExtenso").checked = true;
       $("recViewBanner").classList.add("hidden");
       $("btnRcNewMode").classList.add("hidden");
-      if (rcCurrentPaymentId) applyReceiptPayment(rcCurrentPaymentId);
-      else renderReceiptPreview();
+      if (rcEditorMode === "translation" && rcCurrentTranslationId && rcCurrentInstallmentId) {
+        applyReceiptTrInstallment(`${rcCurrentTranslationId}|${rcCurrentInstallmentId}`);
+      } else if (rcCurrentPaymentId) {
+        applyReceiptPayment(rcCurrentPaymentId);
+      } else {
+        renderReceiptPreview();
+      }
     });
 
     function renderReceiptPreview() {
       const viewing = rcViewingReceiptId ? receipts.find((x) => x.id === rcViewingReceiptId) : null;
       const iss = viewing?.issuerSnapshot || { ...receiptCfg, signatureDataUrl: issuerSigDataUrl };
-      const pay = rcCurrentPaymentId ? payments.find((x) => x.id === rcCurrentPaymentId) : null;
-      const isPaid = Boolean(pay && effectivePaymentStatus(pay) === "paid");
+      const isTrMode = rcEditorMode === "translation";
+      const pay = (!isTrMode && rcCurrentPaymentId) ? payments.find((x) => x.id === rcCurrentPaymentId) : null;
+      const trObj = (isTrMode && rcCurrentTranslationId) ? translations.find((x) => x.id === rcCurrentTranslationId) : null;
+      const trInst = (trObj && rcCurrentInstallmentId) ? (trObj.installments || []).find((i) => i.id === rcCurrentInstallmentId) : null;
+      const isPaid = isTrMode ? Boolean(trInst && trInst.status === "paid") : Boolean(pay && effectivePaymentStatus(pay) === "paid");
 
       // Badges
       const docClean = $("rcInpPayerCpf").value.replace(/\D/g, "");
@@ -5515,11 +6403,11 @@
       $("rcInpExtenso").readOnly = !viewing && $("rcChkAutoExtenso").checked;
 
       const rawName = ($("rcInpPayerName").value || "").trim();
-      const dispName = rawName ? ($("rcChkUpperPayer").checked ? rawName.toLocaleUpperCase("pt-BR") : rawName) : "NOME DO ALUNO(A) / PAGADOR";
+      const dispName = rawName ? ($("rcChkUpperPayer").checked ? rawName.toLocaleUpperCase("pt-BR") : rawName) : (isTrMode ? "NOME / RAZÃO SOCIAL DO CLIENTE" : "NOME DO ALUNO(A) / PAGADOR");
       const docLabel = docClean.length === 14 ? "CNPJ" : "CPF";
       const docClause = docClean ? ` - ${docLabel} <strong>${esc(formatDoc(docClean))}</strong>` : "";
       const extenso = ($("rcInpExtenso").value || valorPorExtensoRc(amount)).trim();
-      const desc = ($("rcInpServiceDesc").value || defaultServiceDescForPayment(pay, $("rcInpMonth").value)).trim().replace(/\.+$/, "");
+      const desc = ($("rcInpServiceDesc").value || (isTrMode ? defaultServiceDescForTr(trObj, trInst) : defaultServiceDescForPayment(pay, $("rcInpMonth").value))).trim().replace(/\.+$/, "");
 
       $("rcAmountBox").textContent = formatBRL(amount);
       $("rcNumberSub").textContent = viewing
@@ -5578,9 +6466,15 @@
       }
 
       // Button states
-      $("btnRcSaveStudentBilling").disabled = !rcCurrentUid;
-      $("btnRcSaveNfse").disabled = !(rcCurrentPaymentId || rcViewingReceiptId);
-      $("rcNfseNoPayNote").classList.toggle("hidden", Boolean(rcCurrentPaymentId || rcViewingReceiptId));
+      const saveFichaBtn = $("btnRcSaveStudentBilling");
+      saveFichaBtn.textContent = isTrMode ? "Salvar CPF/CNPJ no cliente" : "Salvar CPF/nome na ficha";
+      saveFichaBtn.disabled = isTrMode ? !rcCurrentTrClientId : !rcCurrentUid;
+      const canSaveNfse = isTrMode ? Boolean((rcCurrentTranslationId && rcCurrentInstallmentId) || rcViewingReceiptId) : Boolean(rcCurrentPaymentId || rcViewingReceiptId);
+      $("btnRcSaveNfse").disabled = !canSaveNfse;
+      $("rcNfseNoPayNote").classList.toggle("hidden", canSaveNfse);
+      const alreadyHasRec = isTrMode
+        ? Boolean(trObj && trInst && getActiveReceiptForTrInstallment(trObj.id, trInst.id))
+        : Boolean(pay && getActiveReceiptForPayment(pay.id));
       const issueBtn = $("btnRecIssueOfficial");
       if (viewing) {
         issueBtn.disabled = true;
@@ -5588,28 +6482,33 @@
       } else if (!isPaid) {
         issueBtn.disabled = true;
         issueBtn.textContent = "Aguardando pagamento";
-      } else if (getActiveReceiptForPayment(pay.id) && !$("rcChkIsTest").checked) {
+      } else if (alreadyHasRec && !$("rcChkIsTest").checked) {
         issueBtn.disabled = true;
         issueBtn.textContent = "Já possui recibo emitido";
       } else {
         issueBtn.disabled = false;
-        issueBtn.textContent = $("rcChkIsTest").checked ? "🧪 Emitir Recibo TESTE" : "✅ Emitir Recibo Oficial";
+        issueBtn.textContent = $("rcChkIsTest").checked
+          ? "🧪 Emitir Recibo TESTE"
+          : (isTrMode ? "✅ Emitir Recibo TRAD" : "✅ Emitir Recibo REC");
       }
     }
 
     function buildReceiptWaMsg() {
       const fullName = ($("rcInpPayerName").value || "").trim();
-      const firstName = fullName ? fullName.split(/\s+/)[0] : "aluno(a)";
+      const firstName = fullName ? fullName.split(/\s+/)[0] : (rcEditorMode === "translation" ? "cliente" : "aluno(a)");
       const nice = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
       const amt = formatBRL($("rcInpAmount").value || 0);
-      const desc = ($("rcInpServiceDesc").value || defaultServiceDescForPayment(null, $("rcInpMonth").value)).trim().replace(/\.+$/, "");
+      const desc = ($("rcInpServiceDesc").value || (rcEditorMode === "translation" ? (receiptCfg.trServicePrefix || "serviços de tradução") : defaultServiceDescForPayment(null, $("rcInpMonth").value))).trim().replace(/\.+$/, "");
       const nf = ($("rcInpNfseNumber").value || "").trim();
       const docTxt = nf ? `o Recibo de Prestação de Serviço e a NFS-e nº ${nf}` : `o Recibo de Prestação de Serviço`;
       return `Olá, ${nice}! Tudo bem? Seguem ${docTxt}, referentes a ${desc} (${amt}). Qualquer dúvida, estou à disposição!`;
     }
 
     function renderNfseCopyGrid() {
-      const pay = rcCurrentPaymentId ? payments.find((x) => x.id === rcCurrentPaymentId) : null;
+      const isTr = rcEditorMode === "translation" || (rcViewingReceiptId && receipts.find((x) => x.id === rcViewingReceiptId)?.tipo === "traducao");
+      const pay = (!isTr && rcCurrentPaymentId) ? payments.find((x) => x.id === rcCurrentPaymentId) : null;
+      const trObj = (isTr && rcCurrentTranslationId) ? translations.find((x) => x.id === rcCurrentTranslationId) : null;
+      const trInst = (trObj && rcCurrentInstallmentId) ? (trObj.installments || []).find((i) => i.id === rcCurrentInstallmentId) : null;
       const docFmt = formatDoc($("rcInpPayerCpf").value);
       const docOnly = $("rcInpPayerCpf").value.replace(/\D/g, "");
       const nameVal = ($("rcInpPayerName").value || "").trim().toLocaleUpperCase("pt-BR");
@@ -5617,20 +6516,25 @@
       const emailVal = ($("rcInpPayerEmail").value || "").trim();
       const compSlash = monthLabelSlashRc($("rcInpMonth").value);
       const amountVal = formatNumBRRc($("rcInpAmount").value || 0);
-      const nfseDesc = defaultNfseDescRc(pay, $("rcInpMonth").value);
+      const nfseDesc = isTr
+        ? defaultTrNfseDesc(trObj, trInst)
+        : defaultNfseDescRc(pay, $("rcInpMonth").value);
+      const ctnVal = isTr ? (receiptCfg.trNfseCtn || "17.02.05") : (receiptCfg.nfseCtn || "08.02.01");
+      const nbsVal = isTr ? (receiptCfg.trNfseNbs || "1.1411.00.00") : (receiptCfg.nfseNbs || "1.2205.13.00");
+      const localVal = isTr ? (receiptCfg.trNfseLocal || "Rio de Janeiro / RJ") : (receiptCfg.nfseLocal || "Rio de Janeiro / RJ");
 
       const items = [
         { lbl: "CPF/CNPJ (formatado)", val: docFmt || "—", copy: docFmt },
         { lbl: "CPF/CNPJ (só números)", val: docOnly || "—", copy: docOnly },
-        { lbl: "Nome do Tomador", val: nameVal || "—", copy: nameVal, span: true },
+        { lbl: "Nome / Razão Social do Tomador", val: nameVal || "—", copy: nameVal, span: true },
         { lbl: "Telefone do Tomador", val: phoneVal || "—", copy: phoneVal },
         { lbl: "E-mail do Tomador", val: emailVal || "—", copy: emailVal },
         { lbl: "Competência", val: compSlash || "—", copy: compSlash },
         { lbl: "Valor do Serviço (R$)", val: amountVal, copy: amountVal },
-        { lbl: "Código Tributação Nacional", val: receiptCfg.nfseCtn || "08.02.01", copy: receiptCfg.nfseCtn || "08.02.01" },
-        { lbl: "Código NBS", val: receiptCfg.nfseNbs || "1.2205.13.00", copy: receiptCfg.nfseNbs || "1.2205.13.00" },
-        { lbl: "Local da Prestação", val: receiptCfg.nfseLocal || "Rio de Janeiro / RJ", copy: receiptCfg.nfseLocal || "Rio de Janeiro / RJ", span: true },
-        { lbl: "Descrição do Serviço (NFS-e)", val: nfseDesc, copy: nfseDesc, span: true }
+        { lbl: isTr ? "CTN (Tradução — confirmar no MDIC)" : "Código Tributação Nacional (Aulas)", val: ctnVal || "—", copy: ctnVal },
+        { lbl: isTr ? "NBS (Tradução — confirmar no MDIC)" : "Código NBS (Aulas)", val: nbsVal || "—", copy: nbsVal },
+        { lbl: "Local da Prestação", val: localVal, copy: localVal, span: true },
+        { lbl: `Descrição do Serviço (${isTr ? "NFS-e Tradução" : "NFS-e Aulas"})`, val: nfseDesc, copy: nfseDesc, span: true }
       ];
       $("rcNfseCopyGrid").innerHTML = items.map((it, idx) => `
         <div class="copy-item ${it.span ? "span-2" : ""}">
@@ -5648,23 +6552,145 @@
     // Issue official immutable receipt (transactional sequential numbering!)
     $("btnRecIssueOfficial").addEventListener("click", async () => {
       if (missingReceiptsAccess) {
-        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v2.txt no Firebase Console (exercicios-lk).");
+        alert(`Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v3.txt no Firebase Console (exercicios-lk).\n\nErro atual: ${missingReceiptsErrText || "permission-denied"}`);
         return;
       }
+      const isTrMode = rcEditorMode === "translation";
+      const isTest = $("rcChkIsTest").checked;
+      const payerName = $("rcInpPayerName").value.trim();
+      const desc = $("rcInpServiceDesc").value.trim();
+      if (!payerName || !desc) {
+        alert("Preencha o nome do pagador e a descrição do serviço.");
+        return;
+      }
+
+      if (isTrMode) {
+        const trObj = translations.find((x) => x.id === rcCurrentTranslationId);
+        const trInst = trObj ? (trObj.installments || []).find((i) => i.id === rcCurrentInstallmentId) : null;
+        if (!trObj || !trInst || trInst.status !== "paid") {
+          alert("Só é possível emitir recibo TRAD para uma parcela de tradução já registrada como PAGA.");
+          return;
+        }
+        if (!isTest && getActiveReceiptForTrInstallment(trObj.id, trInst.id)) {
+          alert("Esta parcela de tradução já possui um recibo TRAD oficial emitido.");
+          return;
+        }
+        const btn = $("btnRecIssueOfficial");
+        btn.disabled = true;
+        btn.textContent = "Emitindo...";
+        try {
+          const counterRef = doc(db, "settings", isTest ? "receiptCounter" : "translationReceiptCounter");
+          const curYear = Number(($("rcInpIssueDate").value || todayISO()).slice(0, 4)) || new Date().getFullYear();
+
+          const txResult = await runTransaction(db, async (tx) => {
+            const snap = await tx.get(counterRef);
+            const data = snap.exists() ? (snap.data() || {}) : {};
+            if (isTest) {
+              const nextTest = (Number(data.lastTestSeq) || 0) + 1;
+              tx.set(counterRef, { ...data, lastTestSeq: nextTest, updatedAt: serverTimestamp() }, { merge: true });
+              return { seq: nextTest, receiptNumber: `TEST-${String(nextTest).padStart(4, "0")}`, year: curYear };
+            }
+            const sameYr = Number(data.year) === curYear;
+            const nextSeq = sameYr ? ((Number(data.lastSeq) || 0) + 1) : 1;
+            tx.set(counterRef, { ...data, year: curYear, lastSeq: nextSeq, updatedAt: serverTimestamp() }, { merge: true });
+            return { seq: nextSeq, receiptNumber: `TRAD-${curYear}-${String(nextSeq).padStart(4, "0")}`, year: curYear };
+          });
+
+          if (isTest) recCounterInfo.lastTestSeq = txResult.seq;
+          else trCounterInfo = { year: txResult.year, lastSeq: txResult.seq };
+
+          const recId = `${txResult.receiptNumber.replace(/[^A-Za-z0-9_-]/g, "")}_${Date.now().toString(36)}`;
+          const methodKey = $("rcInpPayMethod").value || "pix";
+          const methodLabels = { pix: "PIX", transfer: "Transferência", card: "Cartão", cash: "Dinheiro", other: "Outra" };
+          const cl = translationClientsMap[trObj.clientId] || {};
+
+          const receiptDoc = {
+            receiptNumber: txResult.receiptNumber,
+            serie: isTest ? "TEST" : "TRAD",
+            seqNumber: txResult.seq,
+            isTest,
+            uid: "",
+            paymentId: "",
+            pacoteId: "",
+            translationId: trObj.id,
+            installmentId: trInst.id,
+            installmentLabel: trInst.label || "",
+            translationClientId: trObj.clientId || "",
+            tipo: "traducao",
+            competence: $("rcInpMonth").value || trObj.competence || "",
+            studentName: cl.name || trObj.clientNameSnapshot || payerName,
+            payerName,
+            payerCpf: $("rcInpPayerCpf").value.replace(/\D/g, "") ? formatDoc($("rcInpPayerCpf").value) : "",
+            payerPhone: $("rcInpPayerPhone").value.trim(),
+            payerEmail: $("rcInpPayerEmail").value.trim(),
+            serviceDescription: desc,
+            amount: Number($("rcInpAmount").value) || Number(trInst.amount) || 0,
+            amountExtenso: $("rcInpExtenso").value.trim() || valorPorExtensoRc($("rcInpAmount").value),
+            paidAt: trInst.paidAt || $("rcInpIssueDate").value || todayISO(),
+            issueDate: $("rcInpIssueDate").value || todayISO(),
+            paymentMethod: methodKey,
+            paymentMethodLabel: methodLabels[methodKey] || "PIX",
+            paymentCustomText: methodKey === "other" ? $("rcInpPayCustom").value.trim() : "",
+            upperPayer: $("rcChkUpperPayer").checked,
+            showSig: $("rcChkShowSig").checked,
+            showNfseFoot: $("rcChkShowNfseFoot").checked,
+            issuerSnapshot: {
+              brandName: receiptCfg.brandName || "",
+              cnpj: receiptCfg.cnpj || "",
+              receiverLine: receiptCfg.receiverLine || "",
+              pixKey: receiptCfg.pixKey || "",
+              pixBank: receiptCfg.pixBank || "",
+              phone: receiptCfg.phone || "",
+              address1: receiptCfg.address1 || "",
+              address2: receiptCfg.address2 || "",
+              city: receiptCfg.city || "",
+              signatureDataUrl: safeDataUrlImg(issuerSigDataUrl)
+            },
+            hideFromStudent: true,
+            status: "emitido",
+            cancelReason: "",
+            cancelledAt: "",
+            nfseNumber: $("rcInpNfseNumber").value.trim(),
+            nfseAccessKey: $("rcInpNfseKey").value.replace(/\D/g, ""),
+            nfsePdfUrl: $("rcInpNfsePdfUrl").value.trim(),
+            issuedAt: serverTimestamp(),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+
+          await setDoc(doc(db, "receipts", recId), receiptDoc);
+          receipts.unshift({ id: recId, ...receiptDoc });
+
+          if (!isTest) {
+            const nextInsts = (trObj.installments || []).map((i) => i.id === trInst.id
+              ? { ...i, receiptId: recId, receiptNumber: txResult.receiptNumber, receiptStatus: "emitido" }
+              : i
+            );
+            await updateDoc(doc(db, "translations", trObj.id), { installments: nextInsts, updatedAt: serverTimestamp() });
+            trObj.installments = nextInsts;
+          }
+
+          populateReceiptSettingsForm();
+          renderTranslationsTable();
+          renderReceiptsQueue();
+          renderReceiptsHistory();
+          openReceiptViewById(recId);
+          showToast(isTest ? `Recibo de teste ${txResult.receiptNumber} gerado!` : `Recibo de tradução ${txResult.receiptNumber} emitido!`);
+        } catch (err) {
+          console.error(err);
+          alert(`Erro ao emitir recibo TRAD: ${err?.code || err?.message || err}`);
+          renderReceiptPreview();
+        }
+        return;
+      }
+
       const pay = payments.find((x) => x.id === rcCurrentPaymentId);
       if (!pay || effectivePaymentStatus(pay) !== "paid") {
         alert("Só é possível emitir recibo para uma cobrança já registrada como PAGA.");
         return;
       }
-      const isTest = $("rcChkIsTest").checked;
       if (!isTest && getActiveReceiptForPayment(pay.id)) {
         alert("Esta cobrança já possui um recibo oficial emitido.");
-        return;
-      }
-      const payerName = $("rcInpPayerName").value.trim();
-      const desc = $("rcInpServiceDesc").value.trim();
-      if (!payerName || !desc) {
-        alert("Preencha o nome do pagador e a descrição do serviço.");
         return;
       }
       const btn = $("btnRecIssueOfficial");
@@ -5680,13 +6706,16 @@
           if (isTest) {
             const nextTest = (Number(data.lastTestSeq) || 0) + 1;
             tx.set(counterRef, { ...data, lastTestSeq: nextTest, updatedAt: serverTimestamp() }, { merge: true });
-            return { seq: nextTest, receiptNumber: `TEST-${String(nextTest).padStart(4, "0")}` };
+            return { seq: nextTest, receiptNumber: `TEST-${String(nextTest).padStart(4, "0")}`, year: curYear };
           }
           const sameYr = Number(data.year) === curYear;
           const nextSeq = sameYr ? ((Number(data.lastSeq) || 0) + 1) : 1;
           tx.set(counterRef, { ...data, year: curYear, lastSeq: nextSeq, updatedAt: serverTimestamp() }, { merge: true });
-          return { seq: nextSeq, receiptNumber: `REC-${curYear}-${String(nextSeq).padStart(4, "0")}` };
+          return { seq: nextSeq, receiptNumber: `REC-${curYear}-${String(nextSeq).padStart(4, "0")}`, year: curYear };
         });
+
+        if (isTest) recCounterInfo.lastTestSeq = txResult.seq;
+        else recCounterInfo = { ...recCounterInfo, year: txResult.year, lastSeq: txResult.seq };
 
         const recId = `${txResult.receiptNumber.replace(/[^A-Za-z0-9_-]/g, "")}_${Date.now().toString(36)}`;
         const bp = billingMap[pay.uid] || {};
@@ -5695,6 +6724,7 @@
 
         const receiptDoc = {
           receiptNumber: txResult.receiptNumber,
+          serie: isTest ? "TEST" : "REC",
           seqNumber: txResult.seq,
           isTest,
           uid: pay.uid,
@@ -5759,6 +6789,7 @@
           Object.assign(pay, payPatch);
         }
 
+        populateReceiptSettingsForm();
         renderPaymentsTable();
         renderReceiptsQueue();
         renderReceiptsHistory();
@@ -5773,9 +6804,30 @@
 
     // Save CPF/name in billingProfiles
     $("btnRcSaveStudentBilling").addEventListener("click", async () => {
-      if (!rcCurrentUid) return;
       const payerName = $("rcInpPayerName").value.trim();
       const payerCpf = $("rcInpPayerCpf").value.replace(/\D/g, "") ? formatDoc($("rcInpPayerCpf").value) : "";
+      if (rcEditorMode === "translation") {
+        if (!rcCurrentTrClientId) return;
+        $("btnRcSaveStudentBilling").disabled = true;
+        try {
+          await setDoc(doc(db, "translationClients", rcCurrentTrClientId), { name: payerName, taxId: payerCpf, updatedAt: serverTimestamp() }, { merge: true });
+          if (translationClientsMap[rcCurrentTrClientId]) {
+            translationClientsMap[rcCurrentTrClientId].name = payerName;
+            translationClientsMap[rcCurrentTrClientId].taxId = payerCpf;
+          }
+          renderTrClientsTable();
+          populateTrClientSelects();
+          populateReceiptTrSelects();
+          showToast("CPF/CNPJ e nome salvos no cliente de tradução!");
+        } catch (err) {
+          console.error(err);
+          alert(`Erro ao salvar cliente: ${err?.code || err?.message || err}`);
+        } finally {
+          $("btnRcSaveStudentBilling").disabled = false;
+        }
+        return;
+      }
+      if (!rcCurrentUid) return;
       $("btnRcSaveStudentBilling").disabled = true;
       try {
         await setDoc(doc(db, "billingProfiles", rcCurrentUid), { payerName, payerCpf, updatedAt: serverTimestamp() }, { merge: true });
@@ -5792,7 +6844,8 @@
 
     // Save NFS-e on payment AND linked receipt (respecting rules whitelist!)
     $("btnRcSaveNfse").addEventListener("click", async () => {
-      if (!rcCurrentPaymentId && !rcViewingReceiptId) return;
+      const isTr = rcEditorMode === "translation" || (rcViewingReceiptId && receipts.find((x) => x.id === rcViewingReceiptId)?.tipo === "traducao");
+      if (isTr ? !(rcCurrentTranslationId || rcViewingReceiptId) : !(rcCurrentPaymentId || rcViewingReceiptId)) return;
       const nfseNumber = $("rcInpNfseNumber").value.trim();
       const nfseAccessKey = $("rcInpNfseKey").value.replace(/\D/g, "");
       const nfsePdfUrl = $("rcInpNfsePdfUrl").value.trim();
@@ -5802,18 +6855,35 @@
       $("btnRcSaveNfse").disabled = true;
       try {
         const nfPatch = { nfseNumber, nfseAccessKey, nfsePdfUrl, updatedAt: serverTimestamp() };
-        if (rcCurrentPaymentId) {
-          await updateDoc(doc(db, "payments", rcCurrentPaymentId), nfPatch);
-          const p = payments.find((x) => x.id === rcCurrentPaymentId);
-          if (p) Object.assign(p, nfPatch);
+        let linkedRecId = rcViewingReceiptId;
+        if (isTr) {
+          if (rcCurrentTranslationId && rcCurrentInstallmentId) {
+            const trObj = translations.find((x) => x.id === rcCurrentTranslationId);
+            if (trObj && Array.isArray(trObj.installments)) {
+              const nextInsts = trObj.installments.map((inst) => inst.id === rcCurrentInstallmentId
+                ? { ...inst, nfseNumber, nfseAccessKey, nfsePdfUrl }
+                : inst
+              );
+              await updateDoc(doc(db, "translations", trObj.id), { installments: nextInsts, updatedAt: serverTimestamp() });
+              trObj.installments = nextInsts;
+            }
+            if (!linkedRecId) linkedRecId = getActiveReceiptForTrInstallment(rcCurrentTranslationId, rcCurrentInstallmentId)?.id || "";
+          }
+        } else {
+          if (rcCurrentPaymentId) {
+            await updateDoc(doc(db, "payments", rcCurrentPaymentId), nfPatch);
+            const p = payments.find((x) => x.id === rcCurrentPaymentId);
+            if (p) Object.assign(p, nfPatch);
+            if (!linkedRecId) linkedRecId = getActiveReceiptForPayment(rcCurrentPaymentId)?.id || "";
+          }
         }
-        const linkedRecId = rcViewingReceiptId || getActiveReceiptForPayment(rcCurrentPaymentId)?.id || "";
         if (linkedRecId) {
           await updateDoc(doc(db, "receipts", linkedRecId), nfPatch);
           const r = receipts.find((x) => x.id === linkedRecId);
           if (r) Object.assign(r, nfPatch);
         }
         renderPaymentsTable();
+        renderTranslationsTable();
         renderReceiptsHistory();
         renderReceiptPreview();
         showToast("Dados da NFS-e salvos!");
@@ -5840,8 +6910,14 @@
     $("rcSelStudent").addEventListener("change", (e) => applyReceiptStudent(e.target.value));
     $("rcSelPayment").addEventListener("change", (e) => applyReceiptPayment(e.target.value));
     $("btnRcResetDesc").addEventListener("click", () => {
-      const p = payments.find((x) => x.id === rcCurrentPaymentId);
-      $("rcInpServiceDesc").value = defaultServiceDescForPayment(p, $("rcInpMonth").value);
+      if (rcEditorMode === "translation") {
+        const trObj = translations.find((x) => x.id === rcCurrentTranslationId);
+        const trInst = trObj ? (trObj.installments || []).find((i) => i.id === rcCurrentInstallmentId) : null;
+        $("rcInpServiceDesc").value = defaultServiceDescForTr(trObj, trInst);
+      } else {
+        const p = payments.find((x) => x.id === rcCurrentPaymentId);
+        $("rcInpServiceDesc").value = defaultServiceDescForPayment(p, $("rcInpMonth").value);
+      }
       renderReceiptPreview();
     });
     $("btnRecCopyWa").addEventListener("click", () => {
@@ -5881,6 +6957,10 @@
       const params = new URLSearchParams(window.location.search);
       const tabParam = (params.get("tab") || "").toLowerCase();
       const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      if (tabParam === "traducoes" || hash === "traducoes") {
+        switchMainTab("tabTranslations");
+        return;
+      }
       if (tabParam === "recibos" || hash === "recibos") {
         const recId = params.get("receiptId") || "";
         const payId = params.get("paymentId") || "";
@@ -5900,6 +6980,1056 @@
       }
     }
 
+
+
+    // =========================================================================
+    // MÓDULO DE TRADUÇÕES (100% SEPARADO DE ALUNOS — PF/PJ + PARCELAS + TRAD)
+    // =========================================================================
+    const TR_SERVICE_LABELS = {
+      escrita_palavra: "Escrita (palavra)",
+      escrita_lauda: "Escrita (lauda)",
+      escrita_fechada: "Escrita (fechado)",
+      revisao: "Revisão / Edição",
+      consecutiva_hora: "Consecutiva (hora)",
+      simultanea: "Simultânea",
+      legendagem: "Legendagem / Transcr.",
+      outro: "Outro serviço"
+    };
+    const TR_STATUS_META = {
+      orcamento: { label: "Orçamento", cls: "badge-neutral" },
+      aprovado: { label: "Aprovado / Andamento", cls: "badge-info" },
+      entregue: { label: "Entregue", cls: "badge-warn" },
+      pago: { label: "Pago", cls: "badge-ok" },
+      cancelado: { label: "Cancelado", cls: "badge-bad" }
+    };
+
+    let trFilterAllMonths = false;
+    let editingTrClientId = "";
+    let editingTrId = "";
+    let trDraftInsts = [];
+    let trQuickReturnToJob = false;
+
+    $("trMonth").value = currentMonthStr();
+
+    function trClientName(clientId) {
+      if (!clientId) return "Cliente avulso";
+      return translationClientsMap[clientId]?.name || "Cliente de Tradução";
+    }
+
+    function trTypeLabel(t) {
+      return TR_SERVICE_LABELS[t] || t || "Tradução";
+    }
+
+    function getActiveReceiptForTrInstallment(trId, instId) {
+      if (!trId || !instId) return null;
+      return receipts.find((r) => r.tipo === "traducao" && r.translationId === trId && r.installmentId === instId && r.status === "emitido" && !r.isTest) || null;
+    }
+
+    function computeAutoTranslationStatus(currentStatus, insts) {
+      if (currentStatus === "cancelado") return "cancelado";
+      const active = (insts || []).filter((i) => i.status !== "cancelled");
+      if (!active.length) return currentStatus;
+      if (active.every((i) => i.status === "paid")) return "pago";
+      if (currentStatus === "pago") return "entregue";
+      return currentStatus;
+    }
+
+    function defaultServiceDescForTr(trObj, trInst) {
+      const base = (receiptCfg.trServicePrefix || "serviços de tradução").trim().replace(/\.+$/, "");
+      if (!trObj) return base;
+      const parts = [base];
+      if (trObj.serviceType === "consecutiva_hora") parts[0] = "serviços de tradução consecutiva / interpretação";
+      else if (trObj.serviceType === "simultanea") parts[0] = "serviços de tradução simultânea / interpretação";
+      else if (trObj.serviceType === "revisao") parts[0] = "serviços de revisão textual";
+      else if (trObj.serviceType === "legendagem") parts[0] = "serviços de legendagem / transcrição";
+      if (trObj.langPair) parts.push(`(${trObj.langPair})`);
+      let txt = parts.join(" ");
+      if (trObj.title) txt += ` — ${trObj.title}`;
+      if (trInst && trInst.label && (trObj.installments || []).length > 1) {
+        txt += ` — ${trInst.label}`;
+      }
+      return txt;
+    }
+
+    function defaultTrNfseDesc(trObj, trInst) {
+      const base = (receiptCfg.trNfsePrefix || "Serviços de tradução").trim().replace(/\.+$/, "");
+      if (!trObj) return base;
+      let txt = base;
+      if (trObj.serviceType === "consecutiva_hora") txt = "Serviços de tradução consecutiva / interpretação";
+      else if (trObj.serviceType === "simultanea") txt = "Serviços de tradução simultânea / interpretação";
+      else if (trObj.serviceType === "revisao") txt = "Serviços de revisão textual";
+      else if (trObj.serviceType === "legendagem") txt = "Serviços de legendagem / transcrição";
+      if (trObj.langPair) txt += ` (${trObj.langPair})`;
+      if (trObj.title) txt += ` — ${trObj.title}`;
+      if (trInst && trInst.label && (trObj.installments || []).length > 1) txt += ` — ${trInst.label}`;
+      if (trObj.serviceType === "escrita_palavra" && trObj.quantity) txt += `. Volume: ${trObj.quantity} palavras`;
+      if (trObj.serviceType === "escrita_lauda" && trObj.quantity) txt += `. Volume: ${trObj.quantity} laudas`;
+      if ((trObj.serviceType === "consecutiva_hora" || trObj.serviceType === "simultanea") && trObj.totalHours) txt += `. Carga horária: ${trObj.totalHours}h`;
+      return `${txt}.`;
+    }
+
+    function renderConsolidatedBar() {
+      const comp = $("pmMonth").value || currentMonthStr();
+      const classReceived = payments
+        .filter((x) => x.competence === comp && effectivePaymentStatus(x) === "paid")
+        .reduce((s, x) => s + Number(x.amount || 0), 0);
+
+      let tradReceived = 0;
+      translations.forEach((tr) => {
+        if (tr.status === "cancelado") return;
+        (tr.installments || []).forEach((inst) => {
+          if (inst.status !== "paid") return;
+          const paidMo = String(inst.paidAt || "").slice(0, 7);
+          const refMo = paidMo || tr.competence || "";
+          if (refMo === comp) tradReceived += Number(inst.amount || 0);
+        });
+      });
+
+      if ($("consolMonthLbl")) $("consolMonthLbl").textContent = formatCompetence(comp);
+      if ($("consolClassesVal")) $("consolClassesVal").textContent = formatBRL(classReceived);
+      if ($("consolTradVal")) $("consolTradVal").textContent = formatBRL(tradReceived);
+      if ($("consolTotalVal")) $("consolTotalVal").textContent = formatBRL(classReceived + tradReceived);
+    }
+
+    function impMatchTranslation(tx) {
+      const pn = impNorm(tx.payerRaw);
+      if (!pn) return null;
+      const pToks = new Set(impTokens(pn));
+
+      let matchedClient = null;
+      let matchConfidence = "none";
+      let matchReason = "";
+
+      for (const cl of translationClients) {
+        if (Array.isArray(cl.payerAliases) && cl.payerAliases.some((a) => impNorm(a) && impNorm(a) === pn)) {
+          matchedClient = cl; matchConfidence = "exact"; matchReason = "Cliente de tradução (apelido PIX)"; break;
+        }
+        if (cl.name && impNorm(cl.name) === pn) {
+          matchedClient = cl; matchConfidence = "exact"; matchReason = "Cliente de tradução (nome exato)"; break;
+        }
+        if (cl.contactName && impNorm(cl.contactName) === pn) {
+          matchedClient = cl; matchConfidence = "exact"; matchReason = "Cliente de tradução (contato)"; break;
+        }
+      }
+      if (!matchedClient) {
+        for (const cl of translationClients) {
+          const toks = impTokens(cl.name || "").filter((t) => t.length >= 5);
+          if (toks.length && toks.some((t) => pToks.has(t))) {
+            matchedClient = cl; matchConfidence = "suggest"; matchReason = `Sugestão cliente tradução (${cl.name})`; break;
+          }
+        }
+      }
+      if (!matchedClient) return null;
+
+      const openCandidates = [];
+      translations.forEach((tr) => {
+        if (tr.clientId !== matchedClient.id || tr.status === "cancelado") return;
+        (tr.installments || []).forEach((inst) => {
+          if (inst.status === "pending") openCandidates.push({ tr, inst });
+        });
+      });
+      if (!openCandidates.length) return null;
+
+      const exactAmt = openCandidates.find((c) => Math.abs(Number(c.inst.amount || 0) - tx.amount) < 0.05);
+      const chosen = exactAmt || openCandidates[0];
+      const sameAmt = Boolean(exactAmt);
+      return {
+        translationId: chosen.tr.id,
+        installmentId: chosen.inst.id,
+        competence: chosen.tr.competence || tx.month,
+        confidence: matchConfidence,
+        state: sameAmt ? "match_open" : "diff_open",
+        action: sameAmt ? "settle_tr" : "settle_tr_update",
+        reason: `${matchReason} → ${chosen.tr.title} (${chosen.inst.label})`,
+        selected: matchConfidence === "exact" && sameAmt
+      };
+    }
+
+    function renderTranslationsTable() {
+      const tbody = $("trJobsBody");
+      if (!tbody) return;
+      const comp = $("trMonth").value || currentMonthStr();
+      const q = ($("trSearch").value || "").trim().toLowerCase();
+      const fSt = $("trFilterStatus").value || "all";
+      const fTy = $("trFilterType").value || "all";
+
+      const periodItems = translations.filter((tr) => {
+        if (trFilterAllMonths) return true;
+        if (tr.competence === comp) return true;
+        return (tr.installments || []).some((i) => String(i.paidAt || "").slice(0, 7) === comp || String(i.dueDate || "").slice(0, 7) === comp);
+      });
+
+      let recSum = 0, pendSum = 0, pipeSum = 0;
+      periodItems.forEach((tr) => {
+        if (tr.status === "cancelado") return;
+        if (tr.status === "orcamento" || tr.status === "aprovado") pipeSum += Number(tr.totalAmount || 0);
+        (tr.installments || []).forEach((inst) => {
+          if (inst.status === "paid") {
+            if (trFilterAllMonths || String(inst.paidAt || tr.competence || "").slice(0, 7) === comp) {
+              recSum += Number(inst.amount || 0);
+            }
+          } else if (inst.status === "pending") {
+            pendSum += Number(inst.amount || 0);
+          }
+        });
+      });
+
+      $("trStatReceived").textContent = formatBRL(recSum);
+      $("trStatPending").textContent = formatBRL(pendSum);
+      $("trStatPipeline").textContent = formatBRL(pipeSum);
+
+      const filtered = periodItems.filter((tr) => {
+        if (fSt !== "all" && tr.status !== fSt) return false;
+        if (fTy !== "all" && tr.serviceType !== fTy) return false;
+        if (!q) return true;
+        const cl = trClientName(tr.clientId);
+        return `${cl} ${tr.title || ""} ${tr.langPair || ""} ${tr.filesDesc || ""} ${trTypeLabel(tr.serviceType)}`.toLowerCase().includes(q);
+      });
+
+      $("trStatCount").textContent = filtered.length;
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted-sm">Nenhum serviço de tradução encontrado neste filtro. Clique em <strong>+ Nova Tradução / Orçamento</strong> para cadastrar.</td></tr>`;
+        renderConsolidatedBar();
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((tr) => {
+        const cl = translationClientsMap[tr.clientId];
+        const clName = cl?.name || tr.clientNameSnapshot || "Cliente";
+        const sm = TR_STATUS_META[tr.status] || TR_STATUS_META.orcamento;
+        const insts = Array.isArray(tr.installments) ? tr.installments : [];
+        const paidInsts = insts.filter((i) => i.status === "paid");
+        const paidAmt = paidInsts.reduce((s, i) => s + Number(i.amount || 0), 0);
+
+        const instChips = insts.map((i) => {
+          const rec = getActiveReceiptForTrInstallment(tr.id, i.id);
+          if (i.status === "paid") {
+            const btn = rec
+              ? `<button class="btn btn-xs" type="button" data-tr-view-rec="${esc(rec.id)}">${esc(rec.receiptNumber)}</button>`
+              : `<button class="btn btn-xs btn-primary" type="button" data-tr-emit-rec="${esc(tr.id)}|${esc(i.id)}">Emitir TRAD</button>`;
+            return `<div style="font-size:0.74rem; margin-top:3px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"><span class="badge badge-ok">✓ ${esc(i.label)}: ${formatBRL(i.amount)}</span> ${btn}</div>`;
+          }
+          if (i.status === "cancelled") {
+            return `<div style="font-size:0.74rem; margin-top:3px;"><span class="badge badge-neutral">Cancel. ${esc(i.label)}</span></div>`;
+          }
+          return `<div style="font-size:0.74rem; margin-top:3px;"><span class="badge badge-warn">${esc(i.label)}: ${formatBRL(i.amount)}${i.dueDate ? ` (${formatDateBR(i.dueDate).slice(0,5)})` : ""}</span></div>`;
+        }).join("");
+
+        let volInfo = "";
+        if (tr.serviceType === "escrita_palavra" && tr.quantity) volInfo = `${tr.quantity} pal. × ${formatBRL(tr.unitRate)}`;
+        else if (tr.serviceType === "escrita_lauda" && tr.quantity) volInfo = `${tr.quantity} lauda(s) × ${formatBRL(tr.unitRate)}`;
+        else if ((tr.serviceType === "consecutiva_hora" || tr.serviceType === "simultanea") && tr.totalHours) volInfo = `${tr.totalHours}h (mín ${tr.minHours || 0}h)`;
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(clName)}</strong>${cl?.personType ? ` <span class="badge badge-neutral" style="font-size:0.68rem;">${esc(cl.personType)}</span>` : ""}
+              <br><span style="font-size:0.84rem;">${esc(tr.title || "—")}</span>
+            </td>
+            <td>
+              <span class="badge badge-trad">${esc(trTypeLabel(tr.serviceType))}</span>
+              ${tr.langPair ? `<br><span class="muted-sm">${esc(tr.langPair)}</span>` : ""}
+              ${volInfo ? `<br><span class="muted-sm">${esc(volInfo)}</span>` : ""}
+            </td>
+            <td>
+              <strong>${formatBRL(tr.totalAmount)}</strong>
+              <span class="muted-sm" style="margin-left:4px;">(${paidInsts.length}/${insts.length} pago • ${formatBRL(paidAmt)})</span>
+              ${instChips}
+            </td>
+            <td>${tr.deliveryDate ? formatDateBR(tr.deliveryDate) : "—"}<br><span class="muted-sm">${formatCompetence(tr.competence)}</span></td>
+            <td><span class="badge ${sm.cls}">${sm.label}</span></td>
+            <td style="text-align:right;">
+              <div class="row-actions">
+                <button class="btn btn-sm" type="button" data-tr-quote="${esc(tr.id)}">Orçamento</button>
+                <button class="btn btn-sm" type="button" data-tr-edit="${esc(tr.id)}">Editar / Baixa</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+      renderConsolidatedBar();
+    }
+
+    $("trMonth").addEventListener("change", () => { trFilterAllMonths = false; $("btnTrMonthAll").textContent = "Todos"; renderTranslationsTable(); });
+    $("btnTrMonthAll").addEventListener("click", () => {
+      trFilterAllMonths = !trFilterAllMonths;
+      $("btnTrMonthAll").textContent = trFilterAllMonths ? "Só mês" : "Todos";
+      renderTranslationsTable();
+    });
+    $("trSearch").addEventListener("input", renderTranslationsTable);
+    $("trFilterStatus").addEventListener("change", renderTranslationsTable);
+    $("trFilterType").addEventListener("change", renderTranslationsTable);
+
+    $("trJobsBody").addEventListener("click", (e) => {
+      const ed = e.target.closest("[data-tr-edit]");
+      if (ed) { openTrModal(ed.dataset.trEdit); return; }
+      const qt = e.target.closest("[data-tr-quote]");
+      if (qt) { openTrQuoteModal(qt.dataset.trQuote); return; }
+      const em = e.target.closest("[data-tr-emit-rec]");
+      if (em) { const [trId, instId] = em.dataset.trEmitRec.split("|"); openReceiptTabForTranslation(trId, instId); return; }
+      const vr = e.target.closest("[data-tr-view-rec]");
+      if (vr) { openReceiptViewById(vr.dataset.trViewRec); return; }
+    });
+
+    function populateTrClientSelects() {
+      const opts = translationClients.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.personType || "PJ")})</option>`).join("");
+      if ($("trClientSelect")) {
+        const prev = $("trClientSelect").value;
+        $("trClientSelect").innerHTML = `<option value="">— Selecione um cliente —</option>` + opts;
+        if (prev && translationClientsMap[prev]) $("trClientSelect").value = prev;
+      }
+      if ($("rcSelTrClient")) {
+        const prevR = $("rcSelTrClient").value;
+        $("rcSelTrClient").innerHTML = `<option value="">— Todos os clientes —</option>` + opts;
+        if (prevR && translationClientsMap[prevR]) $("rcSelTrClient").value = prevR;
+      }
+    }
+
+    function renderTrClientsTable() {
+      const tbody = $("trClientsBody");
+      if (!tbody) return;
+      const q = ($("trClientSearch").value || "").trim().toLowerCase();
+      const list = translationClients.filter((c) => {
+        if (!q) return true;
+        return `${c.name || ""} ${c.contactName || ""} ${c.taxId || ""} ${c.email || ""} ${c.phone || ""} ${(c.payerAliases || []).join(" ")}`.toLowerCase().includes(q);
+      });
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted-sm">Nenhum cliente de tradução cadastrado ainda.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((c) => {
+        const cnt = translations.filter((t) => t.clientId === c.id).length;
+        const aliases = Array.isArray(c.payerAliases) && c.payerAliases.length ? c.payerAliases.map(esc).join(", ") : `<span class="muted-sm">—</span>`;
+        return `
+          <tr>
+            <td><strong>${esc(c.name)}</strong>${c.contactName ? `<br><span class="muted-sm">Contato: ${esc(c.contactName)}</span>` : ""}</td>
+            <td><span class="badge badge-neutral">${esc(c.personType || "PJ")}</span>${c.taxId ? `<br><span class="muted-sm">${esc(formatDoc(c.taxId))}</span>` : ""}</td>
+            <td>${c.email ? esc(c.email) : "—"}<br><span class="muted-sm">${c.phone ? esc(c.phone) : ""}</span></td>
+            <td style="font-size:0.8rem;">${aliases}</td>
+            <td>${cnt} serviço(s)</td>
+            <td style="text-align:right;"><button class="btn btn-sm" type="button" data-trc-edit="${esc(c.id)}">Editar</button></td>
+          </tr>`;
+      }).join("");
+    }
+    $("trClientSearch").addEventListener("input", renderTrClientsTable);
+    $("trClientsBody").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-trc-edit]");
+      if (b) openTrClientModal(b.dataset.trcEdit);
+    });
+
+    function renderTrcDocBadge() {
+      const d = $("trcTaxId").value.replace(/\D/g, "");
+      const b = $("trcDocBadge");
+      if (!d) { b.className = "badge hidden"; return; }
+      if (d.length === 11) { b.className = `badge ${isValidCPF(d) ? "badge-ok" : "badge-warn"}`; b.textContent = isValidCPF(d) ? "CPF válido" : "Confira"; }
+      else if (d.length === 14) { b.className = `badge ${isValidCNPJ(d) ? "badge-ok" : "badge-warn"}`; b.textContent = isValidCNPJ(d) ? "CNPJ válido" : "Confira"; }
+      else { b.className = "badge badge-warn"; b.textContent = `${d.length} díg.`; }
+    }
+    $("trcTaxId").addEventListener("input", (e) => { e.target.value = formatDoc(e.target.value); renderTrcDocBadge(); });
+
+    function openTrClientModal(clientId = "", fromJob = false) {
+      editingTrClientId = clientId || "";
+      trQuickReturnToJob = fromJob;
+      const c = clientId ? translationClientsMap[clientId] : null;
+      $("trClientModalTitle").textContent = c ? "Editar Cliente de Tradução" : "Novo Cliente de Tradução";
+      $("trcPersonType").value = c?.personType || "PJ";
+      $("trcTaxId").value = c?.taxId ? formatDoc(c.taxId) : "";
+      $("trcName").value = c?.name || "";
+      $("trcContactName").value = c?.contactName || "";
+      $("trcEmail").value = c?.email || "";
+      $("trcPhone").value = c?.phone || "";
+      $("trcAliases").value = Array.isArray(c?.payerAliases) ? c.payerAliases.join(", ") : "";
+      $("trcNotes").value = c?.notes || "";
+      $("btnDeleteTrClient").classList.toggle("hidden", !c);
+      renderTrcDocBadge();
+      $("trClientModal").classList.remove("hidden");
+    }
+    function closeTrClientModal() { $("trClientModal").classList.add("hidden"); }
+    $("btnNewTrClientTop").addEventListener("click", () => openTrClientModal(""));
+    $("btnNewTrClient").addEventListener("click", () => openTrClientModal(""));
+    $("btnTrQuickAddClient").addEventListener("click", () => openTrClientModal("", true));
+    $("btnCloseTrClient").addEventListener("click", closeTrClientModal);
+    $("btnCancelTrClient").addEventListener("click", closeTrClientModal);
+
+    $("trClientForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (missingTranslationsAccess) {
+        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v3.txt no Firebase Console (exercicios-lk).");
+        return;
+      }
+      const isNew = !editingTrClientId;
+      const docId = isNew ? `trc_${Date.now().toString(36)}` : editingTrClientId;
+      const payload = {
+        personType: $("trcPersonType").value,
+        taxId: $("trcTaxId").value.replace(/\D/g, "") ? formatDoc($("trcTaxId").value) : "",
+        name: $("trcName").value.trim(),
+        contactName: $("trcContactName").value.trim(),
+        email: $("trcEmail").value.trim(),
+        phone: $("trcPhone").value.trim(),
+        payerAliases: $("trcAliases").value.split(",").map((s) => s.trim()).filter(Boolean),
+        notes: $("trcNotes").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      if (isNew) payload.createdAt = serverTimestamp();
+      $("btnSaveTrClient").disabled = true;
+      try {
+        await setDoc(doc(db, "translationClients", docId), payload, { merge: true });
+        const localObj = { ...(translationClientsMap[docId] || {}), id: docId, ...payload };
+        translationClientsMap[docId] = localObj;
+        const idx = translationClients.findIndex((x) => x.id === docId);
+        if (idx >= 0) translationClients[idx] = localObj;
+        else translationClients.push(localObj);
+        translationClients.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR"));
+        populateTrClientSelects();
+        populateReceiptTrSelects();
+        renderTrClientsTable();
+        renderTranslationsTable();
+        closeTrClientModal();
+        if (trQuickReturnToJob && $("trClientSelect")) $("trClientSelect").value = docId;
+        showToast("Cliente de tradução salvo!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar cliente: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnSaveTrClient").disabled = false;
+      }
+    });
+
+    $("btnDeleteTrClient").addEventListener("click", async () => {
+      if (!editingTrClientId) return;
+      if (translations.some((t) => t.clientId === editingTrClientId)) {
+        alert("Este cliente possui serviços de tradução vinculados e não pode ser excluído.");
+        return;
+      }
+      if (!confirm("Excluir definitivamente este cliente de tradução?")) return;
+      try {
+        await deleteDoc(doc(db, "translationClients", editingTrClientId));
+        delete translationClientsMap[editingTrClientId];
+        translationClients = translationClients.filter((c) => c.id !== editingTrClientId);
+        populateTrClientSelects();
+        populateReceiptTrSelects();
+        renderTrClientsTable();
+        closeTrClientModal();
+        showToast("Cliente excluído.");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao excluir cliente: ${err?.code || err?.message || err}`);
+      }
+    });
+
+    function syncTrCalcUI() {
+      const t = $("trServiceType").value;
+      const isHour = t === "consecutiva_hora" || t === "simultanea";
+      const isWord = t === "escrita_palavra" || t === "revisao";
+      const isLauda = t === "escrita_lauda";
+      $("trCalcHourWrap").classList.toggle("hidden", !isHour);
+      $("trCalcWordWrap").classList.toggle("hidden", false);
+      $("trQuantity").closest(".field").classList.toggle("hidden", isHour || (!isWord && !isLauda));
+      $("trUnitRate").closest(".field").classList.toggle("hidden", isHour || (!isWord && !isLauda));
+      if (isWord) {
+        $("trQtyLabel").textContent = "Nº de palavras";
+        $("trUnitRateLabel").textContent = "Valor / palavra (R$)";
+      } else if (isLauda) {
+        $("trQtyLabel").textContent = "Nº de laudas";
+        $("trUnitRateLabel").textContent = "Valor / lauda (R$)";
+      }
+      recalcTrTotal();
+    }
+
+    function recalcTrTotal() {
+      if (!$("trAutoCalc").checked) {
+        $("trCalcHint").textContent = "Modo manual: informe o valor total diretamente.";
+        return;
+      }
+      const t = $("trServiceType").value;
+      if (t === "escrita_palavra" || t === "revisao" || t === "escrita_lauda") {
+        const qty = Number($("trQuantity").value) || 0;
+        const rate = Number($("trUnitRate").value) || 0;
+        const tot = Math.round(qty * rate * 100) / 100;
+        $("trTotalAmount").value = tot.toFixed(2);
+        $("trCalcHint").textContent = `${qty} × ${formatBRL(rate)} = ${formatBRL(tot)}`;
+      } else if (t === "consecutiva_hora" || t === "simultanea") {
+        const minH = Number($("trMinHours").value) || 0;
+        const minVal = Number($("trMinHoursVal").value) || 0;
+        const extraRate = Number($("trExtraHourRate").value) || 0;
+        const totalH = Number($("trTotalHours").value) || 0;
+        let extraH = Math.max(0, totalH - minH);
+        if ($("trCeilFraction").checked) extraH = Math.ceil(extraH - 1e-9);
+        const tot = Math.round((minVal + extraH * extraRate) * 100) / 100;
+        $("trTotalAmount").value = tot.toFixed(2);
+        $("trCalcHint").textContent = `Franquia (${minH}h): ${formatBRL(minVal)} + ${extraH}h extra × ${formatBRL(extraRate)} = ${formatBRL(tot)}`;
+      } else {
+        $("trCalcHint").textContent = "Informe o valor total fechado acima.";
+      }
+      syncInstallmentsByPercentIfUnpaid();
+    }
+
+    function syncInstallmentsByPercentIfUnpaid() {
+      if (!trDraftInsts.length) return;
+      const tot = Math.round((Number($("trTotalAmount").value) || 0) * 100);
+      const hasPaidOrRec = trDraftInsts.some((i) => i.status === "paid" || i.receiptId);
+      const allHavePct = trDraftInsts.every((i) => Number(i.percent || 0) > 0);
+      if (hasPaidOrRec || !allHavePct) {
+        updateTrInstSumAlert();
+        return;
+      }
+      const sumPct = trDraftInsts.reduce((s, i) => s + Number(i.percent || 0), 0);
+      if (Math.abs(sumPct - 100) > 0.1) {
+        updateTrInstSumAlert();
+        return;
+      }
+      let allocated = 0;
+      trDraftInsts.forEach((inst, idx) => {
+        if (idx === trDraftInsts.length - 1) {
+          inst.amount = Math.max(0, (tot - allocated) / 100);
+        } else {
+          const cents = Math.round(tot * (Number(inst.percent) / 100));
+          inst.amount = cents / 100;
+          allocated += cents;
+        }
+      });
+      renderTrInstallmentsEditor();
+    }
+
+    function applyTrSplitPreset(pcts) {
+      if (trDraftInsts.some((i) => i.status === "paid" || i.receiptId)) {
+        if (!confirm("Já existem parcelas pagas ou com recibo emitido. Substituir o parcelamento pode desvincular dados. Continuar?")) return;
+      }
+      const totCents = Math.round((Number($("trTotalAmount").value) || 0) * 100);
+      const baseDue = $("trDeliveryDate").value || todayISO();
+      let allocated = 0;
+      trDraftInsts = pcts.map((pct, idx) => {
+        const isLast = idx === pcts.length - 1;
+        const cents = isLast ? Math.max(0, totCents - allocated) : Math.round(totCents * (pct / 100));
+        allocated += cents;
+        const lbl = pcts.length === 1
+          ? "Pagamento único (100%)"
+          : (idx === 0 ? `Sinal (${pct}%)` : (isLast ? `Saldo final (${pct}%)` : `Parcela ${idx + 1} (${pct}%)`));
+        return {
+          id: `inst_${Date.now().toString(36)}_${idx}`,
+          label: lbl,
+          percent: pct,
+          amount: cents / 100,
+          dueDate: idx === 0 && pcts.length > 1 ? todayISO() : baseDue,
+          status: "pending",
+          paidAt: "",
+          paymentMethod: "PIX",
+          receiptNote: "",
+          picpayTxKey: "",
+          picpayPayer: "",
+          receiptId: "",
+          receiptNumber: "",
+          receiptStatus: "",
+          nfseNumber: "",
+          nfseAccessKey: "",
+          nfsePdfUrl: ""
+        };
+      });
+      renderTrInstallmentsEditor();
+    }
+
+    function updateTrInstSumAlert() {
+      const tot = Number($("trTotalAmount").value) || 0;
+      const sum = trDraftInsts.filter((i) => i.status !== "cancelled").reduce((s, i) => s + Number(i.amount || 0), 0);
+      const diff = Math.round((sum - tot) * 100) / 100;
+      const el = $("trInstSumAlert");
+      if (!el) return;
+      if (Math.abs(diff) < 0.01) {
+        el.innerHTML = `<span style="color:var(--ok-text); font-weight:600;">✓ Soma das parcelas bate com o total (${formatBRL(sum)}).</span>`;
+      } else {
+        el.innerHTML = `<span style="color:var(--bad-text); font-weight:600;">⚠ Soma das parcelas: ${formatBRL(sum)} (diferença de ${formatBRL(diff)} em relação ao total ${formatBRL(tot)}).</span>`;
+      }
+    }
+
+    function renderTrInstallmentsEditor() {
+      const wrap = $("trInstallmentsList");
+      if (!wrap) return;
+      wrap.innerHTML = trDraftInsts.map((inst, idx) => {
+        const hasRec = Boolean(inst.receiptId && inst.receiptStatus !== "cancelado");
+        const recTag = inst.receiptNumber
+          ? `<span class="badge ${inst.receiptStatus === "cancelado" ? "badge-bad" : "badge-info"}">${esc(inst.receiptNumber)}${inst.receiptStatus === "cancelado" ? " (canc.)" : ""}</span>`
+          : "";
+        return `
+          <div class="tr-inst-card" data-inst-idx="${idx}">
+            <div class="tr-inst-head">
+              <strong>Parcela ${idx + 1} ${recTag}</strong>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${trDraftInsts.length > 1 && !hasRec ? `<button class="btn btn-xs btn-danger" type="button" data-inst-del="${idx}">Remover</button>` : ""}
+              </div>
+            </div>
+            <div class="tr-inst-grid">
+              <div><label class="fl" style="font-size:0.74rem;">Descrição</label><input class="input" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="label" data-idx="${idx}" value="${esc(inst.label || "")}" /></div>
+              <div><label class="fl" style="font-size:0.74rem;">%</label><input class="input" type="number" step="0.1" min="0" max="100" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="percent" data-idx="${idx}" value="${esc(inst.percent ?? "")}" /></div>
+              <div><label class="fl" style="font-size:0.74rem;">Valor (R$)</label><input class="input" type="number" step="0.01" min="0" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="amount" data-idx="${idx}" value="${Number(inst.amount || 0).toFixed(2)}" /></div>
+              <div><label class="fl" style="font-size:0.74rem;">Vencimento</label><input class="input" type="date" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="dueDate" data-idx="${idx}" value="${esc(inst.dueDate || "")}" /></div>
+              <div>
+                <label class="fl" style="font-size:0.74rem;">Status</label>
+                <select class="input" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="status" data-idx="${idx}">
+                  <option value="pending"${inst.status === "pending" ? " selected" : ""}>Em aberto</option>
+                  <option value="paid"${inst.status === "paid" ? " selected" : ""}>Pago</option>
+                  <option value="cancelled"${inst.status === "cancelled" ? " selected" : ""}>Cancelado</option>
+                </select>
+              </div>
+            </div>
+            ${inst.status === "paid" ? `
+              <div class="tr-inst-paid-row">
+                <div><label class="fl" style="font-size:0.74rem;">Pago em</label><input class="input" type="date" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="paidAt" data-idx="${idx}" value="${esc(inst.paidAt || todayISO())}" /></div>
+                <div>
+                  <label class="fl" style="font-size:0.74rem;">Forma</label>
+                  <select class="input" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="paymentMethod" data-idx="${idx}">
+                    <option value="PIX"${(inst.paymentMethod || "PIX") === "PIX" ? " selected" : ""}>PIX</option>
+                    <option value="Transferência"${inst.paymentMethod === "Transferência" ? " selected" : ""}>Transferência</option>
+                    <option value="Cartão"${inst.paymentMethod === "Cartão" ? " selected" : ""}>Cartão</option>
+                    <option value="PayPal"${inst.paymentMethod === "PayPal" ? " selected" : ""}>PayPal</option>
+                    <option value="Dinheiro"${inst.paymentMethod === "Dinheiro" ? " selected" : ""}>Dinheiro</option>
+                    <option value="Outro"${inst.paymentMethod === "Outro" ? " selected" : ""}>Outro</option>
+                  </select>
+                </div>
+                <div><label class="fl" style="font-size:0.74rem;">Nota / Ref. banco</label><input class="input" style="padding:6px 8px;font-size:0.84rem;" data-inst-f="receiptNote" data-idx="${idx}" value="${esc(inst.receiptNote || "")}" placeholder="Ex.: PIX PicPay PJ" /></div>
+              </div>` : ""}
+          </div>`;
+      }).join("");
+      updateTrInstSumAlert();
+    }
+
+    $("trInstallmentsList").addEventListener("input", (e) => {
+      const f = e.target.dataset.instF;
+      const idx = Number(e.target.dataset.idx);
+      if (!f || Number.isNaN(idx) || !trDraftInsts[idx]) return;
+      if (f === "amount" || f === "percent") trDraftInsts[idx][f] = e.target.value === "" ? "" : Number(e.target.value);
+      else trDraftInsts[idx][f] = e.target.value;
+      updateTrInstSumAlert();
+    });
+    $("trInstallmentsList").addEventListener("change", (e) => {
+      const f = e.target.dataset.instF;
+      const idx = Number(e.target.dataset.idx);
+      if (!f || Number.isNaN(idx) || !trDraftInsts[idx]) return;
+      if (f === "status") {
+        trDraftInsts[idx].status = e.target.value;
+        if (e.target.value === "paid" && !trDraftInsts[idx].paidAt) trDraftInsts[idx].paidAt = todayISO();
+        renderTrInstallmentsEditor();
+      }
+    });
+    $("trInstallmentsList").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-inst-del]");
+      if (del) {
+        trDraftInsts.splice(Number(del.dataset.instDel), 1);
+        renderTrInstallmentsEditor();
+      }
+    });
+    document.querySelectorAll("[data-tr-split]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const pcts = b.dataset.trSplit.split(",").map(Number);
+        applyTrSplitPreset(pcts);
+      });
+    });
+    $("btnTrAddInstallment").addEventListener("click", () => {
+      trDraftInsts.push({
+        id: `inst_${Date.now().toString(36)}_${trDraftInsts.length}`,
+        label: `Parcela ${trDraftInsts.length + 1}`,
+        percent: 0,
+        amount: 0,
+        dueDate: $("trDeliveryDate").value || todayISO(),
+        status: "pending",
+        paidAt: "",
+        paymentMethod: "PIX",
+        receiptNote: "",
+        picpayTxKey: "",
+        picpayPayer: "",
+        receiptId: "",
+        receiptNumber: "",
+        receiptStatus: "",
+        nfseNumber: "",
+        nfseAccessKey: "",
+        nfsePdfUrl: ""
+      });
+      renderTrInstallmentsEditor();
+    });
+
+    ["trServiceType", "trAutoCalc", "trQuantity", "trUnitRate", "trMinHours", "trMinHoursVal", "trExtraHourRate", "trTotalHours", "trCeilFraction"].forEach((id) => {
+      $(id).addEventListener("input", () => { if (id === "trServiceType") syncTrCalcUI(); else recalcTrTotal(); });
+      $(id).addEventListener("change", () => { if (id === "trServiceType") syncTrCalcUI(); else recalcTrTotal(); });
+    });
+    $("trTotalAmount").addEventListener("input", () => { syncInstallmentsByPercentIfUnpaid(); });
+
+    function openTrModal(trId = "") {
+      editingTrId = trId || "";
+      populateTrClientSelects();
+      const tr = trId ? translations.find((x) => x.id === trId) : null;
+      $("trModalTitle").textContent = tr ? "Editar Tradução / Parcelas" : "Nova Tradução / Orçamento";
+      $("trClientSelect").value = tr?.clientId || (translationClients[0]?.id || "");
+      $("trStatus").value = tr?.status || "orcamento";
+      $("trServiceType").value = tr?.serviceType || "escrita_palavra";
+      $("trLangPair").value = tr?.langPair || "Inglês → Português";
+      $("trCompetence").value = tr?.competence || $("trMonth").value || currentMonthStr();
+      $("trTitle").value = tr?.title || "";
+      $("trDeliveryDate").value = tr?.deliveryDate || "";
+      $("trFilesDesc").value = tr?.filesDesc || "";
+      $("trAutoCalc").checked = tr ? Boolean(tr.autoCalc) : true;
+      $("trQuantity").value = tr?.quantity ?? 0;
+      $("trUnitRate").value = tr?.unitRate ?? 0.12;
+      $("trMinHours").value = tr?.minHours ?? 2;
+      $("trMinHoursVal").value = tr?.minHoursVal ?? 1200;
+      $("trExtraHourRate").value = tr?.extraHourRate ?? 600;
+      $("trTotalHours").value = tr?.totalHours ?? 8;
+      $("trCeilFraction").checked = tr ? tr.ceilFraction !== false : true;
+      $("trTotalAmount").value = tr ? Number(tr.totalAmount || 0).toFixed(2) : "0.00";
+
+      trDraftInsts = (tr && Array.isArray(tr.installments) && tr.installments.length)
+        ? tr.installments.map((i) => ({ ...i }))
+        : [{
+            id: `inst_${Date.now().toString(36)}_0`,
+            label: "Pagamento único (100%)",
+            percent: 100,
+            amount: tr ? Number(tr.totalAmount || 0) : 0,
+            dueDate: tr?.deliveryDate || todayISO(),
+            status: "pending",
+            paidAt: "",
+            paymentMethod: "PIX",
+            receiptNote: "",
+            picpayTxKey: "",
+            picpayPayer: "",
+            receiptId: "",
+            receiptNumber: "",
+            receiptStatus: "",
+            nfseNumber: "",
+            nfseAccessKey: "",
+            nfsePdfUrl: ""
+          }];
+
+      $("btnDeleteTr").classList.toggle("hidden", !tr);
+      $("btnTrOpenQuoteFromEdit").classList.toggle("hidden", !tr);
+      syncTrCalcUI();
+      renderTrInstallmentsEditor();
+      $("trModal").classList.remove("hidden");
+    }
+    function closeTrModal() { $("trModal").classList.add("hidden"); }
+    $("btnNewTranslation").addEventListener("click", () => openTrModal(""));
+    $("btnCloseTrModal").addEventListener("click", closeTrModal);
+    $("btnCancelTr").addEventListener("click", closeTrModal);
+    $("btnTrOpenQuoteFromEdit").addEventListener("click", () => { if (editingTrId) openTrQuoteModal(editingTrId); });
+
+    $("trForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (missingTranslationsAccess) {
+        alert("Publique primeiro o arquivo regras-firestore-exercicios-lk-producao-v3.txt no Firebase Console (exercicios-lk).");
+        return;
+      }
+      const clientId = $("trClientSelect").value;
+      if (!clientId) { alert("Selecione ou cadastre um cliente de tradução."); return; }
+      const isNew = !editingTrId;
+      const existing = isNew ? null : translations.find((x) => x.id === editingTrId);
+      const docId = isNew ? `trad_${Date.now().toString(36)}` : editingTrId;
+
+      const receiptsToCancel = [];
+      if (!isNew && existing) {
+        for (const inst of trDraftInsts) {
+          const prev = (existing.installments || []).find((p) => p.id === inst.id);
+          if (prev && prev.status === "paid" && inst.status !== "paid") {
+            const actRec = getActiveReceiptForTrInstallment(existing.id, inst.id);
+            if (actRec) {
+              const reason = prompt(`A parcela "${inst.label}" possui o recibo ${actRec.receiptNumber} emitido.\nInforme o motivo obrigatório para cancelar/estornar:`, "Estorno / reversão de baixa");
+              if (!reason || !reason.trim()) return;
+              receiptsToCancel.push({ rec: actRec, reason: reason.trim(), inst });
+              inst.receiptStatus = "cancelado";
+            }
+          }
+        }
+      }
+
+      const cleanInsts = trDraftInsts.map((i) => ({
+        ...i,
+        percent: i.percent === "" ? 0 : Number(i.percent || 0),
+        amount: Math.round((Number(i.amount) || 0) * 100) / 100,
+        paidAt: i.status === "paid" ? (i.paidAt || todayISO()) : ""
+      }));
+      const nextStatus = computeAutoTranslationStatus($("trStatus").value, cleanInsts);
+      const payload = {
+        clientId,
+        clientNameSnapshot: trClientName(clientId),
+        serviceType: $("trServiceType").value,
+        langPair: $("trLangPair").value.trim(),
+        title: $("trTitle").value.trim(),
+        filesDesc: $("trFilesDesc").value.trim(),
+        competence: $("trCompetence").value || currentMonthStr(),
+        deliveryDate: $("trDeliveryDate").value || "",
+        autoCalc: $("trAutoCalc").checked,
+        quantity: Number($("trQuantity").value) || 0,
+        unitRate: Number($("trUnitRate").value) || 0,
+        minHours: Number($("trMinHours").value) || 0,
+        minHoursVal: Number($("trMinHoursVal").value) || 0,
+        extraHourRate: Number($("trExtraHourRate").value) || 0,
+        totalHours: Number($("trTotalHours").value) || 0,
+        ceilFraction: $("trCeilFraction").checked,
+        totalAmount: Math.round((Number($("trTotalAmount").value) || 0) * 100) / 100,
+        status: nextStatus,
+        installments: cleanInsts,
+        updatedAt: serverTimestamp()
+      };
+      if (isNew) payload.createdAt = serverTimestamp();
+
+      $("btnSaveTr").disabled = true;
+      try {
+        await setDoc(doc(db, "translations", docId), payload, { merge: true });
+        for (const item of receiptsToCancel) {
+          const cancelPatch = { status: "cancelado", cancelReason: item.reason, cancelledAt: new Date().toISOString(), updatedAt: serverTimestamp() };
+          await updateDoc(doc(db, "receipts", item.rec.id), cancelPatch);
+          Object.assign(item.rec, cancelPatch);
+        }
+        if (isNew) translations.unshift({ id: docId, ...payload });
+        else Object.assign(existing, payload);
+        populateReceiptTrSelects();
+        renderTranslationsTable();
+        renderTrClientsTable();
+        renderReceiptsQueue();
+        renderReceiptsHistory();
+        closeTrModal();
+        showToast(receiptsToCancel.length ? "Tradução atualizada e recibo estornado!" : "Serviço de tradução salvo!");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao salvar tradução: ${err?.code || err?.message || err}`);
+      } finally {
+        $("btnSaveTr").disabled = false;
+      }
+    });
+
+    $("btnDeleteTr").addEventListener("click", async () => {
+      if (!editingTrId) return;
+      if (receipts.some((r) => r.tipo === "traducao" && r.translationId === editingTrId)) {
+        alert("Este serviço possui recibo TRAD emitido no histórico auditável e não pode ser excluído fisicamente. Altere o status para 'Cancelado'.");
+        return;
+      }
+      if (!confirm("Excluir definitivamente este serviço de tradução?")) return;
+      try {
+        await deleteDoc(doc(db, "translations", editingTrId));
+        translations = translations.filter((t) => t.id !== editingTrId);
+        populateReceiptTrSelects();
+        renderTranslationsTable();
+        renderTrClientsTable();
+        renderReceiptsQueue();
+        closeTrModal();
+        showToast("Serviço de tradução excluído.");
+      } catch (err) {
+        console.error(err);
+        alert(`Erro ao excluir: ${err?.code || err?.message || err}`);
+      }
+    });
+
+    function openTrQuoteModal(trId) {
+      const tr = translations.find((x) => x.id === trId);
+      if (!tr) return;
+      const cl = translationClientsMap[tr.clientId] || {};
+      const greet = cl.contactName ? cl.contactName : (cl.name || "Prezado(a)");
+      const lines = [
+        `Olá, ${greet}!`,
+        ``,
+        `Segue o orçamento / resumo de pagamento da ${receiptCfg.brandName || "LK English Classes e Traduções"}:`,
+        ``,
+        `• Serviço: ${trTypeLabel(tr.serviceType)}${tr.langPair ? ` (${tr.langPair})` : ""}`,
+        `• Referência: ${tr.title || "—"}`
+      ];
+      if (tr.filesDesc) lines.push(`• Escopo / Arquivos: ${tr.filesDesc}`);
+      if (tr.serviceType === "escrita_palavra" && tr.quantity) lines.push(`• Volume: ${tr.quantity} palavras × ${formatBRL(tr.unitRate)}`);
+      if (tr.serviceType === "escrita_lauda" && tr.quantity) lines.push(`• Volume: ${tr.quantity} lauda(s) × ${formatBRL(tr.unitRate)}`);
+      if ((tr.serviceType === "consecutiva_hora" || tr.serviceType === "simultanea") && tr.totalHours) {
+        lines.push(`• Franquia mínima (${tr.minHours || 0}h): ${formatBRL(tr.minHoursVal)} | Hora extra / fração: ${formatBRL(tr.extraHourRate)}`);
+        lines.push(`• Carga horária estimada: ${tr.totalHours}h`);
+      }
+      if (tr.deliveryDate) lines.push(`• Prazo / Data: ${formatDateBR(tr.deliveryDate)}`);
+      lines.push(`• Valor total: ${formatBRL(tr.totalAmount)}`);
+      const insts = tr.installments || [];
+      if (insts.length > 1) {
+        lines.push(``, `Condição de pagamento:`);
+        insts.forEach((i) => {
+          lines.push(`  - ${i.label}: ${formatBRL(i.amount)}${i.dueDate ? ` (venc. ${formatDateBR(i.dueDate)})` : ""}${i.status === "paid" ? " [PAGO]" : ""}`);
+        });
+      }
+      lines.push(``, `Dados para pagamento (PIX):`);
+      lines.push(`• CNPJ / Chave Pix: ${receiptCfg.pixKey || "30628031000152"}`);
+      lines.push(`• Favorecido: ${receiptCfg.receiverLine || "30.628.031 LEONARDO DA SILVA COSTA"} (${receiptCfg.pixBank || "PICPAY PJ"})`);
+      lines.push(``, `Qualquer dúvida, estou à disposição!`, `Léo Kostas — LK English Classes e Traduções`);
+
+      const subj = `Orçamento - ${trTypeLabel(tr.serviceType)}: ${tr.title || "LK Traduções"}`;
+      const body = lines.join("\n");
+      $("trqSubject").value = subj;
+      $("trqBody").value = body;
+
+      const waNum = waDigits(cl.phone || "");
+      $("btnTrqOpenWa").classList.toggle("hidden", !waNum);
+      if (waNum) $("btnTrqOpenWa").href = `https://wa.me/${waNum}?text=${encodeURIComponent(body)}`;
+
+      $("btnTrqOpenMail").classList.toggle("hidden", !cl.email);
+      if (cl.email) $("btnTrqOpenMail").href = `mailto:${encodeURIComponent(cl.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+
+      $("trQuoteModal").classList.remove("hidden");
+    }
+    $("btnCloseTrQuote").addEventListener("click", () => $("trQuoteModal").classList.add("hidden"));
+    $("btnTrqCopyBody").addEventListener("click", () => navigator.clipboard.writeText($("trqBody").value).then(() => showToast("Mensagem copiada!")).catch(() => {}));
+    $("btnTrqCopySubject").addEventListener("click", () => navigator.clipboard.writeText($("trqSubject").value).then(() => showToast("Assunto copiado!")).catch(() => {}));
+
+    function setRcEditorMode(mode, refreshSelect = true) {
+      rcEditorMode = mode === "translation" ? "translation" : "class";
+      const isTr = rcEditorMode === "translation";
+      $("btnRcModeClass").classList.toggle("active", !isTr);
+      $("btnRcModeTrad").classList.toggle("active", isTr);
+      $("rcClassSelectWrap").classList.toggle("hidden", isTr);
+      $("rcTradSelectWrap").classList.toggle("hidden", !isTr);
+      if (refreshSelect) {
+        rcViewingReceiptId = "";
+        $("recViewBanner").classList.add("hidden");
+        $("btnRcNewMode").classList.add("hidden");
+        if (isTr) populateReceiptTrSelects();
+        renderReceiptPreview();
+        renderNfseCopyGrid();
+      }
+    }
+    $("btnRcModeClass").addEventListener("click", () => setRcEditorMode("class", true));
+    $("btnRcModeTrad").addEventListener("click", () => setRcEditorMode("translation", true));
+
+    function populateReceiptTrSelects(filterClientId = "", preKey = "") {
+      const cSel = $("rcSelTrClient");
+      const iSel = $("rcSelTrInstallment");
+      if (!cSel || !iSel) return;
+      const cid = filterClientId || cSel.value || "";
+      const items = [];
+      translations.forEach((tr) => {
+        if (cid && tr.clientId !== cid) return;
+        const cl = trClientName(tr.clientId);
+        (tr.installments || []).forEach((inst) => {
+          const stTxt = inst.status === "paid" ? "PAGA" : (inst.status === "cancelled" ? "CANCELADA" : "ABERTA");
+          const rec = getActiveReceiptForTrInstallment(tr.id, inst.id);
+          const recTxt = rec ? ` • ${rec.receiptNumber}` : "";
+          items.push(`<option value="${esc(tr.id)}|${esc(inst.id)}">[${stTxt}] ${esc(cl)} — ${esc(tr.title)} • ${esc(inst.label)} (${formatBRL(inst.amount)})${recTxt}</option>`);
+        });
+      });
+      iSel.innerHTML = `<option value="">— Selecione serviço/parcela —</option>` + items.join("");
+      if (preKey) iSel.value = preKey;
+    }
+
+    function applyReceiptTrInstallment(val) {
+      rcViewingReceiptId = "";
+      $("recViewBanner").classList.add("hidden");
+      $("btnRcNewMode").classList.add("hidden");
+      if (!val || !val.includes("|")) {
+        rcCurrentTranslationId = "";
+        rcCurrentInstallmentId = "";
+        rcCurrentTrClientId = "";
+        $("rcPayStatusHint").classList.add("hidden");
+        renderReceiptPreview();
+        return;
+      }
+      const [trId, instId] = val.split("|");
+      const tr = translations.find((x) => x.id === trId);
+      const inst = tr ? (tr.installments || []).find((i) => i.id === instId) : null;
+      if (!tr || !inst) return;
+      rcCurrentTranslationId = tr.id;
+      rcCurrentInstallmentId = inst.id;
+      rcCurrentTrClientId = tr.clientId || "";
+      rcCurrentUid = "";
+      rcCurrentPaymentId = "";
+      const cl = translationClientsMap[tr.clientId] || {};
+
+      $("rcInpPayerName").value = cl.name || tr.clientNameSnapshot || "";
+      $("rcInpPayerCpf").value = cl.taxId ? formatDoc(cl.taxId) : "";
+      $("rcInpPayerPhone").value = cl.phone || "";
+      $("rcInpPayerEmail").value = cl.email || "";
+      $("rcInpAmount").value = Number(inst.amount || 0).toFixed(2);
+      $("rcInpMonth").value = tr.competence || currentMonthStr();
+      $("rcInpIssueDate").value = inst.paidAt || todayISO();
+      $("rcChkAutoExtenso").checked = true;
+      $("rcInpExtenso").value = valorPorExtensoRc(inst.amount);
+      $("rcInpServiceDesc").value = defaultServiceDescForTr(tr, inst);
+      $("rcInpPayMethod").value = mapPayMethodToRc(inst.paymentMethod || "PIX");
+      $("rcInpNfseNumber").value = inst.nfseNumber || "";
+      $("rcInpNfseKey").value = inst.nfseAccessKey || "";
+      $("rcInpNfsePdfUrl").value = inst.nfsePdfUrl || "";
+
+      const hint = $("rcPayStatusHint");
+      const existingRec = getActiveReceiptForTrInstallment(tr.id, inst.id);
+      if (existingRec) {
+        hint.className = "alert alert-info";
+        hint.innerHTML = `Esta parcela já possui o recibo oficial <strong>${esc(existingRec.receiptNumber)}</strong> emitido (use o Histórico para reimprimir/cancelar ou marque "Recibo de teste").`;
+        hint.classList.remove("hidden");
+      } else if (inst.status === "paid") {
+        hint.className = "alert alert-ok";
+        hint.innerHTML = `Parcela <strong>PAGA</strong> em ${formatDateBR(inst.paidAt)} — pronta para emitir recibo oficial na série <strong>TRAD</strong>.`;
+        hint.classList.remove("hidden");
+      } else {
+        hint.className = "alert alert-warn";
+        hint.innerHTML = `<strong>Emissão bloqueada:</strong> esta parcela ainda está <strong>${esc(inst.status === "cancelled" ? "Cancelada" : "Em aberto")}</strong>. Dê baixa em <strong>Traduções</strong> ou via <strong>Importar Extrato</strong> antes de emitir.`;
+        hint.classList.remove("hidden");
+      }
+      renderReceiptPreview();
+      renderNfseCopyGrid();
+    }
+
+    function openReceiptTabForTranslation(trId, instId) {
+      const tr = translations.find((x) => x.id === trId);
+      if (!tr) return;
+      setRcEditorMode("translation", false);
+      switchMainTab("tabReceipts");
+      switchRecSub("recSubEditor");
+      populateReceiptTrSelects(tr.clientId || "", `${trId}|${instId}`);
+      if ($("rcSelTrClient")) $("rcSelTrClient").value = tr.clientId || "";
+      applyReceiptTrInstallment(`${trId}|${instId}`);
+    }
+
+    $("rcSelTrClient").addEventListener("change", (e) => {
+      rcCurrentTrClientId = e.target.value || "";
+      populateReceiptTrSelects(rcCurrentTrClientId);
+      applyReceiptTrInstallment("");
+    });
+    $("rcSelTrInstallment").addEventListener("change", (e) => applyReceiptTrInstallment(e.target.value));
+
+    $("btnExportTrCsv").addEventListener("click", () => {
+      const comp = $("trMonth").value || currentMonthStr();
+      const rows = [];
+      translations.forEach((tr) => {
+        if (!trFilterAllMonths && tr.competence !== comp && !(tr.installments || []).some((i) => String(i.paidAt || "").slice(0, 7) === comp)) return;
+        const cl = translationClientsMap[tr.clientId] || {};
+        (tr.installments || []).forEach((inst) => {
+          rows.push([
+            tr.competence || "", cl.name || tr.clientNameSnapshot || "", cl.personType || "", cl.taxId ? formatDoc(cl.taxId) : "",
+            trTypeLabel(tr.serviceType), tr.langPair || "", tr.title || "", tr.deliveryDate ? formatDateBR(tr.deliveryDate) : "",
+            inst.label || "", Number(inst.amount || 0).toFixed(2).replace(".", ","), inst.dueDate ? formatDateBR(inst.dueDate) : "",
+            inst.status === "paid" ? "Pago" : (inst.status === "cancelled" ? "Cancelado" : "Em aberto"),
+            inst.paidAt ? formatDateBR(inst.paidAt) : "", inst.paymentMethod || "", inst.receiptNumber || "", inst.nfseNumber || "", inst.picpayTxKey || ""
+          ].map(csvCell).join(";"));
+        });
+      });
+      const headers = ["Competência", "Cliente", "PF/PJ", "CPF/CNPJ", "Tipo", "Idiomas", "Título", "Prazo", "Parcela", "Valor (R$)", "Vencimento", "Status Parcela", "Pago em", "Método", "Recibo TRAD", "NFS-e Nº", "Chave PicPay"];
+      const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...rows].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `financeiro-traducoes-${trFilterAllMonths ? "todos" : comp}.csv`; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $("btnExportConsolidatedCsv").addEventListener("click", () => {
+      const comp = $("pmMonth").value || currentMonthStr();
+      const rows = [];
+      payments.filter((x) => x.competence === comp).forEach((x) => {
+        const st = effectivePaymentStatus(x);
+        const stTxt = st === "paid" ? "Pago" : st === "overdue" ? "Em atraso" : st === "cancelled" ? "Cancelado" : "Em aberto";
+        const bp = billingMap[x.uid] || {};
+        rows.push(["Aula", x.competence, studentName(x.uid), x.payerName || "", bp.payerCpf ? formatDoc(bp.payerCpf) : "", x.description || "", Number(x.amount || 0).toFixed(2).replace(".", ","), stTxt, x.paidAt ? formatDateBR(x.paidAt) : "", x.receiptNumber || "", x.nfseNumber || ""].map(csvCell).join(";"));
+      });
+      translations.forEach((tr) => {
+        if (tr.status === "cancelado") return;
+        const cl = translationClientsMap[tr.clientId] || {};
+        (tr.installments || []).forEach((inst) => {
+          const refMo = String(inst.paidAt || "").slice(0, 7) || tr.competence || "";
+          if (refMo !== comp) return;
+          const stTxt = inst.status === "paid" ? "Pago" : inst.status === "cancelled" ? "Cancelado" : "Em aberto";
+          rows.push(["Tradução", refMo, cl.name || tr.clientNameSnapshot || "", cl.contactName || "", cl.taxId ? formatDoc(cl.taxId) : "", `${tr.title} — ${inst.label}`, Number(inst.amount || 0).toFixed(2).replace(".", ","), stTxt, inst.paidAt ? formatDateBR(inst.paidAt) : "", inst.receiptNumber || "", inst.nfseNumber || ""].map(csvCell).join(";"));
+        });
+      });
+      const headers = ["Categoria", "Competência", "Aluno / Cliente", "Pagador / Contato", "CPF/CNPJ", "Descrição", "Valor (R$)", "Status", "Data Pagamento", "Recibo", "NFS-e Nº"];
+      const csv = "\uFEFF" + [headers.map(csvCell).join(";"), ...rows].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `financeiro-consolidado-${comp}.csv`; a.click();
+      URL.revokeObjectURL(url);
+    });
 
     // Auth
     $("loginForm").addEventListener("submit", async (e) => {
