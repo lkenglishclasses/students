@@ -1,0 +1,4097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Sala de Aula ao Vivo</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(20, 44, 92, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+    .user-chip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: #cfd6e2; }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-ok { background: #166534; border-color: #166534; color: #fff; }
+    .btn-ok:hover:not(:disabled) { background: #14532d; border-color: #14532d; }
+    .btn-danger { background: #b42318; border-color: #b42318; color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #912018; border-color: #912018; }
+    .btn-warn { background: #b45309; border-color: #b45309; color: #fff; }
+    .btn-warn:hover:not(:disabled) { background: #92400e; }
+    .btn-meet { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .btn-meet:hover:not(:disabled) { background: #0d5e58; }
+    .btn-sm { padding: 6px 12px; font-size: 0.81rem; border-radius: 10px; }
+    .btn-xs { padding: 4px 8px; font-size: 0.74rem; border-radius: 8px; }
+    .btn-icon { padding: 6px 10px; font-size: 0.85rem; }
+
+    /* Badges & Alerts */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-live { background: #fee2e2; color: #b91c1c; }
+    .badge-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #dc2626;
+      animation: livePulse 1.5s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+      line-height: 1.45;
+    }
+    .alert-info { background: var(--info-bg); border-color: #c9daf6; color: var(--info-text); }
+    .alert-warn { background: var(--warn-bg); border-color: #f0d788; color: var(--warn-text); }
+    .alert-bad { background: var(--bad-bg); border-color: #f3c2c2; color: var(--bad-text); }
+    .alert-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+
+    /* Shell & Sidebar */
+    .shell {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 18px 20px 56px;
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .shell.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .shell.sidebar-collapsed > .sidebar { display: none !important; }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      position: sticky;
+      top: 84px;
+      box-shadow: var(--shadow);
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 3px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active { background: var(--info-bg); color: var(--primary); border-color: #d0def5; font-weight: 700; }
+    .nav-divider { height: 1px; background: var(--border); margin: 7px 4px; }
+    .mobile-menu-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+    .mobile-menu-lead, .mobile-menu-right { display: inline-flex; align-items: center; gap: 8px; }
+    .mobile-menu-current { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .sidebar .icon-close { display: none; }
+    .sidebar.is-open .icon-menu { display: none; }
+    .sidebar.is-open .icon-close { display: block; }
+    .sidebar.is-open .icon-chev { transform: rotate(180deg); }
+
+    /* Cards & Form Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.08rem; color: var(--primary); margin-bottom: 4px; }
+    .card h3 { font-size: 0.96rem; color: var(--primary); margin-bottom: 6px; }
+    .muted-sm { font-size: 0.8rem; color: var(--muted); }
+    .field { margin-bottom: 12px; }
+    .fl { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .input, select.input, textarea.input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #d2d9e5;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 44, 92, 0.1);
+    }
+
+    /* Login Card */
+    .center-wrap {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 12px 36px rgba(20, 44, 92, 0.08);
+    }
+    .lk-logo-login { display: flex; justify-content: center; margin-bottom: 14px; }
+    .lk-logo-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+
+    /* Classroom Header Bar */
+    .room-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .room-topbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 300px;
+    }
+    .room-topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .room-student-sel {
+      min-width: 210px;
+      max-width: 290px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: #f8fafc;
+    }
+    .room-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #102447;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Main 2-column classroom grid */
+    .classroom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 356px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Presentation Stage */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .stage-toolbar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stage-toolbar-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .deck-select {
+      max-width: 310px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .slide-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--info-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .stage-body { padding: 22px 24px; min-height: 410px; background: #fff; }
+
+    /* Slide styling */
+    .slide-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #edf2fb;
+    }
+    .slide-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #193b7a;
+      background: #edf2fb;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .slide-title { font-size: 1.42rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .slide-sub { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
+    .slide-context {
+      background: #f6f9ff;
+      border: 1px solid #d9e5fa;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.94rem;
+      color: #1e293b;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+    .slide-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin: 14px 0 8px;
+    }
+    .slide-q-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .slide-q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.96rem;
+      color: #111827;
+    }
+    .slide-q-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .expr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 6px; }
+    .expr-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; }
+    .expr-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .expr-en { font-weight: 800; font-size: 0.93rem; color: var(--primary); }
+    .expr-pt { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+    .expr-ex { font-size: 0.82rem; color: #334155; font-style: italic; margin-top: 4px; }
+    .speak-btn {
+      background: #edf2fb;
+      border: 1px solid #c9daf6;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .speak-btn:hover { background: #dce7fa; }
+    .contrast-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.89rem; }
+    .contrast-table th, .contrast-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .contrast-table th { background: #f1f5f9; color: var(--primary); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .avoid-txt { color: #991b1b; }
+    .prefer-txt { color: #14532d; font-weight: 700; }
+
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      flex-wrap: wrap;
+    }
+    .slide-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: width 0.18s, background 0.18s;
+      padding: 0;
+    }
+    .slide-dot.active { width: 24px; background: var(--primary); }
+
+    /* PDF Stage */
+    .pdf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .pdf-canvas-wrap {
+      background: #eef2f6;
+      border: 1px solid #d5dde7;
+      border-radius: 12px;
+      min-height: 360px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+      max-height: 68vh;
+    }
+    .pdf-canvas-wrap canvas {
+      max-width: 100%;
+      height: auto !important;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+      background: #fff;
+      border-radius: 4px;
+    }
+
+    /* Live Board (Free text) */
+    .free-board-display {
+      background: #fcfdff;
+      border: 1.5px solid #d6e0f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-height: 290px;
+      white-space: pre-wrap;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    /* Video Rail — Multi-device WebRTC Mesh */
+    .video-rail {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .video-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+    .video-grid-stack { display: flex; flex-direction: column; gap: 9px; margin: 10px 0; }
+    .remote-videos-grid { display: flex; flex-direction: column; gap: 9px; }
+    .video-tile {
+      position: relative;
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 2px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .video-tile.is-connected { border-color: #16a34a; }
+    .video-tile.is-audio-card { aspect-ratio: 16 / 6.5; border-color: #334155; }
+    .video-tile.is-audio-card.is-connected { border-color: #22c55e; }
+    .video-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-tile.is-local.is-mirrored video { transform: scaleX(-1); }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 10px;
+      background: linear-gradient(145deg, #0f1d38 0%, #192f57 100%);
+    }
+    .video-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.12rem;
+    }
+    .video-label {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .video-pill {
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 72%;
+    }
+    .video-pill.mode-pill {
+      background: rgba(20, 44, 92, 0.88);
+      max-width: none;
+      flex-shrink: 0;
+    }
+    .video-pill.warn-pill { background: rgba(180, 83, 9, 0.9); }
+
+    /* Mode Selector */
+    .mode-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .mode-opt {
+      border: 1.5px solid #d2d9e5;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.14s;
+      text-align: center;
+    }
+    .mode-opt:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .mode-opt.active {
+      border-color: var(--primary);
+      background: var(--info-bg);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(20, 44, 92, 0.12);
+    }
+    .mode-desc {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.38;
+    }
+
+    .call-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
+    .call-controls .span-2 { grid-column: 1 / -1; }
+    .incoming-call-box {
+      background: #fff6dc;
+      border: 1.5px solid #e6c665;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 0.81rem;
+      color: #543700;
+    }
+    .camera-only-banner {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #312e81;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    /* Authorized Emails Panel */
+    .email-chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .email-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #edf2fb;
+      border: 1px solid #c9daf6;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+    .email-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
+    .email-chip button {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .email-chip button:hover { color: #b91c1c; }
+    .email-suggest-btn {
+      background: #fff;
+      border: 1px dashed #94a3b8;
+      color: var(--primary);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .email-suggest-btn:hover { background: var(--info-bg); border-style: solid; }
+
+    /* Live participants list */
+    .peer-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .peer-roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      padding: 4px 7px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    /* Live Vocab Board */
+    .vocab-add-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) minmax(150px, 1.2fr) auto;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: end;
+    }
+    .vocab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 9px; }
+    .vocab-chip-card { background: #fafbfd; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; position: relative; }
+    .vocab-chip-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .vocab-del { background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 1rem; line-height: 1; padding: 0 3px; }
+    .vocab-del:hover { color: #b91c1c; }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 45, 0.52);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(15, 25, 45, 0.25);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #102447;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.3);
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    details.turn-box { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 8px; font-size: 0.78rem; color: var(--muted); }
+    details.turn-box summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .classroom-grid { grid-template-columns: 1fr; }
+      .video-rail { position: static; order: -1; }
+      .remote-videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+    }
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; padding: 14px 12px 48px; }
+      .sidebar { position: static; padding: 8px 10px; }
+      .mobile-menu-toggle { display: flex; }
+      .sidebar-nav { display: none; }
+      .sidebar.is-open .sidebar-nav { display: flex; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      #btnToggleDesktopSidebar { display: none !important; }
+      .vocab-add-row { grid-template-columns: 1fr 1fr; }
+      .vocab-add-row button { grid-column: 1 / -1; }
+      .stage-body { padding: 16px; }
+      .slide-title { font-size: 1.2rem; }
+    }
+    @media (max-width: 600px) {
+      .topbar { height: auto; min-height: 60px; padding: 8px 12px; }
+      .brand { font-size: 0.92rem; }
+      .brand-badge { width: 36px; height: 36px; }
+      .user-chip { display: none; }
+      .vocab-add-row { grid-template-columns: 1fr; }
+      .room-student-sel { max-width: 100%; width: 100%; }
+    }
+
+        .auth-link-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.83rem; margin-top: 14px; }
+    .text-btn { background: none; border: none; color: var(--primary, #142c5c); font-weight: 600; font-size: 0.83rem; cursor: pointer; padding: 0; font-family: inherit; }
+    .text-btn:hover { text-decoration: underline; }
+    .blocked-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); text-align: center; max-width: 560px; margin: 24px auto; }
+
+    /* === LOGIN COM GOOGLE === */
+    .google-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 12px;
+      color: var(--muted, #5d6a7e);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .google-divider::before, .google-divider::after { content: ""; flex: 1; height: 1px; background: var(--border, #e5e8ef); }
+    .btn-google-login {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff !important;
+      color: #1f2937 !important;
+      border: 1px solid #cfd6e2 !important;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .btn-google-login:hover { background: #f8fafc !important; border-color: #9aa7bc !important; }
+    .btn-google-login:disabled { opacity: 0.65; cursor: wait; }
+    .btn-google-login svg { flex-shrink: 0; }
+
+    @media print {
+      .video-rail, .stage-toolbar, .slide-dots, .room-topbar { display: none !important; }
+      .shell, .classroom-grid { display: block !important; }
+    }
+    </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
+      <span>LK English Classes · Sala de Aula</span>
+    </a>
+    <div class="topbar-right">
+      <button id="btnToggleDesktopSidebar" class="btn btn-sm hidden" type="button" title="Mostrar ou recolher o menu lateral para ampliar a sala">☰ Menu</button>
+      <span id="topUserEmail" class="user-chip hidden"></span>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+      <button id="btnLogout" class="btn btn-sm hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <!-- LOADING -->
+  <main id="viewLoading" class="center-wrap">
+    <div class="auth-card" style="text-align:center;">
+      <p style="color:var(--muted); margin:0;">Preparando a sala de aula...</p>
+    </div>
+  </main>
+
+  <!-- LOGIN -->
+  <main id="viewLogin" class="center-wrap hidden">
+    <div class="auth-card">
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
+      <h2 id="loginHeading" style="color:var(--primary); text-align:center; margin-bottom:6px;">Sala de Aula ao Vivo</h2>
+      <p style="color:var(--muted); font-size:0.89rem; text-align:center; margin-bottom:16px;">Vídeo e áudio multi-dispositivo (PC, celular como webcam ou observador) com material e vocabulário sincronizados — sem compartilhar tela.</p>
+      <div id="loginError" class="alert alert-bad hidden"></div>
+      <div id="loginMsg" class="alert alert-ok hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label class="fl" for="loginEmail">E-mail</label>
+          <input id="loginEmail" class="input" type="email" required autocomplete="email" placeholder="seuemail@exemplo.com" />
+        </div>
+        <div class="field">
+          <label class="fl" for="loginPassword">Senha</label>
+          <input id="loginPassword" class="input" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button id="btnLoginSubmit" class="btn btn-primary" style="width:100%;" type="submit">Entrar</button>
+      </form>
+      <div class="google-divider"><span>ou</span></div>
+      <button id="btnGoogleLogin" class="btn-google-login" type="button">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Entrar com Google (Gmail)</span>
+      </button>
+      <div class="auth-link-row">
+        <button id="btnForgotPw" class="text-btn" type="button">Esqueci minha senha</button>
+        <a href="./portal.html?signup=1" style="color:var(--primary); font-weight:600; text-decoration:none;">Primeiro acesso? Criar conta →</a>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <!-- MAIN CLASSROOM APP -->
+  <main id="viewApp" class="shell hidden">
+    <!-- Sidebar Professor -->
+    <aside id="sidebarTeacher" class="sidebar hidden">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="salaTeacherNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">🎥 Sala de Aula</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div id="salaTeacherNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">👥 Alunos e Matrículas</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
+        <a class="nav-btn" href="./alunos.html">🗂️ Cadastro / CSV</a>
+        <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
+        <button class="nav-btn active" type="button">🎥 Sala de Aula</button>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./avaliacoes-professor.html">📋 Avaliações A/B/C</a>
+        <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
+        <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+        <a class="nav-btn" href="./licoes-vk.html?painel=professor">🧩 Lições VK (A1–B2+)</a>
+        <a class="nav-btn" href="./nivelamento-professor.html">📝 Nivelamentos</a>
+        <a class="nav-btn" href="./index.html">📘 Notas e Liberações</a>
+        <a class="nav-btn" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
+      </div>
+    </aside>
+
+    <!-- Sidebar Aluno -->
+    <aside id="sidebarStudent" class="sidebar hidden">
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="salaStudentNav">
+        <span class="mobile-menu-lead">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+          <span>Menu</span>
+        </span>
+        <span class="mobile-menu-right">
+          <span class="mobile-menu-current">🎥 Sala de Aula</span>
+          <svg class="icon-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div id="salaStudentNav" class="sidebar-nav">
+        <a class="nav-btn" href="./portal.html">📊 Painel de Controle</a>
+        <a class="nav-btn" href="./agenda.html">📅 Agenda</a>
+        <a id="sideFinanceLink" class="nav-btn hidden" href="./financeiro.html">💰 Financeiro</a>
+        <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
+        <button class="nav-btn active" type="button">🎥 Sala de Aula</button>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./avaliacoes.html">📋 Avaliações</a>
+        <a class="nav-btn" href="./index.html">📘 Exercícios / Homework</a>
+        <a class="nav-btn" href="./diario.html">📓 Meu Diário</a>
+        <a class="nav-btn" href="./nivelamento.html">📝 Nivelamento</a>
+        <div class="nav-divider"></div>
+        <a class="nav-btn" href="./materiais.html?aba=conversacao">💬 Aulas de Conversação</a>
+        <a class="nav-btn" href="./licoes-vk.html">🧩 Lições VK (A1–B2+)</a>
+        <a class="nav-btn" href="./materiais.html?aba=gramatica">📚 Livros de Gramática</a>
+        <a class="nav-btn" href="./materiais.html?aba=leitura">📖 Textos e Leitura</a>
+        <a class="nav-btn" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <section style="min-width:0;">
+      <div id="rulesWarnBanner" class="alert alert-warn hidden"></div>
+      <div id="guestAccessBanner" class="alert alert-bad hidden"></div>
+      <div id="noRoomAccessCard" class="blocked-card hidden">
+        <div id="noRoomBadge" style="margin-bottom:10px;"></div>
+        <h2 id="noRoomTitle" style="color:var(--primary); margin-bottom:8px;"></h2>
+        <p id="noRoomText" style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; line-height:1.5;"></p>
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="./portal.html">Ir para o Portal</a>
+          <a class="btn btn-sm" href="./sala.html?own=1">Tentar novamente</a>
+        </div>
+      </div>
+
+      <div id="roomWorkspaceWrap">
+      <!-- Classroom Top Control Strip -->
+      <div class="room-topbar">
+        <div class="room-topbar-left">
+          <div id="teacherRoomPickerWrap" class="hidden" style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label class="fl" for="selStudentRoom" style="margin:0; white-space:nowrap;">Aluno / Sala:</label>
+            <select id="selStudentRoom" class="room-student-sel"></select>
+            <button id="btnCopyRoomLink" class="btn btn-sm" type="button" title="Copiar link direto desta sala (funciona no PC, no celular e p/ Gmails autorizados)">Copiar link</button>
+          </div>
+          <div id="studentRoomBadgeWrap" class="hidden" style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="stuRoomHeading" style="color:var(--primary); font-size:0.93rem;">Sua sala ao vivo</strong>
+            <select id="selGuestRooms" class="room-student-sel hidden" style="min-width:180px; padding:5px 8px; font-size:0.8rem;" aria-label="Escolher sala"></select>
+            <span id="stuSyncStateBadge" class="badge badge-info">Aguardando professor</span>
+            <button id="btnStudentResumeLive" class="btn btn-sm hidden" type="button">Voltar ao vivo</button>
+          </div>
+          <span id="roomSyncStatus" class="badge badge-neutral">Local</span>
+        </div>
+
+        <div class="room-topbar-right">
+          <span class="room-timer-pill" title="Cronômetro sincronizado da aula">⏱ <span id="classTimerTxt">00:00</span></span>
+          <button id="btnTimerToggle" class="btn btn-sm hidden" type="button">Iniciar</button>
+          <button id="btnTimerReset" class="btn btn-sm hidden" type="button">Zerar</button>
+          <select id="selAccent" class="btn btn-sm" style="padding:5px 8px;" title="Sotaque da leitura de pronúncia">
+            <option value="en-US">🔊 US</option>
+            <option value="en-GB">🔊 UK</option>
+          </select>
+          <button id="btnOpenDiaryModal" class="btn btn-primary btn-sm hidden" type="button">Enviar p/ Diário</button>
+        </div>
+      </div>
+
+      <!-- 2-column classroom grid -->
+      <div class="classroom-grid">
+        <!-- LEFT/CENTER: PRESENTATION STAGE + LIVE VOCAB BOARD -->
+        <div style="min-width:0;">
+          <div class="stage-card">
+            <div class="stage-toolbar">
+              <div class="stage-toolbar-group">
+                <select id="selDeck" class="deck-select" aria-label="Selecionar tema ou modo de apresentação">
+                  <option value="exec-meetings">1. Comunicação Executiva e Reuniões</option>
+                  <option value="career-leadership">2. Carreira, Liderança e Rotina</option>
+                  <option value="natural-speech">3. Fala Natural e Estratégias</option>
+                  <option value="collocations-press">4. Collocations, Imprensa e Sotaques</option>
+                  <option value="free-board">📝 Quadro Livre ao Vivo</option>
+                  <option value="pdf-mode">📄 Leitor de PDF Sincronizado</option>
+                </select>
+                <span id="deckHintTag" class="badge badge-neutral">Sem compartilhar tela</span>
+              </div>
+              <div class="stage-toolbar-group" id="slideNavControls">
+                <button id="btnPrevSlide" class="btn btn-sm" type="button" title="Slide anterior (←)">← Anterior</button>
+                <span id="slideCounter" class="slide-counter">1 / 6</span>
+                <button id="btnNextSlide" class="btn btn-primary btn-sm" type="button" title="Próximo slide (→)">Próximo →</button>
+              </div>
+            </div>
+
+            <!-- SLIDE DECK VIEW -->
+            <div id="stageSlidesView" class="stage-body"></div>
+            <div id="slideDotsBar" class="slide-dots"></div>
+
+            <!-- FREE BOARD VIEW -->
+            <div id="stageBoardView" class="stage-body hidden">
+              <div class="slide-head" style="margin-bottom:12px;">
+                <div>
+                  <span class="slide-kicker">Quadro Livre</span>
+                  <div class="slide-title">Texto / Pauta em Tempo Real</div>
+                  <div class="slide-sub">Cole um trecho de artigo, pauta de reunião ou correção ao vivo para ler junto com o aluno.</div>
+                </div>
+              </div>
+              <div id="boardTeacherEditor" class="hidden">
+                <textarea id="inpLiveNotes" class="input" rows="10" maxlength="4000" placeholder="Digite ou cole aqui o texto, perguntas extras ou frases para revisar nesta aula..."></textarea>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                  <span id="boardSyncHint" class="muted-sm">Alterações são enviadas ao clicar em Sincronizar (ou automaticamente ao parar de digitar).</span>
+                  <div style="display:flex; gap:6px;">
+                    <button id="btnClearBoard" class="btn btn-sm" type="button">Limpar quadro</button>
+                    <button id="btnSyncBoard" class="btn btn-primary btn-sm" type="button">Sincronizar quadro</button>
+                  </div>
+                </div>
+              </div>
+              <div id="boardStudentDisplay" class="free-board-display">Nenhum texto compartilhado no quadro ainda.</div>
+            </div>
+
+            <!-- PDF VIEWER VIEW -->
+            <div id="stagePdfView" class="stage-body hidden">
+              <div id="pdfTeacherControls" class="pdf-controls hidden">
+                <input id="inpPdfUrl" class="input" type="url" style="flex:1 1 220px; padding:7px 10px;" placeholder="URL HTTPS de um PDF acessível (sem bloqueio CORS)..." />
+                <button id="btnLoadPdfUrl" class="btn btn-primary btn-sm" type="button">Carregar URL</button>
+                <label class="btn btn-sm" style="margin:0; cursor:pointer;">
+                  Abrir PDF local
+                  <input id="inpPdfLocal" type="file" accept="application/pdf" class="hidden" />
+                </label>
+              </div>
+              <div class="pdf-controls" style="justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <button id="btnPdfPrev" class="btn btn-sm" type="button" disabled>← Pág.</button>
+                  <span id="pdfPageInfo" class="slide-counter">0 / 0</span>
+                  <button id="btnPdfNext" class="btn btn-sm" type="button" disabled>Pág. →</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <button id="btnPdfZoomOut" class="btn btn-sm btn-icon" type="button" title="Diminuir zoom">−</button>
+                  <span id="pdfZoomTxt" class="muted-sm" style="min-width:44px; text-align:center;">100%</span>
+                  <button id="btnPdfZoomIn" class="btn btn-sm btn-icon" type="button" title="Aumentar zoom">+</button>
+                  <a id="pdfOpenExternal" class="btn btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir PDF ↗</a>
+                </div>
+              </div>
+              <div id="pdfStatusMsg" class="alert alert-info">Carregue um PDF por URL pública (sincroniza a página com o aluno) ou abra um arquivo local para visualizar nesta tela.</div>
+              <div id="pdfCanvasWrap" class="pdf-canvas-wrap hidden">
+                <canvas id="pdfCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE VOCABULARY BOARD -->
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <h2>Quadro de Vocabulário ao Vivo</h2>
+                <p class="muted-sm">Palavras e <em>collocations</em> adicionadas aqui aparecem na tela de todos os dispositivos da sala na hora — e vão direto para o Diário ao final.</p>
+              </div>
+              <span id="vocabCountBadge" class="badge badge-neutral">0 itens</span>
+            </div>
+
+            <form id="vocabAddForm" class="vocab-add-row hidden">
+              <div>
+                <label class="fl" for="inpVocabTerm">Termo / Expressão</label>
+                <input id="inpVocabTerm" class="input" type="text" required maxlength="100" placeholder="Ex.: meet a deadline" />
+              </div>
+              <div>
+                <label class="fl" for="inpVocabMeaning">Significado / Nota</label>
+                <input id="inpVocabMeaning" class="input" type="text" maxlength="160" placeholder="Ex.: cumprir um prazo" />
+              </div>
+              <div>
+                <label class="fl" for="inpVocabExample">Exemplo curto (opcional)</label>
+                <input id="inpVocabExample" class="input" type="text" maxlength="200" placeholder="Ex.: We need to meet Friday's deadline." />
+              </div>
+              <button class="btn btn-primary btn-sm" style="height:38px;" type="submit">+ Adicionar</button>
+            </form>
+
+            <div id="vocabBoardList" class="vocab-list">
+              <p class="muted-sm">Nenhuma expressão registrada nesta sessão ainda.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: VIDEO RAIL (WEBRTC MULTI-DISPOSITIVO + MEET FALLBACK) -->
+        <aside class="video-rail" aria-label="Vídeo, participantes e controles da chamada">
+          <div class="video-panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <strong style="font-size:0.9rem; color:var(--primary);">Câmeras &amp; Áudio (Multi-aparelho)</strong>
+              <span id="callStatusBadge" class="badge badge-neutral">Pronto</span>
+            </div>
+
+            <!-- Incoming / active call banner for student & guests -->
+            <div id="roomCallActiveBanner" class="incoming-call-box hidden">
+              <strong>📢 Chamada aberta pelo professor!</strong>
+              <div style="margin-top:2px;">Escolha abaixo como conectar <strong>neste aparelho</strong> e clique em <strong>Entrar na chamada</strong>.</div>
+            </div>
+
+            <!-- Camera-only warning banner (prevents echo) -->
+            <div id="cameraOnlyBanner" class="camera-only-banner hidden">
+              <strong>📷 Modo Webcam ativo neste aparelho:</strong> enviando apenas imagem da câmera. Microfone e som ficam <strong>desligados</strong> para não dar eco com o computador. Mantenha esta tela acesa durante a aula.
+            </div>
+
+            <!-- Autoplay audio unlock safety button -->
+            <button id="btnUnlockAudio" class="btn btn-warn btn-sm hidden" type="button" style="width:100%; margin-bottom:8px;">
+              🔊 Ativar áudio dos participantes
+            </button>
+
+            <!-- Video tiles -->
+            <div class="video-grid-stack">
+              <div id="remoteVideosGrid" class="remote-videos-grid">
+                <div id="remoteEmptyTile" class="video-tile is-audio-card">
+                  <div class="video-placeholder">
+                    <div class="video-avatar">👥</div>
+                    <span id="remoteEmptyTxt">Nenhum outro dispositivo na chamada ainda.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Local preview / camera tile -->
+              <div id="localVideoTile" class="video-tile is-local is-mirrored">
+                <video id="localVideo" autoplay playsinline muted></video>
+                <div id="localPlaceholder" class="video-placeholder">
+                  <div class="video-avatar">🎥</div>
+                  <span id="localPlaceholderTxt">Sua câmera está desligada</span>
+                </div>
+                <div class="video-label">
+                  <span id="localTileNamePill" class="video-pill">Você</span>
+                  <span id="localTileModePill" class="video-pill mode-pill hidden"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Join Mode & Device Name (shown when NOT inside a call) -->
+            <div id="preJoinControlsBox" class="mode-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+                <label class="fl" for="inpDeviceLabel" style="margin:0; font-size:0.74rem;">Nome neste aparelho:</label>
+                <span class="muted-sm" style="font-size:0.69rem;">Ex.: Guilherme (Celular)</span>
+              </div>
+              <input id="inpDeviceLabel" class="input" type="text" maxlength="48" style="padding:6px 9px; font-size:0.8rem; margin-bottom:8px;" placeholder="Ex.: Prof. Léo / Nome (PC)" />
+
+              <div class="fl" style="margin-bottom:2px; font-size:0.74rem;">Como entrar neste aparelho?</div>
+              <div class="mode-grid" id="modePickerGrid">
+                <button type="button" class="mode-opt active" data-call-mode="video_audio">📹 Vídeo + áudio</button>
+                <button type="button" class="mode-opt" data-call-mode="audio_only">🎙️ Só áudio</button>
+                <button type="button" class="mode-opt" data-call-mode="camera_only">📷 Só câmera</button>
+                <button type="button" class="mode-opt" data-call-mode="observer">👁️ Observador</button>
+              </div>
+              <div id="modeDescTxt" class="mode-desc">Envia câmera e microfone normalmente e recebe vídeo e áudio dos demais participantes.</div>
+            </div>
+
+            <div id="rtcFallbackAlert" class="alert alert-warn hidden" style="font-size:0.77rem; padding:8px 10px; margin:8px 0;"></div>
+
+            <!-- Primary Call Action Buttons -->
+            <div class="call-controls">
+              <button id="btnJoinCall" class="btn btn-ok btn-sm span-2" type="button">📹 Entrar na chamada</button>
+              <button id="btnPreviewCam" class="btn btn-sm span-2" type="button">🎥 Testar minha câmera</button>
+              <button id="btnToggleMic" class="btn btn-sm hidden" type="button" disabled>🎙️ Mic ligado</button>
+              <button id="btnToggleCam" class="btn btn-sm hidden" type="button" disabled>📷 Câm. ligada</button>
+              <button id="btnFlipCam" class="btn btn-sm span-2 hidden" type="button">🔄 Inverter câmera (frente/trás)</button>
+              <button id="btnLeaveCall" class="btn btn-danger btn-sm span-2 hidden" type="button">Sair da chamada</button>
+              <button id="btnEndRoomAll" class="btn btn-sm span-2 hidden" type="button" style="border-color:#fca5a5; color:#991b1b;">Encerrar chamada p/ todos</button>
+              <a id="btnMeetFallback" class="btn btn-meet btn-sm span-2 hidden" href="#" target="_blank" rel="noopener noreferrer">↗ Abrir Google Meet (reserva)</a>
+            </div>
+
+            <!-- Active Participants Roster -->
+            <div id="peerRosterWrap" class="peer-roster hidden">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <span class="fl" style="margin:0; font-size:0.72rem;">Conectados agora</span>
+                <span id="peerCountBadge" class="badge badge-neutral" style="font-size:0.68rem;">0</span>
+              </div>
+              <div id="peerRosterList" style="display:flex; flex-direction:column; gap:4px;"></div>
+            </div>
+
+            <!-- Teacher: Authorized Emails (2nd Gmail / Parent / Observer) -->
+            <div id="teacherAllowedEmailsWrap" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+              <label class="fl" for="inpAllowedEmail" style="font-size:0.74rem; margin-bottom:4px;">Outros Gmails autorizados nesta sala</label>
+              <div style="display:flex; gap:6px;">
+                <input id="inpAllowedEmail" class="input" type="email" style="padding:6px 9px; font-size:0.78rem;" placeholder="ex.: responsavel@gmail.com" />
+                <button id="btnAddAllowedEmail" class="btn btn-sm" type="button" style="padding:6px 10px;">+</button>
+              </div>
+              <div id="suggestedSecondaryWrap" class="hidden" style="margin-top:5px;"></div>
+              <div id="allowedEmailsList" class="email-chip-list"></div>
+              <p class="muted-sm" style="font-size:0.7rem; margin-top:4px;">Permite que outro Gmail (ex.: PC + celular ou pai/mãe) entre pelo mesmo link da sala.</p>
+            </div>
+
+            <!-- Teacher Meet URL & TURN Config -->
+            <div id="teacherMeetCfgWrap" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+              <label class="fl" for="inpMeetUrl" style="font-size:0.74rem;">Link do Google Meet (reserva)</label>
+              <div style="display:flex; gap:6px;">
+                <input id="inpMeetUrl" class="input" type="url" style="padding:6px 9px; font-size:0.78rem;" placeholder="https://meet.google.com/..." />
+                <button id="btnSaveMeetUrl" class="btn btn-sm" type="button" style="padding:6px 10px;">Salvar</button>
+              </div>
+              <p id="meetAutoHint" class="muted-sm" style="font-size:0.72rem; margin-top:4px;"></p>
+
+              <details class="turn-box">
+                <summary>⚙️ Servidor TURN (opcional p/ VPN/firewall)</summary>
+                <div style="margin-top:8px;">
+                  <p style="font-size:0.72rem; margin-bottom:6px;">O padrão usa STUN público do Google. Para redes corporativas restritas, informe um servidor TURN próprio (salvo só neste navegador):</p>
+                  <input id="inpTurnUrl" class="input" type="text" style="padding:5px 8px; font-size:0.75rem; margin-bottom:5px;" placeholder="turn:seu-servidor:3478" />
+                  <input id="inpTurnUser" class="input" type="text" style="padding:5px 8px; font-size:0.75rem; margin-bottom:5px;" placeholder="Usuário TURN" />
+                  <input id="inpTurnPass" class="input" type="password" style="padding:5px 8px; font-size:0.75rem; margin-bottom:6px;" placeholder="Credencial / senha TURN" />
+                  <div style="display:flex; gap:6px;">
+                    <button id="btnSaveTurn" class="btn btn-sm" type="button" style="flex:1; font-size:0.74rem;">Salvar TURN</button>
+                    <button id="btnClearTurn" class="btn btn-sm" type="button" style="font-size:0.74rem;">Limpar</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Helpful Guide Card -->
+          <div class="card" style="padding:12px 14px; margin-bottom:0; font-size:0.77rem; color:var(--muted); line-height:1.45;">
+            <strong style="color:var(--primary); display:block; margin-bottom:3px;">Dica: PC sem webcam + Celular</strong>
+            No computador, entre como <strong>Só áudio</strong> para falar e ver os slides. No celular, abra o mesmo link e entre como <strong>Só câmera</strong> — o som e o microfone ficam desligados no celular para zero eco. Funciona muito bem até 3–4 dispositivos na sala.
+          </div>
+        </aside>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ENVIAR PARA O DIÁRIO (classLogs) -->
+  <div id="diaryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="dmTitle" style="color:var(--primary); font-size:1.1rem;">Enviar resumo para o Diário de Classe</h3>
+        <button id="btnCloseDiaryModal" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <form id="diaryForm">
+        <div class="field">
+          <label class="fl" for="dmStudent">Aluno</label>
+          <input id="dmStudent" class="input" type="text" readonly />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+          <div class="field">
+            <label class="fl" for="dmDate">Data</label>
+            <input id="dmDate" class="input" type="date" required />
+          </div>
+          <div class="field">
+            <label class="fl" for="dmTime">Horário</label>
+            <input id="dmTime" class="input" type="time" />
+          </div>
+          <div class="field">
+            <label class="fl" for="dmDuration">Duração (min)</label>
+            <input id="dmDuration" class="input" type="number" min="15" max="240" value="60" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="fl" for="dmTopic">Tema da aula</label>
+          <input id="dmTopic" class="input" type="text" required maxlength="160" />
+        </div>
+        <div class="field">
+          <label class="fl" for="dmSummary">Resumo para o aluno (máx. 800 caracteres)</label>
+          <textarea id="dmSummary" class="input" rows="5" maxlength="800"></textarea>
+        </div>
+        <div class="field">
+          <label class="fl" for="dmHomework">Lição de casa / prática (opcional)</label>
+          <input id="dmHomework" class="input" type="text" maxlength="300" placeholder="Ex.: Revisar as 5 collocations e preparar 2 exemplos reais." />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; margin-bottom:14px; cursor:pointer;">
+          <input id="dmPublish" type="checkbox" />
+          <span>Já liberar esta aula em <code>diario.html</code> para o aluno</span>
+        </label>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button id="btnCancelDiaryModal" class="btn btn-sm" type="button">Cancelar</button>
+          <button id="btnSaveDiaryLog" class="btn btn-primary btn-sm" type="submit">Salvar no Diário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      sendPasswordResetEmail,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAV4hkGKbHSPvtnz5Ebh6ulexWQS5QlNMg",
+      authDomain: "exercicios-lk.firebaseapp.com",
+      projectId: "exercicios-lk",
+      storageBucket: "exercicios-lk.firebasestorage.app",
+      messagingSenderId: "88380026177",
+      appId: "1:88380026177:web:a9b8474dede03f343d85c0"
+    };
+
+    const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3600);
+    }
+
+    function safeHttpsUrl(url) {
+      const s = String(url || "").trim();
+      return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : "";
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim().toLowerCase());
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function nowHHMM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function setOnlyView(id) {
+      ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+    }
+
+    function isTeacherUser(u = auth.currentUser) {
+      return Boolean(u && String(u.email || "").toLowerCase() === TEACHER_EMAIL);
+    }
+    function requireTeacher(actionLabel) {
+      if (isTeacherUser()) return true;
+      showToast(`Ação restrita ao professor: "${actionLabel}".`);
+      return false;
+    }
+
+    // =========================================================================
+    // 4 TRILHAS DE CONVERSAÇÃO APROVADAS (Foco Executivo, Carreira, Fala Natural, Collocations)
+    // =========================================================================
+    const DECKS = {
+      "exec-meetings": {
+        title: "Comunicação Executiva e Reuniões",
+        sourceHint: "Base: Corporate English + Business Vocabulary in Use",
+        slides: [
+          {
+            kicker: "Bloco 1 · Aquecimento",
+            title: "Comunicação Executiva e Reuniões",
+            sub: "Foco em clareza, concisão e segurança ao falar com diretoria, clientes e times internacionais.",
+            context: "Em reuniões executivas em inglês, ser direto e bem estruturado costuma pesar mais do que usar frases longas e complexas. Nesta sessão vamos conectar expressões-chave à sua rotina real.",
+            questions: [
+              "What kind of meetings take up most of your week right now?",
+              "When you speak to senior leaders in English, what feels easiest — and what feels most challenging?",
+              "How do you usually prepare before a high-stakes presentation or status update?"
+            ],
+            expressions: [
+              { en: "get straight to the point", pt: "ir direto ao ponto", ex: "Let's get straight to the point: we need approval today." },
+              { en: "give a brief overview", pt: "dar uma visão geral breve", ex: "I'll give a brief overview before opening for questions." },
+              { en: "key takeaway", pt: "principal conclusão", ex: "The key takeaway from this quarter is cost discipline." }
+            ]
+          },
+          {
+            kicker: "Bloco 1 · Slide 2",
+            title: "Speaking with Executives",
+            sub: "Estruturando atualizações curtas: conclusão primeiro, detalhes depois.",
+            context: "Executivos normalmente querem ouvir três pontos logo no início: o cenário atual (status), o impacto ou risco (so what?) e o próximo passo (what's next?).",
+            questions: [
+              "Think of a recent update you shared with management. How could you summarize it in 3 sentences?",
+              "How do you respond politely when an executive asks a question and you need to confirm data first?",
+              "Do you prefer sending slides ahead of time or walking through them live?"
+            ],
+            expressions: [
+              { en: "bottom line", pt: "em resumo / o essencial", ex: "The bottom line is that the schedule remains on track." },
+              { en: "follow up on that", pt: "dar retorno sobre isso", ex: "Let me double-check the figures and follow up on that by noon." },
+              { en: "flag a risk", pt: "sinalizar um risco", ex: "I'd like to flag a potential delay in supplier delivery." }
+            ]
+          },
+          {
+            kicker: "Bloco 1 · Slide 3",
+            title: "Time Zones & Global Teams",
+            sub: "Conduzindo reuniões online com equipes em diferentes países e fusos.",
+            context: "Equipes distribuídas exigem combinados claros sobre prazos, canais de comunicação e encerramento de reuniões para evitar mal-entendidos.",
+            questions: [
+              "Which time zones or countries do you interact with most often?",
+              "What habits make an international call run smoothly — and which ones slow it down?",
+              "How do you politely ask someone to recap an action item or clarify an acronym?"
+            ],
+            expressions: [
+              { en: "be on the same page", pt: "estar alinhado", ex: "Just to make sure we're on the same page, who owns this task?" },
+              { en: "wrap up", pt: "encerrar / concluir", ex: "We have five minutes left, so let's wrap up with next steps." },
+              { en: "action items", pt: "itens de ação / encaminhamentos", ex: "I'll circulate the action items right after this call." }
+            ]
+          },
+          {
+            kicker: "Bloco 1 · Slide 4",
+            title: "Client Relations & Pitches",
+            sub: "Apresentando propostas de valor e conduzindo conversas difíceis com clientes.",
+            context: "Quando um cliente demonstra insatisfação ou pressiona por prazo, reconhecer o problema com calma e oferecer alternativas concretas mantém a credibilidade.",
+            questions: [
+              "How do you typically structure a pitch or proposal when speaking to a new client?",
+              "Describe a moment when a client pushed back on scope or timeline. How did you handle it?",
+              "What tone helps de-escalate tension without sounding defensive?"
+            ],
+            expressions: [
+              { en: "address your concern", pt: "endereçar sua preocupação", ex: "I appreciate the feedback — let me address your concern directly." },
+              { en: "manage expectations", pt: "alinhar expectativas", ex: "It's important to manage expectations early in the project." },
+              { en: "meet halfway", pt: "chegar a um meio-termo", ex: "We can adjust the phasing if you're able to meet us halfway." }
+            ]
+          },
+          {
+            kicker: "Bloco 1 · Slide 5",
+            title: "Budgeting, Audits & Crisis Communication",
+            sub: "Falando de números, contratos, conteúdo local e imprevistos com transparência.",
+            context: "Em contextos de auditoria, revisão de orçamento ou crise operacional, clareza sobre fatos confirmados vs. hipóteses faz toda a diferença.",
+            questions: [
+              "How comfortable are you explaining budget variances or contract requirements in English?",
+              "When something goes wrong in a project, what information must be shared immediately?",
+              "What separates a reassuring message from an evasive one during a crisis?"
+            ],
+            expressions: [
+              { en: "within budget / over budget", pt: "dentro / acima do orçamento", ex: "Phase one came in within budget despite extra inspections." },
+              { en: "compliance requirements", pt: "requisitos de conformidade", ex: "All documentation must meet strict compliance requirements." },
+              { en: "mitigate the impact", pt: "reduzir / mitigar o impacto", ex: "Our contingency plan aims to mitigate the impact on operations." }
+            ]
+          },
+          {
+            kicker: "Bloco 1 · Revisão Oral",
+            title: "Evite vs. Prefira (Executivos)",
+            sub: "Clique no ícone de áudio para praticar a pronúncia e crie 1 frase real com cada item.",
+            contrast: [
+              { avoid: "I will pass you the email later.", prefer: "I'll follow up by email later today.", ex: "Natural e profissional." },
+              { avoid: "We have a problem with the supplier.", prefer: "I'd like to flag a delay with the supplier.", ex: "Tom executivo e objetivo." },
+              { avoid: "Do you understand everything?", prefer: "Are we aligned on the next steps?", ex: "Mais respeitoso em reuniões." },
+              { avoid: "Let's finish the meeting now.", prefer: "Let's wrap up and confirm the action items.", ex: "Fechamento claro." }
+            ],
+            questions: [
+              "Which two expressions from today will be most useful in your very next meeting?"
+            ]
+          }
+        ]
+      },
+      "career-leadership": {
+        title: "Carreira, Liderança e Rotina",
+        sourceHint: "Base: Keynote Intermediate + Business Vocabulary in Use + Corporate English",
+        slides: [
+          {
+            kicker: "Bloco 2 · Aquecimento",
+            title: "Carreira, Liderança e Rotina",
+            sub: "Temas de trabalho moderno, tomada de decisão, finanças pessoais e equilíbrio.",
+            context: "Conversar sobre trajetórias de carreira e mudanças no mercado ajuda a praticar tempos verbais variados (passado, experiência, planos futuros) com vocabulário real.",
+            questions: [
+              "How has your day-to-day work changed over the last five years?",
+              "What trends are currently reshaping your industry or area of expertise?",
+              "What keeps you motivated when working on long, demanding projects?"
+            ],
+            expressions: [
+              { en: "track record", pt: "histórico de resultados", ex: "She has a solid track record delivering complex projects." },
+              { en: "shifting priorities", pt: "mudança de prioridades", ex: "Teams need to adapt quickly to shifting priorities." },
+              { en: "hands-on experience", pt: "experiência prática", ex: "Hands-on experience helps you spot issues early." }
+            ]
+          },
+          {
+            kicker: "Bloco 2 · Slide 2",
+            title: "Management Styles & Diversity",
+            sub: "Liderança orientada a controle vs. autonomia e times diversos.",
+            context: "No Business Vocabulary in Use, compara-se a gestão mais centralizadora (Theory X) com a gestão baseada em confiança e autonomia (Theory Y). Times diversos também exigem adaptação de comunicação.",
+            questions: [
+              "What kind of leadership style brings out your best work?",
+              "How do you adapt your communication when working with people from very different backgrounds?",
+              "Where is the balance between close supervision and full autonomy?"
+            ],
+            expressions: [
+              { en: "micromanage", pt: "microgerenciar", ex: "Strong leaders avoid micromanaging experienced specialists." },
+              { en: "delegate tasks", pt: "delegar tarefas", ex: "Delegating clearly saves time and builds trust." },
+              { en: "lead by example", pt: "liderar pelo exemplo", ex: "Consistency is the best way to lead by example." }
+            ]
+          },
+          {
+            kicker: "Bloco 2 · Slide 3",
+            title: "Reorganization & Career Moves",
+            sub: "Conversando sobre reestruturações, entrevistas e próximos passos profissionais.",
+            context: "Mudanças organizacionais fazem parte do ambiente corporativo. Saber explicar sua contribuição de forma serena e objetiva é essencial em entrevistas e conversas internas.",
+            questions: [
+              "How do companies usually communicate restructuring or reorganizations effectively?",
+              "What qualities do interviewers look for most in senior roles today?",
+              "If you had to describe your strongest professional contribution in one minute, what would you highlight?"
+            ],
+            expressions: [
+              { en: "streamline operations", pt: "simplificar/otimizar operações", ex: "The reorganization aimed to streamline decision-making." },
+              { en: "take on more responsibility", pt: "assumir mais responsabilidade", ex: "I'm ready to take on more responsibility in strategic planning." },
+              { en: "career pivot", pt: "mudança/guinada de carreira", ex: "Many professionals consider a career pivot after a decade in one field." }
+            ]
+          },
+          {
+            kicker: "Bloco 2 · Slide 4",
+            title: "Workload, Stress & Wellbeing",
+            sub: "Gerenciando pressão, limites claros e sustentabilidade na rotina.",
+            context: "Termos como burnout e downshifting (reduzir o ritmo em busca de qualidade de vida) aparecem com frequência em artigos de negócios e entrevistas.",
+            questions: [
+              "What signs tell you that your workload is getting out of balance?",
+              "What strategies genuinely help you disconnect after a heavy day?",
+              "Do you think the concept of 'downshifting' is realistic in your field?"
+            ],
+            expressions: [
+              { en: "have a lot on my plate", pt: "estar sobrecarregado", ex: "I have a lot on my plate this week, so let's prioritize." },
+              { en: "set clear boundaries", pt: "definir limites claros", ex: "Remote work requires setting clear boundaries around hours." },
+              { en: "work-life balance", pt: "equilíbrio vida-trabalho", ex: "Flexibility improved everyone's work-life balance." }
+            ]
+          },
+          {
+            kicker: "Bloco 2 · Slide 5",
+            title: "Money, Ethics & Red Tape",
+            sub: "Educação financeira, escolhas de consumo, ética e burocracia.",
+            context: "Inspirado em Keynote (Money / Success) e Business Vocabulary in Use (Ethics / Red tape): falar de valor, longo prazo e processos burocráticos traz ótimo vocabulário de opinião.",
+            questions: [
+              "How do you define financial peace of mind today compared to ten years ago?",
+              "Have you ever seen 'red tape' delay a good initiative? What happened?",
+              "What makes a professional decision truly ethical when there's pressure for fast results?"
+            ],
+            expressions: [
+              { en: "red tape", pt: "burocracia excessiva", ex: "We lost two weeks dealing with unnecessary red tape." },
+              { en: "delayed gratification", pt: "recompensa adiada (longo prazo)", ex: "Investing steadily depends on delayed gratification." },
+              { en: "cut corners", pt: "cortar caminho / fazer de qualquer jeito", ex: "Safety standards mean we can never cut corners." }
+            ]
+          },
+          {
+            kicker: "Bloco 2 · Fechamento",
+            title: "Seeing the Future & Key Takeaways",
+            sub: "Projetando metas em inglês e consolidando vocabulário de carreira.",
+            questions: [
+              "What skill do you believe will become indispensable in your area over the next three years?",
+              "Which habit from this conversation would you like to keep — or adjust — in your routine?",
+              "Pick three expressions from the cards below and build true sentences about your week."
+            ],
+            expressions: [
+              { en: "stay ahead of the curve", pt: "manter-se à frente", ex: "Continuous learning helps you stay ahead of the curve." },
+              { en: "long-term vision", pt: "visão de longo prazo", ex: "Decisions should balance quarterly results with long-term vision." },
+              { en: "reskilling / upskilling", pt: "requalificação / aprimoramento", ex: "Companies are investing heavily in digital upskilling." }
+            ]
+          }
+        ]
+      },
+      "natural-speech": {
+        title: "Fala Natural e Estratégias de Conversa",
+        sourceHint: "Base: Como Dizer Tudo em Inglês (Ron Martinez — Personalize & Conversation)",
+        slides: [
+          {
+            kicker: "Bloco 3 · Aquecimento",
+            title: "Fala Natural e Estratégias de Conversa",
+            sub: "Expressões práticas para soar fluido, respeitoso e confiante sem traduzir literalmente.",
+            context: "Saber concordar, ganhar tempo enquanto pensa, mostrar que está ouvindo e pedir esclarecimentos elimina pausas constrangedoras e deixa a conversa muito mais leve.",
+            questions: [
+              "In what everyday situations do you still catch yourself translating from Portuguese?",
+              "Do you find it easier to express agreement or disagreement in English?",
+              "What phrases do you currently use when you forget a word mid-sentence?"
+            ],
+            expressions: [
+              { en: "to be honest", pt: "para ser sincero", ex: "To be honest, I hadn't looked at it from that angle." },
+              { en: "that reminds me", pt: "isso me lembra", ex: "That reminds me — we still need to confirm the dates." },
+              { en: "let me put it this way", pt: "deixe-me colocar assim", ex: "Let me put it this way: speed matters, but accuracy matters more." }
+            ]
+          },
+          {
+            kicker: "Bloco 3 · Slide 2",
+            title: "Agreeing, Disagreeing & Making a Point",
+            sub: "Posicionando-se com educação e firmeza.",
+            context: "Discordar em inglês costuma soar mais natural quando começamos reconhecendo parte da ideia do outro ('I see your point, however...') antes de apresentar o nosso ponto.",
+            questions: [
+              "What's one work or lifestyle habit people praise that you partially disagree with?",
+              "When you need to push back gently, which phrasing feels most natural to you?",
+              "Finish this thought aloud: 'I see why people think that, yet in practice...'"
+            ],
+            expressions: [
+              { en: "I see your point, however...", pt: "entendo seu ponto, porém...", ex: "I see your point, however the timeline feels tight." },
+              { en: "you're spot on", pt: "você acertou em cheio", ex: "You're spot on about the root cause." },
+              { en: "that's not quite how I see it", pt: "não é bem assim que vejo", ex: "That's not quite how I see it — let's look at the data." }
+            ]
+          },
+          {
+            kicker: "Bloco 3 · Slide 3",
+            title: "Active Listening & Storytelling",
+            sub: "Mostrando atenção enquanto o outro fala e contando histórias curtas com ritmo.",
+            context: "Pequenas reações naturais ('Right', 'That makes sense', 'No way!') mantêm o diálogo vivo. Ao contar uma história, use conectores claros: 'at first', 'out of nowhere', 'in the end'.",
+            questions: [
+              "Tell a short 60-second story about an unexpected trip or work surprise using 'at first' and 'in the end'.",
+              "How can you show genuine interest during a call when someone is speaking for several minutes?",
+              "Which storytelling transitions do you already use automatically?"
+            ],
+            expressions: [
+              { en: "that makes total sense", pt: "faz todo sentido", ex: "Now that you explain the context, that makes total sense." },
+              { en: "long story short", pt: "resumindo a história", ex: "Long story short, we fixed the issue just before launch." },
+              { en: "out of the blue", pt: "do nada / inesperadamente", ex: "The email arrived completely out of the blue." }
+            ]
+          },
+          {
+            kicker: "Bloco 3 · Slide 4",
+            title: "When Words Fail & Polite Requests",
+            sub: "Contornando uma palavra esquecida e fazendo pedidos educados.",
+            context: "Parar para procurar tradução quebra a fluência. Descrever a função ou categoria da palavra ('it's the tool you use to...') mantém a conversa rodando.",
+            questions: [
+              "Practice describing an everyday object or work concept without saying its exact name.",
+              "How would you turn a direct order ('Send me the report today') into a polite, clear request?",
+              "Which request feels better for a colleague vs. a director?"
+            ],
+            expressions: [
+              { en: "it slipped my mind", pt: "me fugiu da mente", ex: "The exact term slipped my mind — it's the clause about penalties." },
+              { en: "would you mind + -ing", pt: "você se importaria de...", ex: "Would you mind sharing that slide one more time?" },
+              { en: "what I mean is...", pt: "o que quero dizer é...", ex: "What I mean is we should keep the message concise." }
+            ]
+          },
+          {
+            kicker: "Bloco 3 · Slide 5",
+            title: "Phone Calls, Advice & Table Talk",
+            sub: "Do telefone profissional às conversas informais em almoços e jantares.",
+            context: "Em ligações sem vídeo, confirmar nomes e horários em voz alta evita erros. Em conversas à mesa, elogios leves e perguntas abertas sobre rotina/gastronomia destravam o small talk.",
+            questions: [
+              "What makes phone-only calls in English harder than video calls?",
+              "What advice would you give someone starting their first international assignment?",
+              "Which topics work best for comfortable small talk during a business lunch?"
+            ],
+            expressions: [
+              { en: "you're breaking up", pt: "sua voz está picotando", ex: "Sorry, you're breaking up — could you repeat the last part?" },
+              { en: "if I were in your shoes", pt: "se eu estivesse no seu lugar", ex: "If I were in your shoes, I'd ask for the agenda first." },
+              { en: "speaking of which", pt: "falando nisso", ex: "Speaking of which, have you tried that new spot downtown?" }
+            ]
+          },
+          {
+            kicker: "Bloco 3 · Fechamento",
+            title: "Provérbios e Expressões Coringas",
+            sub: "Ouça a pronúncia e explique se existe equivalente em português.",
+            contrast: [
+              { avoid: "It's better late than never (literal ok, use with care)", prefer: "Better late than never.", ex: "Funciona bem em tom leve." },
+              { avoid: "Don't count on the egg before the chicken.", prefer: "Don't count your chickens before they hatch.", ex: "Equivalente idiomático real." },
+              { avoid: "In my opinion, I think that...", prefer: "From my perspective... / As I see it...", ex: "Evita redundância." },
+              { avoid: "Please repeat.", prefer: "Could you say that again? / Could you clarify that?", ex: "Muito mais natural." }
+            ],
+            questions: [
+              "Which proverb in Portuguese do you wish existed word-for-word in English?"
+            ]
+          }
+        ]
+      },
+      "collocations-press": {
+        title: "Collocations, Imprensa e Sotaques",
+        sourceHint: "Base: Shortcut to English Collocations + English Collocations in Use + Market Leader",
+        slides: [
+          {
+            kicker: "Bloco 4 · Aquecimento",
+            title: "Collocations, Imprensa e Sotaques",
+            sub: "Combinações naturais de palavras, comentários sobre notícias e escuta internacional.",
+            context: "Uma collocation é o par de palavras que soa 'certo' aos ouvidos de quem usa inglês diariamente (ex.: 'make a decision', nunca 'do a decision'). Dominar pares prontos acelera a fala.",
+            questions: [
+              "Have you noticed any word pairs in English that surprised you compared to Portuguese?",
+              "Where do you usually read or listen to international news?",
+              "Which non-Brazilian accents do you find easiest — and hardest — to understand in meetings?"
+            ],
+            expressions: [
+              { en: "make a decision", pt: "tomar uma decisão", ex: "We need to make a decision before Friday." },
+              { en: "reach an agreement", pt: "chegar a um acordo", ex: "Both sides worked hard to reach an agreement." },
+              { en: "meet a deadline", pt: "cumprir um prazo", ex: "Clear ownership helps the team meet every deadline." }
+            ]
+          },
+          {
+            kicker: "Bloco 4 · Slide 2",
+            title: "Business Collocations in Action",
+            sub: "Licitações, parcerias, capital e metas comerciais.",
+            context: "Em inglês corporativo, verbos simples combinados corretamente substituem jargões difíceis: submit a tender, raise capital, go into partnership, launch a product.",
+            questions: [
+              "How would you describe a real proposal or partnership using two collocations below?",
+              "What usually takes longest when companies try to reach an agreement or win a contract?",
+              "Notice the contrast: we say 'take a risk' and 'run a company' — try creating personal examples."
+            ],
+            expressions: [
+              { en: "submit a tender / bid", pt: "enviar uma proposta / licitação", ex: "Our team submitted a competitive tender last Monday." },
+              { en: "raise capital", pt: "captar capital", ex: "The firm plans to raise capital to expand locally." },
+              { en: "go into partnership", pt: "firmar sociedade / parceria", ex: "They decided to go into partnership with a regional supplier." }
+            ]
+          },
+          {
+            kicker: "Bloco 4 · Slide 3",
+            title: "From News Headlines to Conversation",
+            sub: "Transformando manchetes secas em comentários naturais.",
+            context: "Manchetes cortam artigos e auxiliares ('Inflation hits record', 'Board approves merger'). Ao conversar, expandimos com 'Have you heard...?' ou 'Did you read that...?'",
+            questions: [
+              "Pick a real headline you saw this week and introduce it with 'Did you hear that...?'",
+              "How do you ask someone's opinion about a piece of news without sounding too formal?",
+              "Transform this headline into spoken English: 'Central bank holds interest rates steady.'"
+            ],
+            expressions: [
+              { en: "Have you heard about...?", pt: "Você soube de...?", ex: "Have you heard about the new energy regulations?" },
+              { en: "hit the headlines", pt: "virar manchete", ex: "The merger hit the headlines early this morning." },
+              { en: "spark discussion", pt: "gerar discussão", ex: "The report sparked a lot of discussion across the industry." }
+            ]
+          },
+          {
+            kicker: "Bloco 4 · Slide 4",
+            title: "Internet, AI & Digital Security",
+            sub: "Falando sobre privacidade, senhas e trabalho digital com naturalidade.",
+            context: "Termos digitais criam várias collocations modernas: data breach, phishing scam, cloud storage, strong password, two-factor authentication.",
+            questions: [
+              "How has digital security changed the tools you use every day at work?",
+              "What basic habit do most people still overlook when protecting their accounts?",
+              "Where do you see AI genuinely saving time in your area?"
+            ],
+            expressions: [
+              { en: "data breach", pt: "vazamento de dados", ex: "Companies must act quickly after a data breach." },
+              { en: "raise awareness", pt: "conscientizar", ex: "Training helps raise awareness about phishing links." },
+              { en: "streamline workflows", pt: "agilizar fluxos de trabalho", ex: "Automation can streamline repetitive workflows." }
+            ]
+          },
+          {
+            kicker: "Bloco 4 · Slide 5",
+            title: "Navigating Non-Native Accents",
+            sub: "Estratégias práticas para reuniões multiculturais (foco Market Leader).",
+            context: "No mercado global, a maioria das conversas em inglês ocorre entre falantes não nativos. A clareza depende de ritmo moderado, paráfrase e checagem gentil de números/datas.",
+            questions: [
+              "When an accent or audio connection makes a sentence unclear, how do you ask for repetition politely?",
+              "Why is repeating back numbers, dates and names aloud so valuable in international calls?",
+              "What adjustments do you make when speaking English to someone whose native language isn't English or Portuguese?"
+            ],
+            expressions: [
+              { en: "just to confirm", pt: "só para confirmar", ex: "Just to confirm, you mentioned the fifteenth, right?" },
+              { en: "spell that out", pt: "soletrar / detalhar melhor", ex: "Could you spell out the acronym for the team?" },
+              { en: "paraphrase briefly", pt: "parafrasear rapidamente", ex: "Let me paraphrase to make sure I caught your idea." }
+            ]
+          },
+          {
+            kicker: "Bloco 4 · Revisão",
+            title: "Evite vs. Prefira (Collocations)",
+            sub: "Pratique em voz alta com os botões de áudio US/UK no topo da tela.",
+            contrast: [
+              { avoid: "do a decision / do a mistake", prefer: "make a decision / make a mistake", ex: "Clássico de negócios." },
+              { avoid: "pass a contract / pass a deadline", prefer: "sign a contract / meet a deadline", ex: "Verbos corretos." },
+              { avoid: "have attention to security", prefer: "pay attention to security", ex: "Par fixo natural." },
+              { avoid: "heavy opportunity / strong rain", prefer: "great opportunity / heavy rain", ex: "Adjetivos naturais." }
+            ],
+            questions: [
+              "Which collocation pair from today's review do you want to reinforce this week?"
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let currentUser = null;
+    let isTeacherUiMode = false;
+    let studentsList = [];
+    let studentsMap = {};
+    let calendarPrivateSnap = null;
+    let activeRoomUid = "";           // studentUid da sala atual (professor escolhe; aluno = próprio ou sala compartilhada)
+    let guestRoomsList = [];          // salas onde o e-mail logado está em allowedEmails
+    let currentSessionData = null;
+    let studentLocalPreview = false;
+    let currentAllowedEmails = [];
+
+    // Presentation local state
+    let activeDeckId = "exec-meetings";
+    let activeSlideIdx = 0;
+    let liveNotesText = "";
+    let vocabItems = [];
+    let currentPdfUrl = "";
+    let currentPdfPage = 1;
+    let pdfZoom = 1.0;
+    let pdfDoc = null;
+    let pdfjsLoadedUrl = "";
+
+    // Timer state
+    let timerRunning = false;
+    let timerStartedAt = 0;
+    let timerElapsedSec = 0;
+    let timerTickHandle = null;
+
+    // Firestore listeners
+    let unsubSession = null;
+    let unsubPeers = null;
+    let unsubSignals = null;
+
+    // Multi-device WebRTC Mesh state
+    const myPeerId = `p_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+    const MODE_META = {
+      video_audio: {
+        short: "📹 Vídeo + áudio",
+        icon: "📹",
+        desc: "Envia câmera e microfone normalmente e recebe vídeo e áudio dos demais participantes."
+      },
+      audio_only: {
+        short: "🎙️ Só áudio",
+        icon: "🎙️",
+        desc: "Ideal para computador sem webcam: envia só o microfone e continua vendo e ouvindo a sala."
+      },
+      camera_only: {
+        short: "📷 Só câmera",
+        icon: "📷",
+        desc: "Ideal para usar o celular como webcam: envia só a imagem da câmera, com microfone e som DESLIGADOS (zero eco com o PC)."
+      },
+      observer: {
+        short: "👁️ Observador",
+        icon: "👁️",
+        desc: "Apenas assiste e ouve a aula, sem enviar câmera nem microfone."
+      }
+    };
+    const TURN_LS_KEY = "lk_sala_turn_v1";
+    const DEVNAME_LS_KEY = "lk_sala_devname_v1";
+    const PEER_STALE_MS = 55000;
+    const PEER_DELETE_STALE_MS = 95000;
+
+    let selectedCallMode = "video_audio";
+    let activeCallMode = "video_audio";
+    let inCall = false;
+    let localStream = null;
+    let localFacingMode = "user";
+    let micEnabled = true;
+    let camEnabled = true;
+    let wakeLockSentinel = null;
+    let heartbeatTimer = null;
+
+    // Map<remotePeerId, { pc, stream, meta, iceQueue, iceTimeout, tileEl, videoEl, placeholderEl, statusEl, state }>
+    const peerConns = new Map();
+    const remoteRoster = new Map(); // Map<peerId, peerDocData>
+    const processedSignalIds = new Set();
+
+    // =========================================================================
+    // SPEECH SYNTHESIS (Pronúncia clicável)
+    // =========================================================================
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Seu navegador não suporta leitura de voz.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(String(text || ""));
+        utt.lang = $("selAccent")?.value || "en-US";
+        utt.rate = 0.94;
+        window.speechSynthesis.speak(utt);
+      } catch {}
+    }
+
+    // =========================================================================
+    // WAKE LOCK (Mantém a tela do celular acesa no modo Só câmera)
+    // =========================================================================
+    async function acquireWakeLock() {
+      if (!("wakeLock" in navigator) || wakeLockSentinel) return;
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+      } catch {}
+    }
+    async function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch {}
+        wakeLockSentinel = null;
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && inCall && activeCallMode === "camera_only") {
+        acquireWakeLock();
+      }
+    });
+
+    // =========================================================================
+    // PDF.js LOADER & RENDERER (Lazy-loaded only when needed)
+    // =========================================================================
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        s.onload = () => {
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            resolve(window.pdfjsLib);
+          } else reject(new Error("pdfjsLib indisponível."));
+        };
+        s.onerror = () => reject(new Error("Não foi possível carregar o leitor PDF.js."));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function renderPdfPageNum(pageNum) {
+      if (!pdfDoc) return;
+      const safePage = Math.max(1, Math.min(pdfDoc.numPages, Number(pageNum) || 1));
+      currentPdfPage = safePage;
+      $("pdfPageInfo").textContent = `${safePage} / ${pdfDoc.numPages}`;
+      $("btnPdfPrev").disabled = safePage <= 1 || !canControlPresentation();
+      $("btnPdfNext").disabled = safePage >= pdfDoc.numPages || !canControlPresentation();
+      $("pdfZoomTxt").textContent = `${Math.round(pdfZoom * 100)}%`;
+
+      try {
+        const page = await pdfDoc.getPage(safePage);
+        const canvas = $("pdfCanvas");
+        const ctx = canvas.getContext("2d");
+        const baseViewport = page.getViewport({ scale: 1 });
+        const containerW = Math.max(320, ($("pdfCanvasWrap").clientWidth || 720) - 28);
+        const fitScale = Math.min(1.8, (containerW / baseViewport.width) * pdfZoom);
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const viewport = page.getViewport({ scale: fitScale * dpr });
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
+        canvas.style.height = `${Math.floor(viewport.height / dpr)}px`;
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        $("pdfCanvasWrap").classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        $("pdfStatusMsg").className = "alert alert-bad";
+        $("pdfStatusMsg").textContent = "Erro ao renderizar esta página do PDF.";
+        $("pdfStatusMsg").classList.remove("hidden");
+      }
+    }
+
+    async function openPdfSource(source, targetPage = 1, isUrl = true) {
+      const msgEl = $("pdfStatusMsg");
+      const extBtn = $("pdfOpenExternal");
+      if (isUrl) {
+        const safe = safeHttpsUrl(source);
+        if (!safe) {
+          msgEl.className = "alert alert-warn";
+          msgEl.textContent = "Informe uma URL HTTPS válida para o PDF.";
+          msgEl.classList.remove("hidden");
+          return;
+        }
+        if (pdfjsLoadedUrl === safe && pdfDoc) {
+          await renderPdfPageNum(targetPage);
+          return;
+        }
+        extBtn.href = safe;
+        extBtn.classList.remove("hidden");
+        msgEl.className = "alert alert-info";
+        msgEl.textContent = "Carregando PDF...";
+        msgEl.classList.remove("hidden");
+        try {
+          const lib = await loadPdfJs();
+          pdfDoc = await lib.getDocument(safe).promise;
+          pdfjsLoadedUrl = safe;
+          msgEl.classList.add("hidden");
+          await renderPdfPageNum(targetPage);
+        } catch (err) {
+          console.warn(err);
+          pdfDoc = null;
+          pdfjsLoadedUrl = "";
+          $("pdfCanvasWrap").classList.add("hidden");
+          $("pdfPageInfo").textContent = "0 / 0";
+          msgEl.className = "alert alert-warn";
+          msgEl.innerHTML = "Não foi possível carregar este PDF direto aqui (geralmente por bloqueio CORS, comum em links do Google Drive). Use o botão <strong>Abrir PDF ↗</strong> acima ou selecione um arquivo PDF local / URL pública com CORS liberado.";
+          msgEl.classList.remove("hidden");
+        }
+      } else {
+        extBtn.classList.add("hidden");
+        msgEl.className = "alert alert-info";
+        msgEl.textContent = "Abrindo PDF local...";
+        msgEl.classList.remove("hidden");
+        try {
+          const lib = await loadPdfJs();
+          pdfDoc = await lib.getDocument({ data: source }).promise;
+          pdfjsLoadedUrl = "__local__";
+          msgEl.className = "alert alert-warn";
+          msgEl.textContent = "PDF local aberto apenas nesta tela (arquivos locais não são enviados aos outros dispositivos; para sincronizar, use URL HTTPS com CORS).";
+          msgEl.classList.remove("hidden");
+          await renderPdfPageNum(1);
+        } catch (err) {
+          console.error(err);
+          msgEl.className = "alert alert-bad";
+          msgEl.textContent = "Não foi possível ler este arquivo PDF.";
+          msgEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    // =========================================================================
+    // STAGE RENDERING & PRESENTATION SYNC
+    // =========================================================================
+    function canWriteSession() {
+      return isTeacherUiMode && isTeacherUser() && Boolean(activeRoomUid);
+    }
+
+    function canControlPresentation() {
+      if (isTeacherUiMode && isTeacherUser()) return true;
+      return studentLocalPreview || !currentSessionData;
+    }
+
+    async function pushSessionPatch(patch) {
+      if (!canWriteSession()) return false;
+      try {
+        await setDoc(doc(db, "liveSessions", activeRoomUid), {
+          studentUid: activeRoomUid,
+          studentName: studentsMap[activeRoomUid]?.fullName || "",
+          updatedBy: currentUser?.email || "",
+          updatedAt: serverTimestamp(),
+          ...patch
+        }, { merge: true });
+        return true;
+      } catch (err) {
+        console.error(err);
+        if (err?.code === "permission-denied") {
+          $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v5.txt</code> no Firebase Console (<code>exercicios-lk</code> → Firestore Database → Regras) para ativar salas multi-dispositivo e <code>allowedEmails</code>.";
+          $("rulesWarnBanner").classList.remove("hidden");
+        } else {
+          showToast("Erro ao sincronizar sala: " + (err?.message || err?.code || "erro"));
+        }
+        return false;
+      }
+    }
+
+    function renderStage() {
+      $("selDeck").value = activeDeckId;
+      const isSlideDeck = Boolean(DECKS[activeDeckId]);
+      const isBoard = activeDeckId === "free-board";
+      const isPdf = activeDeckId === "pdf-mode";
+
+      $("stageSlidesView").classList.toggle("hidden", !isSlideDeck);
+      $("slideDotsBar").classList.toggle("hidden", !isSlideDeck);
+      $("slideNavControls").classList.toggle("hidden", !isSlideDeck);
+      $("stageBoardView").classList.toggle("hidden", !isBoard);
+      $("stagePdfView").classList.toggle("hidden", !isPdf);
+
+      const canCtrl = canControlPresentation();
+      $("selDeck").disabled = !canCtrl;
+      $("btnPrevSlide").disabled = !canCtrl || activeSlideIdx <= 0;
+
+      if (isSlideDeck) {
+        const deck = DECKS[activeDeckId];
+        const total = deck.slides.length;
+        activeSlideIdx = Math.max(0, Math.min(total - 1, Number(activeSlideIdx) || 0));
+        const slide = deck.slides[activeSlideIdx];
+        $("slideCounter").textContent = `${activeSlideIdx + 1} / ${total}`;
+        $("btnPrevSlide").disabled = !canCtrl || activeSlideIdx <= 0;
+        $("btnNextSlide").disabled = !canCtrl || activeSlideIdx >= total - 1;
+        $("deckHintTag").textContent = deck.sourceHint || "Sem compartilhar tela";
+
+        let html = `
+          <div class="slide-head">
+            <div>
+              <span class="slide-kicker">${esc(slide.kicker)}</span>
+              <div class="slide-title">${esc(slide.title)}</div>
+              ${slide.sub ? `<div class="slide-sub">${esc(slide.sub)}</div>` : ""}
+            </div>
+          </div>`;
+        if (slide.context) html += `<div class="slide-context">${esc(slide.context)}</div>`;
+        if (Array.isArray(slide.contrast) && slide.contrast.length) {
+          html += `<div class="slide-section-title">Evite → Prefira (Inglês Natural)</div>
+            <table class="contrast-table">
+              <thead><tr><th>Tradução literal / Evite</th><th>Prefira</th><th>Nota</th></tr></thead>
+              <tbody>
+                ${slide.contrast.map((c) => `
+                  <tr>
+                    <td class="avoid-txt">${esc(c.avoid)}</td>
+                    <td class="prefer-txt">${esc(c.prefer)} <button class="speak-btn" type="button" data-speak="${esc(c.prefer)}" title="Ouvir pronúncia">🔊</button></td>
+                    <td class="muted-sm">${esc(c.ex || "")}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>`;
+        }
+        if (Array.isArray(slide.questions) && slide.questions.length) {
+          html += `<div class="slide-section-title">Perguntas para Conversação</div>
+            <ul class="slide-q-list">
+              ${slide.questions.map((q, idx) => `
+                <li class="slide-q-item">
+                  <span class="slide-q-num">${idx + 1}</span>
+                  <span>${esc(q)}</span>
+                </li>`).join("")}
+            </ul>`;
+        }
+        if (Array.isArray(slide.expressions) && slide.expressions.length) {
+          html += `<div class="slide-section-title">Expressões &amp; Collocations-Alvo</div>
+            <div class="expr-grid">
+              ${slide.expressions.map((e) => `
+                <div class="expr-card">
+                  <div class="expr-top">
+                    <span class="expr-en">${esc(e.en)}</span>
+                    <button class="speak-btn" type="button" data-speak="${esc(e.en)}" title="Ouvir pronúncia">🔊</button>
+                  </div>
+                  <div class="expr-pt">${esc(e.pt)}</div>
+                  ${e.ex ? `<div class="expr-ex">"${esc(e.ex)}"</div>` : ""}
+                </div>`).join("")}
+            </div>`;
+        }
+        $("stageSlidesView").innerHTML = html;
+
+        $("slideDotsBar").innerHTML = deck.slides.map((_, i) =>
+          `<button class="slide-dot ${i === activeSlideIdx ? "active" : ""}" type="button" data-dot-idx="${i}" aria-label="Ir para slide ${i + 1}" ${canCtrl ? "" : "disabled"}></button>`
+        ).join("");
+      } else if (isBoard) {
+        $("deckHintTag").textContent = "Quadro ao vivo";
+        $("boardTeacherEditor").classList.toggle("hidden", !isTeacherUiMode);
+        $("boardStudentDisplay").classList.toggle("hidden", isTeacherUiMode);
+        if (isTeacherUiMode) {
+          if (document.activeElement !== $("inpLiveNotes")) $("inpLiveNotes").value = liveNotesText;
+        } else {
+          $("boardStudentDisplay").textContent = liveNotesText || "Nenhum texto compartilhado no quadro ainda.";
+        }
+      } else if (isPdf) {
+        $("deckHintTag").textContent = "PDF sincronizado";
+        $("pdfTeacherControls").classList.toggle("hidden", !isTeacherUiMode);
+        if (isTeacherUiMode && document.activeElement !== $("inpPdfUrl")) $("inpPdfUrl").value = currentPdfUrl;
+        if (currentPdfUrl) openPdfSource(currentPdfUrl, currentPdfPage, true);
+      }
+
+      renderVocabBoard();
+      renderSyncBadge();
+    }
+
+    function renderSyncBadge() {
+      const badge = $("roomSyncStatus");
+      if (isTeacherUiMode) {
+        if (canWriteSession()) {
+          badge.className = "badge badge-live";
+          badge.textContent = "Ao vivo (sincronizando)";
+        } else if (!isTeacherUser()) {
+          badge.className = "badge badge-warn";
+          badge.textContent = "Local";
+        } else {
+          badge.className = "badge badge-neutral";
+          badge.textContent = "Selecione um aluno";
+        }
+      } else {
+        const stuState = $("stuSyncStateBadge");
+        const isGuest = Boolean(currentUser && activeRoomUid && activeRoomUid !== currentUser.uid);
+        $("stuRoomHeading").textContent = isGuest
+          ? `Sala de ${currentSessionData?.studentName || "aluno"} (Convidado)`
+          : "Sua sala ao vivo";
+        if (studentLocalPreview) {
+          badge.className = "badge badge-neutral";
+          badge.textContent = "Prévia local";
+          stuState.className = "badge badge-warn";
+          stuState.textContent = "Explorando localmente";
+          $("btnStudentResumeLive").classList.toggle("hidden", !currentSessionData);
+        } else if (currentSessionData) {
+          badge.className = "badge badge-live";
+          badge.textContent = "Sincronizado c/ professor";
+          stuState.className = "badge badge-ok";
+          stuState.textContent = "Ao vivo com o professor";
+          $("btnStudentResumeLive").classList.add("hidden");
+        } else {
+          badge.className = "badge badge-neutral";
+          badge.textContent = "Aguardando sala";
+          stuState.className = "badge badge-info";
+          stuState.textContent = "Aguardando professor";
+          $("btnStudentResumeLive").classList.add("hidden");
+        }
+      }
+    }
+
+    function renderVocabBoard() {
+      const list = $("vocabBoardList");
+      $("vocabCountBadge").textContent = `${vocabItems.length} ${vocabItems.length === 1 ? "item" : "itens"}`;
+      $("vocabAddForm").classList.toggle("hidden", !isTeacherUiMode);
+      if (!vocabItems.length) {
+        list.innerHTML = `<p class="muted-sm">Nenhuma expressão registrada nesta sessão ainda.</p>`;
+        return;
+      }
+      list.innerHTML = vocabItems.map((it) => `
+        <div class="vocab-chip-card">
+          <div class="vocab-chip-head">
+            <span class="expr-en">${esc(it.term)}</span>
+            <div style="display:flex; align-items:center; gap:3px; flex-shrink:0;">
+              <button class="speak-btn" type="button" data-speak="${esc(it.term)}" title="Ouvir pronúncia">🔊</button>
+              ${isTeacherUiMode ? `<button class="vocab-del" type="button" data-del-vocab="${esc(it.id)}" title="Remover">×</button>` : ""}
+            </div>
+          </div>
+          ${it.meaning ? `<div class="expr-pt">${esc(it.meaning)}</div>` : ""}
+          ${it.example ? `<div class="expr-ex">"${esc(it.example)}"</div>` : ""}
+        </div>`).join("");
+    }
+
+    function renderAllowedEmailsUI() {
+      if (!isTeacherUiMode) return;
+      const listEl = $("allowedEmailsList");
+      const sugEl = $("suggestedSecondaryWrap");
+      if (!currentAllowedEmails.length) {
+        listEl.innerHTML = `<span class="muted-sm" style="font-size:0.71rem;">Nenhum Gmail extra autorizado ainda.</span>`;
+      } else {
+        listEl.innerHTML = currentAllowedEmails.map((em) =>
+          `<span class="email-chip"><span title="${esc(em)}">${esc(em)}</span><button type="button" data-del-allowed="${esc(em)}" title="Remover autorização">×</button></span>`
+        ).join("");
+      }
+
+      const stu = studentsMap[activeRoomUid];
+      const sec = (stu?.secondaryEmails || []).filter((em) => !currentAllowedEmails.includes(em));
+      if (sec.length) {
+        sugEl.classList.remove("hidden");
+        sugEl.innerHTML = `<span class="muted-sm" style="font-size:0.7rem;">Do cadastro: </span>` +
+          sec.map((em) => `<button type="button" class="email-suggest-btn" data-add-suggested="${esc(em)}">+ ${esc(em)}</button>`).join(" ");
+      } else {
+        sugEl.classList.add("hidden");
+        sugEl.innerHTML = "";
+      }
+    }
+
+    // =========================================================================
+    // SYNCED CLASS TIMER
+    // =========================================================================
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const extra = (timerRunning && timerStartedAt > 0) ? Math.floor((Date.now() - timerStartedAt) / 1000) : 0;
+      $("classTimerTxt").textContent = formatMMSS(timerElapsedSec + extra);
+      const tBtn = $("btnTimerToggle");
+      if (tBtn) tBtn.textContent = timerRunning ? "Pausar" : "Iniciar";
+    }
+
+    function startTimerTicker() {
+      if (timerTickHandle) clearInterval(timerTickHandle);
+      updateTimerUI();
+      timerTickHandle = setInterval(updateTimerUI, 1000);
+    }
+
+    // =========================================================================
+    // WEBRTC MULTI-DISPOSITIVO MESH ENGINE (peers + signals)
+    // =========================================================================
+    function loadTurnConfig() {
+      try {
+        const raw = localStorage.getItem(TURN_LS_KEY);
+        return raw ? JSON.parse(raw) : { url: "", username: "", credential: "" };
+      } catch {
+        return { url: "", username: "", credential: "" };
+      }
+    }
+
+    function getRtcConfig() {
+      const iceServers = [
+        { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
+        { urls: ["stun:stun2.l.google.com:19302"] }
+      ];
+      const turn = loadTurnConfig();
+      if (turn.url && /^(turn|turns):/i.test(turn.url.trim())) {
+        const entry = { urls: turn.url.trim() };
+        if (turn.username) entry.username = turn.username.trim();
+        if (turn.credential) entry.credential = turn.credential;
+        iceServers.push(entry);
+      }
+      return { iceServers, iceCandidatePoolSize: 4 };
+    }
+
+    function getDeviceDisplayName() {
+      const typed = ($("inpDeviceLabel")?.value || "").trim();
+      if (typed) return typed.slice(0, 60);
+      if (isTeacherUiMode) return "Prof. Léo";
+      const base = currentUser?.displayName
+        ? String(currentUser.displayName).trim().split(/\s+/)[0]
+        : (String(currentUser?.email || "Aluno").split("@")[0] || "Aluno");
+      const suffix = selectedCallMode === "camera_only" ? " (Webcam)" : (selectedCallMode === "audio_only" ? " (Áudio)" : "");
+      return (base + suffix).slice(0, 60);
+    }
+
+    function setCallStatus(cls, text) {
+      const b = $("callStatusBadge");
+      b.className = `badge ${cls}`;
+      b.textContent = text;
+    }
+
+    function showRtcFallback(msg) {
+      const el = $("rtcFallbackAlert");
+      if (!msg) { el.classList.add("hidden"); return; }
+      el.innerHTML = msg;
+      el.classList.remove("hidden");
+    }
+
+    function parseOfferedDirections(sdp) {
+      const dirs = {};
+      let curKind = "";
+      for (const rawLine of String(sdp || "").split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (line.startsWith("m=")) {
+          curKind = line.slice(2).split(" ")[0];
+          dirs[curKind] = "sendrecv";
+        } else if (curKind && (line === "a=sendrecv" || line === "a=sendonly" || line === "a=recvonly" || line === "a=inactive")) {
+          dirs[curKind] = line.slice(2);
+        }
+      }
+      return dirs;
+    }
+
+    function pickAnswerDirection(offeredDir, wantSend, wantRecv) {
+      if (offeredDir === "inactive") return "inactive";
+      if (offeredDir === "sendonly") return wantRecv ? "recvonly" : "inactive";
+      if (offeredDir === "recvonly") return wantSend ? "sendonly" : "inactive";
+      if (wantSend && wantRecv) return "sendrecv";
+      if (wantSend) return "sendonly";
+      if (wantRecv) return "recvonly";
+      return "inactive";
+    }
+
+    function selectModeUI(mode) {
+      if (!MODE_META[mode]) mode = "video_audio";
+      selectedCallMode = mode;
+      document.querySelectorAll("#modePickerGrid [data-call-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.callMode === mode);
+      });
+      $("modeDescTxt").textContent = MODE_META[mode].desc;
+      $("btnJoinCall").textContent = isTeacherUiMode
+        ? `${MODE_META[mode].icon} Abrir / entrar na chamada`
+        : `${MODE_META[mode].icon} Entrar (${MODE_META[mode].short.replace(/^[^\s]+\s/, "")})`;
+    }
+
+    function syncMediaControlsUI() {
+      const hasVideo = Boolean(localStream && localStream.getVideoTracks().length);
+      const hasAudio = Boolean(localStream && localStream.getAudioTracks().length);
+
+      $("preJoinControlsBox").classList.toggle("hidden", inCall);
+      $("btnJoinCall").classList.toggle("hidden", inCall);
+      $("btnPreviewCam").classList.toggle("hidden", inCall);
+      $("btnLeaveCall").classList.toggle("hidden", !inCall);
+      $("btnEndRoomAll").classList.toggle("hidden", !(inCall && isTeacherUiMode && isTeacherUser()));
+      $("cameraOnlyBanner").classList.toggle("hidden", !(inCall && activeCallMode === "camera_only"));
+
+      const showMicBtn = inCall && activeCallMode !== "camera_only" && activeCallMode !== "observer";
+      const showCamBtn = (inCall && activeCallMode !== "audio_only" && activeCallMode !== "observer") || (!inCall && hasVideo);
+      $("btnToggleMic").classList.toggle("hidden", !showMicBtn);
+      $("btnToggleCam").classList.toggle("hidden", !showCamBtn);
+      $("btnFlipCam").classList.toggle("hidden", !(hasVideo && (inCall || Boolean(localStream))));
+
+      $("btnToggleMic").disabled = !hasAudio;
+      $("btnToggleCam").disabled = !hasVideo;
+      $("btnToggleMic").textContent = hasAudio ? (micEnabled ? "🎙️ Mic ligado" : "🔇 Mic mudo") : "🎙️ Sem mic";
+      $("btnToggleCam").textContent = hasVideo ? (camEnabled ? "📷 Câm. ligada" : "🚫 Câm. off") : "📷 Sem câm.";
+
+      // Mirror only front camera preview
+      $("localVideoTile").classList.toggle("is-mirrored", localFacingMode === "user");
+      $("localPlaceholder").classList.toggle("hidden", hasVideo && camEnabled);
+      if (inCall && activeCallMode === "audio_only") {
+        $("localPlaceholderTxt").textContent = micEnabled ? "Só áudio ativo (sem webcam)" : "Só áudio (mic mudo)";
+      } else if (inCall && activeCallMode === "observer") {
+        $("localPlaceholderTxt").textContent = "Modo observador (só ouvindo)";
+      } else {
+        $("localPlaceholderTxt").textContent = "Sua câmera está desligada";
+      }
+
+      $("localTileNamePill").textContent = inCall ? getDeviceDisplayName() : "Você";
+      const mPill = $("localTileModePill");
+      if (inCall) {
+        mPill.textContent = MODE_META[activeCallMode]?.short || "";
+        mPill.classList.remove("hidden");
+      } else {
+        mPill.classList.add("hidden");
+      }
+
+      $("btnPreviewCam").textContent = (localStream && !inCall) ? "⏹ Desligar prévia" : "🎥 Testar minha câmera";
+    }
+
+    async function acquireMediaForMode(mode) {
+      stopLocalMediaOnly();
+      if (mode === "observer") {
+        micEnabled = false;
+        camEnabled = false;
+        syncMediaControlsUI();
+        showRtcFallback("");
+        return null;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showRtcFallback("Este navegador não liberou câmera/microfone (use HTTPS e navegador atualizado) — ou clique em <strong>Google Meet ↗</strong>.");
+        return "__ERROR__";
+      }
+      const wantVideo = mode === "video_audio" || mode === "camera_only";
+      const wantAudio = mode === "video_audio" || mode === "audio_only";
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          video: wantVideo ? { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: localFacingMode } : false,
+          audio: wantAudio ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true } : false
+        });
+      } catch (err) {
+        if (mode === "video_audio") {
+          // Graceful downgrade to audio_only (PC without webcam!)
+          try {
+            localStream = await navigator.mediaDevices.getUserMedia({
+              video: false,
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+            activeCallMode = "audio_only";
+            showToast("Sem webcam detectada — conectado automaticamente em modo Só áudio!");
+          } catch {
+            showRtcFallback("Permissão de câmera/microfone negada ou dispositivo ausente. Libere no cadeado do navegador, entre como <strong>Observador</strong> ou use o <strong>Google Meet ↗</strong>.");
+            return "__ERROR__";
+          }
+        } else {
+          showRtcFallback(mode === "camera_only"
+            ? "Não foi possível abrir a câmera deste aparelho. Verifique a permissão do navegador."
+            : "Não foi possível abrir o microfone deste aparelho. Verifique a permissão ou entre como <strong>Observador</strong>.");
+          return "__ERROR__";
+        }
+      }
+      micEnabled = localStream.getAudioTracks().length > 0;
+      camEnabled = localStream.getVideoTracks().length > 0;
+      $("localVideo").srcObject = localStream;
+      syncMediaControlsUI();
+      showRtcFallback("");
+      return localStream;
+    }
+
+    function stopLocalMediaOnly() {
+      if (localStream) {
+        localStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
+        localStream = null;
+      }
+      $("localVideo").srcObject = null;
+      micEnabled = false;
+      camEnabled = false;
+      syncMediaControlsUI();
+    }
+
+    async function flipCamera() {
+      if (!localStream || !localStream.getVideoTracks().length) return;
+      const nextFacing = localFacingMode === "user" ? "environment" : "user";
+      try {
+        const tempStream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: { ideal: nextFacing } },
+          audio: false
+        });
+        const newVideoTrack = tempStream.getVideoTracks()[0];
+        if (!newVideoTrack) return;
+        newVideoTrack.enabled = camEnabled;
+
+        // Replace track on every active RTCPeerConnection (no renegotiation!)
+        for (const entry of peerConns.values()) {
+          if (!entry.pc) continue;
+          const vSender = entry.pc.getSenders().find((s) => s.track && s.track.kind === "video");
+          if (vSender) {
+            try { await vSender.replaceTrack(newVideoTrack); } catch {}
+          }
+        }
+
+        const oldTracks = localStream.getVideoTracks();
+        oldTracks.forEach((t) => { localStream.removeTrack(t); try { t.stop(); } catch {} });
+        localStream.addTrack(newVideoTrack);
+        localFacingMode = nextFacing;
+        $("localVideo").srcObject = localStream;
+        syncMediaControlsUI();
+        showToast(nextFacing === "environment" ? "Câmera traseira ativada." : "Câmera frontal ativada.");
+      } catch (err) {
+        console.warn(err);
+        showToast("Este dispositivo não possui segunda câmera disponível.");
+      }
+    }
+
+    function getMyRole() {
+      if (isTeacherUiMode) return "teacher";
+      if (currentUser && activeRoomUid === currentUser.uid) return "student";
+      return "guest";
+    }
+
+    async function writePeerPresence() {
+      if (!inCall || !activeRoomUid || !currentUser) return;
+      const payload = {
+        peerId: myPeerId,
+        uid: currentUser.uid,
+        email: String(currentUser.email || "").toLowerCase(),
+        displayName: getDeviceDisplayName(),
+        role: getMyRole(),
+        mode: activeCallMode,
+        micOn: Boolean(localStream && localStream.getAudioTracks().length && micEnabled),
+        camOn: Boolean(localStream && localStream.getVideoTracks().length && camEnabled),
+        joinedAt: Date.now(),
+        heartbeatAt: Date.now(),
+        active: true
+      };
+      try {
+        await setDoc(doc(db, "liveSessions", activeRoomUid, "peers", myPeerId), payload, { merge: true });
+      } catch (err) {
+        console.warn("Erro ao registrar presença:", err);
+        if (err?.code === "permission-denied") {
+          $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v5.txt</code> no Firebase Console (<code>exercicios-lk</code> → Firestore Database → Regras) para liberar chamadas multi-dispositivo.";
+          $("rulesWarnBanner").classList.remove("hidden");
+        }
+      }
+    }
+
+    function sendSignal(toPeerId, toUid, type, extra) {
+      if (!activeRoomUid || !currentUser || !toPeerId) return Promise.resolve();
+      return addDoc(collection(db, "liveSessions", activeRoomUid, "signals"), {
+        fromPeerId: myPeerId,
+        toPeerId,
+        fromUid: currentUser.uid,
+        toUid: toUid || "",
+        type,
+        createdAt: Date.now(),
+        ...extra
+      }).catch((err) => console.warn("Erro ao enviar sinal WebRTC:", err));
+    }
+
+    function updateOverallCallBadge() {
+      if (!inCall) {
+        if (currentSessionData?.roomCallActive && !isTeacherUiMode) {
+          setCallStatus("badge-warn", "Chamada aberta!");
+        } else {
+          setCallStatus("badge-neutral", "Pronto");
+        }
+        return;
+      }
+      const total = peerConns.size;
+      let connected = 0;
+      for (const e of peerConns.values()) {
+        if (e.state === "connected" || e.state === "completed") connected++;
+      }
+      if (total === 0) {
+        setCallStatus(activeCallMode === "camera_only" ? "badge-info" : "badge-warn", activeCallMode === "camera_only" ? "Webcam pronta" : "Aguardando...");
+      } else if (connected === total) {
+        setCallStatus("badge-live", `${connected + 1} na sala`);
+      } else {
+        setCallStatus("badge-info", `Conectando (${connected}/${total})...`);
+      }
+    }
+
+    function createRemoteTile(remotePeerId, meta) {
+      const tile = document.createElement("div");
+      const mode = meta?.mode || "video_audio";
+      const isNoVideo = mode === "audio_only" || mode === "observer" || meta?.camOn === false;
+      tile.className = `video-tile${isNoVideo ? " is-audio-card" : ""}`;
+      tile.dataset.peerTile = remotePeerId;
+
+      const video = document.createElement("video");
+      video.autoplay = true;
+      video.playsInline = true;
+      // CRITICAL: camera_only devices MUST silence all remote audio to prevent echo!
+      video.muted = activeCallMode === "camera_only";
+
+      const ph = document.createElement("div");
+      ph.className = "video-placeholder";
+      const icon = mode === "camera_only" ? "📷" : (mode === "audio_only" ? "🎙️" : (mode === "observer" ? "👁️" : "👤"));
+      ph.innerHTML = `<div class="video-avatar">${icon}</div><span class="js-ph-txt">Conectando...</span>`;
+
+      const lbl = document.createElement("div");
+      lbl.className = "video-label";
+      const namePill = document.createElement("span");
+      namePill.className = "video-pill js-name";
+      namePill.textContent = meta?.displayName || "Participante";
+      const modePill = document.createElement("span");
+      modePill.className = "video-pill mode-pill js-mode";
+      modePill.textContent = MODE_META[mode]?.short || "";
+      lbl.appendChild(namePill);
+      lbl.appendChild(modePill);
+
+      tile.appendChild(video);
+      tile.appendChild(ph);
+      tile.appendChild(lbl);
+      $("remoteVideosGrid").appendChild(tile);
+
+      return { tile, video, ph, namePill, modePill, phTxt: ph.querySelector(".js-ph-txt") };
+    }
+
+    function refreshRemoteTileState(entry) {
+      if (!entry || !entry.tileEl) return;
+      const meta = entry.meta || {};
+      const mode = meta.mode || "video_audio";
+      const hasLiveVideoTrack = Boolean(
+        entry.stream &&
+        entry.stream.getVideoTracks().some((t) => t.readyState === "live" && !t.muted) &&
+        meta.camOn !== false &&
+        mode !== "audio_only" &&
+        mode !== "observer"
+      );
+      const isConnected = entry.state === "connected" || entry.state === "completed";
+      entry.tileEl.classList.toggle("is-connected", isConnected);
+      entry.tileEl.classList.toggle("is-audio-card", !hasLiveVideoTrack);
+      entry.phEl.classList.toggle("hidden", hasLiveVideoTrack && isConnected);
+      entry.namePill.textContent = meta.displayName || "Participante";
+      if (mode === "audio_only") {
+        entry.modePill.textContent = meta.micOn === false ? "🔇 Mudo" : "🎙️ Só áudio";
+      } else if (mode === "camera_only") {
+        entry.modePill.textContent = "📷 Webcam";
+      } else if (mode === "observer") {
+        entry.modePill.textContent = "👁️ Observador";
+      } else {
+        entry.modePill.textContent = meta.micOn === false ? "🔇 Câm." : "📹 Online";
+      }
+      entry.modePill.classList.toggle("warn-pill", meta.micOn === false && mode !== "camera_only" && mode !== "observer");
+
+      if (!isConnected) {
+        entry.phTxt.textContent = entry.state === "failed" ? "Bloqueado (use Meet)" : "Conectando...";
+      } else if (mode === "audio_only") {
+        entry.phTxt.textContent = meta.micOn === false ? "Conectado (mic mudo)" : "Conectado (só áudio)";
+      } else if (mode === "observer") {
+        entry.phTxt.textContent = "Observando a aula";
+      } else if (meta.camOn === false) {
+        entry.phTxt.textContent = "Câmera desligada";
+      } else if (!hasLiveVideoTrack) {
+        entry.phTxt.textContent = "Recebendo vídeo...";
+      }
+      // Keep empty tile hidden when we have >=1 remote peer
+      $("remoteEmptyTile").classList.toggle("hidden", peerConns.size > 0);
+    }
+
+    function renderPeerRoster() {
+      const wrap = $("peerRosterWrap");
+      const list = $("peerRosterList");
+      const activePeers = [];
+      if (inCall) {
+        activePeers.push({
+          displayName: getDeviceDisplayName() + " (você)",
+          mode: activeCallMode,
+          status: "Online"
+        });
+      }
+      const now = Date.now();
+      for (const [pid, meta] of remoteRoster.entries()) {
+        if (!meta || meta.active === false) continue;
+        if (now - Number(meta.heartbeatAt || 0) > PEER_STALE_MS) continue;
+        const entry = peerConns.get(pid);
+        const stTxt = entry ? (entry.state === "connected" || entry.state === "completed" ? "Conectado" : (entry.state === "failed" ? "Falhou" : "Conectando")) : "Na sala";
+        activePeers.push({
+          displayName: meta.displayName || "Participante",
+          mode: meta.mode || "video_audio",
+          status: stTxt
+        });
+      }
+
+      $("peerCountBadge").textContent = String(activePeers.length);
+      wrap.classList.toggle("hidden", !activePeers.length);
+      list.innerHTML = activePeers.map((p) =>
+        `<div class="peer-roster-item">
+          <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(MODE_META[p.mode]?.icon || "👤")} ${esc(p.displayName)}</span>
+          <span class="badge ${p.status === "Conectado" || p.status === "Online" ? "badge-ok" : (p.status === "Falhou" ? "badge-bad" : "badge-neutral")}" style="font-size:0.65rem; padding:2px 6px;">${esc(p.status)}</span>
+        </div>`
+      ).join("");
+    }
+
+    function ensurePeerEntry(remotePeerId, meta) {
+      let entry = peerConns.get(remotePeerId);
+      if (entry) {
+        if (meta) entry.meta = { ...entry.meta, ...meta };
+        refreshRemoteTileState(entry);
+        return entry;
+      }
+
+      const ui = createRemoteTile(remotePeerId, meta);
+      const stream = new MediaStream();
+      ui.video.srcObject = stream;
+
+      const pc = new RTCPeerConnection(getRtcConfig());
+      entry = {
+        remotePeerId,
+        pc,
+        stream,
+        meta: meta || remoteRoster.get(remotePeerId) || { displayName: "Participante", mode: "video_audio" },
+        iceQueue: [],
+        iceTimeout: null,
+        state: "new",
+        tileEl: ui.tile,
+        videoEl: ui.video,
+        phEl: ui.ph,
+        namePill: ui.namePill,
+        modePill: ui.modePill,
+        phTxt: ui.phTxt
+      };
+      peerConns.set(remotePeerId, entry);
+
+      pc.ontrack = (event) => {
+        const track = event.track;
+        if (track && !entry.stream.getTracks().some((t) => t.id === track.id)) {
+          entry.stream.addTrack(track);
+        }
+        if (track) {
+          track.onunmute = () => refreshRemoteTileState(entry);
+          track.onmute = () => refreshRemoteTileState(entry);
+          track.onended = () => refreshRemoteTileState(entry);
+        }
+        entry.videoEl.onloadedmetadata = () => refreshRemoteTileState(entry);
+        entry.videoEl.onresize = () => refreshRemoteTileState(entry);
+        entry.videoEl.muted = activeCallMode === "camera_only";
+        const playProm = entry.videoEl.play();
+        if (playProm && typeof playProm.catch === "function") {
+          playProm.catch(() => {
+            if (activeCallMode !== "camera_only") $("btnUnlockAudio").classList.remove("hidden");
+          });
+        }
+        refreshRemoteTileState(entry);
+      };
+
+      pc.onicecandidate = (event) => {
+        if (!event.candidate) return;
+        sendSignal(remotePeerId, entry.meta?.uid || "", "ice", { candidate: event.candidate.toJSON() });
+      };
+
+      pc.oniceconnectionstatechange = () => {
+        entry.state = pc.iceConnectionState;
+        if (entry.state === "checking") {
+          if (entry.iceTimeout) clearTimeout(entry.iceTimeout);
+          entry.iceTimeout = setTimeout(() => {
+            if (entry.pc && (entry.pc.iceConnectionState === "checking" || entry.pc.iceConnectionState === "new")) {
+              showRtcFallback("A conexão direta com um participante está demorando (rede/VPN pode bloquear P2P). Se não conectar, use o <strong>Google Meet ↗</strong>.");
+            }
+          }, 12000);
+        } else if (entry.state === "connected" || entry.state === "completed") {
+          if (entry.iceTimeout) { clearTimeout(entry.iceTimeout); entry.iceTimeout = null; }
+          showRtcFallback("");
+        } else if (entry.state === "failed") {
+          if (entry.iceTimeout) { clearTimeout(entry.iceTimeout); entry.iceTimeout = null; }
+          showRtcFallback("Uma conexão P2P foi bloqueada pela rede/firewall. Use o botão <strong>Abrir Google Meet (reserva)</strong> — os slides continuam sincronizando aqui.");
+        }
+        refreshRemoteTileState(entry);
+        updateOverallCallBadge();
+        renderPeerRoster();
+      };
+
+      refreshRemoteTileState(entry);
+      updateOverallCallBadge();
+      renderPeerRoster();
+      return entry;
+    }
+
+    function closePeerEntry(remotePeerId) {
+      const entry = peerConns.get(remotePeerId);
+      if (!entry) return;
+      if (entry.iceTimeout) clearTimeout(entry.iceTimeout);
+      if (entry.pc) {
+        try {
+          entry.pc.onicecandidate = null;
+          entry.pc.ontrack = null;
+          entry.pc.oniceconnectionstatechange = null;
+          entry.pc.close();
+        } catch {}
+      }
+      if (entry.tileEl && entry.tileEl.parentNode) entry.tileEl.parentNode.removeChild(entry.tileEl);
+      peerConns.delete(remotePeerId);
+      $("remoteEmptyTile").classList.toggle("hidden", peerConns.size > 0);
+      updateOverallCallBadge();
+      renderPeerRoster();
+    }
+
+    function closeAllPeerEntries() {
+      for (const pid of Array.from(peerConns.keys())) closePeerEntry(pid);
+    }
+
+    async function flushIceQueue(entry) {
+      if (!entry || !entry.pc || !entry.pc.remoteDescription) return;
+      while (entry.iceQueue.length) {
+        const c = entry.iceQueue.shift();
+        try { await entry.pc.addIceCandidate(new RTCIceCandidate(c)); } catch {}
+      }
+    }
+
+    async function initiateOfferTo(remotePeerId) {
+      const meta = remoteRoster.get(remotePeerId);
+      if (!meta || !inCall) return;
+      const entry = ensurePeerEntry(remotePeerId, meta);
+      if (entry.pc.signalingState !== "stable" || entry.pc.localDescription) return;
+      try {
+        const localAudio = localStream?.getAudioTracks()?.[0] || null;
+        const localVideo = localStream?.getVideoTracks()?.[0] || null;
+
+        // Explicit audio transceiver
+        if (localAudio) {
+          entry.pc.addTransceiver(localAudio, { direction: "sendrecv", streams: [localStream] });
+        } else if (activeCallMode === "camera_only") {
+          entry.pc.addTransceiver("audio", { direction: "inactive" });
+        } else {
+          entry.pc.addTransceiver("audio", { direction: "recvonly" });
+        }
+
+        // Explicit video transceiver
+        if (localVideo) {
+          entry.pc.addTransceiver(localVideo, {
+            direction: activeCallMode === "camera_only" ? "sendonly" : "sendrecv",
+            streams: [localStream]
+          });
+        } else {
+          entry.pc.addTransceiver("video", { direction: "recvonly" });
+        }
+
+        const offer = await entry.pc.createOffer();
+        await entry.pc.setLocalDescription(offer);
+        await sendSignal(remotePeerId, meta.uid || "", "offer", {
+          sdp: { type: offer.type, sdp: offer.sdp }
+        });
+      } catch (err) {
+        console.warn("Erro ao criar oferta WebRTC:", err);
+      }
+    }
+
+    async function handleIncomingSignal(sigDoc) {
+      const sigId = sigDoc.id;
+      if (processedSignalIds.has(sigId)) return;
+      processedSignalIds.add(sigId);
+      const data = sigDoc.data() || {};
+      const fromPeerId = data.fromPeerId;
+      if (!fromPeerId || fromPeerId === myPeerId || !inCall) {
+        deleteDoc(sigDoc.ref).catch(() => {});
+        return;
+      }
+
+      // Consume and delete right away
+      deleteDoc(sigDoc.ref).catch(() => {});
+
+      const meta = remoteRoster.get(fromPeerId) || { peerId: fromPeerId, uid: data.fromUid || "", displayName: "Participante", mode: "video_audio" };
+      if (data.type === "bye") {
+        remoteRoster.delete(fromPeerId);
+        closePeerEntry(fromPeerId);
+        return;
+      }
+
+      const entry = ensurePeerEntry(fromPeerId, meta);
+      if (data.type === "offer" && data.sdp) {
+        try {
+          if (entry.pc.remoteDescription) return;
+          const offeredDirs = parseOfferedDirections(data.sdp.sdp);
+          await entry.pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+
+          const localAudio = localStream?.getAudioTracks()?.[0] || null;
+          const localVideo = localStream?.getVideoTracks()?.[0] || null;
+          const wantRecvAudio = activeCallMode !== "camera_only";
+          const wantRecvVideo = activeCallMode !== "camera_only";
+
+          for (const t of entry.pc.getTransceivers()) {
+            const kind = t.receiver?.track?.kind || "";
+            const offDir = offeredDirs[kind] || "sendrecv";
+            if (kind === "audio") {
+              const dir = pickAnswerDirection(offDir, Boolean(localAudio), wantRecvAudio);
+              t.direction = dir;
+              if (localAudio && (dir === "sendrecv" || dir === "sendonly")) {
+                await t.sender.replaceTrack(localAudio);
+              }
+            } else if (kind === "video") {
+              const dir = pickAnswerDirection(offDir, Boolean(localVideo), wantRecvVideo);
+              t.direction = dir;
+              if (localVideo && (dir === "sendrecv" || dir === "sendonly")) {
+                await t.sender.replaceTrack(localVideo);
+              }
+            }
+          }
+
+          await flushIceQueue(entry);
+          const answer = await entry.pc.createAnswer();
+          await entry.pc.setLocalDescription(answer);
+          await sendSignal(fromPeerId, meta.uid || data.fromUid || "", "answer", {
+            sdp: { type: answer.type, sdp: answer.sdp }
+          });
+        } catch (err) {
+          console.warn("Erro ao responder offer:", err);
+        }
+      } else if (data.type === "answer" && data.sdp) {
+        try {
+          if (!entry.pc.remoteDescription) {
+            await entry.pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+            await flushIceQueue(entry);
+          }
+        } catch (err) {
+          console.warn("Erro ao aplicar answer:", err);
+        }
+      } else if (data.type === "ice" && data.candidate) {
+        if (entry.pc.remoteDescription) {
+          try { await entry.pc.addIceCandidate(new RTCIceCandidate(data.candidate)); } catch {}
+        } else {
+          entry.iceQueue.push(data.candidate);
+        }
+      }
+    }
+
+    function attachMeshListeners(roomUid) {
+      detachMeshListeners();
+      // Listen to active peers in the room
+      unsubPeers = onSnapshot(
+        collection(db, "liveSessions", roomUid, "peers"),
+        (snap) => {
+          const now = Date.now();
+          const aliveRemoteIds = new Set();
+          snap.forEach((d) => {
+            const p = d.data() || {};
+            if (!p.peerId || p.peerId === myPeerId) return;
+            const age = now - Number(p.heartbeatAt || 0);
+            if (p.active === false || age > PEER_STALE_MS) {
+              if (isTeacherUiMode && isTeacherUser() && age > PEER_DELETE_STALE_MS) {
+                deleteDoc(d.ref).catch(() => {});
+              }
+              return;
+            }
+            aliveRemoteIds.add(p.peerId);
+            remoteRoster.set(p.peerId, p);
+
+            if (inCall) {
+              const entry = peerConns.get(p.peerId);
+              if (entry) {
+                entry.meta = p;
+                refreshRemoteTileState(entry);
+              } else if (myPeerId < p.peerId) {
+                // Deterministic glare-free offerer
+                initiateOfferTo(p.peerId);
+              } else {
+                // Ensure tile shows up while waiting for remote offer
+                ensurePeerEntry(p.peerId, p);
+              }
+            }
+          });
+
+          // Remove departed/stale peers
+          for (const pid of Array.from(remoteRoster.keys())) {
+            if (!aliveRemoteIds.has(pid)) {
+              remoteRoster.delete(pid);
+              closePeerEntry(pid);
+            }
+          }
+          renderPeerRoster();
+        },
+        (err) => console.warn("Erro ao ouvir peers:", err)
+      );
+
+      if (inCall) {
+        unsubSignals = onSnapshot(
+          query(collection(db, "liveSessions", roomUid, "signals"), where("toPeerId", "==", myPeerId)),
+          (snap) => {
+            snap.docChanges().forEach((change) => {
+              if (change.type === "added") handleIncomingSignal(change.doc);
+            });
+          },
+          (err) => console.warn("Erro ao ouvir sinais:", err)
+        );
+      }
+    }
+
+    function detachMeshListeners() {
+      if (unsubPeers) { unsubPeers(); unsubPeers = null; }
+      if (unsubSignals) { unsubSignals(); unsubSignals = null; }
+    }
+
+    async function joinRoomCall() {
+      if (isTeacherUiMode && !requireTeacher("Abrir chamada WebRTC na sala")) return;
+      if (!activeRoomUid) {
+        alert("Selecione um aluno na barra superior antes de entrar na chamada.");
+        return;
+      }
+      if (!isTeacherUiMode && !currentSessionData) {
+        showToast("Aguarde o professor abrir esta sala para iniciar a chamada de vídeo/áudio.");
+        return;
+      }
+
+      $("btnJoinCall").disabled = true;
+      activeCallMode = selectedCallMode;
+      try {
+        // Persist user's chosen label
+        const customName = ($("inpDeviceLabel")?.value || "").trim();
+        if (customName) localStorage.setItem(DEVNAME_LS_KEY, customName);
+
+        const mediaRes = await acquireMediaForMode(activeCallMode);
+        if (mediaRes === "__ERROR__") return;
+
+        inCall = true;
+        processedSignalIds.clear();
+        $("roomCallActiveBanner").classList.add("hidden");
+        $("btnUnlockAudio").classList.add("hidden");
+        syncMediaControlsUI();
+
+        if (isTeacherUiMode && isTeacherUser()) {
+          await pushSessionPatch({
+            roomCallActive: true,
+            roomCallStartedAt: Date.now(),
+            roomCallBy: currentUser?.email || ""
+          });
+        }
+
+        if (activeCallMode === "camera_only") acquireWakeLock();
+        await writePeerPresence();
+
+        // Start heartbeat every 15s
+        if (heartbeatTimer) clearInterval(heartbeatTimer);
+        heartbeatTimer = setInterval(() => {
+          if (inCall) writePeerPresence();
+        }, 15000);
+
+        // Attach mesh listeners (peers + signals)
+        attachMeshListeners(activeRoomUid);
+        updateOverallCallBadge();
+        renderPeerRoster();
+        showToast(
+          activeCallMode === "camera_only"
+            ? "Webcam conectada (som e mic desligados para evitar eco)!"
+            : activeCallMode === "audio_only"
+              ? "Conectado em modo Só áudio!"
+              : activeCallMode === "observer"
+                ? "Conectado como Observador!"
+                : "Você entrou na chamada!"
+        );
+      } catch (err) {
+        console.error(err);
+        showRtcFallback("Não foi possível entrar na chamada WebRTC. Use o botão <strong>Google Meet ↗</strong> como reserva.");
+        await leaveRoomCall(false);
+      } finally {
+        $("btnJoinCall").disabled = false;
+      }
+    }
+
+    async function leaveRoomCall(deletePresence = true) {
+      const roomUid = activeRoomUid;
+      const wasInCall = inCall;
+      inCall = false;
+      if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+      await releaseWakeLock();
+
+      if (wasInCall && roomUid) {
+        // Notify peers politely
+        const byePromises = [];
+        for (const [pid, meta] of remoteRoster.entries()) {
+          byePromises.push(sendSignal(pid, meta?.uid || "", "bye", {}));
+        }
+        await Promise.allSettled(byePromises);
+      }
+
+      closeAllPeerEntries();
+      stopLocalMediaOnly();
+      if (unsubSignals) { unsubSignals(); unsubSignals = null; }
+      $("btnUnlockAudio").classList.add("hidden");
+      showRtcFallback("");
+
+      if (deletePresence && wasInCall && roomUid) {
+        try {
+          await deleteDoc(doc(db, "liveSessions", roomUid, "peers", myPeerId));
+        } catch {}
+      }
+
+      // Keep listening to peers roster so user still sees who's in the room
+      syncMediaControlsUI();
+      updateOverallCallBadge();
+      renderPeerRoster();
+    }
+
+    async function endRoomCallForAll() {
+      if (!isTeacherUiMode || !requireTeacher("Encerrar chamada para todos")) return;
+      if (!activeRoomUid) return;
+      if (!confirm("Encerrar a chamada para todos os participantes desta sala agora?")) return;
+
+      const roomUid = activeRoomUid;
+      await leaveRoomCall(true);
+      await pushSessionPatch({ roomCallActive: false, roomCallEndedAt: Date.now() });
+      // Clean up peers & signals subcollections
+      for (const sub of ["peers", "signals"]) {
+        try {
+          const snap = await getDocs(collection(db, "liveSessions", roomUid, sub));
+          await Promise.all(snap.docs.map((d) => deleteDoc(d.ref).catch(() => {})));
+        } catch {}
+      }
+      remoteRoster.clear();
+      renderPeerRoster();
+      showToast("Chamada encerrada para todos os participantes.");
+    }
+
+    // =========================================================================
+    // ROOM SUBSCRIPTION (FIRESTORE onSnapshot)
+    // =========================================================================
+    function detachRoomListeners() {
+      if (unsubSession) { unsubSession(); unsubSession = null; }
+      detachMeshListeners();
+      remoteRoster.clear();
+      closeAllPeerEntries();
+    }
+
+    function autoSuggestMeetUrlForStudent(uid) {
+      if (!isTeacherUiMode || !calendarPrivateSnap || !uid) return "";
+      const stu = studentsMap[uid];
+      if (!stu) return "";
+      const tokens = [
+        String(stu.firstName || "").toLowerCase(),
+        String(stu.fullName || "").toLowerCase(),
+        String(stu.email || "").toLowerCase()
+      ].filter((x) => x.length >= 3);
+      if (!tokens.length) return "";
+
+      const base = new Date();
+      for (let i = 0; i < 8; i++) {
+        const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+        const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+        const evs = calendarPrivateSnap.eventsByDate?.[iso] || [];
+        for (const ev of evs) {
+          if (!ev?.meetLink) continue;
+          const hay = `${ev.title || ""} ${ev.description || ""}`.toLowerCase();
+          if (tokens.some((tk) => hay.includes(tk))) {
+            const safe = safeHttpsUrl(ev.meetLink);
+            if (safe) return safe;
+          }
+        }
+      }
+      const rec = calendarPrivateSnap.recurringEvents || {};
+      for (const dk of Object.keys(rec)) {
+        for (const hh of Object.keys(rec[dk] || {})) {
+          for (const ev of rec[dk][hh] || []) {
+            if (!ev?.meetLink) continue;
+            const hay = `${ev.title || ""}`.toLowerCase();
+            if (tokens.some((tk) => hay.includes(tk))) {
+              const safe = safeHttpsUrl(ev.meetLink);
+              if (safe) return safe;
+            }
+          }
+        }
+      }
+      return "";
+    }
+
+    function updateMeetFallbackUI(url) {
+      const safe = safeHttpsUrl(url);
+      const btn = $("btnMeetFallback");
+      if (safe) { btn.href = safe; btn.classList.remove("hidden"); }
+      else { btn.href = "#"; btn.classList.add("hidden"); }
+      if (isTeacherUiMode && document.activeElement !== $("inpMeetUrl")) $("inpMeetUrl").value = safe;
+    }
+
+    function showNoRoomCard(badgeHtml, title, text) {
+      $("roomWorkspaceWrap").classList.add("hidden");
+      $("noRoomBadge").innerHTML = badgeHtml;
+      $("noRoomTitle").textContent = title;
+      $("noRoomText").textContent = text;
+      $("noRoomAccessCard").classList.remove("hidden");
+    }
+    function hideNoRoomCard() {
+      $("noRoomAccessCard").classList.add("hidden");
+      $("roomWorkspaceWrap").classList.remove("hidden");
+    }
+
+    function resetRoomStageState() {
+      activeDeckId = "exec-meetings";
+      activeSlideIdx = 0;
+      liveNotesText = "";
+      vocabItems = [];
+      currentPdfUrl = "";
+      currentPdfPage = 1;
+      pdfDoc = null;
+      pdfjsLoadedUrl = "";
+      timerRunning = false;
+      timerStartedAt = 0;
+      timerElapsedSec = 0;
+      if ($("inpLiveNotes")) $("inpLiveNotes").value = "";
+      if ($("inpPdfUrl")) $("inpPdfUrl").value = "";
+      if ($("pdfCanvasWrap")) $("pdfCanvasWrap").classList.add("hidden");
+      if ($("pdfPageInfo")) $("pdfPageInfo").textContent = "0 / 0";
+      if ($("pdfOpenExternal")) $("pdfOpenExternal").classList.add("hidden");
+      if ($("pdfStatusMsg")) {
+        $("pdfStatusMsg").className = "alert alert-info";
+        $("pdfStatusMsg").textContent = "Carregue um PDF por URL pública (sincroniza a página com o aluno) ou abra um arquivo local para visualizar nesta tela.";
+        $("pdfStatusMsg").classList.remove("hidden");
+      }
+      updateTimerUI();
+    }
+
+    function subscribeToRoom(roomUid) {
+      detachRoomListeners();
+      activeRoomUid = roomUid;
+      currentSessionData = null;
+      currentAllowedEmails = [];
+      resetRoomStageState();
+      $("guestAccessBanner").classList.add("hidden");
+      $("roomCallActiveBanner").classList.add("hidden");
+      if (!roomUid) {
+        renderStage();
+        renderAllowedEmailsUI();
+        return;
+      }
+
+      unsubSession = onSnapshot(
+        doc(db, "liveSessions", roomUid),
+        (snap) => {
+          $("rulesWarnBanner").classList.add("hidden");
+          $("guestAccessBanner").classList.add("hidden");
+
+          if (!snap.exists()) {
+            currentSessionData = null;
+            currentAllowedEmails = [];
+            if (isTeacherUiMode) {
+              const autoMeet = autoSuggestMeetUrlForStudent(roomUid);
+              updateMeetFallbackUI(autoMeet);
+              $("meetAutoHint").textContent = autoMeet ? "Link sugerido da Google Agenda." : "";
+            } else {
+              updateMeetFallbackUI("");
+            }
+            renderStage();
+            renderAllowedEmailsUI();
+            updateOverallCallBadge();
+            return;
+          }
+
+          const data = snap.data() || {};
+          currentSessionData = data;
+          currentAllowedEmails = Array.isArray(data.allowedEmails)
+            ? data.allowedEmails.map((e) => String(e || "").trim().toLowerCase()).filter(Boolean)
+            : [];
+
+          // Fallback Meet URL
+          if (data.meetFallbackUrl) {
+            updateMeetFallbackUI(data.meetFallbackUrl);
+            if (isTeacherUiMode) $("meetAutoHint").textContent = "Link salvo na sala e visível para todos.";
+          } else if (isTeacherUiMode) {
+            const autoMeet = autoSuggestMeetUrlForStudent(roomUid);
+            updateMeetFallbackUI(autoMeet);
+            $("meetAutoHint").textContent = autoMeet ? "Sugerido da Google Agenda — clique em Salvar para compartilhar." : "";
+          } else {
+            updateMeetFallbackUI("");
+          }
+
+          // Presentation sync
+          if (!isTeacherUiMode && !studentLocalPreview) {
+            if (data.activeDeckId && (DECKS[data.activeDeckId] || data.activeDeckId === "free-board" || data.activeDeckId === "pdf-mode")) {
+              activeDeckId = data.activeDeckId;
+            }
+            if (typeof data.slideIndex === "number") activeSlideIdx = data.slideIndex;
+            if (typeof data.liveNotes === "string") liveNotesText = data.liveNotes;
+            if (Array.isArray(data.vocabItems)) vocabItems = data.vocabItems;
+            if (typeof data.pdfUrl === "string") currentPdfUrl = data.pdfUrl;
+            if (typeof data.pdfPage === "number") currentPdfPage = data.pdfPage;
+          } else if (isTeacherUiMode) {
+            if (!inCall) {
+              if (data.activeDeckId && (DECKS[data.activeDeckId] || data.activeDeckId === "free-board" || data.activeDeckId === "pdf-mode")) {
+                activeDeckId = data.activeDeckId;
+              }
+              if (typeof data.slideIndex === "number") activeSlideIdx = data.slideIndex;
+              if (typeof data.liveNotes === "string") liveNotesText = data.liveNotes;
+              if (typeof data.pdfUrl === "string") currentPdfUrl = data.pdfUrl;
+              if (typeof data.pdfPage === "number") currentPdfPage = data.pdfPage;
+            }
+            if (Array.isArray(data.vocabItems)) vocabItems = data.vocabItems;
+          }
+
+          // Timer sync
+          timerRunning = Boolean(data.timerRunning);
+          timerStartedAt = Number(data.timerStartedAt || 0);
+          timerElapsedSec = Number(data.timerElapsedSec || 0);
+          updateTimerUI();
+
+          // Call active banner / remote end detection
+          if (!isTeacherUiMode) {
+            if (data.roomCallActive && !inCall) {
+              $("roomCallActiveBanner").classList.remove("hidden");
+            } else if (!data.roomCallActive) {
+              $("roomCallActiveBanner").classList.add("hidden");
+              if (inCall && Number(data.roomCallEndedAt || 0) > 0 && Number(data.roomCallEndedAt || 0) >= Number(data.roomCallStartedAt || 0)) {
+                showToast("O professor encerrou a chamada da sala.");
+                leaveRoomCall(true);
+              }
+            }
+          }
+
+          // Attach peers roster listener once room doc exists
+          if (!unsubPeers) attachMeshListeners(roomUid);
+
+          renderStage();
+          renderAllowedEmailsUI();
+          updateOverallCallBadge();
+        },
+        (err) => {
+          console.warn("Erro ao ouvir liveSessions:", err);
+          if (err?.code === "permission-denied") {
+            if (!isTeacherUiMode && activeRoomUid && currentUser && activeRoomUid !== currentUser.uid) {
+              $("guestAccessBanner").innerHTML = `<strong>Acesso não autorizado nesta sala:</strong> o e-mail <code>${esc(currentUser.email || "")}</code> ainda não foi adicionado pelo professor em <em>Outros Gmails autorizados</em>. Peça a liberação ou acesse <a href="./sala.html?own=1" style="color:inherit;font-weight:700;">voltar</a>.`;
+              $("guestAccessBanner").classList.remove("hidden");
+            } else {
+              $("rulesWarnBanner").innerHTML = "<strong>Atenção:</strong> publique o arquivo <code>regras-firestore-exercicios-lk-producao-v5.txt</code> no Firebase Console (<code>exercicios-lk</code> → Firestore Database → Regras) para liberar salas multi-dispositivo e <code>allowedEmails</code>.";
+              $("rulesWarnBanner").classList.remove("hidden");
+            }
+          }
+          renderStage();
+          renderAllowedEmailsUI();
+        }
+      );
+    }
+
+    // =========================================================================
+    // INITIAL LOAD: TEACHER & STUDENT/GUEST DISCOVERY
+    // =========================================================================
+    async function loadTeacherContext() {
+      const sel = $("selStudentRoom");
+      sel.innerHTML = `<option value="">Carregando alunos...</option>`;
+      try {
+        const [profRes, calPrivRes] = await Promise.allSettled([
+          getDocs(collection(db, "profiles")),
+          isTeacherUser() ? getDoc(doc(db, "calendarPrivate", "snapshot")) : Promise.resolve(null)
+        ]);
+        studentsList = [];
+        studentsMap = {};
+        if (profRes.status === "fulfilled") {
+          profRes.value.forEach((d) => {
+            const p = d.data() || {};
+            const email = String(p.email || "").trim().toLowerCase();
+            if (email === TEACHER_EMAIL) return;
+            const fullName = `${p.firstName || ""} ${p.lastName || ""}`.trim() || p.fullName || p.displayName || email || d.id;
+            const sec = Array.isArray(p.secondaryEmails)
+              ? Array.from(new Set(p.secondaryEmails.map((em) => String(em || "").trim().toLowerCase()).filter((em) => isValidEmail(em) && em !== email && em !== TEACHER_EMAIL)))
+              : [];
+            const obj = { uid: d.id, fullName, firstName: p.firstName || fullName.split(" ")[0] || "Aluno", email, secondaryEmails: sec, accountStatus: p.accountStatus || "active" };
+            studentsList.push(obj);
+            studentsMap[d.id] = obj;
+          });
+          studentsList.sort((a, b) => a.fullName.localeCompare(b.fullName, "pt-BR"));
+        }
+        if (calPrivRes.status === "fulfilled" && calPrivRes.value && calPrivRes.value.exists()) {
+          calendarPrivateSnap = calPrivRes.value.data() || null;
+        }
+      } catch (err) {
+        console.warn("Erro ao carregar contexto professor:", err);
+      }
+
+      if (!studentsList.length) {
+        sel.innerHTML = `<option value="">Nenhum aluno cadastrado</option>`;
+        activeRoomUid = "";
+        renderStage();
+        renderAllowedEmailsUI();
+        return;
+      }
+
+      sel.innerHTML = studentsList.map((s) => {
+        const stTag = s.accountStatus === "active" ? "" : ` (${s.accountStatus})`;
+        return `<option value="${esc(s.uid)}">${esc(s.fullName)}${esc(stTag)}</option>`;
+      }).join("");
+
+      const params = new URLSearchParams(window.location.search);
+      const paramUid = params.get("room") || params.get("student") || "";
+      if (paramUid && studentsMap[paramUid]) activeRoomUid = paramUid;
+      else activeRoomUid = (studentsList.find((s) => s.accountStatus === "active") || studentsList[0]).uid;
+      sel.value = activeRoomUid;
+      if (isTeacherUser()) subscribeToRoom(activeRoomUid);
+      else { renderStage(); renderAllowedEmailsUI(); }
+    }
+
+    async function loadStudentOrGuestRoom(user) {
+      const params = new URLSearchParams(window.location.search);
+      const paramRoom = (params.get("room") || "").trim();
+      const forceOwn = params.get("own") === "1";
+      const myEmail = String(user.email || "").trim().toLowerCase();
+      guestRoomsList = [];
+      const selGuest = $("selGuestRooms");
+      selGuest.classList.add("hidden");
+      $("sideFinanceLink").classList.add("hidden");
+      hideNoRoomCard();
+
+      // Verifica status do próprio perfil (se existir — convidados/2º Gmail não precisam de perfil!)
+      let ownStatus = "none";
+      try {
+        const profSnap = await getDoc(doc(db, "profiles", user.uid));
+        if (profSnap.exists()) ownStatus = String(profSnap.data()?.accountStatus || "active");
+      } catch (err) {
+        console.warn("Não foi possível ler profiles/{uid}:", err);
+      }
+
+      const hasOwnActiveRoom = ownStatus === "active" || ownStatus === "paused";
+      if (hasOwnActiveRoom) {
+        try {
+          const bpSnap = await getDoc(doc(db, "billingProfiles", user.uid));
+          const hideFin = bpSnap.exists() && bpSnap.data()?.hideFromStudent === true;
+          $("sideFinanceLink").classList.toggle("hidden", hideFin);
+        } catch (err) {
+          if (err?.code === "permission-denied") $("sideFinanceLink").classList.add("hidden");
+        }
+      }
+
+      // 1) Se veio com link direto ?room=<uid> de uma sala compartilhada
+      if (paramRoom && paramRoom !== user.uid) {
+        subscribeToRoom(paramRoom);
+        return;
+      }
+
+      // 2) Procura salas onde este Gmail está autorizado em allowedEmails
+      if (!forceOwn && myEmail) {
+        try {
+          const snap = await getDocs(query(collection(db, "liveSessions"), where("allowedEmails", "array-contains", myEmail)));
+          snap.forEach((d) => {
+            const data = d.data() || {};
+            guestRoomsList.push({ uid: d.id, name: data.studentName || "Sala compartilhada" });
+          });
+        } catch (err) {
+          console.warn("Busca de salas compartilhadas indisponível (verifique regras v5):", err);
+        }
+      }
+
+      if (guestRoomsList.length > 0) {
+        const opts = guestRoomsList.map((r) => `<option value="${esc(r.uid)}">Convidado: ${esc(r.name)}</option>`);
+        if (hasOwnActiveRoom) opts.push(`<option value="${esc(user.uid)}">Minha própria sala</option>`);
+        selGuest.innerHTML = opts.join("");
+        const initialRoom = (paramRoom === user.uid && hasOwnActiveRoom) ? user.uid : guestRoomsList[0].uid;
+        selGuest.value = initialRoom;
+        selGuest.classList.toggle("hidden", opts.length <= 1);
+        subscribeToRoom(initialRoom);
+        return;
+      }
+
+      // 3) Aluno ativo/pausado abre sua própria sala
+      if (hasOwnActiveRoom) {
+        subscribeToRoom(user.uid);
+        return;
+      }
+
+      // 4) Sem convite e sem matrícula ativa (pending, placement, inactive ou conta sem cadastro)
+      detachRoomListeners();
+      activeRoomUid = "";
+      if (ownStatus === "pending") {
+        showNoRoomCard(
+          `<span class="badge badge-warn">Aguardando aprovação</span>`,
+          "Cadastro em análise",
+          "Seu cadastro ainda está sendo revisado pelo professor. A sala ao vivo será liberada após a ativação da sua matrícula."
+        );
+      } else if (ownStatus === "placement") {
+        showNoRoomCard(
+          `<span class="badge badge-info">Placement Test pendente</span>`,
+          "Finalize seu nivelamento primeiro",
+          "Conclua seu Placement Test no Portal. Sua sala ao vivo será liberada após o início das aulas."
+        );
+      } else if (ownStatus === "inactive") {
+        showNoRoomCard(
+          `<span class="badge badge-bad">Acesso suspenso</span>`,
+          "Conta temporariamente inativa",
+          "Entre em contato com o professor para reativar seu acesso às aulas ao vivo."
+        );
+      } else {
+        showNoRoomCard(
+          `<span class="badge badge-info">Sem sala vinculada</span>`,
+          "Nenhum convite encontrado para este e-mail",
+          `A conta ${myEmail || "atual"} não possui uma sala ativa nem está autorizada como convidado/segundo e-mail em nenhuma sala. Se você é aluno novo, finalize seu cadastro no Portal. Se entrou como responsável ou câmera extra, peça ao professor para autorizar este Gmail na sala e abra o link enviado.`
+        );
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    $("btnToggleDesktopSidebar").addEventListener("click", () => {
+      $("viewApp").classList.toggle("sidebar-collapsed");
+      if (activeDeckId === "pdf-mode" && pdfDoc) setTimeout(() => renderPdfPageNum(currentPdfPage), 80);
+    });
+
+    $("selStudentRoom").addEventListener("change", async () => {
+      const nextUid = $("selStudentRoom").value;
+      if (inCall && !confirm("Trocar de sala vai desconectar você da chamada atual. Continuar?")) {
+        $("selStudentRoom").value = activeRoomUid;
+        return;
+      }
+      if (inCall) await leaveRoomCall(true);
+      activeRoomUid = nextUid;
+      if (isTeacherUser() && activeRoomUid) subscribeToRoom(activeRoomUid);
+      else { renderStage(); renderAllowedEmailsUI(); }
+    });
+
+    $("selGuestRooms").addEventListener("change", async () => {
+      const nextUid = $("selGuestRooms").value;
+      if (inCall) await leaveRoomCall(true);
+      studentLocalPreview = false;
+      subscribeToRoom(nextUid);
+    });
+
+    $("btnCopyRoomLink").addEventListener("click", async () => {
+      if (!activeRoomUid) { alert("Selecione um aluno primeiro."); return; }
+      const url = new URL("./sala.html", window.location.href);
+      url.searchParams.set("room", activeRoomUid);
+      try {
+        await navigator.clipboard.writeText(url.href);
+        showToast("Link da sala copiado! Funciona no PC, no celular e para Gmails autorizados.");
+      } catch {
+        prompt("Copie o link desta sala:", url.href);
+      }
+    });
+
+    $("btnStudentResumeLive").addEventListener("click", () => {
+      studentLocalPreview = false;
+      if (currentSessionData) {
+        activeDeckId = currentSessionData.activeDeckId || "exec-meetings";
+        activeSlideIdx = Number(currentSessionData.slideIndex || 0);
+        liveNotesText = String(currentSessionData.liveNotes || "");
+        vocabItems = Array.isArray(currentSessionData.vocabItems) ? currentSessionData.vocabItems : [];
+        currentPdfUrl = String(currentSessionData.pdfUrl || "");
+        currentPdfPage = Number(currentSessionData.pdfPage || 1);
+      }
+      renderStage();
+      showToast("Sincronizado novamente com a tela do professor!");
+    });
+
+    // Authorized Emails listeners
+    async function addAllowedEmail(raw) {
+      if (!requireTeacher("Autorizar Gmail na sala")) return;
+      if (!activeRoomUid) return;
+      const email = String(raw || "").trim().toLowerCase();
+      if (!isValidEmail(email)) {
+        alert("Digite um endereço de e-mail válido (ex.: responsavel@gmail.com).");
+        return;
+      }
+      if (email === TEACHER_EMAIL) {
+        showToast("O professor já tem acesso automático a todas as salas.");
+        return;
+      }
+      if (currentAllowedEmails.includes(email)) {
+        showToast("Este Gmail já está autorizado.");
+        return;
+      }
+      const next = [...currentAllowedEmails, email];
+      currentAllowedEmails = next;
+      renderAllowedEmailsUI();
+      $("inpAllowedEmail").value = "";
+      const ok = await pushSessionPatch({ allowedEmails: next });
+      if (ok) showToast(`${email} autorizado nesta sala!`);
+    }
+    $("btnAddAllowedEmail").addEventListener("click", () => addAllowedEmail($("inpAllowedEmail").value));
+    $("inpAllowedEmail").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); addAllowedEmail($("inpAllowedEmail").value); }
+    });
+    $("suggestedSecondaryWrap").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-suggested]");
+      if (btn) addAllowedEmail(btn.dataset.addSuggested);
+    });
+    $("allowedEmailsList").addEventListener("click", async (e) => {
+      const del = e.target.closest("[data-del-allowed]");
+      if (!del) return;
+      if (!requireTeacher("Remover Gmail autorizado")) return;
+      const em = del.dataset.delAllowed;
+      const next = currentAllowedEmails.filter((x) => x !== em);
+      currentAllowedEmails = next;
+      renderAllowedEmailsUI();
+      await pushSessionPatch({ allowedEmails: next });
+      showToast(`${em} removido da sala.`);
+    });
+
+    // Mode picker & call controls
+    $("modePickerGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-call-mode]");
+      if (btn) selectModeUI(btn.dataset.callMode);
+    });
+    $("btnJoinCall").addEventListener("click", joinRoomCall);
+    $("btnLeaveCall").addEventListener("click", () => leaveRoomCall(true));
+    $("btnEndRoomAll").addEventListener("click", endRoomCallForAll);
+    $("btnFlipCam").addEventListener("click", flipCamera);
+    $("btnUnlockAudio").addEventListener("click", () => {
+      for (const entry of peerConns.values()) {
+        if (entry.videoEl && activeCallMode !== "camera_only") {
+          entry.videoEl.muted = false;
+          entry.videoEl.play().catch(() => {});
+        }
+      }
+      $("btnUnlockAudio").classList.add("hidden");
+      showToast("Áudio dos participantes ativado.");
+    });
+
+    $("btnPreviewCam").addEventListener("click", async () => {
+      if (localStream && !inCall) { stopLocalMediaOnly(); return; }
+      const prev = selectedCallMode === "observer" || selectedCallMode === "audio_only" ? "video_audio" : selectedCallMode;
+      const res = await acquireMediaForMode(prev);
+      if (res && res !== "__ERROR__") syncMediaControlsUI();
+    });
+    $("btnToggleMic").addEventListener("click", () => {
+      if (!localStream || !localStream.getAudioTracks().length) return;
+      micEnabled = !micEnabled;
+      localStream.getAudioTracks().forEach((t) => { t.enabled = micEnabled; });
+      syncMediaControlsUI();
+      if (inCall) writePeerPresence();
+    });
+    $("btnToggleCam").addEventListener("click", () => {
+      if (!localStream || !localStream.getVideoTracks().length) return;
+      camEnabled = !camEnabled;
+      localStream.getVideoTracks().forEach((t) => { t.enabled = camEnabled; });
+      syncMediaControlsUI();
+      if (inCall) writePeerPresence();
+    });
+
+    // Slide & Deck Controls
+    $("selDeck").addEventListener("change", () => {
+      activeDeckId = $("selDeck").value;
+      activeSlideIdx = 0;
+      renderStage();
+      if (canWriteSession()) pushSessionPatch({ activeDeckId, slideIndex: 0 });
+    });
+
+    function goToSlide(idx) {
+      const deck = DECKS[activeDeckId];
+      if (!deck) return;
+      const clamped = Math.max(0, Math.min(deck.slides.length - 1, idx));
+      if (clamped === activeSlideIdx) return;
+      activeSlideIdx = clamped;
+      renderStage();
+      if (canWriteSession()) pushSessionPatch({ activeDeckId, slideIndex: clamped });
+    }
+    $("btnPrevSlide").addEventListener("click", () => goToSlide(activeSlideIdx - 1));
+    $("btnNextSlide").addEventListener("click", () => goToSlide(activeSlideIdx + 1));
+    $("slideDotsBar").addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-dot-idx]");
+      if (dot) goToSlide(Number(dot.dataset.dotIdx));
+    });
+
+    document.addEventListener("click", (e) => {
+      const sp = e.target.closest("[data-speak]");
+      if (sp) { speakText(sp.dataset.speak); return; }
+      const dv = e.target.closest("[data-del-vocab]");
+      if (dv) {
+        if (!requireTeacher("Remover item do vocabulário ao vivo")) return;
+        const next = vocabItems.filter((x) => x.id !== dv.dataset.delVocab);
+        vocabItems = next;
+        renderVocabBoard();
+        if (canWriteSession()) pushSessionPatch({ vocabItems: next });
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if ($("viewApp").classList.contains("hidden")) return;
+      if (!$("diaryModal").classList.contains("hidden")) {
+        if (e.key === "Escape") $("diaryModal").classList.add("hidden");
+        return;
+      }
+      if (!canControlPresentation()) return;
+      if (DECKS[activeDeckId]) {
+        if (e.key === "ArrowRight") goToSlide(activeSlideIdx + 1);
+        else if (e.key === "ArrowLeft") goToSlide(activeSlideIdx - 1);
+      } else if (activeDeckId === "pdf-mode" && pdfDoc) {
+        if (e.key === "ArrowRight") changePdfPage(currentPdfPage + 1);
+        else if (e.key === "ArrowLeft") changePdfPage(currentPdfPage - 1);
+      }
+    });
+
+    // Free board sync
+    let boardDebounce = null;
+    $("inpLiveNotes").addEventListener("input", () => {
+      liveNotesText = $("inpLiveNotes").value;
+      clearTimeout(boardDebounce);
+      if (canWriteSession()) {
+        boardDebounce = setTimeout(() => {
+          pushSessionPatch({ activeDeckId: "free-board", liveNotes: liveNotesText });
+        }, 700);
+      }
+    });
+    $("btnSyncBoard").addEventListener("click", async () => {
+      if (!requireTeacher("Sincronizar quadro livre")) return;
+      liveNotesText = $("inpLiveNotes").value;
+      const ok = await pushSessionPatch({ activeDeckId: "free-board", liveNotes: liveNotesText });
+      if (ok) showToast("Quadro sincronizado com todos da sala!");
+    });
+    $("btnClearBoard").addEventListener("click", async () => {
+      if (!requireTeacher("Limpar quadro livre")) return;
+      if (!confirm("Limpar todo o texto do quadro livre?")) return;
+      liveNotesText = "";
+      $("inpLiveNotes").value = "";
+      await pushSessionPatch({ liveNotes: "" });
+    });
+
+    // PDF controls
+    function changePdfPage(nextPage) {
+      if (!pdfDoc) return;
+      const clamped = Math.max(1, Math.min(pdfDoc.numPages, nextPage));
+      renderPdfPageNum(clamped);
+      if (canWriteSession() && currentPdfUrl) {
+        pushSessionPatch({ activeDeckId: "pdf-mode", pdfUrl: currentPdfUrl, pdfPage: clamped });
+      }
+    }
+    $("btnLoadPdfUrl").addEventListener("click", async () => {
+      const safe = safeHttpsUrl($("inpPdfUrl").value.trim());
+      if (!safe) { alert("Informe uma URL válida começando com https://"); return; }
+      currentPdfUrl = safe;
+      currentPdfPage = 1;
+      await openPdfSource(safe, 1, true);
+      if (canWriteSession()) pushSessionPatch({ activeDeckId: "pdf-mode", pdfUrl: safe, pdfPage: 1 });
+    });
+    $("inpPdfLocal").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      currentPdfUrl = "";
+      $("inpPdfUrl").value = "";
+      const buf = await file.arrayBuffer();
+      await openPdfSource(buf, 1, false);
+      e.target.value = "";
+    });
+    $("btnPdfPrev").addEventListener("click", () => changePdfPage(currentPdfPage - 1));
+    $("btnPdfNext").addEventListener("click", () => changePdfPage(currentPdfPage + 1));
+    $("btnPdfZoomOut").addEventListener("click", () => { pdfZoom = Math.max(0.6, pdfZoom - 0.15); if (pdfDoc) renderPdfPageNum(currentPdfPage); });
+    $("btnPdfZoomIn").addEventListener("click", () => { pdfZoom = Math.min(2.2, pdfZoom + 0.15); if (pdfDoc) renderPdfPageNum(currentPdfPage); });
+
+    // Live Vocab Board
+    $("vocabAddForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isTeacherUiMode || !requireTeacher("Adicionar vocabulário ao vivo")) {
+        return;
+      }
+      const term = $("inpVocabTerm").value.trim();
+      if (!term) return;
+      const item = {
+        id: `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+        term,
+        meaning: $("inpVocabMeaning").value.trim(),
+        example: $("inpVocabExample").value.trim(),
+        ts: Date.now()
+      };
+      const next = [item, ...vocabItems].slice(0, 60);
+      vocabItems = next;
+      $("vocabAddForm").reset();
+      renderVocabBoard();
+      if (canWriteSession()) {
+        await pushSessionPatch({ vocabItems: next });
+        showToast("Expressão sincronizada com todos da sala!");
+      } else {
+        showToast("Expressão adicionada localmente.");
+      }
+    });
+
+    // Timer controls
+    $("btnTimerToggle").addEventListener("click", async () => {
+      if (!requireTeacher("Controlar cronômetro da sala")) return;
+      if (timerRunning) {
+        const extra = timerStartedAt > 0 ? Math.floor((Date.now() - timerStartedAt) / 1000) : 0;
+        timerElapsedSec += extra;
+        timerRunning = false;
+        timerStartedAt = 0;
+      } else {
+        timerRunning = true;
+        timerStartedAt = Date.now();
+      }
+      updateTimerUI();
+      await pushSessionPatch({ timerRunning, timerStartedAt, timerElapsedSec });
+    });
+    $("btnTimerReset").addEventListener("click", async () => {
+      if (!requireTeacher("Zerar cronômetro da sala")) return;
+      timerRunning = false;
+      timerStartedAt = 0;
+      timerElapsedSec = 0;
+      updateTimerUI();
+      await pushSessionPatch({ timerRunning: false, timerStartedAt: 0, timerElapsedSec: 0 });
+    });
+
+    // Meet fallback URL save
+    $("btnSaveMeetUrl").addEventListener("click", async () => {
+      if (!requireTeacher("Salvar link do Google Meet de reserva")) return;
+      const raw = $("inpMeetUrl").value.trim();
+      const safe = raw ? safeHttpsUrl(raw) : "";
+      if (raw && !safe) { alert("Insira uma URL HTTPS válida (ex.: https://meet.google.com/abc-defg-hij)."); return; }
+      updateMeetFallbackUI(safe);
+      const ok = await pushSessionPatch({ meetFallbackUrl: safe });
+      if (ok) showToast(safe ? "Link do Meet salvo para todos!" : "Link do Meet removido.");
+    });
+
+    // TURN Settings localStorage
+    function loadTurnFields() {
+      const t = loadTurnConfig();
+      $("inpTurnUrl").value = t.url || "";
+      $("inpTurnUser").value = t.username || "";
+      $("inpTurnPass").value = t.credential || "";
+    }
+    $("btnSaveTurn").addEventListener("click", () => {
+      localStorage.setItem(TURN_LS_KEY, JSON.stringify({
+        url: $("inpTurnUrl").value.trim(),
+        username: $("inpTurnUser").value.trim(),
+        credential: $("inpTurnPass").value
+      }));
+      showToast("Configuração TURN salva neste navegador!");
+    });
+    $("btnClearTurn").addEventListener("click", () => {
+      localStorage.removeItem(TURN_LS_KEY);
+      loadTurnFields();
+      showToast("TURN removido — usando STUN padrão do Google.");
+    });
+
+    // Send to Diário (classLogs) Modal
+    $("btnOpenDiaryModal").addEventListener("click", () => {
+      if (!requireTeacher("Enviar resumo para o Diário de Classe")) return;
+      if (!activeRoomUid || !studentsMap[activeRoomUid]) { alert("Selecione um aluno primeiro."); return; }
+      const stu = studentsMap[activeRoomUid];
+      $("dmStudent").value = `${stu.fullName} (${stu.email})`;
+      $("dmDate").value = todayISO();
+      $("dmTime").value = nowHHMM();
+      $("dmDuration").value = Math.max(30, Math.round((timerElapsedSec + (timerRunning ? Math.floor((Date.now() - timerStartedAt) / 1000) : 0)) / 60) || 60);
+      $("dmTopic").value = DECKS[activeDeckId]?.title || (activeDeckId === "pdf-mode" ? "Leitura / Conversação em PDF" : "Aula de Conversação (Quadro Livre)");
+      const lines = [];
+      if (liveNotesText.trim()) lines.push(liveNotesText.trim());
+      if (vocabItems.length) {
+        lines.push("Vocabulário da aula:");
+        vocabItems.slice(0, 18).forEach((it) => lines.push(`• ${it.term}${it.meaning ? " — " + it.meaning : ""}`));
+      }
+      $("dmSummary").value = lines.join("\n").slice(0, 800);
+      $("dmHomework").value = "";
+      $("dmPublish").checked = false;
+      $("diaryModal").classList.remove("hidden");
+    });
+    $("btnCloseDiaryModal").addEventListener("click", () => $("diaryModal").classList.add("hidden"));
+    $("btnCancelDiaryModal").addEventListener("click", () => $("diaryModal").classList.add("hidden"));
+    $("diaryModal").addEventListener("click", (e) => { if (e.target === $("diaryModal")) $("diaryModal").classList.add("hidden"); });
+
+    $("diaryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!requireTeacher("Salvar aula em classLogs")) return;
+      const stu = studentsMap[activeRoomUid];
+      const date = $("dmDate").value;
+      if (!stu || !date) return;
+      $("btnSaveDiaryLog").disabled = true;
+      try {
+        await addDoc(collection(db, "classLogs"), {
+          uid: stu.uid,
+          studentName: stu.fullName,
+          studentEmail: stu.email,
+          language: "en",
+          cefrLevel: "",
+          date,
+          time: $("dmTime").value || "",
+          durationMinutes: Math.max(15, Math.min(240, parseInt($("dmDuration").value, 10) || 60)),
+          competence: date.slice(0, 7),
+          attendance: "present",
+          lessonType: "conversation",
+          unitNumber: null,
+          unitLabel: "",
+          series: "Conversação ao Vivo (Sala)",
+          materialId: "",
+          materialTitle: DECKS[activeDeckId]?.title || "",
+          materialUrl: safeHttpsUrl(currentPdfUrl),
+          topic: $("dmTopic").value.trim().slice(0, 160),
+          scoreReading: null,
+          scoreSpeakingPron: null,
+          scoreExercises: null,
+          exercisesCorrect: null,
+          exercisesTotal: null,
+          classAverage: null,
+          studentSummary: $("dmSummary").value.trim().slice(0, 800),
+          homeworkNote: $("dmHomework").value.trim().slice(0, 300),
+          publishedToStudent: $("dmPublish").checked,
+          pacoteId: "",
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        $("diaryModal").classList.add("hidden");
+        showToast("Aula salva no Diário de Classe (classLogs)!");
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar no Diário: " + (err?.message || err?.code || "erro"));
+      } finally {
+        $("btnSaveDiaryLog").disabled = false;
+      }
+    });
+
+    // =========================================================================
+    // AUTH (Email/Password + Signup + Reset + Google)
+    // =========================================================================
+    $("btnForgotPw").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+      if (!email) {
+        $("loginError").textContent = "Digite seu e-mail acima antes de clicar em 'Esqueci minha senha'.";
+        $("loginError").classList.remove("hidden");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        $("loginMsg").textContent = "Se este e-mail estiver cadastrado, enviamos um link de redefinição (confira o Spam).";
+        $("loginMsg").classList.remove("hidden");
+      } catch {
+        $("loginError").textContent = "Não foi possível enviar o link. Verifique o e-mail informado.";
+        $("loginError").classList.remove("hidden");
+      }
+    });
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").classList.add("hidden");
+      $("loginMsg").classList.add("hidden");
+      const email = $("loginEmail").value.trim();
+      const pw = $("loginPassword").value;
+      $("btnLoginSubmit").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, pw);
+      } catch {
+        $("loginError").textContent = "E-mail ou senha inválidos. Confira e tente novamente (ou use Entrar com Google).";
+        $("loginError").classList.remove("hidden");
+      } finally {
+        $("btnLoginSubmit").disabled = false;
+      }
+    });
+
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+    document.getElementById("btnGoogleLogin")?.addEventListener("click", async () => {
+      const btn = document.getElementById("btnGoogleLogin");
+      const errEl = document.getElementById("loginError");
+      const msgEl = document.getElementById("loginMsg");
+      if (errEl) errEl.classList.add("hidden");
+      if (msgEl) msgEl.classList.add("hidden");
+      if (btn) btn.disabled = true;
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        const code = err?.code || "";
+        if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return;
+        let msg = `Não foi possível entrar com o Google (${code || "erro"}). Tente novamente ou use e-mail e senha.`;
+        if (code === "auth/popup-blocked") msg = "O navegador bloqueou o pop-up do Google. Permita pop-ups para este site e tente novamente.";
+        else if (code === "auth/unauthorized-domain") msg = `O domínio "${window.location.hostname || "atual"}" precisa ser adicionado em Firebase Console (exercicios-lk) → Authentication → Settings → Authorized domains.`;
+        else if (code === "auth/operation-not-allowed") msg = "O login com Google ainda não está ativado no Firebase Console (exercicios-lk).";
+        else if (code === "auth/account-exists-with-different-credential") msg = "Já existe uma conta com este e-mail usando outro método (ex.: e-mail e senha).";
+        if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    $("btnLogout").addEventListener("click", async () => {
+      await leaveRoomCall(true);
+      await signOut(auth);
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (inCall && activeRoomUid) {
+        deleteDoc(doc(db, "liveSessions", activeRoomUid, "peers", myPeerId)).catch(() => {});
+      }
+      closeAllPeerEntries();
+      stopLocalMediaOnly();
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      $("topUserEmail").classList.toggle("hidden", !user);
+      $("btnLogout").classList.toggle("hidden", !user);
+      $("btnToggleDesktopSidebar").classList.toggle("hidden", !user);
+
+      if (!user) {
+        await leaveRoomCall(false);
+        detachRoomListeners();
+        isTeacherUiMode = false;
+        hideNoRoomCard();
+        setOnlyView("viewLogin");
+        return;
+      }
+
+      $("topUserEmail").textContent = user.email || "";
+      isTeacherUiMode = isTeacherUser(user);
+
+      const savedDevName = localStorage.getItem(DEVNAME_LS_KEY) || "";
+      if (savedDevName) $("inpDeviceLabel").value = savedDevName;
+      else if (isTeacherUiMode) $("inpDeviceLabel").value = "Prof. Léo";
+      else if (user.displayName) $("inpDeviceLabel").value = String(user.displayName).trim().split(/\s+/)[0];
+
+      $("sidebarTeacher").classList.toggle("hidden", !isTeacherUiMode);
+      $("sidebarStudent").classList.toggle("hidden", isTeacherUiMode);
+      $("teacherRoomPickerWrap").classList.toggle("hidden", !isTeacherUiMode);
+      $("studentRoomBadgeWrap").classList.toggle("hidden", isTeacherUiMode);
+      $("btnTimerToggle").classList.toggle("hidden", !isTeacherUiMode);
+      $("btnTimerReset").classList.toggle("hidden", !isTeacherUiMode);
+      $("btnOpenDiaryModal").classList.toggle("hidden", !isTeacherUiMode);
+      $("teacherMeetCfgWrap").classList.toggle("hidden", !isTeacherUiMode);
+      $("teacherAllowedEmailsWrap").classList.toggle("hidden", !isTeacherUiMode);
+
+      hideNoRoomCard();
+      selectModeUI("video_audio");
+      syncMediaControlsUI();
+      loadTurnFields();
+      startTimerTicker();
+      setOnlyView("viewApp");
+
+      if (isTeacherUiMode) {
+        await loadTeacherContext();
+      } else {
+        studentLocalPreview = false;
+        await loadStudentOrGuestRoom(user);
+      }
+    });
+  </script>
+  <script>
+    (function () {
+      const sidebars = Array.from(document.querySelectorAll(".sidebar"));
+      if (!sidebars.length) return;
+      function setOpen(sb, open) {
+        sb.classList.toggle("is-open", open);
+        const toggle = sb.querySelector(".mobile-menu-toggle");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      sidebars.forEach((sb) => {
+        const toggle = sb.querySelector(".mobile-menu-toggle");
+        const nav = sb.querySelector(".sidebar-nav");
+        if (!toggle || !nav) return;
+        toggle.addEventListener("click", () => {
+          const willOpen = !sb.classList.contains("is-open");
+          sidebars.forEach((x) => { if (x !== sb) setOpen(x, false); });
+          setOpen(sb, willOpen);
+        });
+        nav.addEventListener("click", (e) => {
+          if (e.target.closest(".nav-btn")) setOpen(sb, false);
+        });
+      });
+      document.addEventListener("click", (e) => {
+        sidebars.forEach((sb) => {
+          if (sb.classList.contains("is-open") && !sb.contains(e.target)) setOpen(sb, false);
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") sidebars.forEach((sb) => setOpen(sb, false));
+      });
+    })();
+  </script>
+</body>
+</html>
