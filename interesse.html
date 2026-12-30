@@ -437,7 +437,7 @@
 
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes</span>
     </a>
     <div class="topbar-right">
@@ -636,7 +636,15 @@
     const LK_WHATSAPP = "5521993556786";
     const COOLDOWN_KEY = "lk_lead_last_submit_ms";
     const COOLDOWN_MS = 30000;
-    const loadedAtMs = Date.now();
+    let loadedAtMs = Date.now();
+    let lastSubmitMemMs = 0;
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, value) {
+      try { localStorage.setItem(key, value); } catch {}
+    }
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -709,7 +717,8 @@
       }
 
       // Duplicate submit cooldown
-      const lastMs = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
+      const storedMs = Number(safeGetStorage(COOLDOWN_KEY) || "0") || 0;
+      const lastMs = Math.max(lastSubmitMemMs, storedMs);
       if (lastMs && Date.now() - lastMs < COOLDOWN_MS) {
         const waitSec = Math.ceil((COOLDOWN_MS - (Date.now() - lastMs)) / 1000);
         showError(`Recebemos um envio agora há pouco. Aguarde ${waitSec}s antes de enviar outro.`);
@@ -798,7 +807,8 @@
 
       try {
         await addDoc(collection(db, "leads"), payload);
-        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+        lastSubmitMemMs = Date.now();
+        safeSetStorage(COOLDOWN_KEY, String(lastSubmitMemMs));
 
         const summaryRows = [
           ["Nome", payload.name],
@@ -843,6 +853,7 @@
     });
 
     $("btnNewLead").addEventListener("click", () => {
+      loadedAtMs = Date.now();
       $("leadForm").reset();
       $("notesCount").textContent = "0 / 600";
       hideError();
