@@ -765,9 +765,13 @@
                 <option value="inactive">Suspensos / Desistentes</option>
                 <option value="vip">Somente ★VIP</option>
                 <option value="pre">Somente sem login vinculado</option>
+                <option value="terms_pending">Somente Termo pendente</option>
               </select>
             </div>
-            <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar</button>
+            <div class="toolbar-group">
+              <button id="btnBulkAcceptTerms" class="btn btn-ok btn-sm" type="button" title="Marca todos os alunos ativos com termo pendente como aceitos externamente">✓ Aceitar termos (ativos)</button>
+              <button id="btnRefresh" class="btn btn-sm" type="button">Atualizar</button>
+            </div>
           </div>
 
           <div class="table-wrap">
@@ -1182,6 +1186,15 @@
           <label class="fl">Disponibilidade (Seg a Sáb, 07:00 às 21:00)</label>
           <div id="edAvailContainer" class="avail-scroll"></div>
         </div>
+        <div class="field" style="padding:12px 14px; background:#f6f9ff; border:1px solid #d5dff2; border-radius:12px;">
+          <label class="check-item" style="align-items:flex-start;">
+            <input id="edTermsAccepted" type="checkbox" style="margin-top:3px; flex-shrink:0;" />
+            <span style="font-size:0.86rem; color:var(--text);">
+              <strong>Condições das aulas aceitas</strong> (marque se o aluno já aceitou anteriormente fora da plataforma)<br>
+              <span id="edTermsInfo" class="field-hint" style="margin-top:2px;"></span>
+            </span>
+          </label>
+        </div>
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px;">
           <button id="edSendResetBtn" class="btn btn-sm btn-ok" type="button">Enviar link p/ definir senha</button>
           <div style="display:flex; gap:8px;">
@@ -1574,6 +1587,8 @@
           if (!billingMap[s.uid]?.isVip) return false;
         } else if (filter === "pre") {
           if (!isPreProfile(s)) return false;
+        } else if (filter === "terms_pending") {
+          if (s.termsAccepted?.accepted) return false;
         } else if (filter !== "all" && st !== filter) {
           return false;
         }
@@ -1592,7 +1607,13 @@
         const vipBadge = billingMap[s.uid]?.isVip ? ` <span class="badge badge-vip" style="margin-left:4px;">★VIP</span>` : "";
         const pre = isPreProfile(s);
         const preBadge = pre ? ` <span class="badge badge-neutral" title="Ficha de referência sem login vinculado">Sem login</span>` : "";
-        const termsTxt = s.termsAccepted?.accepted ? "Termo aceito" : "Termo pendente";
+        const isTermsOk = Boolean(s.termsAccepted?.accepted);
+        const termsHint = isTermsOk
+          ? `${s.termsAccepted?.acceptedAt ? `Aceito em ${formatTimestampBR(s.termsAccepted.acceptedAt)}` : "Termo aceito"}${s.termsAccepted?.source === "teacher_manual" ? " (confirmado pelo professor)" : ""}`
+          : "Termo ainda não confirmado";
+        const termsHtml = isTermsOk
+          ? `<span class="muted-sm" style="color:var(--ok-text); font-weight:600;" title="${esc(termsHint)}">✓ Termo aceito</span>`
+          : `<span class="muted-sm" style="color:var(--warn-text); font-weight:600;">Termo pendente</span><br><button class="btn btn-xs btn-ok" data-accept-terms="${esc(s.uid)}" type="button" style="margin-top:4px;" title="Confirmar que o aluno já aceitou as condições anteriormente">Marcar aceito</button>`;
         const phoneDigits = waDigits(s.phone);
         const phoneHtml = phoneDigits
           ? `<a href="https://wa.me/${phoneDigits}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:none;font-weight:600;">${esc(s.phone)}</a>`
@@ -1609,7 +1630,7 @@
             <td><strong>${esc(s.firstName)} ${esc(s.lastName)}</strong>${vipBadge}${preBadge}<br><span class="muted-sm">${esc(s.email || "")}</span>${altHtml}</td>
             <td>${phoneHtml}${s.address?.city ? `<br><span class="muted-sm">${esc(s.address.city)}${s.address?.state ? `/${esc(s.address.state)}` : ""}</span>` : ""}</td>
             <td>${esc(s.paymentPlan || "—")}<br><span class="muted-sm">${s.classesPerWeek ? `${s.classesPerWeek}x/sem.` : "—"}</span></td>
-            <td><span class="badge ${meta.cls}">${meta.label}</span><br><span class="muted-sm">${termsTxt}</span></td>
+            <td><span class="badge ${meta.cls}">${meta.label}</span><br>${termsHtml}</td>
             <td style="text-align:right;">
               <div class="row-actions">
                 ${resetBtn}
@@ -1624,7 +1645,64 @@
     $("tblFilter").addEventListener("change", renderTable);
     $("btnRefresh").addEventListener("click", loadAll);
 
+    $("btnBulkAcceptTerms").addEventListener("click", async () => {
+      const targets = allStudents.filter((s) => (s.accountStatus || "active") === "active" && !s.termsAccepted?.accepted);
+      if (!targets.length) {
+        showToast("Todos os alunos ativos já estão com termo aceito!");
+        return;
+      }
+      const names = targets.map((s) => `• ${`${s.firstName || ""} ${s.lastName || ""}`.trim() || s.email || s.uid}`).join("\n");
+      if (!confirm(`Marcar ${targets.length} aluno(s) ATIVO(S) com "Termo aceito" (aceite anterior confirmado pelo professor)?\n\n${names}\n\nAlunos pausados, pendentes, em placement ou suspensos NÃO serão alterados.`)) return;
+      const btn = $("btnBulkAcceptTerms");
+      btn.disabled = true;
+      let ok = 0;
+      const errs = [];
+      for (const s of targets) {
+        try {
+          await updateDoc(doc(db, "profiles", s.uid), {
+            termsAccepted: { accepted: true, version: TERMS_VERSION, acceptedAt: serverTimestamp(), source: "teacher_manual" },
+            updatedAt: serverTimestamp()
+          });
+          s.termsAccepted = { accepted: true, version: TERMS_VERSION, acceptedAt: new Date(), source: "teacher_manual" };
+          ok++;
+        } catch (err) {
+          console.error(err);
+          errs.push(`${s.firstName || s.email}: ${err?.code || err?.message || err}`);
+        }
+      }
+      btn.disabled = false;
+      renderTable();
+      if (errs.length) {
+        alert(`Atualizados: ${ok}. Erros em ${errs.length}:\n${errs.join("\n")}`);
+      } else {
+        showToast(`${ok} aluno(s) ativo(s) marcado(s) como Termo aceito!`);
+      }
+    });
+
     $("tblBody").addEventListener("click", async (e) => {
+      const atBtn = e.target.closest("[data-accept-terms]");
+      if (atBtn) {
+        const uid = atBtn.dataset.acceptTerms;
+        const stu = allStudents.find((x) => x.uid === uid);
+        if (!stu) return;
+        const stuName = `${stu.firstName || ""} ${stu.lastName || ""}`.trim() || stu.email || uid;
+        if (!confirm(`Confirmar que ${stuName} já aceitou as condições das aulas anteriormente?\n\nIsso atualizará o status para "Termo aceito" (registrado como confirmação do professor).`)) return;
+        atBtn.disabled = true;
+        try {
+          await updateDoc(doc(db, "profiles", uid), {
+            termsAccepted: { accepted: true, version: TERMS_VERSION, acceptedAt: serverTimestamp(), source: "teacher_manual" },
+            updatedAt: serverTimestamp()
+          });
+          stu.termsAccepted = { accepted: true, version: TERMS_VERSION, acceptedAt: new Date(), source: "teacher_manual" };
+          renderTable();
+          showToast(`Termo marcado como aceito para ${stu.firstName || stuName}!`);
+        } catch (err) {
+          console.error(err);
+          alert(`Não foi possível atualizar o termo: ${err?.code || err?.message || err}`);
+          atBtn.disabled = false;
+        }
+        return;
+      }
       const edBtn = e.target.closest("[data-edit-uid]");
       if (edBtn) { openEditModal(edBtn.dataset.editUid); return; }
       const rpBtn = e.target.closest("[data-reset-pw]");
@@ -1949,8 +2027,16 @@
       delete baseData.uid;
       const missedVal = getRadio("edMissed");
       const cpwRaw = $("edClassesPerWeek").value;
+      const migPrevTermsOk = Boolean(baseData.termsAccepted?.accepted);
+      const migNextTermsOk = Boolean($("edTermsAccepted")?.checked);
+      const migTermsChanged = migNextTermsOk !== migPrevTermsOk;
       const newProfilePayload = {
         ...baseData,
+        ...(migTermsChanged ? {
+          termsAccepted: migNextTermsOk
+            ? { accepted: true, version: TERMS_VERSION, acceptedAt: serverTimestamp(), source: "teacher_manual" }
+            : { accepted: false, version: TERMS_VERSION, acceptedAt: null, source: "teacher_manual" }
+        } : {}),
         firstName: $("edFirstName").value.trim() || baseData.firstName || "",
         lastName: $("edLastName").value.trim() || baseData.lastName || "",
         email: newPrimaryEmail,
@@ -2112,6 +2198,16 @@
       $("edReturnDate").value = s.returnDate || "";
       $("edStatusNote").value = s.statusNote || "";
       renderAvailGrid("edAvailContainer", "ed", s.availability || {});
+      const termsObj = s.termsAccepted || {};
+      const termsOk = Boolean(termsObj.accepted);
+      $("edTermsAccepted").checked = termsOk;
+      if (termsOk) {
+        const dtStr = termsObj.acceptedAt ? formatTimestampBR(termsObj.acceptedAt) : "sem data registrada";
+        const srcStr = termsObj.source === "teacher_manual" ? " — confirmado pelo professor" : "";
+        $("edTermsInfo").textContent = `Status atual: Termo aceito (${dtStr}${srcStr}, versão ${termsObj.version || TERMS_VERSION}).`;
+      } else {
+        $("edTermsInfo").textContent = "Status atual: Termo pendente. Ao marcar e salvar, será registrado como aceite anterior confirmado pelo professor.";
+      }
       $("edSendResetBtn").classList.toggle("hidden", pre || !s.email);
       $("editModal").classList.remove("hidden");
     }
@@ -2356,10 +2452,27 @@
         return;
       }
 
+      const prevTermsOk = Boolean(curStu.termsAccepted?.accepted);
+      const nextTermsOk = Boolean($("edTermsAccepted").checked);
+      const termsChanged = nextTermsOk !== prevTermsOk;
+      if (termsChanged && !nextTermsOk && curStu.termsAccepted?.source !== "teacher_manual") {
+        if (!confirm("Este termo foi aceito pelo próprio aluno. Tem certeza de que deseja marcar como pendente?")) {
+          $("btnSaveEdit").disabled = false;
+          return;
+        }
+      }
+      const termsWrite = nextTermsOk
+        ? { accepted: true, version: TERMS_VERSION, acceptedAt: serverTimestamp(), source: "teacher_manual" }
+        : { accepted: false, version: TERMS_VERSION, acceptedAt: null, source: "teacher_manual" };
+      const termsLocal = nextTermsOk
+        ? { accepted: true, version: TERMS_VERSION, acceptedAt: new Date(), source: "teacher_manual" }
+        : { accepted: false, version: TERMS_VERSION, acceptedAt: null, source: "teacher_manual" };
+
       const missedVal = getRadio("edMissed");
       const cpwRaw = $("edClassesPerWeek").value;
       const updates = {
         ...(pre ? { email: nextPrimaryEmail } : {}),
+        ...(termsChanged ? { termsAccepted: termsWrite } : {}),
         secondaryEmails: nextSecs,
         firstName: $("edFirstName").value.trim(),
         lastName: $("edLastName").value.trim(),
@@ -2391,7 +2504,7 @@
           }
         }
         const idx = allStudents.findIndex((s) => s.uid === editingUid);
-        if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...updates };
+        if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...updates, ...(termsChanged ? { termsAccepted: termsLocal } : {}) };
         renderStats();
         renderTable();
         closeEditModal();
@@ -2428,7 +2541,7 @@
         formatDateBR(s.returnDate),
         s.statusNote || "",
         s.termsAccepted?.version || "",
-        formatTimestampBR(s.termsAccepted?.acceptedAt)
+        s.termsAccepted?.acceptedAt ? formatTimestampBR(s.termsAccepted.acceptedAt) : (s.termsAccepted?.accepted ? "Aceito (confirmado pelo professor)" : "")
       ]);
     }
 

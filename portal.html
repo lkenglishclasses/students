@@ -1754,6 +1754,15 @@
             <label class="fl" for="mdStatusNote">Motivo / Observação (visível ao aluno se pausado/inativo)</label>
             <textarea id="mdStatusNote" class="input" rows="2" placeholder="Ex.: Viagem de trabalho até dia 15/02"></textarea>
           </div>
+          <div class="field" style="padding:11px 13px; background:#f8fafd; border:1px solid #d9e3f2; border-radius:12px;">
+            <label class="check-item" style="align-items:flex-start;">
+              <input id="mdTermsAccepted" type="checkbox" style="margin-top:3px; flex-shrink:0;" />
+              <span style="font-size:0.86rem; color:var(--text);">
+                <strong>Condições das aulas aceitas</strong> (marque se o aluno já aceitou anteriormente fora da plataforma)<br>
+                <span id="mdTermsHint" class="muted-note" style="display:block; margin-top:2px;"></span>
+              </span>
+            </label>
+          </div>
           <div style="display:flex; justify-content:flex-end; gap:10px;">
             <button id="btnSaveStatus" class="btn btn-primary" type="submit">Salvar alterações</button>
           </div>
@@ -2094,6 +2103,13 @@
       const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
       if (isNaN(d.getTime())) return "Registrado";
       return d.toLocaleString("pt-BR");
+    }
+
+    function formatTermsStatus(terms) {
+      if (!terms?.accepted) return "Pendente";
+      const dt = terms.acceptedAt ? formatTimestampBR(terms.acceptedAt) : "Sem data registrada";
+      const src = terms.source === "teacher_manual" ? " (confirmado pelo professor)" : "";
+      return `${dt}${src}`;
     }
 
     function statusMeta(status) {
@@ -3046,8 +3062,10 @@
       updateAvailLegend("sfAvailLegend", true);
 
       // Terms tab
-      const acceptedText = p.termsAccepted?.acceptedAt ? formatTimestampBR(p.termsAccepted.acceptedAt) : "Registrado";
-      $("stTermsDate").textContent = `Aceito em ${acceptedText} (versão ${p.termsAccepted?.version || TERMS_VERSION})`;
+      const acceptedText = formatTermsStatus(p.termsAccepted);
+      $("stTermsDate").textContent = p.termsAccepted?.accepted
+        ? `Aceito em ${acceptedText} (versão ${p.termsAccepted?.version || TERMS_VERSION})`
+        : "Termo pendente";
     }
 
     // Student sidebar nav
@@ -3209,7 +3227,7 @@
         <h3 style="margin-bottom:16px;">Comprovante de Aceite — Condições de Aulas Particulares Online</h3>
         <p style="margin-bottom:6px;"><strong>Aluno(a):</strong> ${escapeHtml(p.firstName)} ${escapeHtml(p.lastName)}</p>
         <p style="margin-bottom:6px;"><strong>E-mail:</strong> ${escapeHtml(currentUser.email)}</p>
-        <p style="margin-bottom:16px;"><strong>Aceito em:</strong> ${escapeHtml(formatTimestampBR(p.termsAccepted?.acceptedAt))} (versão ${escapeHtml(p.termsAccepted?.version || TERMS_VERSION)})</p>
+        <p style="margin-bottom:16px;"><strong>Status do termo:</strong> ${escapeHtml(formatTermsStatus(p.termsAccepted))}${p.termsAccepted?.accepted ? ` (versão ${escapeHtml(p.termsAccepted?.version || TERMS_VERSION)})` : ""}</p>
         <ul style="padding-left:18px; font-size:13px; line-height:1.5;">${listHtml}</ul>
       `;
       window.print();
@@ -3402,14 +3420,14 @@
         ["Aulas por semana", s.classesPerWeek ? `${s.classesPerWeek}x` : "—"],
         ["Plano desejado", s.paymentPlan || "—"],
         ["Endereço", addrLine],
-        ["Termo aceito em", formatTimestampBR(s.termsAccepted?.acceptedAt)]
+        ["Termo aceito em", formatTermsStatus(s.termsAccepted)]
       ];
       $("mdDetails").innerHTML = items.map(
         ([k, v]) => `<div><div class="kv-label">${escapeHtml(k)}</div><div class="kv-value">${escapeHtml(v)}</div></div>`
       ).join("");
       $("mdAvail").innerHTML = formatAvailHtml(s.availability);
 
-      const acc = teacherAccessMap[uid] || null;
+      const acc = teacherAccessMap[uid] || {};
       const hasSavedLangs = Array.isArray(acc?.languages) && acc.languages.length > 0;
       const reqLangs = Array.isArray(s.requestedLanguages)
         ? VALID_LANG_CODES.filter((c) => s.requestedLanguages.includes(c))
@@ -3459,10 +3477,10 @@
           return `<div class="lang-summary-row"><span>${langPillHtml(l.code, true)} &nbsp;${progressTxt}</span>${linkHtml}</div>`;
         }).join("");
 
-      $("mdEnCefr").value = CEFR_NAMES[acc.cefrLevel] ? acc.cefrLevel : "";
-      $("mdEnStart").value = acc.startUnit ? String(acc.startUnit) : "";
-      $("mdEnMax").value = acc.maxUnitAllowed ? String(acc.maxUnitAllowed) : "";
-      const savedBook = String(acc.enGrammarBook || "").trim();
+      $("mdEnCefr").value = CEFR_NAMES[acc?.cefrLevel] ? acc.cefrLevel : "";
+      $("mdEnStart").value = acc?.startUnit ? String(acc.startUnit) : "";
+      $("mdEnMax").value = acc?.maxUnitAllowed ? String(acc.maxUnitAllowed) : "";
+      const savedBook = String(acc?.enGrammarBook || "").trim();
       if (!savedBook) {
         $("mdEnBook").value = "";
         $("mdEnBookCustom").value = "";
@@ -3474,12 +3492,12 @@
         $("mdEnBookCustom").value = savedBook;
       }
       syncMdBookCustomUi();
-      $("mdEnBookUrl").value = String(acc.enGrammarBookUrl || "").trim();
-      $("mdEsCefr").value = CEFR_NAMES[acc.esCefrLevel] ? acc.esCefrLevel : "";
-      $("mdEsStart").value = acc.esStartUnit ? String(acc.esStartUnit) : "";
-      $("mdEsMax").value = acc.esMaxUnitAllowed ? String(acc.esMaxUnitAllowed) : "";
-      $("mdDriveFolderUrl").value = String(acc.driveFolderUrl || "").trim();
-      $("mdDriveFolderNote").value = String(acc.driveFolderNote || "").trim();
+      $("mdEnBookUrl").value = String(acc?.enGrammarBookUrl || "").trim();
+      $("mdEsCefr").value = CEFR_NAMES[acc?.esCefrLevel] ? acc.esCefrLevel : "";
+      $("mdEsStart").value = acc?.esStartUnit ? String(acc.esStartUnit) : "";
+      $("mdEsMax").value = acc?.esMaxUnitAllowed ? String(acc.esMaxUnitAllowed) : "";
+      $("mdDriveFolderUrl").value = String(acc?.driveFolderUrl || "").trim();
+      $("mdDriveFolderNote").value = String(acc?.driveFolderNote || "").trim();
       syncMdLangSections();
 
       mdPinnedMatIds = new Set();
@@ -3496,6 +3514,12 @@
       $("mdStatusSelect").value = s.accountStatus || "active";
       $("mdReturnDate").value = s.returnDate || "";
       $("mdStatusNote").value = s.statusNote || "";
+      const termsObj = s.termsAccepted || {};
+      const termsOk = Boolean(termsObj.accepted);
+      $("mdTermsAccepted").checked = termsOk;
+      $("mdTermsHint").textContent = termsOk
+        ? `Status atual: ${formatTermsStatus(termsObj)} (versão ${termsObj.version || TERMS_VERSION}).`
+        : "Status atual: Termo pendente. Ao marcar e salvar, será registrado como aceite confirmado pelo professor.";
       $("studentModal").classList.remove("hidden");
     }
 
@@ -3558,13 +3582,29 @@
       const esStartVal = esStartRaw ? Math.max(1, Math.min(145, parseInt(esStartRaw, 10) || 1)) : null;
       const esMaxVal = esMaxRaw ? Math.max(esStartVal || 1, Math.min(145, parseInt(esMaxRaw, 10) || esStartVal || 1)) : null;
 
-      $("btnSaveStatus").disabled = true;
       const stu = allStudents.find((s) => s.uid === selectedStudentUid);
+      const prevTermsOk = Boolean(stu?.termsAccepted?.accepted);
+      const nextTermsOk = Boolean($("mdTermsAccepted").checked);
+      const termsChanged = nextTermsOk !== prevTermsOk;
+      if (termsChanged && !nextTermsOk && stu?.termsAccepted?.source !== "teacher_manual") {
+        if (!confirm("Este termo foi aceito pelo próprio aluno. Tem certeza de que deseja marcar como pendente?")) {
+          return;
+        }
+      }
+      const termsWrite = nextTermsOk
+        ? { accepted: true, version: TERMS_VERSION, acceptedAt: serverTimestamp(), source: "teacher_manual" }
+        : { accepted: false, version: TERMS_VERSION, acceptedAt: null, source: "teacher_manual" };
+      const termsLocal = nextTermsOk
+        ? { accepted: true, version: TERMS_VERSION, acceptedAt: new Date(), source: "teacher_manual" }
+        : { accepted: false, version: TERMS_VERSION, acceptedAt: null, source: "teacher_manual" };
+
+      $("btnSaveStatus").disabled = true;
       const existsAcc = Boolean(teacherAccessMap[selectedStudentUid]);
       const profUpdates = {
         accountStatus: $("mdStatusSelect").value,
         returnDate: $("mdReturnDate").value || "",
         statusNote: $("mdStatusNote").value.trim(),
+        ...(termsChanged ? { termsAccepted: termsWrite } : {}),
         statusUpdatedAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       };
@@ -3622,7 +3662,7 @@
         await Promise.all(writes);
 
         const idx = allStudents.findIndex((s) => s.uid === selectedStudentUid);
-        if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...profUpdates };
+        if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...profUpdates, ...(termsChanged ? { termsAccepted: termsLocal } : {}) };
         teacherAccessMap[selectedStudentUid] = { ...(teacherAccessMap[selectedStudentUid] || {}), ...accUpdates };
         matUpdates.forEach((u) => {
           const m = teacherMaterials.find((x) => x.id === u.id);
@@ -3684,7 +3724,7 @@
           statusMeta(s.accountStatus).label, langsTxt, reqTxt,
           acc.cefrLevel || "", enUnits, acc.esCefrLevel || "", esUnits,
           formatDateBR(s.returnDate), s.statusNote,
-          s.termsAccepted?.version, formatTimestampBR(s.termsAccepted?.acceptedAt)
+          s.termsAccepted?.version || "", formatTermsStatus(s.termsAccepted)
         ].map(csvCell).join(";");
       });
 
