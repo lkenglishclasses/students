@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — Tour Interativo do Aluno</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --bg-deep: #0f2145;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #e5e8ef;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --accent-soft: #fff8dc;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --info-bg: #edf2fb;
+      --info-text: #193b7a;
+      --cefr-a1: #4ab3a3;
+      --cefr-a2: #1b9973;
+      --cefr-b1: #f5c00b;
+      --cefr-b2: #ee7812;
+      --cefr-c1: #c61d60;
+      --cefr-c2: #6a429a;
+      --radius: 18px;
+      --shadow: 0 12px 36px rgba(15, 33, 69, 0.14);
+      --shadow-sm: 0 4px 16px rgba(20, 44, 92, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, #eef2f9 0%, #f6f7fa 45%, #edf1f8 100%);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    button { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* ===== TOP HEADER ===== */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block; }
+    .brand-sub { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .scene-chip {
+      background: var(--info-bg);
+      color: var(--primary);
+      border: 1px solid #c9d7f0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ===== BUTTONS & PILLS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); border-color: #e4b520; color: #3d2e00; font-weight: 800; }
+    .btn-accent:hover { background: #eab91f; }
+    .btn-ok { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+    .btn-xs { padding: 4px 10px; font-size: 0.74rem; }
+    .btn-ghost-dark {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,0.22); }
+    .btn-ghost-dark.is-active { background: var(--accent); border-color: var(--accent); color: #2b2000; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .badge-vip { background: #fef3c7; color: #92400e; border: 1px solid #f5d061; }
+    .lang-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 0.69rem; font-weight: 800; white-space: nowrap;
+    }
+    .lang-en { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
+    .lang-es { background: #fff1db; color: #9a4a00; border: 1px solid #f4cf91; }
+    .cefr-pill {
+      display: inline-flex; align-items: center; padding: 2px 9px;
+      border-radius: 999px; font-size: 0.7rem; font-weight: 800; color: #fff; white-space: nowrap;
+    }
+    .cefr-A1 { background: var(--cefr-a1); }
+    .cefr-A2 { background: var(--cefr-a2); }
+    .cefr-B1 { background: var(--cefr-b1); color: #473600; }
+    .cefr-B2 { background: var(--cefr-b2); }
+
+    /* ===== PLAYER SHELL ===== */
+    .player-wrap {
+      max-width: 1120px;
+      margin: 18px auto 34px;
+      padding: 0 16px;
+    }
+    .player-card {
+      background: var(--bg-deep);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Stage Top Strip */
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px 8px;
+      color: #dce6f8;
+      flex-wrap: wrap;
+    }
+    .stage-title-group { min-width: 0; }
+    .stage-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .stage-title { font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.25; }
+    .stage-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Browser Mockup Frame */
+    .stage-viewport {
+      padding: 6px 18px 12px;
+      position: relative;
+      touch-action: pan-y;
+    }
+    .browser-frame {
+      background: var(--bg);
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      transition: max-width 0.32s ease, opacity 0.2s ease;
+      margin: 0 auto;
+    }
+    .browser-frame.is-mobile { max-width: 390px; }
+    .browser-chrome {
+      background: #e9edf5;
+      border-bottom: 1px solid #d5dce9;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .traffic-dots { display: inline-flex; gap: 5px; flex-shrink: 0; }
+    .traffic-dots span { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .traffic-dots .d-r { background: #ff5f57; }
+    .traffic-dots .d-y { background: #febc2e; }
+    .traffic-dots .d-g { background: #28c840; }
+    .url-bar {
+      flex: 1;
+      min-width: 0;
+      background: #fff;
+      border: 1px solid #d3dbe8;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .url-bar strong { color: var(--primary); font-weight: 700; }
+    .demo-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #6b4700;
+      background: #fff3c4;
+      border: 1px solid #ecd06d;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Scene Content Area */
+    .scene-canvas {
+      min-height: 410px;
+      background: var(--bg);
+      position: relative;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .scene-pane {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlide 0.34s ease;
+    }
+    .scene-pane.active { display: flex; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Highlight Pulse (synced with sub-steps) */
+    .hl-target {
+      position: relative;
+      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+    .hl-target.is-lit {
+      box-shadow: 0 0 0 3px var(--accent), 0 0 0 8px rgba(244, 197, 49, 0.28) !important;
+      z-index: 5;
+      border-color: #d9a812 !important;
+    }
+    .step-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .step-pin .num {
+      background: var(--accent);
+      color: #2b2000;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.66rem;
+      font-weight: 900;
+    }
+
+    /* Mockup Shared Components */
+    .mk-shell {
+      display: grid;
+      grid-template-columns: 184px 1fr;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    .mk-shell.mobile-mode { grid-template-columns: 1fr; }
+    .mk-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .mk-nav-item {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 9px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mk-nav-item.active { background: #edf1f9; color: var(--primary); font-weight: 700; }
+    .mk-nav-sep { height: 1px; background: var(--border); margin: 4px 2px; }
+    .mk-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .mk-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mk-card h4 { font-size: 0.92rem; color: var(--primary); margin-bottom: 4px; font-weight: 800; }
+    .mk-card p.mk-sub { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; }
+    .mk-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mk-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mk-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      background: #fcfdff;
+      color: var(--text);
+    }
+    .mk-label { display: block; font-size: 0.71rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .mk-mobile-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mk-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #c5d2eb;
+      background: #edf1f9;
+      color: var(--primary);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Scene 1: Login */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      flex: 1;
+      align-items: stretch;
+    }
+    .s1-grid.is-single { grid-template-columns: 1fr; max-width: 350px; margin: 0 auto; width: 100%; }
+    .s1-logo-circle {
+      width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+      margin: 0 auto 8px; background: var(--primary);
+      display: grid; place-items: center;
+    }
+    .s1-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .s1-steps-box {
+      display: flex; flex-direction: column; gap: 9px; justify-content: center;
+    }
+    .s1-step-card {
+      background: #f8fafd;
+      border: 1px solid #d5e0f5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+    }
+    .s1-step-card strong { color: var(--primary); display: block; margin-bottom: 2px; }
+    .mk-drawer {
+      background: var(--surface);
+      border: 1px solid #c5d2eb;
+      border-radius: 12px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    /* Scene 2: Dashboard + Account tabs */
+    .mk-tab-strip {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+    .mk-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mk-tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .status-legend {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    }
+    .avatar-demo {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, #142c5c, #2f5aa8);
+      color: #fff; font-weight: 800; font-size: 1.05rem;
+      display: grid; place-items: center; flex-shrink: 0;
+      border: 2px solid #dfe6f3;
+    }
+
+    /* Scene 3: Placement Test */
+    .q-opt {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      margin-bottom: 5px;
+    }
+    .q-opt.selected { border-color: var(--primary); background: #edf2fb; font-weight: 700; color: var(--primary); }
+    .bar-track { height: 9px; background: #e6ebf4; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+    /* Scene 4: Live Classroom */
+    .sala-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 10px;
+      flex: 1;
+    }
+    .sala-video-box {
+      background: #10203e;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #fff;
+    }
+    .sala-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+      min-height: 150px;
+    }
+    .sala-tile {
+      background: linear-gradient(155deg, #1b3668 0%, #0d1b36 100%);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      min-height: 138px;
+    }
+    .sala-avatar {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(244,197,49,0.2); border: 2px solid var(--accent);
+      color: var(--accent); font-weight: 800; font-size: 1rem;
+      display: grid; place-items: center; margin-top: 12px;
+    }
+    .sala-avatar.stu { background: rgba(74,179,163,0.22); border-color: #4ab3a3; color: #b8f5eb; }
+    .sala-tile-lbl {
+      align-self: flex-start;
+      background: rgba(0,0,0,0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+    }
+    .sala-controls {
+      display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
+    }
+    .sala-vocab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      border-radius: 9px;
+      font-size: 0.76rem;
+    }
+    .tts-btn {
+      border: 1px solid #c5d4f0;
+      background: #edf2fb;
+      color: var(--primary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tts-btn:hover { background: var(--primary); color: #fff; }
+    .sala-toast {
+      background: #136c38;
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Scene 5: Studies */
+    .unit-pill {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 0.72rem; font-weight: 700; min-width: 72px;
+    }
+    .unit-pill.done { background: var(--ok-bg); border-color: #b4e2c6; color: var(--ok-text); }
+    .unit-pill.open { background: #edf2fb; border-color: #adc2ea; color: var(--primary); }
+    .unit-pill.lock { background: #f3f5f8; color: #8c97a8; }
+    .vk-flow {
+      display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0;
+    }
+    .vk-step {
+      padding: 4px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      background: #f0f4fc; color: var(--primary); border: 1px solid #cddaf2;
+    }
+    .vk-step.alerta { background: #fff6dc; border-color: #f0d788; color: #8a5a00; }
+    .vk-step.ot { background: #e7f6ec; border-color: #b4e2c6; color: #136c38; }
+
+    /* Scene 6: Materials & Diary */
+    .drive-banner {
+      background: linear-gradient(135deg, #142c5c 0%, #244a92 100%);
+      color: #fff;
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .grade-chip {
+      background: #f5f7fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+    .grade-chip strong { display: block; font-size: 1.05rem; color: var(--primary); }
+    .grade-chip span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+
+    /* Scene 7: Exams & Agenda */
+    .rule-tile {
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+    }
+    .rule-tile strong { color: var(--primary); display: block; font-size: 0.82rem; }
+    .alert30-box {
+      background: #fff8db;
+      border: 1.5px solid #ecc94b;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: #6b4700;
+    }
+
+    /* Scene 8: Finance & FAQ */
+    .faq-item {
+      border: 1px solid var(--border);
+      background: #fafbfd;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+    }
+    .faq-item strong { color: var(--primary); display: block; margin-bottom: 2px; }
+
+    /* End Overlay */
+    .end-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 33, 69, 0.92);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+    .end-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      max-width: 470px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .end-card h3 { color: var(--primary); font-size: 1.25rem; margin-bottom: 6px; }
+    .end-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+
+    /* ===== CAPTIONS / SUBTITLE BAR ===== */
+    .caption-bar {
+      background: rgba(6, 16, 36, 0.96);
+      border-top: 1px solid rgba(255,255,255,0.09);
+      padding: 13px 20px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .caption-content { flex: 1; min-width: 0; }
+    .caption-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .caption-text {
+      color: #ffffff;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .caption-hint {
+      font-size: 0.72rem;
+      color: #9cb0d4;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== TIMELINE & CONTROLS ===== */
+    .controls-wrap {
+      background: #0a1730;
+      padding: 10px 18px 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 20fr 22fr 15fr 28fr 22fr 20fr 22fr 16fr;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .seg-btn {
+      position: relative;
+      height: 10px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .seg-btn:hover { transform: scaleY(1.35); background: rgba(255,255,255,0.3); }
+    .seg-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.15s linear;
+    }
+    .seg-btn.is-done .seg-fill { width: 100%; background: #5ed0a7; }
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #c7d6f0;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+    .speed-sel {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-sel option { color: var(--text); background: #fff; }
+
+    /* ===== BELOW-PLAYER CHAPTER GRID & SCRIPT ===== */
+    .chapters-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .chap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.08s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .chap-card:hover { border-color: #9cb4df; transform: translateY(-1px); }
+    .chap-card.active {
+      border-color: var(--primary);
+      background: #f2f6fd;
+      box-shadow: 0 4px 14px rgba(20,44,92,0.1);
+    }
+    .chap-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 800; color: var(--muted); }
+    .chap-card.active .chap-top { color: var(--primary); }
+    .chap-name { font-size: 0.84rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .chap-desc { font-size: 0.73rem; color: var(--muted); }
+
+    .script-panel {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .script-panel h3 { font-size: 0.96rem; color: var(--primary); margin-bottom: 8px; }
+    .script-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .script-list li {
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      background: #f8fafd;
+      border: 1px solid #e9eef7;
+      cursor: pointer;
+    }
+    .script-list li.current { background: #fff8dc; border-color: #ecd06d; font-weight: 600; color: #473300; }
+
+    .kb-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    .kb-hint kbd {
+      background: #fff;
+      border: 1px solid #cfd7e6;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      z-index: 90;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .mk-shell { grid-template-columns: 1fr; }
+      .mk-sidebar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+      .mk-nav-sep { display: none; }
+      .s1-grid, .sala-layout, .mk-grid-2, .mk-grid-3 { grid-template-columns: 1fr; }
+      .chapters-strip { grid-template-columns: repeat(2, 1fr); }
+      .caption-hint { display: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 9px 12px; }
+      .brand-sub { display: none; }
+      .scene-chip { font-size: 0.72rem; padding: 4px 8px; }
+      .player-wrap { padding: 0 8px; margin-top: 10px; }
+      .stage-meta { padding: 10px 12px 6px; }
+      .stage-title { font-size: 0.94rem; }
+      .stage-viewport { padding: 4px 8px 10px; }
+      .scene-canvas { padding: 10px; min-height: 360px; }
+      .mk-sidebar { grid-template-columns: repeat(2, 1fr); }
+      .sala-tiles { grid-template-columns: 1fr 1fr; }
+      .chapters-strip { grid-template-columns: 1fr; }
+      .caption-bar { padding: 10px 12px; min-height: 68px; }
+      .caption-text { font-size: 0.84rem; }
+      .controls-wrap { padding: 8px 10px 12px; }
+      .btn { padding: 6px 11px; font-size: 0.76rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge">
+        <img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" />
+      </span>
+      <span>
+        LK English Classes
+        <span class="brand-sub">Tour Interativo — Guia do Aluno</span>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span id="topSceneChip" class="scene-chip">Cena 1 de 8</span>
+      <button id="btnToggleScript" class="btn" type="button">Roteiro</button>
+      <a class="btn btn-primary" href="./portal.html">Abrir Portal →</a>
+    </div>
+  </header>
+
+  <main class="player-wrap">
+    <section id="playerCard" class="player-card" aria-label="Apresentação interativa do Guia do Aluno">
+      <!-- Stage Meta -->
+      <div class="stage-meta">
+        <div class="stage-title-group">
+          <div id="stageKicker" class="stage-kicker">Cena 1 • 0:20</div>
+          <div id="stageTitle" class="stage-title">Abertura e Login no Portal</div>
+        </div>
+        <div class="stage-actions">
+          <button id="btnDeviceToggle" class="btn btn-ghost-dark btn-xs" type="button" title="Alternar prévia entre computador e celular">📱 Ver no celular</button>
+          <span class="step-pin"><span id="stepNum" class="num">1</span><span id="stepLabel">Primeiro acesso</span></span>
+        </div>
+      </div>
+
+      <!-- Simulated Browser Viewport -->
+      <div id="stageViewport" class="stage-viewport">
+        <div id="browserFrame" class="browser-frame">
+          <div class="browser-chrome">
+            <div class="traffic-dots" aria-hidden="true">
+              <span class="d-r"></span><span class="d-y"></span><span class="d-g"></span>
+            </div>
+            <div id="urlBar" class="url-bar">https://<strong>students.lkenglishclasses.com.br</strong>/portal.html</div>
+            <span class="demo-tag">Dados fictícios</span>
+          </div>
+
+          <div class="scene-canvas">
+
+            <!-- ========== CENA 1: LOGIN & PRIMEIRO ACESSO ========== -->
+            <div class="scene-pane active" data-scene="0">
+              <div id="s1MobileBar" class="mk-mobile-bar hl-target" data-hl="0:3">
+                <span style="font-size:0.78rem; font-weight:800; color:var(--primary);">LK English Classes</span>
+                <button id="btnS1Drawer" class="mk-menu-btn" type="button">☰ Menu ▾</button>
+              </div>
+              <div id="s1Drawer" class="mk-drawer hidden">
+                <span class="mk-nav-item active">📊 Painel</span>
+                <span class="mk-nav-item">📅 Agenda</span>
+                <span class="mk-nav-item">🎥 Sala de Aula</span>
+                <span class="mk-nav-item">📘 Exercícios</span>
+                <span class="mk-nav-item">📚 Materiais</span>
+                <span class="mk-nav-item">📓 Meu Diário</span>
+                <span class="mk-nav-item">📋 Avaliações</span>
+                <span class="mk-nav-item">💰 Financeiro</span>
+              </div>
+
+              <div id="s1Grid" class="s1-grid">
+                <div class="mk-card hl-target" data-hl="0:0" style="display:flex; flex-direction:column; justify-content:center; gap:7px;">
+                  <div class="s1-logo-circle">
+                    <img src="./logo-lk.jpg" alt="LK" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" />
+                  </div>
+                  <h4 style="text-align:center; font-size:1rem;">Acesse seu portal</h4>
+                  <p class="mk-sub" style="text-align:center; margin-bottom:2px;">Entre com seu e-mail e senha.</p>
+                  <div>
+                    <label class="mk-label">E-mail</label>
+                    <input class="mk-input" type="text" value="ana.demo@exemplo.com" readonly />
+                  </div>
+                  <div>
+                    <label class="mk-label">Senha</label>
+                    <input class="mk-input" type="password" value="••••••••" readonly />
+                  </div>
+                  <button class="btn btn-primary" style="width:100%; margin-top:2px;" type="button" onclick="tourToast('Em produção, este botão entra no seu portal.')">Entrar</button>
+                  <button class="btn hl-target" data-hl="0:2" style="width:100%;" type="button" onclick="tourToast('Novo(a) aluno(a): abre o cadastro em 2 etapas.')">Primeiro acesso? Criar minha conta</button>
+                  <div class="hl-target" data-hl="0:1" style="display:flex; justify-content:space-between; font-size:0.72rem; padding:4px 6px; border-radius:8px; background:#f8fafd;">
+                    <span style="color:var(--primary); font-weight:700; cursor:pointer;" onclick="tourToast('Envia link de redefinição. Confira também a pasta de Spam!')">Esqueci minha senha</span>
+                    <span style="color:var(--muted);">Confira o Spam</span>
+                  </div>
+                </div>
+
+                <div class="s1-steps-box hl-target" data-hl="0:2" style="padding:4px; border-radius:14px;">
+                  <div style="font-size:0.76rem; font-weight:800; color:var(--primary); margin-bottom:2px;">Novo(a) aluno(a)? Cadastro em 2 etapas:</div>
+                  <div class="s1-step-card">
+                    <strong>Etapa 1 — Condições das Aulas</strong>
+                    Leia as regras de agendamento, reposição (12 h) e pagamento, e marque <em>SIM, li e concordo</em>.
+                  </div>
+                  <div class="s1-step-card">
+                    <strong>Etapa 2 — Dados, Idioma e Agenda</strong>
+                    Informe nome, telefone, crie uma senha (mín. 6 caracteres), escolha o idioma e seus horários preferidos.
+                  </div>
+                  <div class="s1-step-card" style="background:var(--warn-bg); border-color:#eed27c;">
+                    <strong style="color:var(--warn-text);">Já era aluno(a) antes?</strong>
+                    Não precisa criar outra conta! Use o link enviado pelo professor por e-mail ou clique em <em>Esqueci minha senha</em>.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== CENA 2: PAINEL & MINHA CONTA ========== -->
+            <div class="scene-pane" data-scene="1">
+              <div class="mk-shell">
+                <div class="mk-sidebar">
+                  <div class="mk-nav-item active">📊 Painel de Controle</div>
+                  <div class="mk-nav-item">📅 Agenda</div>
+                  <div class="mk-nav-item">💰 Financeiro</div>
+                  <div class="mk-nav-item">👤 Minha Conta</div>
+                  <div class="mk-nav-item">🎥 Sala de Aula</div>
+                  <div class="mk-nav-sep"></div>
+                  <div class="mk-nav-item">📋 Avaliações</div>
+                  <div class="mk-nav-item">📘 Exercícios</div>
+                  <div class="mk-nav-item">📓 Meu Diário</div>
+                  <div class="mk-nav-item">📝 Nivelamento</div>
+                  <div class="mk-nav-sep"></div>
+                  <div class="mk-nav-item">🧩 Lições VK</div>
+                  <div class="mk-nav-item">📚 Gramática</div>
+                </div>
+                <div class="mk-main">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <div class="mk-tab-strip">
+                      <button class="mk-tab-btn active" type="button" data-s2tab="dash">Painel</button>
+                      <button class="mk-tab-btn" type="button" data-s2tab="perfil">Perfil &amp; Foto</button>
+                      <button class="mk-tab-btn" type="button" data-s2tab="termos">Verificações &amp; Termos</button>
+                    </div>
+                    <span class="badge badge-ok">● Matrícula: Ativo</span>
+                  </div>
+
+                  <!-- Tab: Painel -->
+                  <div id="s2TabDash" style="display:flex; flex-direction:column; gap:10px;">
+                    <div class="mk-card hl-target" data-hl="1:0">
+                      <h4 style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">Olá, Ana Paula! <span class="lang-pill lang-en">EN</span> <span class="lang-pill lang-es">ES</span></h4>
+                      <p class="mk-sub" style="margin-bottom:6px;">Status possíveis da matrícula:</p>
+                      <div class="status-legend">
+                        <span class="badge badge-warn">Aguardando aprovação</span>
+                        <span class="badge badge-info">Placement liberado</span>
+                        <span class="badge badge-ok">Ativo</span>
+                        <span class="badge badge-warn">Congelado / Pausado</span>
+                        <span class="badge badge-bad">Suspenso</span>
+                      </div>
+                    </div>
+
+                    <div class="mk-card hl-target" data-hl="1:1">
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <h4 style="margin:0;">Meus Idiomas</h4>
+                        <span class="cefr-pill cefr-B1">EN: B1 — Intermediate</span>
+                      </div>
+                      <div class="mk-grid-2">
+                        <div style="border:1px solid var(--border); background:#fafbfd; border-radius:11px; padding:9px 11px;">
+                          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                            <span class="lang-pill lang-en">EN · Inglês</span>
+                            <span class="cefr-pill cefr-B1">B1</span>
+                          </div>
+                          <div style="font-size:0.75rem;"><strong>English Grammar in Use</strong><br><span style="color:var(--muted);">Units 1–32 liberadas • Ter/Qui 19:00</span></div>
+                        </div>
+                        <div style="border:1px solid var(--border); background:#fafbfd; border-radius:11px; padding:9px 11px;">
+                          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                            <span class="lang-pill lang-es">ES · Espanhol</span>
+                            <span class="cefr-pill cefr-A1">A1</span>
+                          </div>
+                          <div style="font-size:0.75rem;"><strong>Gramática y Práctica</strong><br><span style="color:var(--muted);">Unidades 1–10 liberadas • Sáb 10:00</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab: Perfil & Foto -->
+                  <div id="s2TabPerfil" class="mk-card hl-target hidden" data-hl="1:2">
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                      <div class="avatar-demo">AP</div>
+                      <div>
+                        <strong style="font-size:0.9rem; color:var(--primary);">Ana Paula Silva</strong><br>
+                        <span style="font-size:0.74rem; color:var(--muted);">ana.demo@exemplo.com • (21) 90000-0000</span>
+                        <div style="margin-top:5px; display:flex; gap:6px; flex-wrap:wrap;">
+                          <button class="btn btn-xs btn-primary" type="button" onclick="tourToast('Recorte quadrado automático (JPG, PNG ou WebP). Privada: só você e o professor veem!')">Adicionar foto</button>
+                          <span class="badge badge-info">🔒 Visível só p/ você e o professor</span>
+                        </div>
+                      </div>
+                    </div>
+                    <p style="font-size:0.75rem; color:var(--muted);">Aqui você mantém telefone, endereço e disponibilidade preferida atualizados. Mudanças de horário fixo devem sempre ser confirmadas com o professor.</p>
+                  </div>
+
+                  <!-- Tab: Termos -->
+                  <div id="s2TabTermos" class="mk-card hl-target hidden" data-hl="1:3">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                      <h4 style="margin:0;">Condições das Aulas Aceitas</h4>
+                      <button class="btn btn-xs" type="button" onclick="tourToast('Gera comprovante limpo para imprimir ou salvar em PDF.')">Imprimir / Salvar PDF</button>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+                      <span class="badge badge-ok">✓ Aceite registrado</span>
+                      <span style="font-size:0.73rem; color:var(--muted);">versão v1-2026</span>
+                    </div>
+                    <div style="font-size:0.75rem; background:#fafbfd; border:1px solid var(--border); border-radius:10px; padding:8px 10px;">
+                      • <strong>Reposições:</strong> aviso com mín. 12 h &nbsp;•&nbsp; <strong>Atraso:</strong> 10 min &nbsp;•&nbsp; <strong>Pausa / Encerramento:</strong> 30 dias
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== CENA 3: NIVELAMENTO / PLACEMENT TEST ========== -->
+            <div class="scene-pane" data-scene="2">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="badge badge-info">Placement liberado</span>
+                  <span class="lang-pill lang-en">EN</span>
+                  <span class="lang-pill lang-es">ES</span>
+                </div>
+                <span style="font-size:0.74rem; color:var(--muted);">Envio único • Corrigido pelo professor</span>
+              </div>
+
+              <div class="mk-grid-2" style="flex:1;">
+                <div class="mk-card hl-target" data-hl="2:0">
+                  <h4>Placement Test (EN / ES)</h4>
+                  <p class="mk-sub">Faça com calma, <strong>sem tradutor</strong> e em lugar tranquilo.</p>
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--text); margin-bottom:6px;">Exemplo: “She ____ to the office every Tuesday.”</div>
+                  <div class="q-opt" onclick="pickQOpt(this)">A) go</div>
+                  <div class="q-opt selected" onclick="pickQOpt(this)">B) goes</div>
+                  <div class="q-opt" onclick="pickQOpt(this)">C) going</div>
+                  <div style="margin-top:8px; padding:7px 9px; border-radius:9px; background:var(--warn-bg); border:1px solid #efd682; font-size:0.72rem; color:var(--warn-text);">
+                    ⚠️ <strong>Atenção:</strong> após enviar, o teste fica travado contra reenvio.
+                  </div>
+                </div>
+
+                <div class="mk-card hl-target" data-hl="2:1" style="display:flex; flex-direction:column; justify-content:space-between;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                      <h4 style="margin:0;">Resultado Publicado</h4>
+                      <span class="cefr-pill cefr-B1">B1 — Intermediate</span>
+                    </div>
+                    <p class="mk-sub">Desempenho por bloco (exemplo ilustrativo):</p>
+                    <div style="display:flex; flex-direction:column; gap:8px; font-size:0.74rem;">
+                      <div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><span>Estruturas Básicas (A1–A2)</span><strong>92%</strong></div>
+                        <div class="bar-track"><div class="bar-fill" style="width:92%; background:#1b9973;"></div></div>
+                      </div>
+                      <div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><span>Intermediário (B1)</span><strong>74%</strong></div>
+                        <div class="bar-track"><div class="bar-fill" style="width:74%; background:#f5c00b;"></div></div>
+                      </div>
+                      <div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><span>Avançado (B2–C1)</span><strong>42%</strong></div>
+                        <div class="bar-track"><div class="bar-fill" style="width:42%; background:#ee7812;"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="margin-top:10px; font-size:0.73rem; background:var(--ok-bg); color:var(--ok-text); padding:7px 10px; border-radius:9px; font-weight:600;">
+                    ✓ Unidade inicial e biblioteca liberadas automaticamente no seu painel!
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== CENA 4: SALA DE AULA AO VIVO ========== -->
+            <div class="scene-pane" data-scene="3">
+              <div class="sala-layout">
+                <div class="sala-video-box">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span style="font-size:0.76rem; font-weight:700;">🎥 Sala de Aula ao Vivo • ⏱ 00:18:42</span>
+                    <button class="btn btn-xs btn-ghost-dark hl-target" data-hl="3:3" type="button" onclick="tourToast('Sincroniza sua tela novamente com o slide/PDF do professor!')">Voltar ao vivo</button>
+                  </div>
+                  <div class="sala-tiles">
+                    <div class="sala-tile">
+                      <span class="sala-tile-lbl">Professor LK</span>
+                      <div class="sala-avatar">LK</div>
+                      <span style="font-size:0.66rem; color:#9db3d8;">🎙 Áudio ativo</span>
+                    </div>
+                    <div class="sala-tile">
+                      <span class="sala-tile-lbl">Ana Paula</span>
+                      <div class="sala-avatar stu">AP</div>
+                      <span style="font-size:0.66rem; color:#9db3d8;">📹 Câmera ligada</span>
+                    </div>
+                  </div>
+                  <div id="salaToast" class="sala-toast hidden"></div>
+                  <div class="sala-controls">
+                    <button class="btn btn-xs btn-ghost-dark hl-target" data-hl="3:0" type="button" onclick="salaDemoMsg('Câmera e microfone testados antes da chamada!')">🎥 Testar câmera</button>
+                    <button class="btn btn-xs btn-accent hl-target" data-hl="3:0" type="button" onclick="salaDemoMsg('Chamada conectada! Aceite as permissões do navegador.')">📹 Entrar na chamada</button>
+                    <button class="btn btn-xs btn-ghost-dark hl-target" data-hl="3:1" type="button" onclick="salaDemoMsg('Áudio liberado no celular/tablet!')">🔊 Ativar áudio dos participantes</button>
+                    <button class="btn btn-xs btn-ghost-dark" type="button" onclick="salaDemoMsg('Câmera alternada entre frontal e traseira.')">🔄 Inverter câmera</button>
+                    <button class="btn btn-xs btn-ghost-dark hl-target" data-hl="3:4" type="button" onclick="salaDemoMsg('Plano B: abre o link reserva do Google Meet!')">Abrir Google Meet (reserva)</button>
+                  </div>
+                </div>
+
+                <div class="mk-card hl-target" data-hl="3:2" style="display:flex; flex-direction:column; gap:7px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h4 style="margin:0;">Quadro de Vocabulário</h4>
+                    <span class="badge badge-info">Ao vivo</span>
+                  </div>
+                  <p class="mk-sub" style="margin-bottom:2px;">Clique em <strong>US</strong> ou <strong>UK</strong> para ouvir a pronúncia agora:</p>
+                  <div class="sala-vocab-item">
+                    <div><strong>schedule</strong><br><span style="color:var(--muted); font-size:0.69rem;">agenda / cronograma</span></div>
+                    <div style="display:flex; gap:4px;">
+                      <button class="tts-btn" type="button" onclick="speakWord('schedule','en-US')">US</button>
+                      <button class="tts-btn" type="button" onclick="speakWord('schedule','en-GB')">UK</button>
+                    </div>
+                  </div>
+                  <div class="sala-vocab-item">
+                    <div><strong>follow up</strong><br><span style="color:var(--muted); font-size:0.69rem;">dar retorno / acompanhar</span></div>
+                    <div style="display:flex; gap:4px;">
+                      <button class="tts-btn" type="button" onclick="speakWord('follow up','en-US')">US</button>
+                      <button class="tts-btn" type="button" onclick="speakWord('follow up','en-GB')">UK</button>
+                    </div>
+                  </div>
+                  <div class="sala-vocab-item">
+                    <div><strong>deadline</strong><br><span style="color:var(--muted); font-size:0.69rem;">prazo final</span></div>
+                    <div style="display:flex; gap:4px;">
+                      <button class="tts-btn" type="button" onclick="speakWord('deadline','en-US')">US</button>
+                      <button class="tts-btn" type="button" onclick="speakWord('deadline','en-GB')">UK</button>
+                    </div>
+                  </div>
+                  <div style="font-size:0.7rem; background:#f5f7fb; border:1px solid var(--border); border-radius:9px; padding:6px 8px; color:var(--muted); margin-top:auto;">
+                    💡 Precisa entrar com um <strong>2º e-mail ou aparelho</strong>? Avise o professor para liberar seu outro e-mail na sala.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== CENA 5: ESTUDOS ENTRE AULAS ========== -->
+            <div class="scene-pane" data-scene="4">
+              <div class="mk-card hl-target" data-hl="4:0">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                  <h4 style="margin:0;">📘 Exercícios / Homework (EN e ES)</h4>
+                  <span class="badge badge-ok">Meta: 70%+ • até 2 tentativas</span>
+                </div>
+                <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                  <span class="unit-pill done">Unit 30<span>✓ 85%</span></span>
+                  <span class="unit-pill done">Unit 31<span>✓ 90%</span></span>
+                  <span class="unit-pill open">Unit 32<span>Liberada</span></span>
+                  <span class="unit-pill lock">Unit 33<span>🔒 Em breve</span></span>
+                  <span style="font-size:0.74rem; color:var(--muted); flex:1; min-width:170px;">Liberados progressivamente pelo professor conforme sua evolução em aula.</span>
+                </div>
+              </div>
+
+              <div class="mk-grid-2">
+                <div class="mk-card hl-target" data-hl="4:1">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <h4 style="margin:0;">🧩 Lições VK (A1–B2+)</h4>
+                    <span class="badge badge-info">32 módulos BR</span>
+                  </div>
+                  <p class="mk-sub" style="margin-bottom:4px;">Ordem recomendada em cada módulo:</p>
+                  <div class="vk-flow">
+                    <span class="vk-step">1. Contexto</span>
+                    <span class="vk-step">2. Mapa Visual</span>
+                    <span class="vk-step alerta">3. Alerta BR</span>
+                    <span class="vk-step">4. Vocabulário</span>
+                    <span class="vk-step">5. 3 degraus</span>
+                    <span class="vk-step ot">6. Over to you</span>
+                  </div>
+                  <div style="font-size:0.72rem; color:var(--warn-text); background:var(--warn-bg); border:1px solid #eed27c; border-radius:9px; padding:6px 8px; margin-top:6px;">
+                    💾 O progresso das Lições VK fica salvo no <strong>próprio navegador/aparelho</strong> (se trocar de dispositivo, ele começa limpo).
+                  </div>
+                </div>
+
+                <div class="mk-card hl-target" data-hl="4:2">
+                  <h4>🖼️ Vocabulário &amp; Pronúncia</h4>
+                  <p class="mk-sub">Consulta visual e sonora para praticar no seu ritmo.</p>
+                  <div style="border:1px solid var(--border); background:#fafbfd; border-radius:11px; padding:10px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <div>
+                      <span class="lang-pill lang-en">EN</span> <span class="lang-pill lang-es">ES</span>
+                      <div style="font-weight:800; font-size:0.9rem; color:var(--primary); margin-top:4px;">airport / aeropuerto</div>
+                      <div style="font-size:0.72rem; color:var(--muted);">aeroporto • treino visual + áudio</div>
+                    </div>
+                    <button class="tts-btn" type="button" onclick="speakWord('airport','en-US')">🔊 Ouvir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== CENA 6: MATERIAIS & DIÁRIO ========== -->
+            <div class="scene-pane" data-scene="5">
+              <div class="drive-banner hl-target" data-hl="5:0">
+                <div>
+                  <span style="font-size:0.66rem; font-weight:800; letter-spacing:0.06em; color:var(--accent); text-transform:uppercase;">Destaque no topo de Materiais</span>
+                  <div style="font-size:0.96rem; font-weight:800;">📁 Minha Pasta Pessoal no Google Drive</div>
+                  <div style="font-size:0.74rem; color:#d7e3f7;">Reúne seus livros, anotações e arquivos individuais compartilhados.</div>
+                </div>
+                <button class="btn btn-accent btn-xs" type="button" onclick="tourToast('Abre sua pasta individual no Google Drive em nova aba.')">Abrir pasta ↗</button>
+              </div>
+
+              <div class="mk-grid-2" style="flex:1;">
+                <div class="mk-card hl-target" data-hl="5:1">
+                  <h4>📚 Biblioteca &amp; Livro Fixado</h4>
+                  <div style="border:1px solid #c7d8ee; background:#f5f9ff; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:0.75rem;">
+                    <span class="badge badge-info" style="margin-bottom:3px;">Meu livro fixado • Units 1–32</span><br>
+                    <strong>English Grammar in Use (Intermediate)</strong>
+                  </div>
+                  <div style="display:flex; gap:5px; flex-wrap:wrap; font-size:0.72rem;">
+                    <span class="badge badge-neutral">📚 Gramática</span>
+                    <span class="badge badge-neutral">💬 Conversação</span>
+                    <span class="badge badge-neutral">📖 Leitura</span>
+                  </div>
+                </div>
+
+                <div class="mk-card hl-target" data-hl="5:2">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <h4 style="margin:0;">📓 Meu Diário de Classe</h4>
+                    <span class="badge badge-ok">Presente ✓</span>
+                  </div>
+                  <div class="mk-grid-3" style="margin-bottom:8px;">
+                    <div class="grade-chip"><strong>9,0</strong><span>Leitura</span></div>
+                    <div class="grade-chip"><strong>8,5</strong><span>Fala &amp; Pron.</span></div>
+                    <div class="grade-chip"><strong>9,5</strong><span>Exerc./PDF</span></div>
+                  </div>
+                  <!-- Simple inline SVG evolution chart -->
+                  <svg viewBox="0 0 280 56" width="100%" height="52" aria-label="Gráfico ilustrativo de evolução">
+                    <rect x="0" y="0" width="280" height="56" rx="8" fill="#f6f9ff" stroke="#e2e8f5" />
+                    <polyline fill="none" stroke="#142c5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="18,40 70,34 122,28 174,23 226,18 262,14" />
+                    <circle cx="18" cy="40" r="3.5" fill="#142c5c" />
+                    <circle cx="70" cy="34" r="3.5" fill="#142c5c" />
+                    <circle cx="122" cy="28" r="3.5" fill="#142c5c" />
+                    <circle cx="174" cy="23" r="3.5" fill="#142c5c" />
+                    <circle cx="226" cy="18" r="3.5" fill="#142c5c" />
+                    <circle cx="262" cy="14" r="4.5" fill="#1b9973" />
+                    <text x="16" y="52" font-size="8" fill="#5d6a7e">Últimas 6 aulas avaliadas (exemplo)</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== CENA 7: AVALIAÇÕES & AGENDA ========== -->
+            <div class="scene-pane" data-scene="6">
+              <div class="mk-grid-2" style="flex:1;">
+                <div class="mk-card hl-target" data-hl="6:0" style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <h4 style="margin:0;">📋 Avaliações &amp; Checkpoints</h4>
+                    <span class="badge badge-warn">⏱ 120:00</span>
+                  </div>
+                  <p class="mk-sub" style="margin-bottom:0;">Checkpoint liberado a cada <strong>10 unidades</strong>.</p>
+                  <div style="background:#f5f9ff; border:1px solid #d1e0f5; border-radius:10px; padding:8px 10px; font-size:0.75rem;">
+                    <strong>Bloco atual: Units 21–30</strong><br>
+                    <span style="color:var(--muted);">• Envio automático ao zerar o relógio<br>• Respostas salvas a cada <strong>25 segundos</strong><br>• Redação com contador de palavras</span>
+                  </div>
+                  <span class="badge badge-ok" style="align-self:flex-start;">💾 Autosave ativo (25 s)</span>
+                </div>
+
+                <div class="mk-card" style="display:flex; flex-direction:column; gap:8px;">
+                  <h4 style="margin:0;">📅 Minha Agenda</h4>
+                  <div class="alert30-box hl-target" data-hl="6:1">
+                    <div>
+                      <strong>🔔 Alerta 30 min antes</strong><br>
+                      Sua aula começa às 19:00!
+                    </div>
+                    <button class="btn btn-xs btn-primary" type="button" onclick="tourToast('Abre a sala de aula diretamente pelo aviso!')">Entrar</button>
+                  </div>
+                  <div class="hl-target" data-hl="6:2" style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                    <div class="rule-tile"><strong>12 horas</strong>Aviso mínimo p/ reposição (1 h ou 2×30 min)</div>
+                    <div class="rule-tile"><strong>10 minutos</strong>Tolerância de atraso no início da aula</div>
+                    <div class="rule-tile"><strong>&gt; 30 dias</strong>Pausa longa libera o horário fixo</div>
+                    <div class="rule-tile"><strong>30 dias</strong>Aviso prévio p/ encerramento</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== CENA 8: FINANCEIRO, RECIBOS & SUPORTE ========== -->
+            <div class="scene-pane" data-scene="7">
+              <div class="mk-grid-2" style="flex:1;">
+                <div class="mk-card hl-target" data-hl="7:0" style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <h4 style="margin:0;">💰 Financeiro &amp; Recibos</h4>
+                    <span class="badge badge-vip">★VIP: isento</span>
+                  </div>
+                  <div style="border:1px solid #d1e0f5; background:#f5f9ff; border-radius:10px; padding:8px 10px; font-size:0.74rem; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <div><strong>Mensalidade • 1ª semana</strong><br><span style="color:var(--muted);">Chave PIX: exemplo@pix-ficticio</span></div>
+                    <button class="btn btn-xs btn-primary" type="button" onclick="copyDemoPix()">Copiar PIX</button>
+                  </div>
+                  <div style="border:1px solid var(--border); background:#fafbfd; border-radius:10px; padding:8px 10px; font-size:0.74rem; display:flex; justify-content:space-between; align-items:center;">
+                    <span><strong>📄 Recibo #0001</strong> — Pago</span>
+                    <button class="btn btn-xs" type="button" onclick="tourToast('Permite visualizar e imprimir seus recibos emitidos.')">Imprimir</button>
+                  </div>
+                  <div style="font-size:0.69rem; color:var(--muted);">* Contas de menores com gestão pelos responsáveis podem ter esta aba oculta.</div>
+                </div>
+
+                <div class="mk-card hl-target" data-hl="7:1" style="display:flex; flex-direction:column; gap:6px;">
+                  <h4 style="margin:0;">💬 Ajuda Rápida &amp; Suporte</h4>
+                  <div class="faq-item"><strong>Esqueci a senha ou não chegou link</strong>Use <em>Esqueci minha senha</em> e confira a pasta de Spam.</div>
+                  <div class="faq-item"><strong>Botão do menu apagado</strong>Normal em <em>Aguardando aprovação</em> ou <em>Placement liberado</em>.</div>
+                  <div class="faq-item"><strong>Sem som ou bloqueio de VPN</strong>Toque em <em>Ativar áudio</em> ou use o botão <em>Google Meet (reserva)</em>.</div>
+                  <div class="faq-item"><strong>Outro e-mail ou pausa</strong>Fale direto com o professor para atualizar com segurança.</div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /scene-canvas -->
+
+          <!-- End Overlay -->
+          <div id="endOverlay" class="end-overlay hidden">
+            <div class="end-card">
+              <div style="font-size:2rem; margin-bottom:6px;">🎉</div>
+              <h3>Tour concluído!</h3>
+              <p>Agora você já conhece os principais recursos da sua área do aluno na <strong>LK English Classes</strong>. Boas aulas!</p>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button id="btnReplayEnd" class="btn" type="button">↺ Rever do início</button>
+                <a class="btn btn-primary" href="./portal.html">Ir para o Portal →</a>
+                <a class="btn btn-ok" href="./sala.html">🎥 Sala de Aula</a>
+              </div>
+            </div>
+          </div>
+        </div><!-- /browser-frame -->
+      </div><!-- /stage-viewport -->
+
+      <!-- Subtitle / Caption Bar -->
+      <div id="captionBar" class="caption-bar">
+        <div class="caption-content">
+          <div id="captionTag" class="caption-tag">Cena 1 • Passo 1 de 4</div>
+          <div id="captionText" class="caption-text">Abra students.lkenglishclasses.com.br e clique em Entrar com seu e-mail e senha.</div>
+        </div>
+        <div class="caption-hint">Clique nos botões da tela para testar 👆</div>
+      </div>
+
+      <!-- Segmented Timeline & Controls -->
+      <div class="controls-wrap">
+        <div id="timelineRow" class="timeline-row" aria-label="Linha do tempo das 8 cenas"></div>
+        <div class="controls-bar">
+          <div class="ctrl-left">
+            <button id="btnPrev" class="btn btn-ghost-dark" type="button">← Anterior</button>
+            <button id="btnPlayPause" class="btn btn-accent" type="button">▶ Reproduzir</button>
+            <button id="btnNext" class="btn btn-ghost-dark" type="button">Próxima →</button>
+            <button id="btnRestart" class="btn btn-ghost-dark" type="button" title="Reiniciar tour (R)">↺</button>
+            <span id="timeReadout" class="time-readout">0:00 / 2:45</span>
+          </div>
+          <div class="ctrl-right">
+            <select id="speedSel" class="speed-sel" aria-label="Velocidade da reprodução">
+              <option value="1">1× normal</option>
+              <option value="1.25">1,25×</option>
+              <option value="1.5">1,5×</option>
+            </select>
+            <button id="btnCC" class="btn btn-ghost-dark is-active" type="button" title="Ligar/desligar legendas (C)">CC</button>
+            <button id="btnVoice" class="btn btn-ghost-dark" type="button" title="Ouvir narração em português">🔊 Voz</button>
+            <button id="btnFullscreen" class="btn btn-ghost-dark" type="button" title="Tela cheia (F)">⛶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter Cards -->
+    <div id="chaptersStrip" class="chapters-strip"></div>
+
+    <!-- Collapsible Script Panel -->
+    <section id="scriptPanel" class="script-panel hidden">
+      <h3 id="scriptHeading">Roteiro da Cena</h3>
+      <ul id="scriptList" class="script-list"></ul>
+    </section>
+
+    <div class="kb-hint">
+      Atalhos: <kbd>Espaço</kbd> pausar/reproduzir &nbsp;•&nbsp; <kbd>←</kbd> <kbd>→</kbd> trocar cena &nbsp;•&nbsp; <kbd>C</kbd> legendas &nbsp;•&nbsp; <kbd>R</kbd> reiniciar &nbsp;•&nbsp; <kbd>1</kbd>–<kbd>8</kbd> ir direto à cena &nbsp;•&nbsp; <kbd>F</kbd> tela cheia
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const SCENES = [
+        {
+          title: "Abertura e Login no Portal",
+          url: "/portal.html",
+          duration: 20,
+          desc: "Entrar, senha, autocadastro e menu móvel",
+          steps: [
+            { at: 0,    label: "Login no portal",    caption: "Abra students.lkenglishclasses.com.br no computador, tablet ou celular e entre com seu e-mail e senha." },
+            { at: 0.28, label: "Esqueci a senha",    caption: "Já era aluno(a) antes? Use o link enviado por e-mail ou clique em 'Esqueci minha senha' (confira também a pasta de Spam)." },
+            { at: 0.56, label: "Criar conta (2 et.)", caption: "Aluno(a) novo(a)? Clique em 'Primeiro acesso? Criar minha conta': Etapa 1 (Condições) e Etapa 2 (Dados, idioma e horários)." },
+            { at: 0.80, label: "Menu no celular",    caption: "No celular ou tablet, toque no botão Menu no topo para abrir Painel, Agenda, Sala de Aula, Exercícios e Materiais." }
+          ]
+        },
+        {
+          title: "Painel de Controle e Minha Conta",
+          url: "/portal.html",
+          duration: 22,
+          desc: "Status, Meus Idiomas, foto privada e termos",
+          steps: [
+            { at: 0,    label: "Status da matrícula", caption: "No topo do painel você vê o status da matrícula — de Aguardando aprovação e Placement liberado até Ativo ou Pausado." },
+            { at: 0.30, label: "Meus Idiomas",        caption: "O card Meus Idiomas exibe seus idiomas habilitados (EN e/ou ES), o selo de nível CEFR e as unidades liberadas." },
+            { at: 0.58, label: "Foto privada",        caption: "Em Minha Conta → Perfil, você pode adicionar uma foto (recorte quadrado automático). Ela é privada: só você e o professor veem." },
+            { at: 0.80, label: "Termos e PDF",        caption: "Na aba Verificações & Termos você consulta seu aceite registrado e pode imprimir ou salvar o comprovante em PDF." }
+          ]
+        },
+        {
+          title: "Placement Test (Nivelamento)",
+          url: "/nivelamento.html",
+          duration: 15,
+          desc: "Envio único e publicação do nível CEFR",
+          steps: [
+            { at: 0,    label: "Como fazer",          caption: "Quando seu status for Placement liberado, faça o teste de nivelamento (EN ou ES) com calma e sem tradutor." },
+            { at: 0.50, label: "Envio e resultado",   caption: "O envio é único para evitar reenvio acidental. Após a correção do professor, seu nível CEFR e gráfico por bloco aparecem no portal." }
+          ]
+        },
+        {
+          title: "Sala de Aula ao Vivo",
+          url: "/sala.html",
+          duration: 28,
+          desc: "Câmera, áudio móvel, US/UK e Meet reserva",
+          steps: [
+            { at: 0,    label: "Entrar na chamada",   caption: "No horário da aula, abra Sala de Aula, clique em Testar minha câmera e depois em Entrar na chamada permitindo câmera e microfone." },
+            { at: 0.24, label: "Áudio no celular",    caption: "Está sem som no celular ou tablet? Toque em 'Ativar áudio dos participantes' para liberar o áudio do navegador." },
+            { at: 0.48, label: "Pronúncia US / UK",   caption: "Durante a aula, o Quadro de Vocabulário mostra as palavras novas com botões US e UK para você ouvir a pronúncia agora mesmo!" },
+            { at: 0.72, label: "Voltar ao vivo",      caption: "Se você navegar por outro trecho dos slides ou do PDF, basta clicar em 'Voltar ao vivo' para sincronizar com o professor." },
+            { at: 0.86, label: "Meet reserva",        caption: "Se sua internet ou VPN da empresa bloquear o vídeo, clique em 'Abrir Google Meet (reserva)'. Para 2º e-mail, peça liberação antes." }
+          ]
+        },
+        {
+          title: "Estudos entre as Aulas",
+          url: "/licoes-vk.html",
+          duration: 22,
+          desc: "Exercícios (70%+), 32 Lições VK e Vocab",
+          steps: [
+            { at: 0,    label: "Homework (70%+)",     caption: "Em Exercícios / Homework (EN e ES), as unidades são liberadas aos poucos. Busque 70% ou mais — há 2ª tentativa se precisar." },
+            { at: 0.36, label: "32 Lições VK",        caption: "As 32 Lições VK foram feitas para brasileiros: Contexto → Mapa Visual → Alerta BR → Vocabulário → 3 degraus → Over to you. Progresso salvo neste navegador." },
+            { at: 0.74, label: "Vocab & Pronúncia",   caption: "No módulo Vocabulário & Pronúncia você treina palavras visuais bilíngues e áudio no seu próprio ritmo entre as aulas." }
+          ]
+        },
+        {
+          title: "Biblioteca de Materiais e Diário",
+          url: "/materiais.html",
+          duration: 20,
+          desc: "Pasta Drive, livro fixado e 3 notas",
+          steps: [
+            { at: 0,    label: "Pasta no Drive",      caption: "No topo de Materiais aparece sua Pasta Pessoal no Google Drive com os livros, anotações e arquivos individuais." },
+            { at: 0.35, label: "Livro e biblioteca",  caption: "Logo abaixo ficam seu Livro de Gramática fixado e a biblioteca filtrada para o seu nível (Gramática, Conversação e Leitura)." },
+            { at: 0.65, label: "Meu Diário (3 notas)", caption: "Em Meu Diário você acompanha presença, resumo, dever de casa, evolução e as 3 notas: Leitura, Fala & Pronúncia e Exercícios/PDF." }
+          ]
+        },
+        {
+          title: "Avaliações e Agenda",
+          url: "/agenda.html",
+          duration: 22,
+          desc: "Provas (120 min / 25 s), Alerta 30 min e regras",
+          steps: [
+            { at: 0,    label: "Avaliações e provas", caption: "A cada 10 unidades há um Checkpoint em Avaliações: cronômetro de 120 min, autosave a cada 25 s e contador de palavras na redação." },
+            { at: 0.40, label: "Alerta 30 min antes", caption: "Em Agenda você pode ativar o Alerta 30 min antes: com a aba aberta, um pop-up e notificação avisam a hora da aula com atalho direto." },
+            { at: 0.70, label: "Regras combinadas",   caption: "Lembre-se das regras: 12 h de aviso p/ reposição, 10 min de tolerância de atraso e 30 dias para pausa longa ou aviso prévio." }
+          ]
+        },
+        {
+          title: "Financeiro, Recibos e Suporte",
+          url: "/financeiro.html",
+          duration: 16,
+          desc: "PIX copia-e-cola, recibos, VIP e FAQ",
+          steps: [
+            { at: 0,    label: "PIX e Recibos",       caption: "Em Financeiro (quando disponível na conta), você acompanha mensalidades, copia a chave PIX e imprime seus Recibos Emitidos. Alunos VIP são isentos." },
+            { at: 0.52, label: "Ajuda rápida",        caption: "Esqueceu a senha? Confira o Spam. Botão apagado? Aguarde aprovação. Em qualquer dúvida ou troca de e-mail, fale direto com o professor!" }
+          ]
+        }
+      ];
+
+      const TOTAL_SEC = SCENES.reduce((acc, s) => acc + s.duration, 0);
+      const $ = (id) => document.getElementById(id);
+
+      let sceneIdx = 0;
+      let elapsedInScene = 0;
+      let playing = false;
+      let speed = 1;
+      let lastTick = 0;
+      let rafId = null;
+      let currentStepIdx = -1;
+      let captionsOn = true;
+      let voiceOn = false;
+      let isMobilePreview = false;
+
+      // Build timeline segments & chapter cards
+      const timelineRow = $("timelineRow");
+      const chaptersStrip = $("chaptersStrip");
+      SCENES.forEach((sc, i) => {
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "seg-btn";
+        seg.title = `${i + 1}. ${sc.title} (${sc.duration}s)`;
+        seg.setAttribute("aria-label", `Ir para cena ${i + 1}: ${sc.title}`);
+        seg.innerHTML = `<span class="seg-fill"></span>`;
+        seg.addEventListener("click", () => goToScene(i, true));
+        timelineRow.appendChild(seg);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "chap-card";
+        card.innerHTML = `<div class="chap-top"><span>CENA ${i + 1}</span><span>${sc.duration} s</span></div><div class="chap-name">${sc.title}</div><div class="chap-desc">${sc.desc}</div>`;
+        card.addEventListener("click", () => {
+          goToScene(i, true);
+          $("playerCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        chaptersStrip.appendChild(card);
+      });
+
+      const segBtns = Array.from(timelineRow.querySelectorAll(".seg-btn"));
+      const segFills = segBtns.map((b) => b.querySelector(".seg-fill"));
+      const chapCards = Array.from(chaptersStrip.querySelectorAll(".chap-card"));
+      const scenePanes = Array.from(document.querySelectorAll(".scene-pane"));
+
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      }
+
+      function globalElapsed() {
+        let sum = elapsedInScene;
+        for (let i = 0; i < sceneIdx; i++) sum += SCENES[i].duration;
+        return sum;
+      }
+
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 2900);
+      }
+      window.tourToast = showToast;
+
+      window.salaDemoMsg = function (msg) {
+        const box = $("salaToast");
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove("hidden");
+        clearTimeout(window.salaDemoMsg._t);
+        window.salaDemoMsg._t = setTimeout(() => box.classList.add("hidden"), 3200);
+      };
+
+      window.pickQOpt = function (el) {
+        el.parentElement.querySelectorAll(".q-opt").forEach((o) => o.classList.remove("selected"));
+        el.classList.add("selected");
+        showToast("Alternativa selecionada (exemplo ilustrativo).");
+      };
+
+      window.copyDemoPix = function () {
+        const fake = "exemplo@pix-ficticio";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fake).then(
+            () => showToast("Chave PIX fictícia copiada para teste!"),
+            () => showToast("Demo: no portal real copia sua chave PIX.")
+          );
+        } else {
+          showToast("Demo: no portal real copia sua chave PIX.");
+        }
+      };
+
+      window.speakWord = function (word, lang) {
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(word);
+            u.lang = lang;
+            u.rate = 0.92;
+            window.speechSynthesis.speak(u);
+            salaDemoMsg(`Pronunciando "${word}" (${lang === "en-GB" ? "UK" : "US"})`);
+            return;
+          } catch {}
+        }
+        salaDemoMsg(`Áudio "${word}" (${lang === "en-GB" ? "UK" : "US"}) — navegador sem TTS`);
+      };
+
+      function speakCaption(text) {
+        if (!voiceOn || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "pt-BR";
+          u.rate = Math.min(1.3, 1.0 * speed);
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      function stopVoice() {
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+      }
+
+      // Scene 2 internal tab switcher
+      function setS2Tab(tabName) {
+        document.querySelectorAll("[data-s2tab]").forEach((b) => b.classList.toggle("active", b.dataset.s2tab === tabName));
+        $("s2TabDash").classList.toggle("hidden", tabName !== "dash");
+        $("s2TabPerfil").classList.toggle("hidden", tabName !== "perfil");
+        $("s2TabTermos").classList.toggle("hidden", tabName !== "termos");
+      }
+      document.querySelectorAll("[data-s2tab]").forEach((b) => b.addEventListener("click", () => setS2Tab(b.dataset.s2tab)));
+
+      // Scene 1 mobile drawer toggle
+      $("btnS1Drawer").addEventListener("click", () => {
+        $("s1Drawer").classList.toggle("hidden");
+      });
+
+      function updateScriptPanel() {
+        const sc = SCENES[sceneIdx];
+        $("scriptHeading").textContent = `Roteiro — Cena ${sceneIdx + 1}: ${sc.title}`;
+        const ul = $("scriptList");
+        ul.innerHTML = sc.steps.map((st, idx) =>
+          `<li class="${idx === currentStepIdx ? "current" : ""}" data-jump-step="${idx}"><strong>${st.label}:</strong> ${st.caption}</li>`
+        ).join("");
+      }
+      $("scriptList").addEventListener("click", (e) => {
+        const li = e.target.closest("[data-jump-step]");
+        if (!li) return;
+        const idx = Number(li.dataset.jumpStep);
+        const sc = SCENES[sceneIdx];
+        elapsedInScene = Math.min(sc.duration - 0.1, sc.steps[idx].at * sc.duration + 0.05);
+        syncUI(true);
+      });
+
+      function syncStepHighlight(forceSpeak) {
+        const sc = SCENES[sceneIdx];
+        const frac = Math.min(1, Math.max(0, elapsedInScene / sc.duration));
+        let stepIdx = 0;
+        for (let i = 0; i < sc.steps.length; i++) {
+          if (frac >= sc.steps[i].at) stepIdx = i;
+        }
+        const changed = stepIdx !== currentStepIdx;
+        currentStepIdx = stepIdx;
+        const step = sc.steps[stepIdx];
+
+        $("stepNum").textContent = String(stepIdx + 1);
+        $("stepLabel").textContent = step.label;
+        $("captionTag").textContent = `Cena ${sceneIdx + 1} • Passo ${stepIdx + 1} de ${sc.steps.length} — ${step.label}`;
+        $("captionText").textContent = step.caption;
+
+        // Clear and light matching hl-targets inside active scene
+        const activePane = scenePanes[sceneIdx];
+        activePane.querySelectorAll(".hl-target").forEach((el) => {
+          const tags = (el.dataset.hl || "").split(",").map((x) => x.trim());
+          el.classList.toggle("is-lit", tags.includes(`${sceneIdx}:${stepIdx}`));
+        });
+
+        // Auto-switch Scene 1 drawer and Scene 2 sub-tabs to match narration
+        if (changed) {
+          if (sceneIdx === 0) {
+            $("s1Drawer").classList.toggle("hidden", stepIdx !== 3);
+          }
+          if (sceneIdx === 1) {
+            if (stepIdx <= 1) setS2Tab("dash");
+            else if (stepIdx === 2) setS2Tab("perfil");
+            else setS2Tab("termos");
+          }
+          updateScriptPanel();
+          if (playing || forceSpeak) speakCaption(step.caption);
+        }
+      }
+
+      function syncUI(forceSpeak = false) {
+        const sc = SCENES[sceneIdx];
+        $("topSceneChip").textContent = `Cena ${sceneIdx + 1} de ${SCENES.length}`;
+        $("stageKicker").textContent = `Cena ${sceneIdx + 1} • ${sc.duration} s`;
+        $("stageTitle").textContent = sc.title;
+        $("urlBar").innerHTML = `https://<strong>students.lkenglishclasses.com.br</strong>${sc.url}`;
+
+        scenePanes.forEach((p, idx) => p.classList.toggle("active", idx === sceneIdx));
+        chapCards.forEach((c, idx) => c.classList.toggle("active", idx === sceneIdx));
+
+        segBtns.forEach((b, idx) => {
+          b.classList.toggle("is-done", idx < sceneIdx);
+          if (idx < sceneIdx) segFills[idx].style.width = "100%";
+          else if (idx > sceneIdx) segFills[idx].style.width = "0%";
+          else segFills[idx].style.width = `${Math.min(100, (elapsedInScene / sc.duration) * 100)}%`;
+        });
+
+        $("timeReadout").textContent = `${fmtTime(globalElapsed())} / ${fmtTime(TOTAL_SEC)}`;
+        $("btnPrev").disabled = sceneIdx === 0 && elapsedInScene < 0.5;
+        $("btnPlayPause").textContent = playing ? "⏸ Pausar" : "▶ Reproduzir";
+        $("btnDeviceToggle").classList.toggle("hidden", sceneIdx !== 0);
+        syncStepHighlight(forceSpeak);
+      }
+
+      function goToScene(idx, keepPlayState = false) {
+        sceneIdx = Math.max(0, Math.min(SCENES.length - 1, idx));
+        elapsedInScene = 0;
+        currentStepIdx = -1;
+        $("endOverlay").classList.add("hidden");
+        if (sceneIdx !== 0 && isMobilePreview) {
+          isMobilePreview = false;
+          applyDeviceMode();
+        }
+        if (!keepPlayState) pause();
+        else if (playing) lastTick = performance.now();
+        syncUI(false);
+      }
+
+      function applyDeviceMode() {
+        $("browserFrame").classList.toggle("is-mobile", isMobilePreview);
+        $("s1Grid").classList.toggle("is-single", isMobilePreview);
+        $("btnDeviceToggle").textContent = isMobilePreview ? "💻 Ver no computador" : "📱 Ver no celular";
+        $("btnDeviceToggle").classList.toggle("is-active", isMobilePreview);
+      }
+      $("btnDeviceToggle").addEventListener("click", () => {
+        isMobilePreview = !isMobilePreview;
+        applyDeviceMode();
+      });
+
+      function tick(now) {
+        if (!playing) return;
+        const dt = ((now - lastTick) / 1000) * speed;
+        lastTick = now;
+        elapsedInScene += dt;
+        const sc = SCENES[sceneIdx];
+        if (elapsedInScene >= sc.duration) {
+          if (sceneIdx < SCENES.length - 1) {
+            sceneIdx++;
+            elapsedInScene = 0;
+            currentStepIdx = -1;
+            if (sceneIdx !== 0 && isMobilePreview) {
+              isMobilePreview = false;
+              applyDeviceMode();
+            }
+          } else {
+            elapsedInScene = sc.duration;
+            pause();
+            syncUI(false);
+            $("endOverlay").classList.remove("hidden");
+            return;
+          }
+        }
+        syncUI(false);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function play() {
+        if (playing) return;
+        if (!$("endOverlay").classList.contains("hidden")) {
+          goToScene(0, false);
+        }
+        playing = true;
+        lastTick = performance.now();
+        $("btnPlayPause").textContent = "⏸ Pausar";
+        if (currentStepIdx >= 0) speakCaption(SCENES[sceneIdx].steps[currentStepIdx].caption);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function pause() {
+        playing = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        stopVoice();
+        $("btnPlayPause").textContent = "▶ Reproduzir";
+      }
+
+      $("btnPlayPause").addEventListener("click", () => (playing ? pause() : play()));
+      $("btnPrev").addEventListener("click", () => {
+        if (elapsedInScene > 2.5) {
+          elapsedInScene = 0;
+          currentStepIdx = -1;
+          syncUI(true);
+        } else {
+          goToScene(Math.max(0, sceneIdx - 1), playing);
+        }
+      });
+      $("btnNext").addEventListener("click", () => {
+        if (sceneIdx < SCENES.length - 1) goToScene(sceneIdx + 1, playing);
+        else { pause(); elapsedInScene = SCENES[sceneIdx].duration; syncUI(false); $("endOverlay").classList.remove("hidden"); }
+      });
+      $("btnRestart").addEventListener("click", () => { goToScene(0, false); play(); });
+      $("btnReplayEnd").addEventListener("click", () => { goToScene(0, false); play(); });
+
+      $("speedSel").addEventListener("change", (e) => {
+        speed = parseFloat(e.target.value) || 1;
+        showToast(`Velocidade: ${speed}×`);
+      });
+
+      $("btnCC").addEventListener("click", () => {
+        captionsOn = !captionsOn;
+        $("captionBar").classList.toggle("hidden", !captionsOn);
+        $("btnCC").classList.toggle("is-active", captionsOn);
+      });
+
+      $("btnVoice").addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) {
+          showToast("Seu navegador não oferece leitura de voz.");
+          return;
+        }
+        voiceOn = !voiceOn;
+        $("btnVoice").classList.toggle("is-active", voiceOn);
+        $("btnVoice").textContent = voiceOn ? "🔊 Voz ON" : "🔊 Voz";
+        if (voiceOn) {
+          showToast("Narração em voz ativada.");
+          speakCaption(SCENES[sceneIdx].steps[Math.max(0, currentStepIdx)].caption);
+        } else {
+          stopVoice();
+        }
+      });
+
+      $("btnToggleScript").addEventListener("click", () => {
+        $("scriptPanel").classList.toggle("hidden");
+        if (!$("scriptPanel").classList.contains("hidden")) {
+          updateScriptPanel();
+          $("scriptPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      $("btnFullscreen").addEventListener("click", () => {
+        const el = $("playerCard");
+        if (!document.fullscreenElement) {
+          if (el.requestFullscreen) el.requestFullscreen().catch(() => showToast("Tela cheia não permitida neste navegador."));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      // Touch swipe navigation on mobile/tablet
+      let touchStartX = null;
+      const sv = $("stageViewport");
+      sv.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      sv.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 60) {
+          if (dx < 0 && sceneIdx < SCENES.length - 1) goToScene(sceneIdx + 1, playing);
+          else if (dx > 0 && sceneIdx > 0) goToScene(sceneIdx - 1, playing);
+        }
+      }, { passive: true });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", (e) => {
+        if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+        if (e.code === "Space") { e.preventDefault(); playing ? pause() : play(); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); $("btnNext").click(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); $("btnPrev").click(); }
+        else if (e.key.toLowerCase() === "r") { goToScene(0, false); play(); }
+        else if (e.key.toLowerCase() === "c") { $("btnCC").click(); }
+        else if (e.key.toLowerCase() === "f") { $("btnFullscreen").click(); }
+        else if (/^[1-8]$/.test(e.key)) { goToScene(Number(e.key) - 1, playing); }
+      });
+
+      // Init
+      syncUI(false);
+    })();
+  </script>
+</body>
+</html>
