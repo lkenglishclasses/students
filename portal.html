@@ -789,6 +789,44 @@
       justify-content: flex-end;
     }
 
+    .md-subbox {
+      background: #f8fafd;
+      border: 1px solid #d9e3f2;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin: 10px 0 14px;
+    }
+    .md-grid-3 { display: grid; grid-template-columns: 1.15fr 0.75fr 0.75fr; gap: 10px; }
+    .md-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .md-mat-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      background: #fff;
+      margin-top: 8px;
+    }
+    .md-mat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid #edf0f5;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .md-mat-item:hover { background: #f6f9ff; }
+    .md-mat-item.is-disabled { background: #f6f7fa; opacity: 0.9; cursor: default; }
+    .md-mat-item input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
+    @media (max-width: 640px) {
+      .md-grid-3, .md-grid-2 { grid-template-columns: 1fr; gap: 8px; }
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -1599,6 +1637,102 @@
           <div id="mdLangsGroup" class="lang-enable-grid"></div>
           <div id="mdLangsSummary" class="lang-summary-list"></div>
 
+          <div class="md-subbox" id="mdLevelBookSection">
+            <h3 style="color:var(--primary); margin-bottom:3px; font-size:0.98rem;">Nível, Livro e Materiais (manual — sem depender de nivelamento)</h3>
+            <p class="card-sub" style="margin-bottom:10px; font-size:0.8rem;">Fixe aqui o nível CEFR, o livro de gramática, a faixa de Units e a pasta pessoal no Drive. Vale na hora em <code>materiais.html</code>, no Portal e no Diário.</p>
+
+            <div id="mdEnLevelWrap">
+              <div class="md-grid-3" style="margin-bottom:10px;">
+                <div>
+                  <label class="fl" for="mdEnCefr">Nível CEFR (Inglês)</label>
+                  <select id="mdEnCefr" class="input">
+                    <option value="">— Sem nível —</option>
+                    <option value="A1">A1 — Beginner</option>
+                    <option value="A2">A2 — Elementary</option>
+                    <option value="B1">B1 — Intermediate</option>
+                    <option value="B2">B2 — Upper Intermediate</option>
+                    <option value="C1">C1 — Advanced</option>
+                    <option value="C2">C2 — Mastery</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="fl" for="mdEnStart">Unit inicial (EN)</label>
+                  <input id="mdEnStart" class="input" type="number" min="1" max="145" placeholder="Ex.: 1" />
+                </div>
+                <div>
+                  <label class="fl" for="mdEnMax">Unit máx. / atual</label>
+                  <input id="mdEnMax" class="input" type="number" min="1" max="145" placeholder="Ex.: 32" />
+                </div>
+              </div>
+
+              <div class="md-grid-2" style="margin-bottom:10px;">
+                <div>
+                  <label class="fl" for="mdEnBook">Livro de Gramática (EN)</label>
+                  <select id="mdEnBook" class="input">
+                    <option value="">— Padrão / Não definido —</option>
+                    <option value="Essential Grammar in Use (4th Ed.)">Essential Grammar in Use (4th Ed. — A1–A2)</option>
+                    <option value="English Grammar in Use (Intermediate)">English Grammar in Use (Intermediate — B1–B2)</option>
+                    <option value="Advanced Grammar in Use">Advanced Grammar in Use (C1–C2)</option>
+                    <option value="__CUSTOM__">Outro livro (digitar abaixo)</option>
+                  </select>
+                  <input id="mdEnBookCustom" class="input hidden" type="text" maxlength="120" style="margin-top:6px;" placeholder="Digite o nome do livro..." />
+                </div>
+                <div>
+                  <label class="fl" for="mdEnBookUrl">Link do Livro (PDF/Drive, opcional)</label>
+                  <input id="mdEnBookUrl" class="input" type="url" placeholder="https://drive.google.com/..." />
+                </div>
+              </div>
+            </div>
+
+            <div id="mdEsLevelWrap" class="hidden" style="border-top:1px dashed #cbd5e1; padding-top:10px; margin-bottom:10px;">
+              <div class="md-grid-3">
+                <div>
+                  <label class="fl" for="mdEsCefr">Nível CEFR (Espanhol)</label>
+                  <select id="mdEsCefr" class="input">
+                    <option value="">— Sem nível —</option>
+                    <option value="A1">A1 — Principiante</option>
+                    <option value="A2">A2 — Básico</option>
+                    <option value="B1">B1 — Intermedio</option>
+                    <option value="B2">B2 — Intermedio Alto</option>
+                    <option value="C1">C1 — Avanzado</option>
+                    <option value="C2">C2 — Maestría</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="fl" for="mdEsStart">Unidad inicial (ES)</label>
+                  <input id="mdEsStart" class="input" type="number" min="1" max="145" placeholder="Ex.: 1" />
+                </div>
+                <div>
+                  <label class="fl" for="mdEsMax">Unidad máx. / atual</label>
+                  <input id="mdEsMax" class="input" type="number" min="1" max="145" placeholder="Ex.: 10" />
+                </div>
+              </div>
+            </div>
+
+            <div class="md-grid-2" style="border-top:1px dashed #cbd5e1; padding-top:10px; margin-bottom:10px;">
+              <div>
+                <label class="fl" for="mdDriveFolderUrl">Pasta pessoal no Google Drive (opcional)</label>
+                <input id="mdDriveFolderUrl" class="input" type="url" placeholder="https://drive.google.com/drive/folders/..." />
+              </div>
+              <div>
+                <label class="fl" for="mdDriveFolderNote">Obs. da pasta p/ o aluno (opcional)</label>
+                <input id="mdDriveFolderNote" class="input" type="text" maxlength="160" placeholder="Ex.: Essential Grammar + anotações" />
+              </div>
+            </div>
+
+            <div style="border-top:1px dashed #cbd5e1; padding-top:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px;">
+                <label class="fl" for="mdMatSearch" style="margin:0;">Materiais da Biblioteca para este aluno</label>
+                <span id="mdMatSummaryBadge" class="badge badge-neutral">0 liberados</span>
+              </div>
+              <input id="mdMatSearch" class="input" type="search" style="padding:7px 10px; font-size:0.82rem;" placeholder="Filtrar materiais por título, série ou categoria..." />
+              <div id="mdMatList" class="md-mat-list">
+                <span style="color:var(--muted); font-size:0.82rem;">Carregando materiais...</span>
+              </div>
+              <p style="font-size:0.74rem; color:var(--muted); margin-top:5px;">Itens do nível CEFR escolhido e de <em>Todos os níveis</em> já ficam liberados automaticamente. Marque outros materiais para fixar individualmente para este aluno.</p>
+            </div>
+          </div>
+
           <h3 style="color:var(--primary); margin:16px 0 10px;">Status da conta (controle do professor)</h3>
           <div class="field-row">
             <div class="field">
@@ -1823,6 +1957,104 @@
     let allStudents = [];
     let teacherBillingMap = {};
     let teacherAccessMap = {};
+    let teacherMaterials = [];
+    let mdPinnedMatIds = new Set();
+    let mdInitialPinnedMatIds = new Set();
+    const EN_GRAMMAR_BOOKS = [
+      "Essential Grammar in Use (4th Ed.)",
+      "English Grammar in Use (Intermediate)",
+      "Advanced Grammar in Use"
+    ];
+    function safeHttpUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch {
+        return "";
+      }
+    }
+    function buildViewerKeysPt(published, accessScope, allowedLevels, allowedUids) {
+      if (!published) return [];
+      if (accessScope === "all") return ["all"];
+      const uids = Array.from(new Set((Array.isArray(allowedUids) ? allowedUids : []).filter(Boolean)));
+      if (accessScope === "selected") return uids.map((u) => `uid:${u}`);
+      const lvls = Array.from(new Set((Array.isArray(allowedLevels) ? allowedLevels : []).filter(Boolean)));
+      return Array.from(new Set([...lvls.map((l) => `lvl:${l}`), ...uids.map((u) => `uid:${u}`)]));
+    }
+    function syncMdBookCustomUi() {
+      const isCustom = $("mdEnBook").value === "__CUSTOM__";
+      $("mdEnBookCustom").classList.toggle("hidden", !isCustom);
+    }
+    function syncMdLangSections() {
+      const checked = Array.from(document.querySelectorAll('input[name="mdLang"]:checked')).map((el) => el.value);
+      $("mdEnLevelWrap").classList.toggle("hidden", !checked.includes("en"));
+      $("mdEsLevelWrap").classList.toggle("hidden", !checked.includes("es"));
+    }
+    function renderMdMaterialsList() {
+      const listEl = $("mdMatList");
+      const badgeEl = $("mdMatSummaryBadge");
+      if (!listEl) return;
+      if (!teacherMaterials.length) {
+        listEl.innerHTML = `<span style="color:var(--muted); font-size:0.81rem;">Nenhum material cadastrado em <em>Gerenciar Materiais</em> ainda.</span>`;
+        if (badgeEl) badgeEl.textContent = "0 cadastrados";
+        return;
+      }
+      const curEnCefr = $("mdEnCefr").value;
+      const q = ($("mdMatSearch").value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      const catLabel = { grammar: "Gramática", conversation: "Conversação", reading: "Leitura" };
+
+      let visibleCount = 0;
+      let pinnedCount = 0;
+      const itemsHtml = [];
+
+      teacherMaterials.forEach((m) => {
+        const scope = m.accessScope || "level";
+        const lvls = Array.isArray(m.allowedLevels) ? m.allowedLevels : [];
+        const isPub = Boolean(m.published);
+        const byAll = isPub && scope === "all";
+        const byLvl = isPub && scope === "level" && curEnCefr && lvls.includes(curEnCefr);
+        const isPinned = mdPinnedMatIds.has(m.id);
+        if (isPub && (byAll || byLvl || isPinned)) visibleCount++;
+        if (isPinned) pinnedCount++;
+
+        if (q) {
+          const hay = `${m.title || ""} ${m.series || ""} ${m.topic || ""} ${catLabel[m.category] || ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+
+        const autoLocked = byAll || byLvl;
+        const checkedAttr = (autoLocked || isPinned) ? "checked" : "";
+        const disabledAttr = autoLocked ? "disabled" : "";
+        let tagHtml = "";
+        if (!isPub) tagHtml = `<span class="badge badge-neutral" style="font-size:0.67rem; padding:1px 6px;">Rascunho</span>`;
+        else if (byAll) tagHtml = `<span class="badge badge-placement" style="font-size:0.67rem; padding:1px 6px;">Todos os níveis</span>`;
+        else if (byLvl) tagHtml = `<span class="badge badge-active" style="font-size:0.67rem; padding:1px 6px;">Via nível ${escapeHtml(curEnCefr)}</span>`;
+        else if (isPinned) tagHtml = `<span class="badge badge-paused" style="font-size:0.67rem; padding:1px 6px;">Fixado p/ este aluno</span>`;
+        else if (scope === "level" && lvls.length) tagHtml = `<span class="badge badge-neutral" style="font-size:0.67rem; padding:1px 6px;">${escapeHtml(lvls.join(", "))}</span>`;
+        else tagHtml = `<span class="badge badge-neutral" style="font-size:0.67rem; padding:1px 6px;">Individual</span>`;
+
+        itemsHtml.push(`
+          <label class="md-mat-item ${autoLocked ? "is-disabled" : ""}">
+            <input type="checkbox" data-md-mat="${escapeHtml(m.id)}" ${checkedAttr} ${disabledAttr} />
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
+                <strong style="color:var(--text);">${escapeHtml(m.title || "Sem título")}</strong>
+                ${tagHtml}
+              </div>
+              <div style="font-size:0.73rem; color:var(--muted);">
+                ${escapeHtml(catLabel[m.category] || m.category || "")}${m.series ? " · " + escapeHtml(m.series) : ""}${m.format ? " · " + escapeHtml(m.format) : ""}
+              </div>
+            </div>
+          </label>`);
+      });
+
+      listEl.innerHTML = itemsHtml.length
+        ? itemsHtml.join("")
+        : `<span style="color:var(--muted); font-size:0.81rem;">Nenhum material corresponde à busca.</span>`;
+      if (badgeEl) badgeEl.textContent = `${visibleCount} liberado(s) · ${pinnedCount} fixado(s)`;
+    }
     let selectedStudentUid = null;
     let isSelfSignup = false;
     let isRegistering = false;
@@ -2736,13 +2968,18 @@
           if (metaL.placementHref) {
             acts.push(`<a class="btn btn-sm" href="${metaL.placementHref}">Placement Test</a>`);
           }
+          const displayBook = (code === "en" && acc.enGrammarBook) ? String(acc.enGrammarBook).trim() : metaL.book;
+          const bookHref = code === "en" ? safeHttpUrl(acc.enGrammarBookUrl || "") : "";
+          if (bookHref) {
+            acts.unshift(`<a class="btn btn-sm" href="${escapeHtml(bookHref)}" target="_blank" rel="noopener noreferrer">Abrir livro ↗</a>`);
+          }
           return `
             <div class="lang-card">
               <div class="lang-card-head">
                 ${langPillHtml(code, true)}
                 ${cefrBadgeHtml}
               </div>
-              <div class="lang-card-meta"><strong>${escapeHtml(metaL.book)}</strong><br>${unitsTxt}</div>
+              <div class="lang-card-meta"><strong>${escapeHtml(displayBook)}</strong><br>${unitsTxt}</div>
               ${acts.length ? `<div class="lang-card-actions">${acts.join("")}</div>` : ""}
             </div>
           `;
@@ -2982,15 +3219,22 @@
     async function loadAllStudents() {
       $("tcTableBody").innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Carregando alunos...</td></tr>`;
       try {
-        const [snap, bpSnap, accSnap] = await Promise.all([
+        const [snap, bpSnap, accSnap, matSnap] = await Promise.all([
           getDocs(collection(db, "profiles")),
           getDocs(collection(db, "billingProfiles")).catch(() => null),
-          getDocs(collection(db, "studentAccess")).catch(() => null)
+          getDocs(collection(db, "studentAccess")).catch(() => null),
+          getDocs(collection(db, "materials")).catch(() => null)
         ]);
         teacherBillingMap = {};
         if (bpSnap) bpSnap.forEach((d) => { teacherBillingMap[d.id] = d.data(); });
         teacherAccessMap = {};
         if (accSnap) accSnap.forEach((d) => { teacherAccessMap[d.id] = d.data(); });
+        teacherMaterials = [];
+        if (matSnap) {
+          teacherMaterials = matSnap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (Number(a.order ?? 999) - Number(b.order ?? 999)) || String(a.title || "").localeCompare(String(b.title || ""), "pt-BR"));
+        }
         const orderRank = { pending: 0, placement: 1, active: 2, paused: 3, inactive: 4 };
         allStudents = snap.docs
           .map((d) => ({ uid: d.id, ...d.data() }))
@@ -3035,7 +3279,8 @@
           return false;
         }
         if (!q) return true;
-        return `${s.firstName || ""} ${s.lastName || ""} ${s.email || ""}`.toLowerCase().includes(q);
+        const sa = teacherAccessMap[s.uid] || {};
+        return `${s.firstName || ""} ${s.lastName || ""} ${s.email || ""} ${sa.cefrLevel || ""} ${sa.enGrammarBook || ""}`.toLowerCase().includes(q);
       });
 
       if (!filtered.length) {
@@ -3054,14 +3299,22 @@
         const vipBadge = teacherBillingMap[s.uid]?.isVip
           ? ` <span class="badge badge-vip" style="margin-left:4px;">★VIP</span>`
           : "";
-        const stuLangs = resolveStudentLanguages(teacherAccessMap[s.uid]);
+        const stuAcc = teacherAccessMap[s.uid] || {};
+        const stuLangs = resolveStudentLanguages(stuAcc);
         const langBadges = stuLangs.map((c) => langPillHtml(c, false)).join(" ");
+        const enCefr = CEFR_NAMES[stuAcc.cefrLevel] ? stuAcc.cefrLevel : "";
+        const cefrTag = enCefr
+          ? ` <span class="cefr-pill cefr-${enCefr}" style="font-size:0.68rem; padding:1px 6px; margin-left:2px;">${enCefr}</span>`
+          : "";
+        const bookLine = stuAcc.enGrammarBook
+          ? `<br><span style="color:var(--primary);font-size:0.74rem;font-weight:600;">📚 ${escapeHtml(stuAcc.enGrammarBook)}${stuAcc.startUnit ? ` · U${escapeHtml(stuAcc.startUnit)}–${escapeHtml(stuAcc.maxUnitAllowed || stuAcc.startUnit)}` : ""}</span>`
+          : "";
         const quickBtn = st === "pending"
           ? `<button class="btn btn-sm btn-primary" data-approve-placement="${escapeHtml(s.uid)}" type="button">Liberar Teste</button>`
           : "";
         return `
           <tr>
-            <td><strong>${escapeHtml(s.firstName)} ${escapeHtml(s.lastName)}</strong> ${langBadges}${vipBadge}<br><span style="color:var(--muted);font-size:0.82rem;">${escapeHtml(s.email)}</span></td>
+            <td><strong>${escapeHtml(s.firstName)} ${escapeHtml(s.lastName)}</strong> ${langBadges}${cefrTag}${vipBadge}<br><span style="color:var(--muted);font-size:0.82rem;">${escapeHtml(s.email)}</span>${bookLine}</td>
             <td>${phoneHtml}</td>
             <td>${escapeHtml(s.paymentPlan || "—")}<br><span style="color:var(--muted);font-size:0.82rem;">${s.classesPerWeek ? `${s.classesPerWeek}x/sem.` : "—"}</span></td>
             <td><span class="badge ${meta.cls}">${meta.label}</span></td>
@@ -3192,14 +3445,53 @@
           const stU = acc?.[l.startKey];
           const mxU = acc?.[l.maxKey] || stU;
           const cf = acc?.[l.cefrKey] || "";
-          const progressTxt = stU
-            ? `${l.unitPlural} ${escapeHtml(stU)}–${escapeHtml(mxU)}${cf ? ` • ${escapeHtml(cf)}` : ""}`
-            : (l.status === "soon" ? "Módulo em preparação" : "Sem nivelamento publicado");
+          const customBook = (l.code === "en" && acc?.enGrammarBook) ? String(acc.enGrammarBook).trim() : "";
+          const progParts = [];
+          if (stU) progParts.push(`${l.unitPlural} ${escapeHtml(stU)}–${escapeHtml(mxU)}`);
+          if (cf) progParts.push(escapeHtml(cf));
+          if (customBook) progParts.push(escapeHtml(customBook));
+          const progressTxt = progParts.length
+            ? progParts.join(" • ")
+            : (l.status === "soon" ? "Módulo em preparação" : "Sem nível ou nivelamento definido");
           const linkHtml = l.status === "active"
             ? `<span style="display:inline-flex;gap:6px;flex-wrap:wrap;"><a class="btn btn-sm" style="padding:3px 10px; font-size:0.74rem;" href="./nivelamento-professor.html?lang=${l.code}">Nivelamento ${l.short} ↗</a>${l.code === "es" ? `<a class="btn btn-sm" style="padding:3px 10px; font-size:0.74rem;" href="./exercicios-es.html?painel=professor">Exercícios ES ↗</a>` : ""}</span>`
             : "";
           return `<div class="lang-summary-row"><span>${langPillHtml(l.code, true)} &nbsp;${progressTxt}</span>${linkHtml}</div>`;
         }).join("");
+
+      $("mdEnCefr").value = CEFR_NAMES[acc.cefrLevel] ? acc.cefrLevel : "";
+      $("mdEnStart").value = acc.startUnit ? String(acc.startUnit) : "";
+      $("mdEnMax").value = acc.maxUnitAllowed ? String(acc.maxUnitAllowed) : "";
+      const savedBook = String(acc.enGrammarBook || "").trim();
+      if (!savedBook) {
+        $("mdEnBook").value = "";
+        $("mdEnBookCustom").value = "";
+      } else if (EN_GRAMMAR_BOOKS.includes(savedBook)) {
+        $("mdEnBook").value = savedBook;
+        $("mdEnBookCustom").value = "";
+      } else {
+        $("mdEnBook").value = "__CUSTOM__";
+        $("mdEnBookCustom").value = savedBook;
+      }
+      syncMdBookCustomUi();
+      $("mdEnBookUrl").value = String(acc.enGrammarBookUrl || "").trim();
+      $("mdEsCefr").value = CEFR_NAMES[acc.esCefrLevel] ? acc.esCefrLevel : "";
+      $("mdEsStart").value = acc.esStartUnit ? String(acc.esStartUnit) : "";
+      $("mdEsMax").value = acc.esMaxUnitAllowed ? String(acc.esMaxUnitAllowed) : "";
+      $("mdDriveFolderUrl").value = String(acc.driveFolderUrl || "").trim();
+      $("mdDriveFolderNote").value = String(acc.driveFolderNote || "").trim();
+      syncMdLangSections();
+
+      mdPinnedMatIds = new Set();
+      mdInitialPinnedMatIds = new Set();
+      teacherMaterials.forEach((m) => {
+        if (Array.isArray(m.allowedUids) && m.allowedUids.includes(uid)) {
+          mdPinnedMatIds.add(m.id);
+          mdInitialPinnedMatIds.add(m.id);
+        }
+      });
+      $("mdMatSearch").value = "";
+      renderMdMaterialsList();
 
       $("mdStatusSelect").value = s.accountStatus || "active";
       $("mdReturnDate").value = s.returnDate || "";
@@ -3212,6 +3504,19 @@
       if (e.target === $("studentModal")) $("studentModal").classList.add("hidden");
     });
 
+    $("mdEnBook").addEventListener("change", syncMdBookCustomUi);
+    $("mdEnCefr").addEventListener("change", renderMdMaterialsList);
+    $("mdMatSearch").addEventListener("input", renderMdMaterialsList);
+    $("mdLangsGroup").addEventListener("change", syncMdLangSections);
+    $("mdMatList").addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-md-mat]");
+      if (!cb || cb.disabled) return;
+      const mid = cb.dataset.mdMat;
+      if (cb.checked) mdPinnedMatIds.add(mid);
+      else mdPinnedMatIds.delete(mid);
+      renderMdMaterialsList();
+    });
+
     $("statusForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!selectedStudentUid) return;
@@ -3222,8 +3527,40 @@
         alert("Selecione pelo menos um idioma habilitado para este aluno.");
         return;
       }
+
+      const rawBookUrl = $("mdEnBookUrl").value.trim();
+      const validBookUrl = rawBookUrl ? safeHttpUrl(rawBookUrl) : "";
+      if (rawBookUrl && !validBookUrl) {
+        alert("Link do livro inválido. Comece com https:// ou http:// (ou deixe em branco).");
+        $("mdEnBookUrl").focus();
+        return;
+      }
+      const rawFolderUrl = $("mdDriveFolderUrl").value.trim();
+      const validFolderUrl = rawFolderUrl ? safeHttpUrl(rawFolderUrl) : "";
+      if (rawFolderUrl && !validFolderUrl) {
+        alert("Link da pasta do Drive inválido. Comece com https:// ou http:// (ou deixe em branco).");
+        $("mdDriveFolderUrl").focus();
+        return;
+      }
+
+      const bookSel = $("mdEnBook").value;
+      const enGrammarBook = bookSel === "__CUSTOM__"
+        ? $("mdEnBookCustom").value.trim().slice(0, 120)
+        : bookSel;
+
+      const enStartRaw = $("mdEnStart").value.trim();
+      const enMaxRaw = $("mdEnMax").value.trim();
+      const enStartVal = enStartRaw ? Math.max(1, Math.min(145, parseInt(enStartRaw, 10) || 1)) : null;
+      const enMaxVal = enMaxRaw ? Math.max(enStartVal || 1, Math.min(145, parseInt(enMaxRaw, 10) || enStartVal || 1)) : null;
+
+      const esStartRaw = $("mdEsStart").value.trim();
+      const esMaxRaw = $("mdEsMax").value.trim();
+      const esStartVal = esStartRaw ? Math.max(1, Math.min(145, parseInt(esStartRaw, 10) || 1)) : null;
+      const esMaxVal = esMaxRaw ? Math.max(esStartVal || 1, Math.min(145, parseInt(esMaxRaw, 10) || esStartVal || 1)) : null;
+
       $("btnSaveStatus").disabled = true;
       const stu = allStudents.find((s) => s.uid === selectedStudentUid);
+      const existsAcc = Boolean(teacherAccessMap[selectedStudentUid]);
       const profUpdates = {
         accountStatus: $("mdStatusSelect").value,
         returnDate: $("mdReturnDate").value || "",
@@ -3236,22 +3573,72 @@
         studentName: `${stu?.firstName || ""} ${stu?.lastName || ""}`.trim() || stu?.email || "Sem nome",
         studentEmail: stu?.email || "",
         languages: selectedLangs,
+        driveFolderUrl: validFolderUrl,
+        driveFolderNote: $("mdDriveFolderNote").value.trim().slice(0, 160),
         updatedAt: serverTimestamp()
       };
+      if (selectedLangs.includes("en")) {
+        accUpdates.cefrLevel = $("mdEnCefr").value;
+        accUpdates.enGrammarBook = enGrammarBook;
+        accUpdates.enGrammarBookUrl = validBookUrl;
+        if (enStartVal) accUpdates.startUnit = enStartVal;
+        if (enMaxVal || enStartVal) accUpdates.maxUnitAllowed = enMaxVal || enStartVal;
+        else if (!existsAcc && !accUpdates.startUnit) {
+          accUpdates.startUnit = 1;
+          accUpdates.maxUnitAllowed = 1;
+        }
+      }
+      if (selectedLangs.includes("es")) {
+        accUpdates.esCefrLevel = $("mdEsCefr").value;
+        if (esStartVal) accUpdates.esStartUnit = esStartVal;
+        if (esMaxVal || esStartVal) accUpdates.esMaxUnitAllowed = esMaxVal || esStartVal;
+      }
+
+      const matUpdates = [];
+      teacherMaterials.forEach((m) => {
+        const was = mdInitialPinnedMatIds.has(m.id);
+        const now = mdPinnedMatIds.has(m.id);
+        if (was === now) return;
+        const curUids = new Set(Array.isArray(m.allowedUids) ? m.allowedUids : []);
+        if (now) curUids.add(selectedStudentUid);
+        else curUids.delete(selectedStudentUid);
+        const nextUids = Array.from(curUids);
+        const nextVk = buildViewerKeysPt(Boolean(m.published), m.accessScope || "level", m.allowedLevels || [], nextUids);
+        matUpdates.push({ id: m.id, nextUids, nextVk });
+      });
+
       try {
-        await Promise.all([
+        const writes = [
           updateDoc(doc(db, "profiles", selectedStudentUid), profUpdates),
           setDoc(doc(db, "studentAccess", selectedStudentUid), accUpdates, { merge: true })
-        ]);
+        ];
+        matUpdates.forEach((u) => {
+          writes.push(setDoc(doc(db, "materials", u.id), {
+            allowedUids: u.nextUids,
+            viewerKeys: u.nextVk,
+            updatedAt: serverTimestamp()
+          }, { merge: true }));
+        });
+        await Promise.all(writes);
+
         const idx = allStudents.findIndex((s) => s.uid === selectedStudentUid);
         if (idx >= 0) allStudents[idx] = { ...allStudents[idx], ...profUpdates };
         teacherAccessMap[selectedStudentUid] = { ...(teacherAccessMap[selectedStudentUid] || {}), ...accUpdates };
+        matUpdates.forEach((u) => {
+          const m = teacherMaterials.find((x) => x.id === u.id);
+          if (m) { m.allowedUids = u.nextUids; m.viewerKeys = u.nextVk; }
+        });
+
         renderTeacherTable();
         $("studentModal").classList.add("hidden");
-        showToast(`Alterações salvas (${selectedLangs.map((c) => LANG_BY_CODE[c]?.short || c).join(" + ")})!`);
+        const extras = [];
+        if (accUpdates.cefrLevel) extras.push(accUpdates.cefrLevel);
+        if (accUpdates.enGrammarBook) extras.push(accUpdates.enGrammarBook);
+        if (matUpdates.length) extras.push(`${matUpdates.length} material(is) atualizado(s)`);
+        showToast(`Salvo! ${selectedLangs.map((c) => LANG_BY_CODE[c]?.short || c).join(" + ")}${extras.length ? " • " + extras.join(" • ") : ""}`);
       } catch (err) {
         console.error(err);
-        alert("Erro ao atualizar status ou idiomas do aluno.");
+        alert("Erro ao salvar dados do aluno (verifique permissões/regras do Firestore).");
       } finally {
         $("btnSaveStatus").disabled = false;
       }

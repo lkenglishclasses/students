@@ -635,6 +635,23 @@
       </div>
     </section>
 
+    <section id="personalBookCard" class="personal-folder-card hidden" style="border-color:#c7d8ee; background:linear-gradient(135deg, #f7faff 0%, #ffffff 100%);" aria-label="Meu livro de gramática">
+      <div class="pf-left">
+        <div class="pf-icon" aria-hidden="true" style="background:#edf2fb; color:#142c5c;">📘</div>
+        <div class="pf-meta">
+          <div class="pf-kicker">
+            <span class="badge badge-info">Meu livro fixado</span>
+            <span id="personalBookUnitsBadge" class="badge badge-neutral hidden"></span>
+          </div>
+          <h2 id="personalBookTitle" class="pf-title">Livro de Gramática</h2>
+          <p id="personalBookNote" class="pf-desc"></p>
+        </div>
+      </div>
+      <div id="personalBookAction" class="pf-actions hidden">
+        <a id="personalBookBtn" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Abrir livro ↗</a>
+      </div>
+    </section>
+
     <div class="card">
       <div class="hero-head">
         <div>
@@ -726,6 +743,10 @@
     let myLevel = "";
     let myFolderUrl = "";
     let myFolderNote = "";
+    let myBookTitle = "";
+    let myBookUrl = "";
+    let myStartUnit = null;
+    let myMaxUnit = null;
     let activeTab = resolveInitialTab();
     let activeSeriesFilter = "ALL";
     let activeFormatFilter = "ALL";
@@ -981,6 +1002,36 @@
 
     const DEFAULT_FOLDER_NOTE = "Acesse seus livros, cadernos de aula e atividades individuais separados diretamente no Google Drive.";
 
+    function renderPersonalBook() {
+      const card = $("personalBookCard");
+      if (!card) return;
+      const href = safeUrl(myBookUrl);
+      if (!myBookTitle && !href) {
+        card.classList.add("hidden");
+        return;
+      }
+      $("personalBookTitle").textContent = myBookTitle || "Livro de Gramática";
+      const uBadge = $("personalBookUnitsBadge");
+      if (myStartUnit) {
+        uBadge.textContent = `Units ${myStartUnit}–${myMaxUnit || myStartUnit}`;
+        uBadge.classList.remove("hidden");
+      } else {
+        uBadge.classList.add("hidden");
+      }
+      $("personalBookNote").textContent = href
+        ? "Livro principal definido pelo professor para as suas aulas."
+        : "Livro principal definido pelo professor. Caso não apareça na lista abaixo, confira sua pasta pessoal no Drive.";
+      const act = $("personalBookAction");
+      if (href) {
+        $("personalBookBtn").href = href;
+        act.classList.remove("hidden");
+      } else {
+        $("personalBookBtn").href = "#";
+        act.classList.add("hidden");
+      }
+      card.classList.remove("hidden");
+    }
+
     function renderPersonalFolder() {
       const card = $("personalFolderCard");
       const href = safeUrl(myFolderUrl);
@@ -998,6 +1049,10 @@
       myLevel = "";
       myFolderUrl = "";
       myFolderNote = "";
+      myBookTitle = "";
+      myBookUrl = "";
+      myStartUnit = null;
+      myMaxUnit = null;
       try {
         const accSnap = await getDoc(doc(db, "studentAccess", uid));
         if (accSnap.exists()) {
@@ -1006,6 +1061,10 @@
           if (CEFR_MAP[lvl]) myLevel = lvl;
           myFolderUrl = safeUrl(data.driveFolderUrl || "");
           myFolderNote = String(data.driveFolderNote || "").trim();
+          myBookTitle = String(data.enGrammarBook || "").trim();
+          myBookUrl = safeUrl(data.enGrammarBookUrl || "");
+          myStartUnit = data.startUnit || null;
+          myMaxUnit = data.maxUnitAllowed || myStartUnit;
           const sideVk = $("sideLicoesVkLink");
           if (sideVk && Array.isArray(data.languages) && data.languages.length && !data.languages.includes("en")) {
             sideVk.classList.add("hidden");
@@ -1015,6 +1074,7 @@
         console.error(err);
       }
       renderPersonalFolder();
+      renderPersonalBook();
 
       $("myLevelBox").innerHTML = myLevel
         ? `<div style="text-align:right;"><span style="display:block;font-size:0.74rem;color:var(--muted);margin-bottom:3px;font-weight:700;">Seu nível atual</span>${cefrBadge(myLevel, true)}</div>`
@@ -1101,9 +1161,14 @@
       if (!user) {
         myFolderUrl = "";
         myFolderNote = "";
+        myBookTitle = "";
+        myBookUrl = "";
+        myStartUnit = null;
+        myMaxUnit = null;
         activeSeriesFilter = "ALL";
         activeFormatFilter = "ALL";
         $("personalFolderCard").classList.add("hidden");
+        $("personalBookCard").classList.add("hidden");
         syncStudentNav(null, true);
         setOnlyView("viewLogin");
         return;

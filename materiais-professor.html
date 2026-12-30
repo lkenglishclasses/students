@@ -504,7 +504,16 @@
     .drive-note-input { margin-top: 5px; padding: 5px 9px !important; font-size: 0.78rem !important; background: #fafbfd !important; }
     .drive-hint { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
     .drive-hint-warn { color: var(--warn-text); font-weight: 600; }
-    #panelStudents table.data { min-width: 880px; }
+        .stu-units-row { display: flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
+    .stu-units-row input { width: 60px !important; padding: 4px 6px !important; font-size: 0.78rem !important; }
+    .book-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 7px; padding-bottom: 7px; border-bottom: 1px dashed #e2e8f0; }
+    .book-url-row { display: flex; align-items: center; gap: 5px; }
+    .book-url-row .input { padding: 5px 8px; font-size: 0.78rem; }
+    .md-mat-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 9px; border: 1px solid #edf0f5; font-size: 0.82rem; cursor: pointer; }
+    .md-mat-item:hover { background: #f6f9ff; }
+    .md-mat-item.is-disabled { background: #f6f7fa; opacity: 0.9; cursor: default; }
+    .md-mat-item input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
+    #panelStudents table.data { min-width: 740px; }
     .row-saved-flash { background: #eef9f2 !important; transition: background 0.6s ease; }
 
 
@@ -697,7 +706,7 @@
           <button class="tab-btn active" data-tab="grammar" type="button">Livros de Gramática (<span id="cntGrammar">0</span>)</button>
           <button class="tab-btn" data-tab="conversation" type="button">Aulas de Conversação (<span id="cntConv">0</span>)</button>
           <button class="tab-btn" data-tab="reading" type="button">Textos e Leitura (<span id="cntReading">0</span>)</button>
-          <button class="tab-btn" data-tab="students" type="button">Níveis &amp; Pasta Drive (<span id="cntStudents">0</span>)</button>
+          <button class="tab-btn" data-tab="students" type="button">Níveis, Livros &amp; Pastas (<span id="cntStudents">0</span>)</button>
         </div>
         <div class="search-wrap">
           <input id="searchInput" class="input" type="search" placeholder="Buscar por título, tema ou aluno..." />
@@ -762,8 +771,9 @@
       </section>
 
       <section id="panelStudents" class="hidden">
+        <div id="loadWarnBanner" class="security-tip hidden" style="background:#fdecec; border-color:#f3c2c2; color:#a12020;"></div>
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
-          Atribua o nível CEFR (<strong>A1</strong> a <strong>C2</strong>) e o link da <strong>pasta pessoal no Google Drive</strong> (<code>driveFolderUrl</code>) de cada aluno. Tudo é salvo em <code>studentAccess</code> sem mexer em <code>startUnit</code> ou <code>maxUnitAllowed</code>.
+          Fixe o <strong>nível CEFR</strong> (independente de nivelamento), <strong>Units</strong>, <strong>Livro de Gramática</strong>, <strong>pasta pessoal no Google Drive</strong> e <strong>materiais individuais</strong> de cada aluno em <code>studentAccess</code> e <code>materials</code>.
         </p>
         <div class="security-tip">
           <strong>Dica de permissão no Drive:</strong> compartilhe livros mestres e pastas de leitura como <strong>Leitor</strong> (ou use atalhos) para impedir edição/exclusão acidental. Reserve permissão de <strong>Editor</strong> apenas para arquivos individuais do aluno (ex.: caderno ou redações).
@@ -820,16 +830,14 @@
           <table class="data">
             <thead>
               <tr>
-                <th>Aluno</th>
-                <th>Status</th>
-                <th>Referência</th>
-                <th>Nível CEFR</th>
-                <th>Pasta pessoal no Drive (<code>driveFolderUrl</code>)</th>
-                <th style="text-align:right;">Ação</th>
+                <th>Aluno / Status</th>
+                <th>Nível &amp; Units (EN / ES)</th>
+                <th>Livro de Gramática &amp; Pasta Drive</th>
+                <th style="text-align:right;">Materiais / Ação</th>
               </tr>
             </thead>
             <tbody id="studentsLevelBody">
-              <tr><td colspan="6" style="color:var(--muted);">Carregando alunos...</td></tr>
+              <tr><td colspan="4" style="color:var(--muted);">Carregando alunos...</td></tr>
             </tbody>
           </table>
         </div>
@@ -928,7 +936,7 @@
           </div>
 
           <div id="scopeStudentsBox" class="span-2 hidden">
-            <label class="fl" for="mStudentSearch">Selecionar alunos específicos</label>
+            <label id="mStudentSearchLabel" class="fl" for="mStudentSearch">Selecionar alunos específicos</label>
             <input id="mStudentSearch" class="input" type="search" placeholder="Filtrar alunos pelo nome ou e-mail..." />
             <div id="studentPickList" class="student-pick-list"></div>
           </div>
@@ -949,6 +957,29 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Fixar Materiais p/ Aluno -->
+  <div id="stuMatsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stuMatsTitle">
+    <div class="modal-card" style="max-width:600px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 id="stuMatsTitle" style="color:var(--primary); font-size:1.18rem;">Materiais do Aluno</h2>
+          <p id="stuMatsSub" style="font-size:0.8rem; color:var(--muted); margin-top:2px;"></p>
+        </div>
+        <button id="btnStuMatsClose" class="btn btn-sm" type="button">Fechar</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+        <input id="stuMatsSearch" class="input" type="search" style="flex:1; min-width:200px; padding:7px 10px; font-size:0.83rem;" placeholder="Buscar material por título, série ou seção..." />
+        <span id="stuMatsBadge" class="badge badge-neutral">0 liberados</span>
+      </div>
+      <div id="stuMatsList" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; border:1px solid var(--border); border-radius:12px; padding:8px; background:#fff;"></div>
+      <p style="font-size:0.75rem; color:var(--muted); margin-top:8px;">Itens do nível CEFR do aluno e de <em>Todos os níveis</em> já aparecem automaticamente. Marque qualquer outro livro, aula ou texto para fixar individualmente para este aluno.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+        <button id="btnStuMatsCancel" class="btn btn-sm" type="button">Cancelar</button>
+        <button id="btnStuMatsSave" class="btn btn-primary btn-sm" type="button">Salvar materiais</button>
+      </div>
     </div>
   </div>
 
@@ -992,6 +1023,11 @@
       { code: "C2", name: "Mastery" }
     ];
     const CEFR_CODES = CEFR_LEVELS.map((l) => l.code);
+    const EN_GRAMMAR_BOOKS = [
+      "Essential Grammar in Use (4th Ed.)",
+      "English Grammar in Use (Intermediate)",
+      "Advanced Grammar in Use"
+    ];
     const SERIES_META = {
       "LAB":                { cls: "series-lab",          label: "LAB" },
       "Basic":              { cls: "series-basic",        label: "Basic" },
@@ -1018,6 +1054,10 @@
     let activeFolderFilter = "ALL";
     let bulkDriveRows = [];
     let editingId = null;
+    let modalSelectedUids = new Set();
+    let stuMatsUid = null;
+    let stuMatsPinned = new Set();
+    let stuMatsInitPinned = new Set();
 
     const $ = (id) => document.getElementById(id);
 
@@ -1072,9 +1112,11 @@
     function updateFolderStats() {
       const box = $("folderStatsBox");
       if (!box) return;
+      const withLevel = students.filter((s) => CEFR_CODES.includes(accessMap[s.uid]?.cefrLevel)).length;
       const withFolder = students.filter((s) => Boolean(safeUrl(accessMap[s.uid]?.driveFolderUrl))).length;
       const withoutFolder = Math.max(0, students.length - withFolder);
       box.innerHTML =
+        `<span class="badge badge-info">${withLevel} com nível</span>` +
         `<span class="badge badge-ok">${withFolder} com pasta</span>` +
         `<span class="badge badge-neutral">${withoutFolder} sem pasta</span>`;
     }
@@ -1168,9 +1210,12 @@
           return obj;
         }).sort((a, b) => (Number(a.order ?? 999) - Number(b.order ?? 999)) || String(a.title || "").localeCompare(String(b.title || ""), "pt-BR"));
 
+        const loadWarns = [];
         accessMap = {};
         if (accRes.status === "fulfilled") {
           accRes.value.forEach((d) => { accessMap[d.id] = d.data(); });
+        } else {
+          loadWarns.push("studentAccess");
         }
 
         levelPubMap = {};
@@ -1191,6 +1236,17 @@
             students.push({ uid: d.id, fullName, email, secondaryEmails, accountStatus: p.accountStatus || "active" });
           });
           students.sort((a, b) => a.fullName.localeCompare(b.fullName, "pt-BR"));
+        } else {
+          loadWarns.push("profiles");
+        }
+        const warnEl = $("loadWarnBanner");
+        if (warnEl) {
+          if (loadWarns.length) {
+            warnEl.innerHTML = `<strong>Atenção:</strong> falha ao carregar <code>${esc(loadWarns.join(", "))}</code>. Confira o login e as Regras do Firestore antes de salvar alterações.`;
+            warnEl.classList.remove("hidden");
+          } else {
+            warnEl.classList.add("hidden");
+          }
         }
 
         updateCounts();
@@ -1257,9 +1313,11 @@
           accessHtml = `<span class="badge badge-neutral">${count} aluno(s) selecionado(s)</span>`;
         } else {
           const lvls = (Array.isArray(m.allowedLevels) ? m.allowedLevels : []).filter((c) => CEFR_CODES.includes(c));
+          const extraUids = Array.isArray(m.allowedUids) ? m.allowedUids.length : 0;
+          const extraBadge = extraUids ? ` <span class="badge badge-warn" style="font-size:0.7rem;">+${extraUids} aluno(s)</span>` : "";
           accessHtml = lvls.length
-            ? `<div style="display:flex; flex-wrap:wrap; gap:4px;">${lvls.map((c) => cefrBadge(c, false)).join("")}</div>`
-            : `<span class="badge badge-warn">Nenhum nível</span>`;
+            ? `<div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">${lvls.map((c) => cefrBadge(c, false)).join("")}${extraBadge}</div>`
+            : `<span class="badge badge-warn">Nenhum nível</span>${extraBadge}`;
         }
 
         const pubBadge = m.published
@@ -1303,10 +1361,10 @@
         if (activeFolderFilter === "WITH" && !hasFolder) return false;
         if (activeFolderFilter === "WITHOUT" && hasFolder) return false;
         if (!q) return true;
-        return norm(`${s.fullName} ${s.email} ${(s.secondaryEmails || []).join(" ")} ${acc.driveFolderUrl || ""} ${acc.driveFolderNote || ""}`).includes(q);
+        return norm(`${s.fullName} ${s.email} ${(s.secondaryEmails || []).join(" ")} ${acc.cefrLevel || ""} ${acc.enGrammarBook || ""} ${acc.driveFolderUrl || ""} ${acc.driveFolderNote || ""}`).includes(q);
       });
       if (!list.length) {
-        $("studentsLevelBody").innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhum aluno encontrado para o filtro atual.</td></tr>`;
+        $("studentsLevelBody").innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Nenhum aluno encontrado para o filtro atual.</td></tr>`;
         return;
       }
 
@@ -1314,6 +1372,16 @@
         const acc = accessMap[s.uid] || {};
         const pub = levelPubMap[s.uid] || {};
         const curLvl = CEFR_CODES.includes(acc.cefrLevel) ? acc.cefrLevel : "";
+        const curEsLvl = CEFR_CODES.includes(acc.esCefrLevel) ? acc.esCefrLevel : "";
+        const hasEs = Array.isArray(acc.languages) && acc.languages.includes("es");
+        const curStart = acc.startUnit ? String(acc.startUnit) : "";
+        const curMax = acc.maxUnitAllowed ? String(acc.maxUnitAllowed) : "";
+        const curEsStart = acc.esStartUnit ? String(acc.esStartUnit) : "";
+        const curEsMax = acc.esMaxUnitAllowed ? String(acc.esMaxUnitAllowed) : "";
+        const curBook = String(acc.enGrammarBook || "").trim();
+        const isPresetBook = !curBook || EN_GRAMMAR_BOOKS.includes(curBook);
+        const curBookUrl = String(acc.enGrammarBookUrl || "").trim();
+        const validBookUrl = safeUrl(curBookUrl);
         const curFolder = String(acc.driveFolderUrl || "").trim();
         const validFolder = safeUrl(curFolder);
         const curFolderNote = String(acc.driveFolderNote || "").trim();
@@ -1328,47 +1396,86 @@
               : st === "inactive"
                 ? `<span class="badge badge-bad">Suspenso</span>`
                 : `<span class="badge badge-ok">Ativo</span>`;
-        const refParts = [];
-        if (acc.startUnit) refParts.push(`Início: Unit ${acc.startUnit}`);
-        if (acc.maxUnitAllowed) refParts.push(`Máx.: Unit ${acc.maxUnitAllowed}`);
-        if (pub.startUnit) refParts.push(`Nivel.: ${pub.startUnit}`);
         const options = `<option value="">— Sem nível —</option>` + CEFR_LEVELS.map((l) =>
           `<option value="${l.code}" ${curLvl === l.code ? "selected" : ""}>${l.code} — ${l.name}</option>`
         ).join("");
+        const esOptions = `<option value="">— Sem nível ES —</option>` + CEFR_LEVELS.map((l) =>
+          `<option value="${l.code}" ${curEsLvl === l.code ? "selected" : ""}>${l.code} — ${l.name}</option>`
+        ).join("");
+        const bookOptions = `<option value="">— Livro não definido —</option>`
+          + EN_GRAMMAR_BOOKS.map((b) => `<option value="${esc(b)}" ${curBook === b ? "selected" : ""}>${esc(b)}</option>`).join("")
+          + `<option value="__CUSTOM__" ${!isPresetBook ? "selected" : ""}>Outro livro (digitar)</option>`;
+
+        const pinnedCount = materials.filter((m) => Array.isArray(m.allowedUids) && m.allowedUids.includes(s.uid)).length;
+        const autoCount = materials.filter((m) => m.published && (m.accessScope === "all" || (m.accessScope === "level" && curLvl && Array.isArray(m.allowedLevels) && m.allowedLevels.includes(curLvl)))).length;
 
         return `
           <tr data-stu-row="${esc(s.uid)}">
-            <td>
-              <strong>${esc(s.fullName)}</strong>
+            <td style="min-width:180px;">
+              <strong>${esc(s.fullName)}</strong> ${stBadge}
               <br><span style="font-size:0.78rem; color:var(--muted);">${esc(s.email)}</span>${(s.secondaryEmails || []).length ? `<br><span style="font-size:0.72rem; color:var(--primary); font-weight:600;">Alt.: ${esc(s.secondaryEmails.join(", "))}</span>` : ""}
+              ${pub.startUnit ? `<br><span style="font-size:0.71rem; color:var(--muted);">Ref. Nivelamento: Unit ${esc(pub.startUnit)}</span>` : ""}
             </td>
-            <td>${stBadge}</td>
-            <td style="font-size:0.81rem; color:var(--muted);">${esc(refParts.join(" • ") || "—")}</td>
-            <td>
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <select class="input" data-lvl-select="${esc(s.uid)}" style="max-width:170px; padding:6px 10px; font-size:0.82rem;">
+            <td style="min-width:190px;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <select class="input" data-lvl-select="${esc(s.uid)}" style="max-width:146px; padding:5px 8px; font-size:0.8rem;">
                   ${options}
                 </select>
                 <span data-lvl-badge-wrap="${esc(s.uid)}">${curLvl ? cefrBadge(curLvl, false) : ""}</span>
               </div>
+              <div class="stu-units-row">
+                <span>Units EN:</span>
+                <input class="input" type="number" min="1" max="145" data-start-for="${esc(s.uid)}" value="${esc(curStart)}" placeholder="Ini" title="Unit inicial (EN)" />
+                <span>–</span>
+                <input class="input" type="number" min="1" max="145" data-max-for="${esc(s.uid)}" value="${esc(curMax)}" placeholder="Máx" title="Unit máxima / atual (EN)" />
+              </div>
+              ${hasEs ? `
+              <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
+                <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                  <span style="font-size:0.72rem; color:var(--muted); font-weight:700;">ES:</span>
+                  <select class="input" data-es-lvl-select="${esc(s.uid)}" style="max-width:130px; padding:4px 7px; font-size:0.76rem;">
+                    ${esOptions}
+                  </select>
+                </div>
+                <div class="stu-units-row">
+                  <span>Unid. ES:</span>
+                  <input class="input" type="number" min="1" max="145" data-es-start-for="${esc(s.uid)}" value="${esc(curEsStart)}" placeholder="Ini" />
+                  <span>–</span>
+                  <input class="input" type="number" min="1" max="145" data-es-max-for="${esc(s.uid)}" value="${esc(curEsMax)}" placeholder="Máx" />
+                </div>
+              </div>` : ""}
             </td>
             <td class="drive-cell">
-              <div class="drive-input-row">
-                <input class="input" type="url" data-folder-for="${esc(s.uid)}" value="${esc(curFolder)}" placeholder="https://drive.google.com/drive/folders/..." />
-                <a class="btn btn-sm ${validFolder ? "" : "hidden"}" data-folder-open="${esc(s.uid)}" href="${esc(validFolder || "#")}" target="_blank" rel="noopener noreferrer" title="Abrir pasta no Google Drive">Abrir ↗</a>
+              <div class="book-row">
+                <select class="input" data-book-for="${esc(s.uid)}" style="padding:5px 8px; font-size:0.79rem;">
+                  ${bookOptions}
+                </select>
+                <input class="input ${isPresetBook ? "hidden" : ""}" type="text" maxlength="120" data-book-custom-for="${esc(s.uid)}" value="${esc(isPresetBook ? "" : curBook)}" placeholder="Nome do livro personalizado..." style="padding:4px 8px; font-size:0.78rem;" />
+                <div class="book-url-row">
+                  <input class="input" type="url" data-book-url-for="${esc(s.uid)}" value="${esc(curBookUrl)}" placeholder="Link do livro PDF/Drive (opcional)" />
+                  <a class="btn btn-sm ${validBookUrl ? "" : "hidden"}" data-book-open="${esc(s.uid)}" href="${esc(validBookUrl || "#")}" target="_blank" rel="noopener noreferrer" title="Abrir livro">↗</a>
+                </div>
               </div>
-              <input class="input drive-note-input" type="text" maxlength="160" data-folder-note-for="${esc(s.uid)}" value="${esc(curFolderNote)}" placeholder="Obs. p/ o aluno (opcional: ex. Livro + caderno)" />
-              <span class="drive-hint ${nonDriveWarn ? "drive-hint-warn" : ""}" data-folder-hint="${esc(s.uid)}">${nonDriveWarn ? "Atenção: este link não é de drive.google.com." : (validFolder ? "Pasta vinculada — visível no topo de materiais.html." : "Deixe em branco se o aluno não tiver pasta individual.")}</span>
+              <div class="drive-input-row">
+                <input class="input" type="url" data-folder-for="${esc(s.uid)}" value="${esc(curFolder)}" placeholder="Pasta Drive: https://drive.google.com/drive/folders/..." />
+                <a class="btn btn-sm ${validFolder ? "" : "hidden"}" data-folder-open="${esc(s.uid)}" href="${esc(validFolder || "#")}" target="_blank" rel="noopener noreferrer" title="Abrir pasta no Google Drive">↗</a>
+              </div>
+              <input class="input drive-note-input" type="text" maxlength="160" data-folder-note-for="${esc(s.uid)}" value="${esc(curFolderNote)}" placeholder="Obs. pasta p/ aluno (opcional: ex. Livro + caderno)" />
+              <span class="drive-hint ${nonDriveWarn ? "drive-hint-warn" : ""}" data-folder-hint="${esc(s.uid)}">${nonDriveWarn ? "Atenção: este link não é de drive.google.com." : (validFolder ? "Pasta vinculada em materiais.html." : "Opcional: deixe em branco se não houver pasta individual.")}</span>
             </td>
-            <td style="text-align:right; white-space:nowrap;">
-              <button class="btn btn-sm btn-primary" data-save-level="${esc(s.uid)}" type="button">Salvar</button>
+            <td style="text-align:right; white-space:nowrap; min-width:128px;">
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                <span class="badge badge-neutral" data-mat-count-for="${esc(s.uid)}" style="font-size:0.7rem;">${autoCount} nível · ${pinnedCount} fix.</span>
+                <button class="btn btn-sm" data-open-stu-mats="${esc(s.uid)}" type="button" style="width:100%;">Fixar materiais</button>
+                <button class="btn btn-sm btn-primary" data-save-level="${esc(s.uid)}" type="button" style="width:100%;">Salvar</button>
+              </div>
             </td>
           </tr>`;
       }).join("");
     }
 
-    function renderStudentPickList(selectedUids = []) {
-      const set = new Set(selectedUids);
+    function renderStudentPickList(selectedUids = Array.from(modalSelectedUids)) {
+      modalSelectedUids = new Set(selectedUids);
       const q = norm($("mStudentSearch").value);
       const list = students.filter((s) => !q || norm(`${s.fullName} ${s.email}`).includes(q));
       if (!list.length) {
@@ -1377,7 +1484,7 @@
       }
       $("studentPickList").innerHTML = list.map((s) => `
         <label class="check-card" style="padding:6px 8px;">
-          <input type="checkbox" name="mUid" value="${esc(s.uid)}" ${set.has(s.uid) ? "checked" : ""} />
+          <input type="checkbox" name="mUid" value="${esc(s.uid)}" ${modalSelectedUids.has(s.uid) ? "checked" : ""} />
           <span style="font-size:0.8rem;">
             <strong>${esc(s.fullName)}</strong>
             ${accessMap[s.uid]?.cefrLevel ? ` ${cefrBadge(accessMap[s.uid].cefrLevel, false)}` : ""}
@@ -1389,7 +1496,13 @@
     function syncScopeVisibility() {
       const scope = $("mScope").value;
       $("scopeLevelsBox").classList.toggle("hidden", scope !== "level");
-      $("scopeStudentsBox").classList.toggle("hidden", scope !== "selected");
+      $("scopeStudentsBox").classList.toggle("hidden", scope !== "selected" && scope !== "level");
+      const lbl = $("mStudentSearchLabel");
+      if (lbl) {
+        lbl.textContent = scope === "level"
+          ? "Alunos extras fixados individualmente (opcional — além dos níveis acima)"
+          : "Selecionar alunos específicos";
+      }
     }
 
     function openMaterialModal(mat) {
@@ -1438,8 +1551,10 @@
     function buildViewerKeys(published, accessScope, allowedLevels, allowedUids) {
       if (!published) return [];
       if (accessScope === "all") return ["all"];
-      if (accessScope === "selected") return allowedUids.map((u) => `uid:${u}`);
-      return allowedLevels.map((l) => `lvl:${l}`);
+      const uids = Array.from(new Set((Array.isArray(allowedUids) ? allowedUids : []).filter(Boolean)));
+      if (accessScope === "selected") return uids.map((u) => `uid:${u}`);
+      const lvls = Array.from(new Set((Array.isArray(allowedLevels) ? allowedLevels : []).filter(Boolean)));
+      return Array.from(new Set([...lvls.map((l) => `lvl:${l}`), ...uids.map((u) => `uid:${u}`)]));
     }
 
     // Eventos
@@ -1488,9 +1603,15 @@
     $("matModal").addEventListener("click", (e) => { if (e.target === $("matModal")) closeMatModal(); });
     $("mScope").addEventListener("change", syncScopeVisibility);
 
+    $("studentPickList").addEventListener("change", (e) => {
+      const cb = e.target.closest("input[name='mUid']");
+      if (!cb) return;
+      if (cb.checked) modalSelectedUids.add(cb.value);
+      else modalSelectedUids.delete(cb.value);
+    });
+
     $("mStudentSearch").addEventListener("input", () => {
-      const checked = Array.from(document.querySelectorAll("input[name='mUid']:checked")).map((cb) => cb.value);
-      renderStudentPickList(checked);
+      renderStudentPickList(Array.from(modalSelectedUids));
     });
 
     document.querySelectorAll("[data-preset]").forEach((btn) => {
@@ -1559,21 +1680,183 @@
       }
     }
 
+    function renderStuMatsList() {
+      const listEl = $("stuMatsList");
+      const badgeEl = $("stuMatsBadge");
+      if (!stuMatsUid) return;
+      const curLvl = CEFR_CODES.includes(accessMap[stuMatsUid]?.cefrLevel) ? accessMap[stuMatsUid].cefrLevel : "";
+      const q = norm($("stuMatsSearch").value);
+      const catLabel = { grammar: "Gramática", conversation: "Conversação", reading: "Leitura" };
+
+      let visibleCount = 0;
+      let pinnedCount = 0;
+      const rows = [];
+
+      materials.forEach((m) => {
+        const scope = m.accessScope || "level";
+        const lvls = Array.isArray(m.allowedLevels) ? m.allowedLevels : [];
+        const isPub = Boolean(m.published);
+        const byAll = isPub && scope === "all";
+        const byLvl = isPub && scope === "level" && curLvl && lvls.includes(curLvl);
+        const isPinned = stuMatsPinned.has(m.id);
+        if (isPub && (byAll || byLvl || isPinned)) visibleCount++;
+        if (isPinned) pinnedCount++;
+        if (q && !norm(`${m.title || ""} ${m.series || ""} ${m.topic || ""} ${catLabel[m.category] || ""}`).includes(q)) return;
+
+        const autoLocked = byAll || byLvl;
+        let tagHtml = "";
+        if (!isPub) tagHtml = `<span class="badge badge-neutral" style="font-size:0.68rem;">Rascunho</span>`;
+        else if (byAll) tagHtml = `<span class="badge badge-info" style="font-size:0.68rem;">Todos os níveis</span>`;
+        else if (byLvl) tagHtml = `<span class="badge badge-ok" style="font-size:0.68rem;">Via nível ${esc(curLvl)}</span>`;
+        else if (isPinned) tagHtml = `<span class="badge badge-warn" style="font-size:0.68rem;">Fixado</span>`;
+        else if (scope === "level" && lvls.length) tagHtml = `<span class="badge badge-neutral" style="font-size:0.68rem;">${esc(lvls.join(", "))}</span>`;
+        else tagHtml = `<span class="badge badge-neutral" style="font-size:0.68rem;">Individual</span>`;
+
+        rows.push(`
+          <label class="md-mat-item ${autoLocked ? "is-disabled" : ""}">
+            <input type="checkbox" data-sm-mat="${esc(m.id)}" ${(autoLocked || isPinned) ? "checked" : ""} ${autoLocked ? "disabled" : ""} />
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
+                <strong>${esc(m.title || "Sem título")}</strong>
+                ${tagHtml}
+              </div>
+              <div style="font-size:0.73rem; color:var(--muted);">
+                ${esc(catLabel[m.category] || m.category || "")}${m.series ? " · " + esc(m.series) : ""}${m.format ? " · " + esc(m.format) : ""}
+              </div>
+            </div>
+          </label>`);
+      });
+
+      listEl.innerHTML = rows.length ? rows.join("") : `<span style="color:var(--muted); font-size:0.82rem;">Nenhum material encontrado.</span>`;
+      badgeEl.textContent = `${visibleCount} liberado(s) · ${pinnedCount} fixado(s)`;
+    }
+
+    function openStuMatsModal(uid) {
+      const stu = students.find((s) => s.uid === uid);
+      if (!stu) return;
+      stuMatsUid = uid;
+      const curLvl = CEFR_CODES.includes(accessMap[uid]?.cefrLevel) ? accessMap[uid].cefrLevel : "";
+      $("stuMatsTitle").textContent = `Materiais — ${stu.fullName}`;
+      $("stuMatsSub").textContent = `${stu.email} • Nível CEFR atual: ${curLvl || "a definir"}`;
+      $("stuMatsSearch").value = "";
+      stuMatsPinned = new Set();
+      stuMatsInitPinned = new Set();
+      materials.forEach((m) => {
+        if (Array.isArray(m.allowedUids) && m.allowedUids.includes(uid)) {
+          stuMatsPinned.add(m.id);
+          stuMatsInitPinned.add(m.id);
+        }
+      });
+      renderStuMatsList();
+      $("stuMatsModal").classList.remove("hidden");
+    }
+    function closeStuMatsModal() {
+      $("stuMatsModal").classList.add("hidden");
+      stuMatsUid = null;
+    }
+    $("btnStuMatsClose").addEventListener("click", closeStuMatsModal);
+    $("btnStuMatsCancel").addEventListener("click", closeStuMatsModal);
+    $("stuMatsModal").addEventListener("click", (e) => { if (e.target === $("stuMatsModal")) closeStuMatsModal(); });
+    $("stuMatsSearch").addEventListener("input", renderStuMatsList);
+    $("stuMatsList").addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-sm-mat]");
+      if (!cb || cb.disabled) return;
+      if (cb.checked) stuMatsPinned.add(cb.dataset.smMat);
+      else stuMatsPinned.delete(cb.dataset.smMat);
+      renderStuMatsList();
+    });
+    $("btnStuMatsSave").addEventListener("click", async () => {
+      if (!stuMatsUid) return;
+      const uid = stuMatsUid;
+      const updates = [];
+      materials.forEach((m) => {
+        const was = stuMatsInitPinned.has(m.id);
+        const now = stuMatsPinned.has(m.id);
+        if (was === now) return;
+        const set = new Set(Array.isArray(m.allowedUids) ? m.allowedUids : []);
+        if (now) set.add(uid); else set.delete(uid);
+        const nextUids = Array.from(set);
+        const nextVk = buildViewerKeys(Boolean(m.published), m.accessScope || "level", m.allowedLevels || [], nextUids);
+        updates.push({ id: m.id, nextUids, nextVk });
+      });
+      if (!updates.length) { closeStuMatsModal(); return; }
+      $("btnStuMatsSave").disabled = true;
+      try {
+        await Promise.all(updates.map((u) => setDoc(doc(db, "materials", u.id), {
+          allowedUids: u.nextUids,
+          viewerKeys: u.nextVk,
+          updatedAt: serverTimestamp()
+        }, { merge: true })));
+        updates.forEach((u) => {
+          const m = materialsMap[u.id];
+          if (m) { m.allowedUids = u.nextUids; m.viewerKeys = u.nextVk; }
+        });
+        closeStuMatsModal();
+        renderStudentsTable();
+        showToast(`${updates.length} material(is) atualizado(s) para o aluno!`);
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao salvar vínculo de materiais.");
+      } finally {
+        $("btnStuMatsSave").disabled = false;
+      }
+    });
+
+    $("studentsLevelBody").addEventListener("change", (e) => {
+      const bSel = e.target.closest("[data-book-for]");
+      if (bSel) {
+        const uid = bSel.dataset.bookFor;
+        const cust = document.querySelector(`[data-book-custom-for="${CSS.escape(uid)}"]`);
+        if (cust) cust.classList.toggle("hidden", bSel.value !== "__CUSTOM__");
+      }
+    });
+
     $("studentsLevelBody").addEventListener("input", (e) => {
       const inp = e.target.closest("[data-folder-for]");
       if (inp) syncRowFolderUi(inp.dataset.folderFor, inp.value);
+      const bInp = e.target.closest("[data-book-url-for]");
+      if (bInp) {
+        const uid = bInp.dataset.bookUrlFor;
+        const valid = safeUrl(bInp.value.trim());
+        const bOpen = document.querySelector(`[data-book-open="${CSS.escape(uid)}"]`);
+        if (bOpen) {
+          bOpen.classList.toggle("hidden", !valid);
+          bOpen.href = valid || "#";
+        }
+      }
     });
 
     $("studentsLevelBody").addEventListener("click", async (e) => {
+      const smBtn = e.target.closest("[data-open-stu-mats]");
+      if (smBtn) {
+        openStuMatsModal(smBtn.dataset.openStuMats);
+        return;
+      }
       const btn = e.target.closest("[data-save-level]");
       if (!btn) return;
       const uid = btn.dataset.saveLevel;
       const stu = students.find((s) => s.uid === uid);
       const sel = document.querySelector(`[data-lvl-select="${CSS.escape(uid)}"]`);
+      const esSel = document.querySelector(`[data-es-lvl-select="${CSS.escape(uid)}"]`);
+      const startInp = document.querySelector(`[data-start-for="${CSS.escape(uid)}"]`);
+      const maxInp = document.querySelector(`[data-max-for="${CSS.escape(uid)}"]`);
+      const esStartInp = document.querySelector(`[data-es-start-for="${CSS.escape(uid)}"]`);
+      const esMaxInp = document.querySelector(`[data-es-max-for="${CSS.escape(uid)}"]`);
+      const bookSel = document.querySelector(`[data-book-for="${CSS.escape(uid)}"]`);
+      const bookCust = document.querySelector(`[data-book-custom-for="${CSS.escape(uid)}"]`);
+      const bookUrlInp = document.querySelector(`[data-book-url-for="${CSS.escape(uid)}"]`);
       const folderInp = document.querySelector(`[data-folder-for="${CSS.escape(uid)}"]`);
       const noteInp = document.querySelector(`[data-folder-note-for="${CSS.escape(uid)}"]`);
       if (!stu || !sel) return;
+
       const newLevel = sel.value;
+      const rawBookUrl = bookUrlInp ? bookUrlInp.value.trim() : "";
+      const newBookUrl = rawBookUrl ? safeUrl(rawBookUrl) : "";
+      if (rawBookUrl && !newBookUrl) {
+        alert("Insira uma URL válida para o livro (começando com https:// ou http://) ou deixe em branco.");
+        if (bookUrlInp) bookUrlInp.focus();
+        return;
+      }
       const rawFolder = folderInp ? folderInp.value.trim() : "";
       const newFolder = rawFolder ? safeUrl(rawFolder) : "";
       if (rawFolder && !newFolder) {
@@ -1581,7 +1864,20 @@
         if (folderInp) folderInp.focus();
         return;
       }
+      const newBook = bookSel
+        ? (bookSel.value === "__CUSTOM__" ? (bookCust ? bookCust.value.trim().slice(0, 120) : "") : bookSel.value)
+        : "";
       const newFolderNote = noteInp ? noteInp.value.trim().slice(0, 160) : "";
+
+      const startRaw = startInp ? startInp.value.trim() : "";
+      const maxRaw = maxInp ? maxInp.value.trim() : "";
+      const newStart = startRaw ? Math.max(1, Math.min(145, parseInt(startRaw, 10) || 1)) : null;
+      const newMax = maxRaw ? Math.max(newStart || 1, Math.min(145, parseInt(maxRaw, 10) || newStart || 1)) : null;
+
+      const esStartRaw = esStartInp ? esStartInp.value.trim() : "";
+      const esMaxRaw = esMaxInp ? esMaxInp.value.trim() : "";
+      const newEsStart = esStartRaw ? Math.max(1, Math.min(145, parseInt(esStartRaw, 10) || 1)) : null;
+      const newEsMax = esMaxRaw ? Math.max(newEsStart || 1, Math.min(145, parseInt(esMaxRaw, 10) || newEsStart || 1)) : null;
 
       btn.disabled = true;
       const origTxt = btn.textContent;
@@ -1593,21 +1889,33 @@
           studentEmail: stu.email,
           studentName: stu.fullName,
           cefrLevel: newLevel,
+          enGrammarBook: newBook,
+          enGrammarBookUrl: newBookUrl,
           driveFolderUrl: newFolder,
           driveFolderNote: newFolderNote,
           updatedAt: serverTimestamp()
         };
-        if (!exists) {
+        if (esSel) payload.esCefrLevel = esSel.value;
+        if (newStart) payload.startUnit = newStart;
+        if (newMax || newStart) payload.maxUnitAllowed = newMax || newStart;
+        if (newEsStart) payload.esStartUnit = newEsStart;
+        if (newEsMax || newEsStart) payload.esMaxUnitAllowed = newEsMax || newEsStart;
+        if (!exists && !payload.startUnit) {
           payload.startUnit = 1;
           payload.maxUnitAllowed = 1;
         }
         await setDoc(doc(db, "studentAccess", uid), payload, { merge: true });
         accessMap[uid] = { ...(accessMap[uid] || {}), ...payload };
         if (folderInp) folderInp.value = newFolder;
+        if (bookUrlInp) bookUrlInp.value = newBookUrl;
         if (noteInp) noteInp.value = newFolderNote;
         syncRowFolderUi(uid, newFolder);
         const badgeWrap = document.querySelector(`[data-lvl-badge-wrap="${CSS.escape(uid)}"]`);
         if (badgeWrap) badgeWrap.innerHTML = newLevel ? cefrBadge(newLevel, false) : "";
+        const pinnedCount = materials.filter((m) => Array.isArray(m.allowedUids) && m.allowedUids.includes(uid)).length;
+        const autoCount = materials.filter((m) => m.published && (m.accessScope === "all" || (m.accessScope === "level" && newLevel && Array.isArray(m.allowedLevels) && m.allowedLevels.includes(newLevel)))).length;
+        const cntEl = document.querySelector(`[data-mat-count-for="${CSS.escape(uid)}"]`);
+        if (cntEl) cntEl.textContent = `${autoCount} nível · ${pinnedCount} fix.`;
         const tr = document.querySelector(`tr[data-stu-row="${CSS.escape(uid)}"]`);
         if (tr) {
           tr.classList.add("row-saved-flash");
@@ -1820,7 +2128,7 @@
       }
       const accessScope = $("mScope").value;
       const allowedLevels = Array.from(document.querySelectorAll("input[name='mLvl']:checked")).map((cb) => cb.value);
-      const allowedUids = Array.from(document.querySelectorAll("input[name='mUid']:checked")).map((cb) => cb.value);
+      const allowedUids = Array.from(modalSelectedUids);
       const published = $("mPublished").checked;
 
       if (published && accessScope === "level" && !allowedLevels.length) {
