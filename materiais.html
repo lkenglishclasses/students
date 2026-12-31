@@ -164,11 +164,12 @@
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
-    .series-lab { background: #e1f4f1; color: #15665a; border: 1px solid #b5dfd8; }
-    .series-basic { background: #e3f5ed; color: #11664a; border: 1px solid #b4decb; }
-    .series-spin { background: #fff4d1; color: #6e5200; border: 1px solid #eed278; }
-    .series-intermediate { background: #fff0e2; color: #9c4a00; border: 1px solid #f4cc9e; }
-    .series-advanced { background: #fbe6ef; color: #981348; border: 1px solid #ecb7cd; }
+    .series-lab, .series-map { background: #e1f4f1; color: #15665a; border: 1px solid #b5dfd8; }
+    .series-basic, .series-chat { background: #e3f5ed; color: #11664a; border: 1px solid #b4decb; }
+    .series-spin, .series-flow { background: #fff4d1; color: #6e5200; border: 1px solid #eed278; }
+    .series-intermediate, .series-case { background: #fff0e2; color: #9c4a00; border: 1px solid #f4cc9e; }
+    .series-advanced, .series-edge { background: #fbe6ef; color: #981348; border: 1px solid #ecb7cd; }
+    .series-club { background: #f2edfb; color: #53308a; border: 1px solid #d5c5ee; }
     .series-video { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
     .badge-video { background: #fdeee8; color: #a33214; border: 1px solid #f5cbbf; }
 
@@ -926,13 +927,27 @@
       C1: "Advanced",
       C2: "Mastery"
     };
+    const LEGACY_SERIES_MAP = {
+      "LAB": "LK Map",
+      "Basic": "LK Chat",
+      "SPIN": "LK Flow",
+      "Intermediate": "LK Case",
+      "Advanced": "LK Edge",
+      "JOY": "LK Club",
+      "Joy": "LK Club"
+    };
+    function normalizeSeries(raw) {
+      const s = String(raw || "").trim();
+      return LEGACY_SERIES_MAP[s] || s;
+    }
     const SERIES_META = {
-      "LAB":                { cls: "series-lab",          label: "LAB" },
-      "Basic":              { cls: "series-basic",        label: "Basic" },
-      "SPIN":               { cls: "series-spin",         label: "SPIN" },
-      "Intermediate":       { cls: "series-intermediate", label: "Intermediate" },
-      "Advanced":           { cls: "series-advanced",     label: "Advanced" },
-      "Vídeo / Tema livre": { cls: "series-video",        label: "Vídeo / Tema livre" }
+      "LK Map":             { cls: "series-map",   label: "LK Map" },
+      "LK Chat":            { cls: "series-chat",  label: "LK Chat" },
+      "LK Flow":            { cls: "series-flow",  label: "LK Flow" },
+      "LK Case":            { cls: "series-case",  label: "LK Case" },
+      "LK Edge":            { cls: "series-edge",  label: "LK Edge" },
+      "LK Club":            { cls: "series-club",  label: "LK Club" },
+      "Vídeo / Tema livre": { cls: "series-video", label: "Vídeo / Tema livre" }
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1192,7 +1207,7 @@
     }
 
     function seriesBadge(series) {
-      const s = String(series || "").trim();
+      const s = normalizeSeries(series);
       if (!s) return "";
       const meta = SERIES_META[s];
       if (!meta) return `<span class="badge badge-neutral">${esc(s)}</span>`;
@@ -1222,7 +1237,7 @@
 
     function syncSubFilters(tabItems) {
       const seriesOrder = Object.keys(SERIES_META);
-      const seriesPresent = Array.from(new Set(tabItems.map((m) => String(m.series || "").trim()).filter(Boolean)))
+      const seriesPresent = Array.from(new Set(tabItems.map((m) => normalizeSeries(m.series)).filter(Boolean)))
         .sort((a, b) => {
           const ia = seriesOrder.indexOf(a);
           const ib = seriesOrder.indexOf(b);
@@ -1278,10 +1293,10 @@
 
       const q = norm($("searchInput").value);
       const list = tabItems.filter((m) => {
-        if (activeSeriesFilter !== "ALL" && String(m.series || "").trim() !== activeSeriesFilter) return false;
+        if (activeSeriesFilter !== "ALL" && normalizeSeries(m.series) !== activeSeriesFilter) return false;
         if (activeFormatFilter !== "ALL" && (String(m.format || "PDF").trim() || "PDF") !== activeFormatFilter) return false;
         if (!q) return true;
-        return norm([m.title, m.topic, m.description, m.format, m.series].join(" ")).includes(q);
+        return norm([m.title, m.topic, m.description, m.format, normalizeSeries(m.series), m.series].join(" ")).includes(q);
       });
 
       if (!list.length) {
@@ -1545,7 +1560,7 @@
       const embed = getEmbedInfo(href, mat.format);
       if (!href || !embed) return;
       const lvls = Array.isArray(mat.allowedLevels) ? mat.allowedLevels.filter((c) => CEFR_MAP[c]) : [];
-      const badgeText = mat.series || (mat.accessScope === "all" ? "Todos os níveis" : lvls.join(", "));
+      const badgeText = normalizeSeries(mat.series) || (mat.accessScope === "all" ? "Todos os níveis" : lvls.join(", "));
       openPdfViewer({
         title: mat.title || "Visualizar material",
         externalUrl: href,

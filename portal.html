@@ -1809,6 +1809,21 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
+
+    const LEGACY_SERIES_MAP = {
+      "LAB": "LK Map",
+      "Basic": "LK Chat",
+      "SPIN": "LK Flow",
+      "Intermediate": "LK Case",
+      "Advanced": "LK Edge",
+      "JOY": "LK Club",
+      "Joy": "LK Club"
+    };
+    function normalizeSeries(raw) {
+      const s = String(raw || "").trim();
+      return LEGACY_SERIES_MAP[s] || s;
+    }
+
     const TERMS_VERSION = "v1-2026";
     const CEFR_NAMES = {
       A1: "Beginner",
@@ -2029,7 +2044,7 @@
         if (isPinned) pinnedCount++;
 
         if (q) {
-          const hay = `${m.title || ""} ${m.series || ""} ${m.topic || ""} ${catLabel[m.category] || ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+          const hay = `${m.title || ""} ${normalizeSeries(m.series)} ${m.series || ""} ${m.topic || ""} ${catLabel[m.category] || ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
           if (!hay.includes(q)) return;
         }
 
@@ -2053,7 +2068,7 @@
                 ${tagHtml}
               </div>
               <div style="font-size:0.73rem; color:var(--muted);">
-                ${escapeHtml(catLabel[m.category] || m.category || "")}${m.series ? " · " + escapeHtml(m.series) : ""}${m.format ? " · " + escapeHtml(m.format) : ""}
+                ${escapeHtml(catLabel[m.category] || m.category || "")}${m.series ? " · " + escapeHtml(normalizeSeries(m.series)) : ""}${m.format ? " · " + escapeHtml(m.format) : ""}
               </div>
             </div>
           </label>`);
