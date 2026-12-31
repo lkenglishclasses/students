@@ -518,12 +518,180 @@
       .nav-divider { display: block; margin: 6px 4px; }
       .card { padding: 18px; }
     }
+
+    /* === LEITOR INTERNO DE PDF / GOOGLE DRIVE (/preview) === */
+    .mat-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .mat-actions .btn-read-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .mat-actions .btn-ext-icon {
+      flex-shrink: 0;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+    }
+    .pdf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pdf-modal-dialog {
+      width: min(1160px, 100%);
+      height: min(92vh, 920px);
+      height: min(92dvh, 920px);
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pdf-modal-backdrop.is-fullscreen {
+      padding: 0;
+    }
+    .pdf-modal-backdrop.is-fullscreen .pdf-modal-dialog {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+    }
+    .pdf-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .pdf-modal-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pdf-modal-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pdf-modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pdf-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pdf-modal-hint {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-bottom: 1px solid #cbd8f3;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .pdf-hint-close {
+      background: none;
+      border: none;
+      color: var(--info-text);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .pdf-hint-close:hover { background: rgba(20, 44, 92, 0.1); }
+    .pdf-modal-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #1e293b;
+    }
+    .pdf-viewer-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #1e293b;
+    }
+    .pdf-viewer-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(30, 41, 59, 0.94);
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 20px;
+      z-index: 2;
+    }
+    .pdf-spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #f4c531;
+      animation: lkPdfSpin 0.8s linear infinite;
+    }
+    @keyframes lkPdfSpin {
+      to { transform: rotate(360deg); }
+    }
+    @media (max-width: 640px) {
+      .pdf-modal-backdrop { padding: 0; }
+      .pdf-modal-dialog {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+      .pdf-modal-header { padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
+      .pdf-modal-title { font-size: 0.92rem; max-width: 100%; }
+      .pdf-modal-meta { width: 100%; }
+      .pdf-modal-actions { width: 100%; justify-content: flex-end; }
+      .pdf-modal-actions .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+      .pdf-modal-hint { font-size: 0.75rem; padding: 6px 12px; }
+    }
+    @media print {
+      .pdf-modal-backdrop { display: none !important; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes</span>
     </a>
     <div class="topbar-right">
@@ -540,7 +708,7 @@
 
   <main id="viewLogin" class="center-wrap hidden">
     <div class="box-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h1 style="font-size:1.35rem; color:var(--primary); margin-bottom:6px; text-align:center;">Biblioteca de Materiais</h1>
       <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Entre com seu e-mail e senha para acessar livros, aulas de conversação e textos de leitura.</p>
       <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
@@ -648,7 +816,8 @@
         </div>
       </div>
       <div id="personalBookAction" class="pf-actions hidden">
-        <a id="personalBookBtn" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Abrir livro ↗</a>
+        <button id="personalBookReadBtn" class="btn btn-primary btn-sm hidden" type="button">📖 Ler aqui</button>
+        <a id="personalBookBtn" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer">Abrir livro ↗</a>
       </div>
     </section>
 
@@ -689,6 +858,37 @@
       </div>
     </section>
   </main>
+
+
+  <div id="pdfViewerModal" class="pdf-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div id="pdfViewerDialog" class="pdf-modal-dialog">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-meta">
+          <div class="pdf-modal-badges">
+            <span id="viewerKindBadge" class="badge badge-info">PDF • Drive</span>
+            <span id="viewerLevelBadge" class="badge badge-neutral hidden"></span>
+          </div>
+          <h2 id="viewerTitle" class="pdf-modal-title">Visualizar material</h2>
+        </div>
+        <div class="pdf-modal-actions">
+          <button id="btnViewerFullscreen" class="btn btn-sm" type="button" title="Expandir leitor">⛶ Tela cheia</button>
+          <a id="viewerExternalLink" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer">Abrir em nova aba ↗</a>
+          <button id="btnViewerClose" class="btn btn-primary btn-sm" type="button" aria-label="Fechar leitor">✕ Fechar</button>
+        </div>
+      </div>
+      <div id="viewerHintBar" class="pdf-modal-hint">
+        <span>Se o arquivo pedir login ou não carregar (comum no Safari/iPad ou guia anônima), clique em <strong>Abrir em nova aba ↗</strong>.</span>
+        <button id="btnViewerHintClose" class="pdf-hint-close" type="button" aria-label="Ocultar dica">×</button>
+      </div>
+      <div class="pdf-modal-stage">
+        <div id="viewerLoading" class="pdf-viewer-loading hidden">
+          <div class="pdf-spinner" aria-hidden="true"></div>
+          <span>Carregando visualização do material...</span>
+        </div>
+        <iframe id="viewerFrame" class="pdf-viewer-frame" title="Visualizador de material" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -862,6 +1062,135 @@
       }
     }
 
+
+    function getEmbedInfo(rawUrl, fmt) {
+      const safe = safeUrl(rawUrl);
+      if (!safe) return null;
+      let u;
+      try { u = new URL(safe); } catch { return null; }
+      const host = u.hostname.toLowerCase();
+      const path = u.pathname;
+      const f = String(fmt || "PDF").trim() || "PDF";
+      const resKey = u.searchParams.get("resourcekey") || "";
+      const validResKey = /^[a-zA-Z0-9_-]+$/.test(resKey) ? resKey : "";
+
+      if (host === "drive.google.com") {
+        // Pastas não funcionam bem dentro de iframe /preview
+        if (/\/folders\//i.test(path) || /\/folderview/i.test(path) || u.searchParams.get("usp") === "folder") {
+          return null;
+        }
+        let fileId = "";
+        const mFile = path.match(/\/file\/(?:u\/\d+\/)?d\/([a-zA-Z0-9_-]{10,})/);
+        if (mFile) {
+          fileId = mFile[1];
+        } else if (/^\/(?:open|uc)$/i.test(path)) {
+          const idParam = u.searchParams.get("id") || "";
+          if (/^[a-zA-Z0-9_-]{10,}$/.test(idParam)) fileId = idParam;
+        }
+        if (!fileId) return null;
+        const embedUrl = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview${validResKey ? `?resourcekey=${encodeURIComponent(validResKey)}` : ""}`;
+        if (f === "Vídeo") {
+          return { embedUrl, btnLabel: "🎬 Assistir aqui", kindLabel: "Vídeo • Drive", isVideo: true };
+        }
+        if (f === "Slides") {
+          return { embedUrl, btnLabel: "🖥️ Ver slides aqui", kindLabel: "Slides • Drive", isVideo: false };
+        }
+        return {
+          embedUrl,
+          btnLabel: "📖 Ler aqui",
+          kindLabel: `${f && f !== "Link externo" ? f : "Arquivo"} • Drive`,
+          isVideo: false
+        };
+      }
+
+      if (host === "docs.google.com") {
+        const mDoc = path.match(/^\/(document|presentation|spreadsheets)\/(?:u\/\d+\/)?d\/([a-zA-Z0-9_-]{10,})(?:\/|$)/i);
+        if (!mDoc) return null;
+        const docType = mDoc[1].toLowerCase();
+        const docId = mDoc[2];
+        const embedUrl = `https://docs.google.com/${docType}/d/${encodeURIComponent(docId)}/preview${validResKey ? `?resourcekey=${encodeURIComponent(validResKey)}` : ""}`;
+        if (docType === "presentation") {
+          return { embedUrl, btnLabel: "🖥️ Ver slides aqui", kindLabel: "Slides • Google", isVideo: false };
+        }
+        if (docType === "spreadsheets") {
+          return { embedUrl, btnLabel: "📊 Abrir aqui", kindLabel: "Planilha • Google", isVideo: false };
+        }
+        return { embedUrl, btnLabel: "📖 Ler aqui", kindLabel: "Documento • Google Docs", isVideo: false };
+      }
+
+      // Links HTTPS diretos para arquivos .pdf (ex.: material autoral hospedado no mesmo domínio)
+      if (u.protocol === "https:" && /\.pdf$/i.test(path)) {
+        return { embedUrl: u.href, btnLabel: "📖 Ler aqui", kindLabel: "PDF direto", isVideo: false };
+      }
+
+      return null;
+    }
+
+    let viewerLastTrigger = null;
+    let viewerLoadingTimer = null;
+
+    function syncViewerFullscreenBtn() {
+      const modal = $("pdfViewerModal");
+      const btn = $("btnViewerFullscreen");
+      if (!modal || !btn) return;
+      const isFs = Boolean(document.fullscreenElement === $("pdfViewerDialog") || modal.classList.contains("is-fullscreen"));
+      btn.textContent = isFs ? "🗗 Reduzir" : "⛶ Tela cheia";
+      btn.title = isFs ? "Sair da tela cheia" : "Expandir leitor";
+    }
+
+    function openPdfViewer({ title, externalUrl, embedUrl, kindLabel, badgeText, triggerEl }) {
+      const modal = $("pdfViewerModal");
+      const frame = $("viewerFrame");
+      const extLink = $("viewerExternalLink");
+      const loadEl = $("viewerLoading");
+      if (!modal || !frame || !embedUrl || !externalUrl) return;
+
+      viewerLastTrigger = triggerEl || document.activeElement || null;
+      $("viewerTitle").textContent = title || "Visualizar material";
+      $("viewerKindBadge").textContent = kindLabel || "PDF • Drive";
+      const lvlEl = $("viewerLevelBadge");
+      if (badgeText) {
+        lvlEl.textContent = badgeText;
+        lvlEl.classList.remove("hidden");
+      } else {
+        lvlEl.textContent = "";
+        lvlEl.classList.add("hidden");
+      }
+      extLink.href = externalUrl;
+      $("viewerHintBar").classList.remove("hidden");
+      loadEl.classList.remove("hidden");
+      clearTimeout(viewerLoadingTimer);
+      viewerLoadingTimer = setTimeout(() => {
+        loadEl.classList.add("hidden");
+      }, 9000);
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      syncViewerFullscreenBtn();
+      frame.src = embedUrl;
+      setTimeout(() => { $("btnViewerClose")?.focus(); }, 30);
+    }
+
+    function closePdfViewer() {
+      const modal = $("pdfViewerModal");
+      const frame = $("viewerFrame");
+      if (!modal || modal.classList.contains("hidden")) return;
+      clearTimeout(viewerLoadingTimer);
+      if (document.fullscreenElement === $("pdfViewerDialog") && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      modal.classList.add("hidden");
+      modal.classList.remove("is-fullscreen");
+      if (frame) frame.src = "about:blank";
+      $("viewerLoading").classList.add("hidden");
+      document.body.style.overflow = "";
+      syncViewerFullscreenBtn();
+      if (viewerLastTrigger && typeof viewerLastTrigger.focus === "function") {
+        try { viewerLastTrigger.focus(); } catch {}
+      }
+      viewerLastTrigger = null;
+    }
+
     function seriesBadge(series) {
       const s = String(series || "").trim();
       if (!s) return "";
@@ -972,12 +1301,22 @@
 
       $("materialsContainer").innerHTML = `<div class="mat-grid">${list.map((m) => {
         const href = safeUrl(m.driveUrl);
+        const embed = href ? getEmbedInfo(href, m.format) : null;
         const lvls = Array.isArray(m.allowedLevels) ? m.allowedLevels.filter((c) => CEFR_MAP[c]) : [];
         const lvlBadges = m.accessScope === "all"
           ? `<span class="badge badge-info">Todos os níveis</span>`
           : (m.accessScope === "selected"
             ? `<span class="badge badge-info">Liberado para você</span>`
             : lvls.slice(0, 3).map((c) => cefrBadge(c, false)).join("") + (lvls.length > 3 ? ` <span class="badge badge-neutral">+${lvls.length - 3}</span>` : ""));
+
+        const actionHtml = !href
+          ? `<span class="badge badge-neutral">Link indisponível</span>`
+          : embed
+            ? `<div class="mat-actions">
+                 <button class="btn btn-primary btn-sm btn-read-main" type="button" data-preview-id="${esc(m.id)}">${embed.btnLabel}</button>
+                 <a class="btn btn-sm btn-ext-icon" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(actionButtonLabel(href, m.format))}" aria-label="${esc(actionButtonLabel(href, m.format))}">↗</a>
+               </div>`
+            : `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${actionButtonLabel(href, m.format)}</a>`;
 
         return `
           <article class="mat-card">
@@ -991,11 +1330,7 @@
               <h2 class="mat-title">${esc(m.title)}</h2>
               ${m.description ? `<p class="mat-desc">${esc(m.description)}</p>` : ""}
             </div>
-            <div>
-              ${href
-                ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${actionButtonLabel(href, m.format)}</a>`
-                : `<span class="badge badge-neutral">Link indisponível</span>`}
-            </div>
+            <div>${actionHtml}</div>
           </article>`;
       }).join("")}</div>`;
     }
@@ -1022,11 +1357,25 @@
         ? "Livro principal definido pelo professor para as suas aulas."
         : "Livro principal definido pelo professor. Caso não apareça na lista abaixo, confira sua pasta pessoal no Drive.";
       const act = $("personalBookAction");
+      const readBtn = $("personalBookReadBtn");
+      const extBtn = $("personalBookBtn");
       if (href) {
-        $("personalBookBtn").href = href;
+        const embed = getEmbedInfo(href, "PDF");
+        extBtn.href = href;
+        if (embed) {
+          readBtn.textContent = embed.btnLabel;
+          readBtn.classList.remove("hidden");
+          extBtn.classList.remove("btn-primary");
+          extBtn.textContent = "Abrir em nova aba ↗";
+        } else {
+          readBtn.classList.add("hidden");
+          extBtn.classList.add("btn-primary");
+          extBtn.textContent = "Abrir livro ↗";
+        }
         act.classList.remove("hidden");
       } else {
-        $("personalBookBtn").href = "#";
+        extBtn.href = "#";
+        readBtn.classList.add("hidden");
         act.classList.add("hidden");
       }
       card.classList.remove("hidden");
@@ -1143,6 +1492,85 @@
       renderMaterials();
     });
     $("searchInput").addEventListener("input", renderMaterials);
+
+    $("viewerFrame").addEventListener("load", () => {
+      if ($("viewerFrame").getAttribute("src") && $("viewerFrame").getAttribute("src") !== "about:blank") {
+        clearTimeout(viewerLoadingTimer);
+        $("viewerLoading").classList.add("hidden");
+      }
+    });
+    $("btnViewerClose").addEventListener("click", closePdfViewer);
+    $("btnViewerHintClose").addEventListener("click", () => {
+      $("viewerHintBar").classList.add("hidden");
+    });
+    $("btnViewerFullscreen").addEventListener("click", () => {
+      const modal = $("pdfViewerModal");
+      const dialog = $("pdfViewerDialog");
+      const isCssFs = modal.classList.contains("is-fullscreen");
+      if (document.fullscreenElement === dialog) {
+        document.exitFullscreen?.().catch(() => {});
+        modal.classList.remove("is-fullscreen");
+        syncViewerFullscreenBtn();
+        return;
+      }
+      if (!isCssFs && dialog.requestFullscreen) {
+        dialog.requestFullscreen().then(() => {
+          syncViewerFullscreenBtn();
+        }).catch(() => {
+          modal.classList.add("is-fullscreen");
+          syncViewerFullscreenBtn();
+        });
+      } else {
+        modal.classList.toggle("is-fullscreen");
+        syncViewerFullscreenBtn();
+      }
+    });
+    document.addEventListener("fullscreenchange", syncViewerFullscreenBtn);
+    $("pdfViewerModal").addEventListener("click", (e) => {
+      if (e.target === $("pdfViewerModal")) closePdfViewer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("pdfViewerModal").classList.contains("hidden")) {
+        e.stopPropagation();
+        closePdfViewer();
+      }
+    }, true);
+
+    $("materialsContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-preview-id]");
+      if (!btn) return;
+      const mat = items.find((x) => String(x.id) === btn.dataset.previewId);
+      if (!mat) return;
+      const href = safeUrl(mat.driveUrl);
+      const embed = getEmbedInfo(href, mat.format);
+      if (!href || !embed) return;
+      const lvls = Array.isArray(mat.allowedLevels) ? mat.allowedLevels.filter((c) => CEFR_MAP[c]) : [];
+      const badgeText = mat.series || (mat.accessScope === "all" ? "Todos os níveis" : lvls.join(", "));
+      openPdfViewer({
+        title: mat.title || "Visualizar material",
+        externalUrl: href,
+        embedUrl: embed.embedUrl,
+        kindLabel: embed.kindLabel,
+        badgeText,
+        triggerEl: btn
+      });
+    });
+
+    $("personalBookReadBtn").addEventListener("click", () => {
+      const href = safeUrl(myBookUrl);
+      const embed = getEmbedInfo(href, "PDF");
+      if (!href || !embed) return;
+      const badgeText = myStartUnit ? `Units ${myStartUnit}–${myMaxUnit || myStartUnit}` : "";
+      openPdfViewer({
+        title: myBookTitle || "Livro de Gramática",
+        externalUrl: href,
+        embedUrl: embed.embedUrl,
+        kindLabel: embed.kindLabel,
+        badgeText,
+        triggerEl: $("personalBookReadBtn")
+      });
+    });
+
     $("btnLogout").addEventListener("click", () => signOut(auth));
 
     $("loginForm").addEventListener("submit", async (e) => {
@@ -1159,6 +1587,7 @@
     onAuthStateChanged(auth, async (user) => {
       $("btnLogout").classList.toggle("hidden", !user);
       if (!user) {
+        closePdfViewer();
         myFolderUrl = "";
         myFolderNote = "";
         myBookTitle = "";
