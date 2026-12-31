@@ -756,7 +756,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>Diário de Classe — Professor</span>
     </a>
     <div class="topbar-right">
@@ -774,7 +774,7 @@
 
   <main id="viewLogin" class="center-wrap hidden">
     <div class="box-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h2 style="color:var(--primary); margin-bottom:6px; text-align:center;">Área do Professor</h2>
       <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
       <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
@@ -1106,11 +1106,12 @@
             <label class="fl" for="lgSeries">Série / Nível</label>
             <select id="lgSeries" class="input">
               <option value="">— Selecionar —</option>
-              <option value="LAB">LAB (A1)</option>
-              <option value="Basic">Basic (A2)</option>
-              <option value="SPIN">SPIN (B1)</option>
-              <option value="Intermediate">Intermediate (B1–B2)</option>
-              <option value="Advanced">Advanced (C1–C2)</option>
+              <option value="LK Map">LK Map (A1)</option>
+              <option value="LK Chat">LK Chat (A2)</option>
+              <option value="LK Flow">LK Flow (B1)</option>
+              <option value="LK Case">LK Case (B1–B2)</option>
+              <option value="LK Edge">LK Edge (C1–C2)</option>
+              <option value="LK Club">LK Club (A1–C1)</option>
               <option value="Vídeo / Tema livre">Vídeo / Tema livre</option>
             </select>
           </div>
@@ -1539,22 +1540,38 @@
       ["viewLoading", "viewLogin", "viewApp"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
     }
 
+
+    const LEGACY_SERIES_MAP = {
+      "LAB": "LK Map",
+      "Basic": "LK Chat",
+      "SPIN": "LK Flow",
+      "Intermediate": "LK Case",
+      "Advanced": "LK Edge",
+      "JOY": "LK Club",
+      "Joy": "LK Club"
+    };
+    function normalizeSeries(raw) {
+      const s = String(raw || "").trim();
+      return LEGACY_SERIES_MAP[s] || s;
+    }
+
     function inferSeriesFromText(txt) {
       const t = String(txt || "");
-      if (/(?:^|[^a-z])lab(?:$|[^a-z]|\d)/i.test(t)) return "LAB";
-      if (/basic/i.test(t)) return "Basic";
-      if (/(?:^|[^a-z])spin(?:$|[^a-z]|\d)/i.test(t)) return "SPIN";
-      if (/intermediate/i.test(t)) return "Intermediate";
-      if (/advanced/i.test(t)) return "Advanced";
+      if (/lk\s*map|(?:^|[^a-z])lab(?:$|[^a-z]|\d)/i.test(t)) return "LK Map";
+      if (/lk\s*chat|basic/i.test(t)) return "LK Chat";
+      if (/lk\s*flow|(?:^|[^a-z])spin(?:$|[^a-z]|\d)/i.test(t)) return "LK Flow";
+      if (/lk\s*case|intermediate/i.test(t)) return "LK Case";
+      if (/lk\s*edge|advanced/i.test(t)) return "LK Edge";
+      if (/lk\s*club|(?:^|[^a-z])joy(?:$|[^a-z]|\d)/i.test(t)) return "LK Club";
       return "";
     }
 
     function suggestSeriesForLevel(cefr) {
-      if (cefr === "A1") return "LAB";
-      if (cefr === "A2") return "Basic";
-      if (cefr === "B1") return "SPIN";
-      if (cefr === "B2") return "Intermediate";
-      if (cefr === "C1" || cefr === "C2") return "Advanced";
+      if (cefr === "A1") return "LK Map";
+      if (cefr === "A2") return "LK Chat";
+      if (cefr === "B1") return "LK Flow";
+      if (cefr === "B2") return "LK Case";
+      if (cefr === "C1" || cefr === "C2") return "LK Edge";
       return "";
     }
 
@@ -1848,7 +1865,7 @@
         if (!q) return true;
         const stuSecs = studentsMap[l.uid]?.secondaryEmails || [];
         const hay = [
-          l.studentName, l.studentEmail, l.sourceEmail, stuSecs.join(" "), l.unitLabel, l.series,
+          l.studentName, l.studentEmail, l.sourceEmail, stuSecs.join(" "), l.unitLabel, normalizeSeries(l.series), l.series,
           l.materialTitle, l.topic, l.studentSummary, l.homeworkNote,
           l.cefrLevel, l.date
         ].join(" ");
@@ -1882,7 +1899,7 @@
         if (l.unitNumber) parts.push(lang === "en" ? `Unit ${l.unitNumber}` : `Lição ${l.unitNumber}`);
         if (l.unitLabel) parts.push(l.unitLabel);
       } else if (l.lessonType === "conversation") {
-        if (l.series) parts.push(l.series);
+        if (l.series) parts.push(normalizeSeries(l.series));
         if (l.materialTitle) parts.push(l.materialTitle);
         else if (l.topic) parts.push(l.topic);
       } else {
@@ -1942,7 +1959,7 @@
           const lastConv = getStudentLastLog(stu.uid, "conversation", "en");
           const nextInfo = matchLog
             ? `${LESSON_TYPE_META[matchLog.lessonType]?.icon || ""} ${esc(LESSON_TYPE_META[matchLog.lessonType]?.label || "")}: ${esc(formatContentSummary(matchLog))}`
-            : `Últ. Gram.: ${lastGram?.unitNumber ? `Unit ${lastGram.unitNumber}` : "—"} • Últ. Conv.: ${lastConv ? esc(lastConv.series || lastConv.topic || "registrada") : "—"}`;
+            : `Últ. Gram.: ${lastGram?.unitNumber ? `Unit ${lastGram.unitNumber}` : "—"} • Últ. Conv.: ${lastConv ? esc(normalizeSeries(lastConv.series) || lastConv.topic || "registrada") : "—"}`;
 
           const avg = matchLog ? (typeof matchLog.classAverage === "number" ? matchLog.classAverage : computeAverage(matchLog.scoreReading, matchLog.scoreSpeakingPron, matchLog.scoreExercises)) : null;
 
@@ -2235,7 +2252,7 @@
       parts.push(acc.cefrLevel ? `CEFR atual: ${cefrBadge(acc.cefrLevel)}` : `CEFR: <strong>a definir</strong>`);
       if (lang === "en" && acc.maxUnitAllowed) parts.push(`Portal EN: <strong>Units ${esc(acc.startUnit || 1)}–${esc(acc.maxUnitAllowed)}</strong>`);
       parts.push(`Últ. Gram. (${esc(LANGUAGE_META[lang]?.short || "EN")}): <strong>${lastG?.unitNumber ? (lang === "en" ? `Unit ${lastG.unitNumber}` : `Lição ${lastG.unitNumber}`) : "—"}</strong>`);
-      parts.push(`Últ. Conv.: <strong>${lastC ? esc(lastC.series || lastC.materialTitle || lastC.topic || "ok") : "—"}</strong>`);
+      parts.push(`Últ. Conv.: <strong>${lastC ? esc(normalizeSeries(lastC.series) || lastC.materialTitle || lastC.topic || "ok") : "—"}</strong>`);
       const activePkg = pickDefaultPackageForStudent(uid);
       if (activePkg) {
         const done = countUniqueGivenLogsForPackage(activePkg.id);
@@ -2315,7 +2332,7 @@
 
       $("lgShowAllMats").checked = false;
       populateMaterialOptions(log?.materialId || "");
-      $("lgSeries").value = log?.series || (log ? "" : suggestSeriesForLevel($("lgCefrSnapshot").value));
+      $("lgSeries").value = normalizeSeries(log?.series) || (log ? "" : suggestSeriesForLevel($("lgCefrSnapshot").value));
       $("lgConvTopic").value = log?.lessonType === "conversation" ? (log?.topic || "") : "";
 
       $("lgOtherRef").value = (log?.lessonType === "review" || log?.lessonType === "checkpoint") ? (log?.unitLabel || "") : "";
@@ -2576,7 +2593,7 @@
     $("lgMaterial").addEventListener("change", () => {
       const mat = materials.find((m) => m.id === $("lgMaterial").value);
       if (mat) {
-        if (!$("lgSeries").value) $("lgSeries").value = inferSeriesFromText(mat.title) || inferSeriesFromText(mat.topic) || "";
+        if (!$("lgSeries").value) $("lgSeries").value = normalizeSeries(mat.series) || inferSeriesFromText(mat.title) || inferSeriesFromText(mat.topic) || "";
         if (!$("lgConvTopic").value) $("lgConvTopic").value = mat.topic || mat.title;
       }
     });

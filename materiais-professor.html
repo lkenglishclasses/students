@@ -339,11 +339,12 @@
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
-    .series-lab { background: #e1f4f1; color: #15665a; border: 1px solid #b5dfd8; }
-    .series-basic { background: #e3f5ed; color: #11664a; border: 1px solid #b4decb; }
-    .series-spin { background: #fff4d1; color: #6e5200; border: 1px solid #eed278; }
-    .series-intermediate { background: #fff0e2; color: #9c4a00; border: 1px solid #f4cc9e; }
-    .series-advanced { background: #fbe6ef; color: #981348; border: 1px solid #ecb7cd; }
+    .series-lab, .series-map { background: #e1f4f1; color: #15665a; border: 1px solid #b5dfd8; }
+    .series-basic, .series-chat { background: #e3f5ed; color: #11664a; border: 1px solid #b4decb; }
+    .series-spin, .series-flow { background: #fff4d1; color: #6e5200; border: 1px solid #eed278; }
+    .series-intermediate, .series-case { background: #fff0e2; color: #9c4a00; border: 1px solid #f4cc9e; }
+    .series-advanced, .series-edge { background: #fbe6ef; color: #981348; border: 1px solid #ecb7cd; }
+    .series-club { background: #f2edfb; color: #53308a; border: 1px solid #d5c5ee; }
     .series-video { background: #e8eefb; color: #142c5c; border: 1px solid #c5d4f0; }
     .badge-video { background: #fdeee8; color: #a33214; border: 1px solid #f5cbbf; }
 
@@ -614,7 +615,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>Biblioteca — Professor</span>
     </a>
     <div class="topbar-right">
@@ -631,7 +632,7 @@
 
   <main id="viewLogin" class="center-wrap hidden">
     <div class="box-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <h2 style="color:var(--primary); margin-bottom:6px; text-align:center;">Área do Professor</h2>
       <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px; text-align:center;">Acesso restrito a <strong>teacher@lkenglishclasses.com.br</strong>.</p>
       <div id="loginError" class="badge badge-bad hidden" style="margin-bottom:12px; padding:8px 12px; border-radius:10px; width:100%;"></div>
@@ -691,7 +692,7 @@
       <div class="toolbar">
         <div>
           <h2 style="color:var(--primary);">Livros, Conversação e Leitura</h2>
-          <p style="color:var(--muted); font-size:0.88rem;">Cadastre links do Google Drive ou YouTube (inclusive <strong>Vídeos</strong>), organize por <strong>série</strong> (LAB, Basic, SPIN, Intermediate, Advanced) e defina quem vê cada material pelos níveis A1–C2.</p>
+          <p style="color:var(--muted); font-size:0.88rem;">Cadastre links do Google Drive ou YouTube (inclusive <strong>Vídeos</strong>), organize por <strong>série</strong> (LK Map, LK Chat, LK Flow, LK Case, LK Edge, LK Club) e defina quem vê cada material pelos níveis A1–C2.</p>
           <div class="cefr-legend" id="cefrLegend"></div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -729,11 +730,12 @@
           <span style="font-size:0.78rem; color:var(--muted); font-weight:700; margin-right:2px;">Série:</span>
           <select id="seriesFilter" class="filter-select" aria-label="Filtrar por série">
             <option value="ALL">Todas as séries</option>
-            <option value="LAB">LAB (A1)</option>
-            <option value="Basic">Basic (A2)</option>
-            <option value="SPIN">SPIN (B1)</option>
-            <option value="Intermediate">Intermediate (B1–B2)</option>
-            <option value="Advanced">Advanced (C1–C2)</option>
+            <option value="LK Map">LK Map (A1)</option>
+            <option value="LK Chat">LK Chat (A2)</option>
+            <option value="LK Flow">LK Flow (B1)</option>
+            <option value="LK Case">LK Case (B1–B2)</option>
+            <option value="LK Edge">LK Edge (C1–C2)</option>
+            <option value="LK Club">LK Club (A1–C1)</option>
             <option value="Vídeo / Tema livre">Vídeo / Tema livre</option>
             <option value="NONE">Sem série</option>
           </select>
@@ -880,11 +882,12 @@
             <label class="fl" for="mSeries">Série / Trilha (opcional)</label>
             <select id="mSeries" class="input">
               <option value="">— Sem série —</option>
-              <option value="LAB">LAB (A1)</option>
-              <option value="Basic">Basic (A2)</option>
-              <option value="SPIN">SPIN (B1)</option>
-              <option value="Intermediate">Intermediate (B1–B2)</option>
-              <option value="Advanced">Advanced (C1–C2)</option>
+              <option value="LK Map">LK Map (A1)</option>
+              <option value="LK Chat">LK Chat (A2)</option>
+              <option value="LK Flow">LK Flow (B1)</option>
+              <option value="LK Case">LK Case (B1–B2)</option>
+              <option value="LK Edge">LK Edge (C1–C2)</option>
+              <option value="LK Club">LK Club (A1–C1)</option>
               <option value="Vídeo / Tema livre">Vídeo / Tema livre</option>
             </select>
           </div>
@@ -1028,13 +1031,27 @@
       "English Grammar in Use (Intermediate)",
       "Advanced Grammar in Use"
     ];
+    const LEGACY_SERIES_MAP = {
+      "LAB": "LK Map",
+      "Basic": "LK Chat",
+      "SPIN": "LK Flow",
+      "Intermediate": "LK Case",
+      "Advanced": "LK Edge",
+      "JOY": "LK Club",
+      "Joy": "LK Club"
+    };
+    function normalizeSeries(raw) {
+      const s = String(raw || "").trim();
+      return LEGACY_SERIES_MAP[s] || s;
+    }
     const SERIES_META = {
-      "LAB":                { cls: "series-lab",          label: "LAB" },
-      "Basic":              { cls: "series-basic",        label: "Basic" },
-      "SPIN":               { cls: "series-spin",         label: "SPIN" },
-      "Intermediate":       { cls: "series-intermediate", label: "Intermediate" },
-      "Advanced":           { cls: "series-advanced",     label: "Advanced" },
-      "Vídeo / Tema livre": { cls: "series-video",        label: "Vídeo / Tema livre" }
+      "LK Map":             { cls: "series-map",   label: "LK Map" },
+      "LK Chat":            { cls: "series-chat",  label: "LK Chat" },
+      "LK Flow":            { cls: "series-flow",  label: "LK Flow" },
+      "LK Case":            { cls: "series-case",  label: "LK Case" },
+      "LK Edge":            { cls: "series-edge",  label: "LK Edge" },
+      "LK Club":            { cls: "series-club",  label: "LK Club" },
+      "Vídeo / Tema livre": { cls: "series-video", label: "Vídeo / Tema livre" }
     };
     const SERIES_KEYS = Object.keys(SERIES_META);
 
@@ -1122,7 +1139,7 @@
     }
 
     function seriesBadge(series) {
-      const s = String(series || "").trim();
+      const s = normalizeSeries(series);
       if (!s) return "";
       const meta = SERIES_META[s];
       if (!meta) return `<span class="badge badge-neutral">${esc(s)}</span>`;
@@ -1284,7 +1301,7 @@
           if (m.accessScope !== "all" && !lvls.includes(activeLvlFilter)) return false;
         }
         if (activeSeriesFilter !== "ALL") {
-          const s = String(m.series || "").trim();
+          const s = normalizeSeries(m.series);
           if (activeSeriesFilter === "NONE") {
             if (s) return false;
           } else if (s !== activeSeriesFilter) {
@@ -1296,7 +1313,7 @@
           if (f !== activeFormatFilter) return false;
         }
         if (!q) return true;
-        return norm([m.title, m.topic, m.description, m.format, m.series].join(" ")).includes(q);
+        return norm([m.title, m.topic, m.description, m.format, normalizeSeries(m.series), m.series].join(" ")).includes(q);
       });
 
       if (!list.length) {
@@ -1517,7 +1534,7 @@
         $("mFormat").appendChild(opt);
       }
       $("mFormat").value = fmtVal;
-      const serVal = mat?.series || (activeSeriesFilter !== "ALL" && activeSeriesFilter !== "NONE" ? activeSeriesFilter : "");
+      const serVal = normalizeSeries(mat?.series) || (activeSeriesFilter !== "ALL" && activeSeriesFilter !== "NONE" ? activeSeriesFilter : "");
       if (serVal && !Array.from($("mSeries").options).some((o) => o.value === serVal)) {
         const opt = document.createElement("option");
         opt.value = serVal; opt.textContent = serVal;
@@ -1701,7 +1718,7 @@
         const isPinned = stuMatsPinned.has(m.id);
         if (isPub && (byAll || byLvl || isPinned)) visibleCount++;
         if (isPinned) pinnedCount++;
-        if (q && !norm(`${m.title || ""} ${m.series || ""} ${m.topic || ""} ${catLabel[m.category] || ""}`).includes(q)) return;
+        if (q && !norm(`${m.title || ""} ${normalizeSeries(m.series)} ${m.series || ""} ${m.topic || ""} ${catLabel[m.category] || ""}`).includes(q)) return;
 
         const autoLocked = byAll || byLvl;
         let tagHtml = "";
@@ -1721,7 +1738,7 @@
                 ${tagHtml}
               </div>
               <div style="font-size:0.73rem; color:var(--muted);">
-                ${esc(catLabel[m.category] || m.category || "")}${m.series ? " · " + esc(m.series) : ""}${m.format ? " · " + esc(m.format) : ""}
+                ${esc(catLabel[m.category] || m.category || "")}${m.series ? " · " + esc(normalizeSeries(m.series)) : ""}${m.format ? " · " + esc(m.format) : ""}
               </div>
             </div>
           </label>`);
