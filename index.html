@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LK English Classes — Online Practice</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
   <style>
     :root {
       --primary: #1e3a8a;
@@ -13555,11 +13556,12 @@ renderHome();
 <style>
   #lk-topbar {
     position: sticky; top: 0; z-index: 9990;
-    background: #1e293b; color: #fff; padding: 10px 18px;
-    display: none; align-items: center; justify-content: space-between;
+    background: #142c5c; color: #fff; padding: 10px 18px;
+    display: none; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between;
     font-family: system-ui, -apple-system, sans-serif; font-size: 14px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
+  #lk-topbar .lk-nav-pill.lk-nav-home { background: rgba(244,197,49,0.2); border-color: rgba(244,197,49,0.5); }
   #lk-topbar .lk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   #lk-topbar .lk-nav-pill {
     display: inline-flex; align-items: center; gap: 4px;
@@ -13731,6 +13733,11 @@ renderHome();
 <div id="lk-topbar">
   <span id="lk-user-info">Carregando...</span>
   <div class="lk-actions">
+    <a id="lk-link-portal" class="lk-nav-pill lk-nav-home" href="./portal.html">🏠 Portal</a>
+    <a id="lk-link-sala" class="lk-nav-pill" href="./sala.html">🎥 Sala</a>
+    <a id="lk-link-eval" class="lk-nav-pill" href="./avaliacoes.html">📋 Avaliações</a>
+    <a id="lk-link-vocab" class="lk-nav-pill" href="./vocab.html">🖼️ Vocab</a>
+    <a id="lk-link-es" class="lk-nav-pill" href="./exercicios-es.html">🇪🇸 ES</a>
     <a id="lk-link-vk" class="lk-nav-pill" href="./licoes-vk.html">🧩 Lições VK</a>
     <button id="lk-btn-teacher">Painel do Professor</button>
     <button id="lk-btn-logout">Sair</button>
@@ -26005,7 +26012,13 @@ renderHome();
       elUserInfo.textContent = `Olá, ${user.displayName || user.email}`;
       const isTeacher = String(user.email || "").toLowerCase() === TEACHER_EMAIL;
       elBtnTeacher.style.display = isTeacher ? "inline-block" : "none";
+      const elLinkSala = document.getElementById("lk-link-sala");
+      const elLinkEval = document.getElementById("lk-link-eval");
+      const elLinkEs = document.getElementById("lk-link-es");
       const elLinkVk = document.getElementById("lk-link-vk");
+      if (elLinkSala) elLinkSala.href = "./sala.html";
+      if (elLinkEval) elLinkEval.href = isTeacher ? "./avaliacoes-professor.html" : "./avaliacoes.html";
+      if (elLinkEs) elLinkEs.href = isTeacher ? "./exercicios-es.html?painel=professor" : "./exercicios-es.html";
       if (elLinkVk) elLinkVk.href = isTeacher ? "./licoes-vk.html?painel=professor" : "./licoes-vk.html";
       applyStudentNameUI();
       startUserListeners(user);

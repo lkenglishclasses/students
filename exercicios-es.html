@@ -525,7 +525,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./portal.html">
-      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" /></span>
+      <span class="brand-badge"><img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></span>
       <span>LK English Classes · Español</span>
     </a>
     <div class="topbar-right">
@@ -543,7 +543,7 @@
 
   <main id="viewLogin" class="center-wrap hidden">
     <div class="box-card">
-      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" /></div>
+      <div class="lk-logo-login"><img class="lk-logo-img" src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" /></div>
       <div style="text-align:center; margin-bottom:8px;"><span class="badge badge-es">ES · Español</span></div>
       <h1 style="text-align:center;">Exercícios de Espanhol</h1>
       <p style="text-align:center;">Entre com o mesmo e-mail e senha do portal para praticar <em>Gramática y Práctica de Español para Brasileños</em>.</p>
@@ -620,7 +620,7 @@
           <div class="kpi-strip">
             <div class="kpi-mini"><div class="kpi-mini-lbl">Faixa liberada</div><div id="kpiRange" class="kpi-mini-val">U1–U1</div></div>
             <div class="kpi-mini"><div class="kpi-mini-lbl">Publicadas</div><div id="kpiLive" class="kpi-mini-val">100 / 100</div></div>
-            <div class="kpi-mini"><div class="kpi-mini-lbl">Aprovadas (≥80%)</div><div id="kpiPassed" class="kpi-mini-val">0</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl">Aprovadas (≥70%)</div><div id="kpiPassed" class="kpi-mini-val">0</div></div>
             <div class="kpi-mini"><div class="kpi-mini-lbl">Aguardando prof.</div><div id="kpiLocked" class="kpi-mini-val">0</div></div>
           </div>
         </div>
@@ -632,7 +632,7 @@
               <option value="all">Mostrar: todas</option>
               <option value="live">Publicadas (U1–100)</option>
               <option value="unlocked">Liberadas para mim</option>
-              <option value="passed">Concluídas (≥80%)</option>
+              <option value="passed">Concluídas (≥70%)</option>
             </select>
           </div>
           <div id="blockPills" class="block-pills"></div>
@@ -688,7 +688,7 @@
           <div id="resultBanner" class="hidden" style="margin-top:14px;"></div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px;">
-            <span style="font-size:0.82rem; color:var(--muted);">Aprovação: <strong>≥ 80%</strong> · Até <strong>2 tentativas</strong> por ciclo (depois o professor libera Versão B).</span>
+            <span style="font-size:0.82rem; color:var(--muted);">Aprovação: <strong>≥ 70%</strong> · Até <strong>2 tentativas</strong> por ciclo (depois o professor libera Versão B).</span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button id="btnRetryUnit" class="btn hidden" type="button">Tentar novamente</button>
               <button id="btnGradeUnit" class="btn btn-primary" type="button">Corrigir exercícios</button>
@@ -793,7 +793,7 @@
     };
 
     const TEACHER_EMAIL = "teacher@lkenglishclasses.com.br";
-    const PASS_PERCENT = 80;
+    const PASS_PERCENT = 70;
     const MAX_ATTEMPTS_PER_CYCLE = 2;
     const VALID_LANG_CODES = ["en", "es", "it"];
 
@@ -933,11 +933,13 @@
           <a class="nav-btn" href="./leads.html">🎯 Leads / Triagem</a>
           <a class="nav-btn" href="./vocab.html">🖼️ Vocabulário &amp; Pronúncia</a>
           <a class="nav-btn" href="./materiais-professor.html">📚 Gerenciar Materiais</a>
+          <a class="nav-btn" href="./sala.html">🎥 Sala de Aula</a>
           <a class="nav-btn" href="./financeiro-professor.html">💰 Financeiro</a>
-          <a class="nav-btn" href="./recibo.html">🧾 Emitir Recibo</a>
+          <a class="nav-btn" href="./financeiro-professor.html?tab=recibos">🧾 Recibos / Orçamentos</a>
           <a class="nav-btn" href="./agenda-professor.html">📅 Agenda</a>
           <a class="nav-btn" href="./diario-professor.html">📓 Diário de Classe</a>
-          <a class="nav-btn" href="./avaliacoes-professor.html">🧾 Avaliações A/B/C</a>`;
+          <a class="nav-btn" href="./avaliacoes-professor.html">📋 Avaliações A/B/C</a>
+          <a class="nav-btn" href="./licoes-vk.html?painel=professor">🧩 Lições VK (A1–B2+)</a>`;
         const cur = document.querySelector(".mobile-menu-current");
         if (cur) cur.textContent = "🇪🇸 Exercícios ES (Prof.)";
         $("sNavEsTeacher").addEventListener("click", () => openTeacherPanel());
@@ -962,6 +964,7 @@
         <a class="nav-btn" href="./portal.html?nav=account">👤 Minha Conta</a>
         ${finHtml}
         <a class="nav-btn" href="./agenda.html"${disAttr}>📅 Agenda</a>
+        <a class="nav-btn" href="./sala.html"${disAttr}>🎥 Sala de Aula</a>
         <div class="nav-divider"></div>
         ${enExLink}
         <button id="sNavEsHome" class="nav-btn active" type="button">📘 Exercícios (ES)</button>
@@ -970,6 +973,7 @@
         ${enLevLink}
         <a class="nav-btn" href="./nivelamento-es.html"${disLev}>📝 Leveling Test (ES)</a>
         <div class="nav-divider"></div>
+        ${hasEn ? `<a class="nav-btn" href="./licoes-vk.html"${disAttr}>🧩 Lições VK (A1–B2+)</a>` : ""}
         <a class="nav-btn" href="./vocab.html"${disAttr}>🖼️ Vocabulário &amp; Pronúncia</a>
         <a class="nav-btn" href="./materiais.html?aba=gramatica"${disAttr}>📚 Livros de Gramática</a>
         <a class="nav-btn" href="./materiais.html?aba=conversacao"${disAttr}>💬 Aulas de Conversação</a>
@@ -1361,7 +1365,7 @@
           getDocs(collection(db, "studentAccess"))
         ]);
         if (scRes.status === "rejected" || unRes.status === "rejected") {
-          $("rulesWarnBanner").innerHTML = `As coleções <code>scoresEs</code> e/ou <code>unlocksEs</code> ainda não estão liberadas nas Regras do Firestore. Publique o arquivo <code>Regras-Firestore-atualizadas.txt</code> no projeto <code>exercicios-lk</code>.`;
+          $("rulesWarnBanner").innerHTML = `As coleções <code>scoresEs</code> e/ou <code>unlocksEs</code> ainda não estão liberadas nas Regras do Firestore. Publique o arquivo <code>regras-firestore-exercicios-lk-producao-v5.2.txt</code> no projeto <code>exercicios-lk</code>.`;
           $("rulesWarnBanner").classList.remove("hidden");
         }
         tAllUnlocks = unRes.status === "fulfilled"
