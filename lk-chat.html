@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — LK Chat (A2)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --chat: #11664a;
+      --chat-bg: #e3f5ed;
+      --chat-border: #b4decb;
+      --cefr-a2: #1b9973;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --ok-border: #b4e2c6;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --warn-border: #f0d788;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --bad-border: #f2bdbd;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: rgba(180,83,9,0.12); color: #78350f; padding: 1px 5px; border-radius: 5px; }
+    button, input { font-family: inherit; }
+
+    /* ===== TOPBAR ===== */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--primary);
+      display: block;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block; }
+    .brand-sub { display: block; font-size: 0.74rem; font-weight: 700; color: var(--chat); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .role-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .role-btn.active { background: var(--primary); color: #fff; }
+    .role-btn.teacher-active { background: #b45309; color: #fff; }
+
+    /* ===== BUTTONS & PILLS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.06s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-chat { background: var(--chat); border-color: var(--chat); color: #fff; }
+    .btn-chat:hover { background: #0c4d37; }
+    .btn-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .btn-xs { padding: 4px 9px; font-size: 0.74rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-chat { background: var(--chat-bg); color: var(--chat); border: 1px solid var(--chat-border); }
+    .badge-cefr { background: var(--cefr-a2); color: #fff; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    /* ===== LAYOUT SHELL ===== */
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: grid;
+      grid-template-columns: 266px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card { min-width: 0; }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 86px;
+    }
+    .sidebar-section-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 6px 10px 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 11px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active { background: var(--chat-bg); color: var(--chat); font-weight: 800; }
+    .nav-done-dot { width: 8px; height: 8px; border-radius: 50%; background: #18a558; flex-shrink: 0; }
+    .nav-divider { height: 1px; background: var(--border); margin: 9px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    /* ===== CARDS & HERO ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #142c5c 0%, #11664a 100%);
+      color: #fff;
+      border: none;
+      padding: 26px 26px 22px;
+    }
+    .hero-kicker { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .hero-chip.gold { background: rgba(244,197,49,0.22); color: #ffe88f; border-color: rgba(244,197,49,0.45); }
+    .hero-banner h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 6px; }
+    .hero-banner p { font-size: 0.94rem; color: rgba(255,255,255,0.9); max-width: 68ch; }
+    .progress-bar-wrap {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 999px;
+      height: 11px;
+      overflow: hidden;
+      max-width: 440px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+
+    /* ===== CATALOG GRID ===== */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.08s;
+      cursor: pointer;
+      text-align: left;
+    }
+    .lesson-card:hover { border-color: var(--cefr-a2); transform: translateY(-2px); }
+    .lesson-card.is-done { border-color: #98dbb5; background: #fafefc; }
+    .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .lc-title { font-size: 1.01rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .lc-sub { font-size: 0.83rem; color: var(--muted); flex: 1; }
+    .lc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding-top: 4px; }
+
+    /* ===== LESSON VIEW ===== */
+    .lesson-head-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .timeline-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tpill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-time {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--chat);
+      background: var(--chat-bg);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .reading-kind-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--info-bg);
+      border: 1px solid #c5d4f0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Teacher Guide Box */
+    .teacher-guide {
+      background: #fffbeb;
+      border: 1.5px solid #f0d788;
+      border-left: 5px solid #d97706;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .teacher-guide h3 { color: #92400e; font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tg-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 12px; background: #fff; border-radius: 10px; overflow: hidden; }
+    .tg-table th, .tg-table td { border: 1px solid #f0dfb0; padding: 7px 10px; text-align: left; vertical-align: top; }
+    .tg-table th { background: #fef3c7; color: #78350f; font-weight: 700; }
+    .tg-extras { font-size: 0.86rem; color: #5c3c00; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .tg-keys { background: #fff; border: 1px dashed #e2c05c; border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; color: #473300; }
+
+    /* Warmup */
+    .warmup-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .warmup-item {
+      background: #f4fbf7;
+      border: 1px solid var(--chat-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .warmup-item .wq { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .warmup-item .ws { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+
+    /* Key Language Grid */
+    .audio-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 11px;
+    }
+    .vocab-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vocab-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .vocab-en { font-size: 0.97rem; font-weight: 800; color: var(--primary); line-height: 1.3; }
+    .vocab-ipa { font-size: 0.76rem; color: var(--chat); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .vocab-pt { font-size: 0.85rem; color: var(--text); font-weight: 600; transition: filter 0.2s; }
+    .vocab-grid.hide-pt .vocab-pt {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+    .vocab-grid.hide-pt .vocab-pt.revealed { filter: none; }
+    .vocab-ex { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+    .tts-pair { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .tts-btn {
+      border: 1px solid #c5d4f0;
+      background: #edf2fb;
+      color: var(--primary);
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tts-btn:hover { background: var(--primary); color: #fff; }
+    .tts-btn.uk { background: var(--chat-bg); border-color: var(--chat-border); color: var(--chat); }
+    .tts-btn.uk:hover { background: var(--chat); color: #fff; }
+
+    /* Alerts BR */
+    .alerts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .br-alert-card {
+      background: #fffdf5;
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .br-bad { color: var(--bad-text); font-weight: 700; text-decoration: line-through; }
+    .br-good { color: var(--ok-text); font-weight: 800; }
+    .br-why { color: var(--muted); font-size: 0.81rem; }
+
+    /* SVG visual */
+    .lesson-svg-wrap { margin-top: 14px; width: 100%; overflow-x: auto; }
+    .lesson-svg { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
+
+    /* Short Reading / Chat Thread */
+    .dialogue-box { display: flex; flex-direction: column; gap: 9px; }
+    .msg-row { display: flex; flex-direction: column; max-width: 90%; }
+    .msg-row.alt { align-self: flex-end; align-items: flex-end; }
+    .msg-speaker { font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; padding: 0 4px; }
+    .msg-bubble {
+      border: 1px solid var(--border);
+      background: #f5f7fb;
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .msg-row.alt .msg-bubble { background: var(--chat-bg); border-color: var(--chat-border); }
+    .msg-en { font-size: 0.92rem; color: var(--text); font-weight: 600; }
+    .msg-pt { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .dialogue-box.hide-pt .msg-pt { display: none; }
+
+    /* Quiz */
+    .q-card {
+      border: 1px solid var(--border);
+      background: #fcfdff;
+      border-radius: 13px;
+      padding: 14px 16px;
+      margin-bottom: 11px;
+    }
+    .q-card.is-right { border-color: var(--ok-border); background: #f2fbf5; }
+    .q-card.is-wrong { border-color: var(--bad-border); background: #fff6f6; }
+    .q-prompt { font-size: 0.93rem; font-weight: 700; color: var(--primary); margin-bottom: 9px; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; }
+    .q-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .q-opt:has(input:checked) { border-color: var(--primary); background: var(--info-bg); font-weight: 600; }
+    .q-opt input { accent-color: var(--primary); flex-shrink: 0; }
+    .q-fill-inp {
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.91rem;
+      background: #fff;
+    }
+    .q-fill-inp:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(20,44,92,0.12); }
+    .q-feedback { margin-top: 8px; font-size: 0.83rem; padding: 7px 11px; border-radius: 9px; font-weight: 600; }
+    .qf-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .qf-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .quiz-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .quiz-result {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Speaking Mission & Homework */
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .mission-box {
+      background: #f6f9ff;
+      border: 1px solid #cfdcf4;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.87rem;
+    }
+    .mission-box strong { color: var(--primary); display: block; margin-bottom: 4px; }
+    .prompts-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .prompt-chip {
+      background: var(--chat-bg);
+      color: var(--chat);
+      border: 1px solid var(--chat-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+    .hw-box {
+      background: linear-gradient(135deg, #f4fbf7 0%, #ffffff 100%);
+      border: 1.5px solid var(--chat-border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hw-text { flex: 1; min-width: 220px; font-size: 0.9rem; color: var(--text); }
+    .pager-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      z-index: 95;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 880px) {
+      .shell { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px 54px; }
+      .sidebar { position: static; padding: 10px; }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mobile-menu-current { font-size: 0.8rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+      .sidebar-nav { display: none; }
+      .sidebar.is-open .sidebar-nav { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      .mission-grid { grid-template-columns: 1fr; }
+      .msg-row { max-width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 8px 12px; }
+      .brand-sub { display: none; }
+      .hero-banner { padding: 20px 18px; }
+      .hero-banner h1 { font-size: 1.28rem; }
+      .card { padding: 16px; }
+      .vocab-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== PRINT / SALVAR PDF ===== */
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .topbar, .sidebar, .no-print, .toast, .tts-pair, .audio-toolbar, .quiz-foot, .pager-row, #catalogView { display: none !important; }
+      .shell { display: block !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .card, .teacher-guide { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px !important; }
+      .hero-banner { background: #142c5c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .vocab-grid.hide-pt .vocab-pt { filter: none !important; }
+      .dialogue-box.hide-pt .msg-pt { display: block !important; }
+      .lesson-svg-wrap { overflow: visible !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge">
+        <img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" />
+      </span>
+      <span>
+        LK English Classes
+        <span class="brand-sub">LK Chat • A2 Speaking &amp; Short Reading</span>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <div class="role-switch" role="group" aria-label="Alternar modo Aluno ou Professor">
+        <button id="roleStudentBtn" class="role-btn active" type="button">Aluno</button>
+        <button id="roleTeacherBtn" class="role-btn" type="button">Professor</button>
+      </div>
+      <a class="btn btn-sm" href="./materiais.html?aba=conversacao">Biblioteca</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside id="sidebar" class="sidebar">
+      <button id="mobileMenuToggle" class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="chatNav">
+        <span>☰ Aulas LK Chat</span>
+        <span id="mobileMenuCurrent" class="mobile-menu-current">Visão geral (8 aulas)</span>
+      </button>
+      <div id="chatNav" class="sidebar-nav">
+        <button id="navHomeBtn" class="nav-btn active" type="button">
+          <span class="nav-btn-left">💬 Todas as aulas (8)</span>
+          <span id="navProgressChip" class="badge badge-chat">0/8</span>
+        </button>
+        <div class="nav-divider"></div>
+        <div class="sidebar-section-lbl">Ciclo A2 • Speaking + Reading</div>
+        <div id="navLessonsList"></div>
+        <div class="nav-divider"></div>
+        <div class="sidebar-section-lbl">Plataforma LK</div>
+        <a class="nav-btn" href="./lk-map.html"><span class="nav-btn-left">🗺️ LK Map (A1)</span></a>
+        <a class="nav-btn" href="./sala.html"><span class="nav-btn-left">🎥 Sala de Aula</span></a>
+        <a class="nav-btn" href="./licoes-vk.html"><span class="nav-btn-left">🧩 Lições VK (A1–B2+)</span></a>
+        <a class="nav-btn" href="./vocab.html"><span class="nav-btn-left">🖼️ Vocabulário Visual</span></a>
+        <a class="nav-btn" href="./materiais.html?aba=conversacao"><span class="nav-btn-left">📚 Biblioteca</span></a>
+      </div>
+    </aside>
+
+    <section>
+      <!-- ===== CATALOG VIEW ===== -->
+      <div id="catalogView">
+        <div class="card hero-banner">
+          <div class="hero-kicker">
+            <span class="hero-chip gold">Série Oficial Renovada</span>
+            <span class="hero-chip">CEFR A2</span>
+            <span class="hero-chip">8 aulas • 55 min cada</span>
+            <span class="hero-chip">Speaking + Short Reading • Offline</span>
+          </div>
+          <h1>LK Chat — Conversa Real &amp; Leitura Curta</h1>
+          <p>Trilha 100% autoral com textos do mundo real — threads de WhatsApp, avaliações online, e-mails curtos, posts de recomendação, convites, mini-blog de hábitos, Slack corporativo e ponte para o B1.</p>
+          <div class="progress-bar-wrap" aria-label="Progresso no LK Chat">
+            <div id="overallProgressFill" class="progress-bar-fill"></div>
+          </div>
+          <div class="hero-actions">
+            <span id="overallProgressTxt" style="font-size:0.86rem; font-weight:700; color:#ffe88f;">0 de 8 aulas concluídas</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnContinueNext" class="btn btn-sm" style="background:#f4c531; border-color:#f4c531; color:#2b2000; font-weight:800;" type="button">Começar CHAT-01 →</button>
+              <button id="btnResetProgress" class="btn btn-sm" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.28); color:#fff;" type="button">Zerar progresso</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalogTeacherHint" class="teacher-guide hidden">
+          <h3>👩‍🏫 Modo Professor ativo (<code>?painel=professor</code>)</h3>
+          <p style="font-size:0.88rem; color:#5c3c00;">Ao abrir qualquer aula, você verá o <strong>Guia do Professor</strong> completo: roteiro minuto a minuto (55 min), dicas de condução para leitura + fala, perguntas extras, gabarito oficial do Check Interativo e texto de <em>homework</em> pronto para copiar no Diário de Classe.</p>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </div>
+
+      <!-- ===== LESSON VIEW ===== -->
+      <div id="lessonView" class="hidden">
+        <div class="card hero-banner" id="lessonHeroCard">
+          <div class="lesson-head-top">
+            <button id="btnBackCatalog" class="btn btn-sm no-print" style="background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.28); color:#fff;" type="button">← Todas as aulas</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+              <button id="btnMarkDone" class="btn btn-sm" style="background:#f4c531; border-color:#f4c531; color:#2b2000; font-weight:800;" type="button">✓ Marcar concluída</button>
+              <button id="btnPrintLesson" class="btn btn-sm" style="background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.28); color:#fff;" type="button">🖨️ Imprimir / PDF</button>
+            </div>
+          </div>
+          <div class="hero-kicker">
+            <span id="lsCodeBadge" class="hero-chip gold">CHAT-01</span>
+            <span id="lsCefrBadge" class="hero-chip">CEFR A2</span>
+            <span id="lsTagBadge" class="hero-chip">Past &amp; Reactions</span>
+            <span id="lsDurBadge" class="hero-chip">55 min</span>
+          </div>
+          <h1 id="lsTitle">—</h1>
+          <p id="lsSubtitle">—</p>
+          <div class="timeline-pills">
+            <span class="tpill">1. Warm-up 5m</span>
+            <span class="tpill">2. Key Language 10m</span>
+            <span class="tpill">3. Short Reading 10m</span>
+            <span class="tpill">4. Check 10m</span>
+            <span class="tpill">5. Guided Speaking 15m</span>
+            <span class="tpill">6. Homework 5m</span>
+          </div>
+        </div>
+
+        <!-- Teacher Mode Guide -->
+        <div id="teacherGuideBox" class="teacher-guide hidden"></div>
+
+        <!-- 1. Warm-up -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">1. Warm-up <span class="sec-time">5 min</span></h2>
+          </div>
+          <div id="lsWarmup" class="warmup-list"></div>
+        </div>
+
+        <!-- 2. Key Language -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">2. Key Language <span class="sec-time">10 min</span></h2>
+            <div class="audio-toolbar no-print">
+              <button id="btnSlowToggle" class="btn btn-xs" type="button" title="Alternar velocidade da voz">🐢 Velocidade: 1×</button>
+              <button id="btnTogglePt" class="btn btn-xs" type="button">🙈 Ocultar tradução</button>
+            </div>
+          </div>
+          <p style="font-size:0.83rem; color:var(--muted); margin-bottom:11px;">Clique em <strong>US</strong> ou <strong>UK</strong> para ouvir a pronúncia. Com a tradução oculta, clique na faixa borrada para revelar.</p>
+          <div id="lsVocab" class="vocab-grid"></div>
+        </div>
+
+        <!-- 3. Alertas BR + Visual SVG -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">3. Alertas BR <span class="sec-time">Evite tradução literal</span></h2>
+          </div>
+          <div id="lsAlerts" class="alerts-grid"></div>
+          <div id="lsSvgWrap" class="lesson-svg-wrap"></div>
+        </div>
+
+        <!-- 4. Short Reading / Context Input -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 id="lsDialogueHeading" class="sec-title">4. Short Reading <span class="sec-time">10 min</span></h2>
+            <div class="audio-toolbar no-print">
+              <button id="btnPlayDialogue" class="btn btn-xs btn-chat" type="button">🔊 Ouvir leitura</button>
+              <button id="btnStopAudio" class="btn btn-xs hidden" type="button">⏹ Parar</button>
+              <button id="btnToggleDialPt" class="btn btn-xs" type="button">Ocultar PT-BR</button>
+            </div>
+          </div>
+          <div id="lsDialogue" class="dialogue-box"></div>
+        </div>
+
+        <!-- 5. Interactive Check -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">5. Interactive Check <span class="sec-time">10 min • 7 itens (leitura + uso)</span></h2>
+            <span id="lsBestScoreBadge" class="badge badge-neutral">Ainda não corrigido</span>
+          </div>
+          <div id="lsQuiz"></div>
+          <div class="quiz-foot">
+            <span style="font-size:0.82rem; color:var(--muted);">Meta sugerida: <strong>≥ 5/7 (70%)</strong>. Aceita minúsculas/espaços extras.</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnResetQuiz" class="btn btn-sm" type="button">↺ Limpar</button>
+              <button id="btnGradeQuiz" class="btn btn-primary btn-sm" type="button">✓ Corrigir</button>
+            </div>
+          </div>
+          <div id="lsQuizResult" class="quiz-result hidden"></div>
+        </div>
+
+        <!-- 6. Speaking Mission -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 id="lsMissionTitle" class="sec-title">6. Guided Speaking <span class="sec-time">15 min</span></h2>
+          </div>
+          <p id="lsMissionScenario" style="font-size:0.9rem; color:var(--text);"></p>
+          <div class="mission-grid">
+            <div class="mission-box">
+              <strong>Seu papel (Aluno A)</strong>
+              <span id="lsRoleA"></span>
+            </div>
+            <div class="mission-box" style="background:#f4fbf7; border-color:var(--chat-border);">
+              <strong style="color:var(--chat);">Professor / Dupla (B)</strong>
+              <span id="lsRoleB"></span>
+            </div>
+          </div>
+          <div id="lsPrompts" class="prompts-row"></div>
+        </div>
+
+        <!-- 7. Wrap-up & Homework -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">7. Wrap-up &amp; Homework <span class="sec-time">5 min</span></h2>
+          </div>
+          <div class="hw-box">
+            <div class="hw-text" id="lsHomework"></div>
+            <button id="btnCopyHw" class="btn btn-primary btn-sm no-print" type="button">📋 Copiar p/ Diário / WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- Pager -->
+        <div class="pager-row">
+          <button id="btnPrevLesson" class="btn" type="button">← Aula anterior</button>
+          <button id="btnNextLesson" class="btn btn-chat" type="button">Próxima aula →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const LESSONS = [{"id": "CHAT-01", "num": 1, "title": "Weekend Stories & Past Chats", "subtitle": "Contar como foi o fim de semana e reagir naturalmente a histórias no passado", "duration": "55 min", "tag": "Past & Reactions", "cefr": "A2", "icon": "💬", "svgTitle": "Reações Naturais + Pergunta de Volta", "svgSteps": [["Algo ótimo", "That sounds amazing!"], ["Algo cansativo", "Oh no, that sounds rough!"], ["Surpresa", "No way! Really?"], ["Ponte", "How about your weekend?"]], "warmup": [{"q": "How was your last weekend in three words?", "starter": "My weekend was..."}, {"q": "Did you stay home or go out?", "starter": "Mostly, I..."}, {"q": "Who do you usually text after a fun trip or event?", "starter": "I usually text..."}], "vocab": [{"en": "I had a pretty chill weekend.", "ipa": "/ai red a PRI-ti tchil UIK-end/", "pt": "Tive um fim de semana bem tranquilo.", "ex": "Nothing crazy — I had a pretty chill weekend at home."}, {"en": "I caught up with an old friend.", "ipa": "/ai kot âp uith an ould frend/", "pt": "Coloquei o papo em dia com um amigo antigo.", "ex": "On Saturday, I caught up with my cousin over coffee."}, {"en": "We ended up staying in.", "ipa": "/ui EN-ded âp STEI-in in/", "pt": "Acabamos ficando em casa.", "ex": "It started raining, so we ended up staying in."}, {"en": "I ran into someone I know.", "ipa": "/ai ren IN-tu SÂM-uân/", "pt": "Esbarrei / encontrei por acaso alguém conhecido.", "ex": "I ran into my former boss at the bakery!"}, {"en": "It was totally worth it.", "ipa": "/it uâz TOU-ta-li UERTH it/", "pt": "Valeu totalmente a pena.", "ex": "The line was long, but it was totally worth it."}, {"en": "Sounds like a great time!", "ipa": "/saundz laik a greit taim/", "pt": "Parece que foi ótimo!", "ex": "You went to the beach? Sounds like a great time!"}, {"en": "No way! What happened next?", "ipa": "/nou uei uat RE-pând nekst/", "pt": "Não acredito! O que aconteceu depois?", "ex": "No way! Did you find your phone?"}, {"en": "How did it go?", "ipa": "/hau did it gou/", "pt": "Como foi (o evento/reunião)?", "ex": "Hey! How did the dinner party go?"}, {"en": "Two days ago / Last night.", "ipa": "/tu deiz a-GOU / lest nait/", "pt": "Dois dias atrás / Ontem à noite.", "ex": "We watched that movie two days ago."}, {"en": "I slept in on Sunday.", "ipa": "/ai slept in on SÂN-dei/", "pt": "Dormi até mais tarde no domingo.", "ex": "I was exhausted, so I slept in until 10 AM."}], "alerts": [{"bad": "I went in the beach / I traveled for Rio.", "good": "I went to the beach / I traveled to Rio.", "why": "Destino com 'go / travel' sempre usa TO — nunca 'in' ou 'for'."}, {"bad": "I didn't went out last night.", "good": "I didn't go out last night.", "why": "Com 'didn't' ou 'Did', o verbo principal volta para a forma base (go, see, have)."}, {"bad": "I have passed a good weekend.", "good": "I had a great weekend.", "why": "Para 'passar um bom fim de semana/tempo', o inglês natural usa 'have' no passado ('had')."}], "readingKind": "WhatsApp Thread", "dialogueTitle": "Reading: Grupo da Turma (Monday Morning)", "dialogue": [{"speaker": "Maya • 08:42", "en": "Morning everyone! How was your weekend? Anything fun?", "pt": "Bom dia, pessoal! Como foi o fim de semana? Alguma novidade boa?"}, {"speaker": "Bruno • 08:45", "en": "Pretty chill! On Saturday I slept in, then caught up with an old friend for lunch. We talked for three hours!", "pt": "Bem tranquilo! Sábado dormi até mais tarde e coloquei o papo em dia com um amigo antigo no almoço. Conversamos por 3 horas!"}, {"speaker": "Maya • 08:46", "en": "Sounds like a great time! I tried to go to that street market, but it poured on Sunday morning.", "pt": "Parece ótimo! Tentei ir naquela feirinha de rua, mas caiu um temporal domingo de manhã."}, {"speaker": "Bruno • 08:47", "en": "Oh no! So did you go back home?", "pt": "Ah não! Então você voltou para casa?"}, {"speaker": "Maya • 08:48", "en": "Yeah, we ended up staying in and watching a new thriller. Honestly, it was totally worth it. What about you, Sara?", "pt": "Sim, acabamos ficando em casa vendo um suspense novo. Sinceramente, valeu super a pena. E você, Sara?"}, {"speaker": "Sara • 08:50", "en": "You won't believe it — I ran into my college professor at the airport two days ago! Small world!", "pt": "Vocês não vão acreditar — esbarrei no meu professor da faculdade no aeroporto dois dias atrás! Mundo pequeno!"}], "quiz": [{"type": "mcq", "q": "Leitura: Por que Maya não ficou na feira de rua no domingo?", "opts": ["Because she lost her keys.", "Because it rained very heavily.", "Because it was closed for holidays.", "Because she woke up at noon."], "ans": "Because it rained very heavily.", "tip": "'It poured' significa que choveu muito forte (um temporal)."}, {"type": "mcq", "q": "Leitura: O que aconteceu com Sara dois dias atrás?", "opts": ["She missed her flight.", "She saw her old professor by chance.", "She stayed home watching TV.", "She traveled with Bruno."], "ans": "She saw her old professor by chance.", "tip": "'Ran into someone' = encontrou alguém por acaso."}, {"type": "mcq", "q": "Qual frase está correta no passado negativo?", "opts": ["I didn't went to the party.", "I no went to the party.", "I didn't go to the party.", "I don't went to the party."], "ans": "I didn't go to the party.", "tip": "Depois de 'didn't', use sempre o verbo na forma base ('go')."}, {"type": "mcq", "q": "Seu amigo conta que pegou 4 horas de trânsito. Qual reação soa natural?", "opts": ["Sounds like a great time!", "Oh no, that sounds rough!", "I had a chill.", "You are totally worth it."], "ans": "Oh no, that sounds rough!", "tip": "'That sounds rough' mostra empatia por uma situação difícil."}, {"type": "fill", "q": "Complete: 'We _____ up staying in because of the rain.' (acabamos ficando)", "acc": ["ended"], "display": "ended", "tip": "'End up + -ing' = acabar fazendo algo inesperado."}, {"type": "fill", "q": "Complete: 'On Sunday, I _____ in until 10 AM.' (dormi até mais tarde)", "acc": ["slept"], "display": "slept", "tip": "Passado de 'sleep in' → 'slept in'."}, {"type": "fill", "q": "Complete: 'We traveled _____ Rio last weekend.' (para o Rio)", "acc": ["to"], "display": "to", "tip": "Destino de viagem/movimento sempre usa TO."}], "mission": {"title": "Simulação: Segunda-feira de manhã (3 min)", "scenario": "Um colega estrangeiro pergunta no chat/call como foi seu fim de semana. Conte 3 fatos reais no passado e reaja a 2 histórias dele(a).", "roleA": "Use 3 verbos no passado (ex.: had, went, caught up, slept in, ended up), uma expressão de tempo ('on Saturday', 'last night') e faça uma pergunta de volta.", "roleB": "Professor(a) conta um mini-perrengue (chuva, atraso ou encontro inesperado) para o aluno reagir com 'No way!', 'Sounds rough!' ou 'Was it worth it?'.", "prompts": ["I had a pretty chill weekend.", "We ended up + -ing...", "No way! What happened next?", "How about your weekend?"]}, "homework": "Escreva uma mensagem estilo WhatsApp (4–5 linhas) contando seu último fim de semana usando pelo menos 2 expressões novas (caught up with, ended up, slept in ou totally worth it) e envie um áudio lendo em tom natural.", "teacher": {"timing": [["0–5 min", "Warm-up", "Abra com '3 words for your weekend' e anote verbos no passado que o aluno já usa."], ["5–15 min", "Key Language", "Trabalhe US/UK das 10 frases; destaque a redução natural em 'caught up with' e 'ran into'."], ["15–25 min", "Short Reading & Alertas", "Leia a thread em voz alta como grupo real; peça para o aluno resumir cada pessoa em 1 frase e fixe 'didn't + base verb'."], ["25–35 min", "Interactive Check", "O aluno faz os 7 itens; destaque as 2 perguntas de interpretação textual."], ["35–50 min", "Guided Speaking", "2 rodadas: 1 contando fim de semana real + 1 reagindo rápido a 3 mini-histórias surpresa do professor."], ["50–55 min", "Wrap-up", "Passe o homework no estilo chat real (curto, expressivo e sem formalidade excessiva)."]], "extras": ["Peça para substituir 'it poured' por uma situação real ('traffic was terrible', 'my flight was delayed').", "Revise o som do -ed em 'talked' (/t/), 'ended' (/ɪd/) e 'watched' (/t/)."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Reações Naturais + Pergunta de Volta\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Reações Naturais + Pergunta de Volta</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Algo ótimo</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">That sounds amazing!</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Algo cansativo</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">Oh no, that sounds rough!</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Surpresa</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">No way! Really?</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Ponte</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">How about your weekend?</text>\n    </svg>"}, {"id": "CHAT-02", "num": 2, "title": "Reviews, Hotels & Real Trips", "subtitle": "Ler avaliações online, comparar opções e dar opinião sincera sobre lugares", "duration": "55 min", "tag": "Reviews & Viagem", "cefr": "A2", "icon": "⭐", "svgTitle": "Estrutura de uma Boa Avaliação (Review)", "svgSteps": [["1. Geral", "Great location, mixed stay."], ["2. Ponto forte", "The staff was super helpful."], ["3. Ponto fraco", "The room was a bit noisy."], ["4. Veredito", "Still worth it / Would stay again!"]], "warmup": [{"q": "Do you check online reviews before booking a hotel or restaurant?", "starter": "Yes, I always check..."}, {"q": "What matters more to you: price, location, or comfort?", "starter": "For me, ... matters most."}, {"q": "Have you ever been disappointed by a 5-star place?", "starter": "Once I went to..."}], "vocab": [{"en": "It lives up to the hype.", "ipa": "/it livz âp tu dâ raip/", "pt": "Corresponde à fama / expectativa.", "ex": "Everyone talks about that café, and it lives up to the hype!"}, {"en": "A bit overrated.", "ipa": "/a bit ou-vâr-REI-ted/", "pt": "Um pouco superestimado.", "ex": "The view was nice, but the food felt a bit overrated."}, {"en": "Walking distance from...", "ipa": "/UO-kin DIS-tâns from/", "pt": "Dá para ir a pé de...", "ex": "The apartment is within walking distance of the metro."}, {"en": "The downside was...", "ipa": "/dâ DAUN-said uâz/", "pt": "O ponto negativo foi...", "ex": "Great breakfast; the downside was the tiny elevator."}, {"en": "Super helpful staff.", "ipa": "/SU-pâr RELP-fâl stéf/", "pt": "Equipe muito prestativa.", "ex": "The staff was super helpful when we arrived late."}, {"en": "A bit pricey / Good value.", "ipa": "/PRAI-si / gud VÉ-liu/", "pt": "Um pouco salgado (caro) / Bom custo-benefício.", "ex": "It's a bit pricey, but great value for the location."}, {"en": "Hidden gem.", "ipa": "/RI-dân djem/", "pt": "Achado / lugar pouco conhecido e ótimo.", "ex": "This little bakery is a total hidden gem."}, {"en": "Spotless / Clean and cozy.", "ipa": "/SPOT-lâs / KOU-zi/", "pt": "Impecável (muito limpo) / Limpo e aconchegante.", "ex": "The room was spotless and super cozy."}, {"en": "I'd definitely come back.", "ipa": "/aid DE-fi-nât-li kâm bek/", "pt": "Com certeza eu voltaria.", "ex": "Five stars — I'd definitely come back!"}, {"en": "Overall, I give it 4 out of 5.", "ipa": "/OU-vâr-ol for aut ov faiv/", "pt": "No geral, dou nota 4 de 5.", "ex": "Overall, I give it 4 out of 5 stars."}], "alerts": [{"bad": "The staffs were very helpful.", "good": "The staff was / were very helpful.", "why": "'Staff' é incontável/coletivo — nunca coloque -s (*staffs) para a equipe de um hotel."}, {"bad": "It's more cheap / more big than...", "good": "It's cheaper / bigger than...", "why": "Adjetivos curtos levam -er; reserve 'more' para adjetivos longos ('more expensive', 'more comfortable')."}, {"bad": "I recommend to stay here.", "good": "I recommend staying here. / I'd recommend this place.", "why": "Depois de 'recommend', usamos verbo com -ing ou substantivo, não 'to + verbo'."}], "readingKind": "Online Reviews", "dialogueTitle": "Reading: Avaliações de um Hotel Boutique (Lisboa)", "dialogue": [{"speaker": "Claire • ★★★★★ (5/5)", "en": "A total hidden gem! The room was spotless, cozy, and within walking distance of the tram and great cafés.", "pt": "Um achado! O quarto era impecável, aconchegante e dava para ir a pé ao bonde e a ótimos cafés."}, {"speaker": "Claire • Veredito", "en": "Honestly, it lives up to the hype. The staff was super helpful and helped us book a taxi at 5 AM.", "pt": "Sinceramente, faz jus à fama. A equipe foi super prestativa e ajudou a pedir táxi às 5h."}, {"speaker": "Diego • ★★★☆☆ (3/5)", "en": "Good value for a short trip, but slightly overrated if you expect luxury. The bed was comfortable, though.", "pt": "Bom custo-benefício para viagem curta, mas um pouco superestimado se você espera luxo. A cama era confortável, porém."}, {"speaker": "Diego • Ponto fraco", "en": "The downside was the noise on Friday night — our window faced a busy street. Still, lighter sleepers should ask for a back room.", "pt": "O ponto negativo foi o barulho sexta à noite — nossa janela dava para uma rua movimentada. Quem tem sono leve deve pedir quarto nos fundos."}, {"speaker": "Manager • Resposta", "en": "Thanks for your honest feedback, Diego! Next time, let us know and we'll give you a quieter room on the top floor.", "pt": "Obrigado pelo feedback sincero, Diego! Da próxima vez nos avise e daremos um quarto mais silencioso no último andar."}, {"speaker": "Overall • 4.2 / 5", "en": "Summary: Clean and well-located. A bit pricey in July, quieter rooms available on request.", "pt": "Resumo: Limpo e bem localizado. Um pouco caro em julho; quartos mais silenciosos sob pedido."}], "quiz": [{"type": "mcq", "q": "Leitura: Qual foi o principal ponto negativo apontado por Diego?", "opts": ["The room wasn't clean.", "The staff was rude.", "Street noise on Friday night.", "The bed was too hard."], "ans": "Street noise on Friday night.", "tip": "Diego elogiou a cama e citou 'the noise on Friday night' como 'the downside'."}, {"type": "mcq", "q": "Leitura: O que o gerente recomendou para quem quer silêncio?", "opts": ["Staying in another hotel.", "Asking for a quieter room on the top floor.", "Traveling only in July.", "Leaving no feedback."], "ans": "Asking for a quieter room on the top floor.", "tip": "O gerente ofereceu um quarto mais calmo no último andar."}, {"type": "mcq", "q": "Qual frase usa corretamente a comparação?", "opts": ["This hotel is more cheap than the other.", "This hotel is cheaper than the other.", "The staffs was helpful.", "I recommend to book early."], "ans": "This hotel is cheaper than the other.", "tip": "'Cheap' é curto → 'cheaper'; 'staff' não leva -s; 'recommend + -ing'."}, {"type": "mcq", "q": "O que significa chamar um restaurante de 'hidden gem'?", "opts": ["Um lugar muito caro e ruim", "Um restaurante fechado", "Um ótimo lugar pouco conhecido", "Um restaurante dentro de uma joalheria"], "ans": "Um ótimo lugar pouco conhecido", "tip": "'Hidden gem' = pérola escondida / achado."}, {"type": "fill", "q": "Complete: 'The _____ was super helpful.' (a equipe — sem -s!)", "acc": ["staff", "team"], "display": "staff", "tip": "'Staff' já significa equipe/funcionários (não use *staffs)."}, {"type": "fill", "q": "Complete: 'The _____ was the tiny bathroom.' (o ponto negativo)", "acc": ["downside", "problem"], "display": "downside", "tip": "'The downside was...' é ótimo para equilibrar uma review."}, {"type": "fill", "q": "Complete: 'Overall, I give it 4 _____ of 5 stars.' (4 de 5)", "acc": ["out"], "display": "out", "tip": "Notas usam 'X out of Y' (ex.: 4 out of 5)."}], "mission": {"title": "Simulação: Comparar 2 hotéis e dar sua review", "scenario": "Você e um amigo estão escolhendo entre 2 lugares (1 barato e barulhento vs. 1 mais caro, impecável e perto do metrô). Depois faça uma avaliação oral de 1 lugar real que você visitou.", "roleA": "Compare usando 'cheaper / quieter / more comfortable', dê 1 ponto forte + 1 downside e termine com uma nota 'X out of 5'.", "roleB": "Professor(a) faz perguntas de desempate ('Is it worth it?', 'Within walking distance?', 'Would you go back?').", "prompts": ["The downside was...", "It's within walking distance of...", "A bit pricey, but good value.", "Overall, I give it ... out of 5."]}, "homework": "Escreva uma mini-review real (4 frases, estilo Google Maps/TripAdvisor) de um café, restaurante ou hotel que você conhece — inclua nota (X out of 5), 1 elogio, 1 downside e se recomenda voltar.", "teacher": {"timing": [["0–5 min", "Warm-up", "Pergunte qual critério vence na escolha de hotel/restaurante."], ["5–15 min", "Key Language", "Pratique o ritmo de 'lives up to the hype', 'overrated', 'pricey' e 'spotless'."], ["15–25 min", "Reading & Alertas", "Compare a visão 5★ de Claire vs. 3★ de Diego; reforce 'staff' (sem -s) e 'recommend + -ing'."], ["25–35 min", "Interactive Check", "Revise os 7 itens; confira se o aluno notou 'quieter' e 'cheaper'."], ["35–50 min", "Guided Speaking", "Peça uma review oral de 2 restaurantes reais da cidade do aluno (1 hidden gem e 1 overrated)."], ["50–55 min", "Wrap-up", "Passe o homework estilo Google Review (4 linhas)."]], "extras": ["Diferencie 'quiet' (/KWAI-ât/, silencioso) de 'quite' (/KWAIT/, bem/bastante).", "Mostre 'It's worth + -ing': 'It's worth waiting ten minutes.'"]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Estrutura de uma Boa Avaliação (Review)\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Estrutura de uma Boa Avaliação (Review)</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">1. Geral</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">Great location, mixed stay.</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">2. Ponto forte</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">The staff was super helpful.</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">3. Ponto fraco</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">The room was a bit noisy.</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">4. Veredito</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.3\" font-weight=\"600\">Still worth it / Would stay again!</text>\n    </svg>"}, {"id": "CHAT-03", "num": 3, "title": "Short Emails & Quick Replies", "subtitle": "Ler e responder e-mails curtos de trabalho ou serviços com clareza e tom certo", "duration": "55 min", "tag": "E-mail & Tom", "cefr": "A2", "icon": "✉️", "svgTitle": "Anatomia de um E-mail Curto (Sem Enrolação)", "svgSteps": [["Saudação", "Hi Anna, / Hello Team,"], ["Objetivo", "Just a quick note about..."], ["Ação", "Could you send / confirm...?"], ["Fechamento", "Best, / Thanks in advance!"]], "warmup": [{"q": "Do you write more emails or chat messages at work?", "starter": "I write more..."}, {"q": "Do you prefer very formal emails or short, friendly ones?", "starter": "I usually prefer..."}, {"q": "What is the hardest part of writing an email in English?", "starter": "For me, the hardest part is..."}], "vocab": [{"en": "Just a quick update on...", "ipa": "/djâst a kuik ÂP-deit on/", "pt": "Só uma atualização rápida sobre...", "ex": "Hi Leo, just a quick update on Friday's class."}, {"en": "I'm reaching out to...", "ipa": "/aim RI-tchin aut tu/", "pt": "Estou entrando em contato para...", "ex": "I'm reaching out to confirm our schedule."}, {"en": "I've attached the file.", "ipa": "/aiv a-TÉTCHT dâ fail/", "pt": "Anexei o arquivo.", "ex": "I've attached the updated invoice below."}, {"en": "Could you double-check...?", "ipa": "/kud yu DÂ-bâl tchek/", "pt": "Poderia conferir novamente...?", "ex": "Could you double-check the address for me?"}, {"en": "Thanks for the quick reply!", "ipa": "/thênks for dâ kuik ri-PLAI/", "pt": "Obrigado(a) pela resposta rápida!", "ex": "Thanks for the quick reply — super helpful."}, {"en": "Sorry for the late reply.", "ipa": "/SO-ri for dâ leit ri-PLAI/", "pt": "Desculpa pela demora em responder.", "ex": "Sorry for the late reply, it was a busy week."}, {"en": "Please let me know if that works.", "ipa": "/let mi nou if det uerks/", "pt": "Me avise se funciona para você.", "ex": "Thursday at 3 PM — let me know if that works."}, {"en": "I'm looking forward to hearing from you.", "ipa": "/LU-kin FOR-uârd tu/", "pt": "Fico no aguardo do seu retorno.", "ex": "Looking forward to hearing from you soon."}, {"en": "Just a friendly reminder...", "ipa": "/FREND-li ri-MAIN-dâr/", "pt": "Só um lembrete amigável...", "ex": "Just a friendly reminder that the deadline is Friday."}, {"en": "Best regards / Best,", "ipa": "/best ri-GARDZ/", "pt": "Atenciosamente / Abraços,", "ex": "Best, Ana (ou 'Best regards,' se mais formal)."}], "alerts": [{"bad": "Follow in annex the document.", "good": "Please find attached... / I've attached the document.", "why": "Em e-mail, 'segue em anexo' nunca é 'in annex' — use 'attached'."}, {"bad": "I look forward to hear from you.", "good": "I look forward to hearing from you.", "why": "Aqui, 'to' é preposição, então o próximo verbo leva -ing ('hearing / meeting / seeing')."}, {"bad": "Wait your return.", "good": "Looking forward to your reply. / Let me know what you think.", "why": "'Aguardo seu retorno' traduzido ao pé da letra soa estranho em inglês."}], "readingKind": "Work Email", "dialogueTitle": "Reading: E-mail de Reagendamento + Resposta", "dialogue": [{"speaker": "Subject", "en": "Quick update: Project call & invoice", "pt": "Assunto: Atualização rápida: Reunião do projeto e fatura"}, {"speaker": "David → Renata", "en": "Hi Renata, I'm reaching out to confirm our call tomorrow at 2 PM. I've attached the latest slides for your review.", "pt": "Oi Renata, estou entrando em contato para confirmar nossa call amanhã às 14h. Anexei os slides mais recentes para revisão."}, {"speaker": "David → Pedido", "en": "Could you double-check page 4 and let me know if the numbers look right? Best, David.", "pt": "Pode conferir a página 4 e me avisar se os números estão certos? Abraços, David."}, {"speaker": "Renata → David", "en": "Hi David, sorry for the late reply! Thanks for sending the slides over.", "pt": "Oi David, desculpa pela demora! Obrigada por enviar os slides."}, {"speaker": "Renata → Detalhe", "en": "Page 4 looks great, just one tiny change: the launch date is May 12, not May 10. Tomorrow at 2 PM works for me!", "pt": "A página 4 está ótima, só um pequeno ajuste: a data de lançamento é 12 de maio, não 10. Amanhã às 14h funciona para mim!"}, {"speaker": "Renata → Fecho", "en": "Looking forward to speaking with you tomorrow. Best regards, Renata.", "pt": "Fico no aguardo de falar com você amanhã. Atenciosamente, Renata."}], "quiz": [{"type": "mcq", "q": "Leitura: Que erro pequeno Renata encontrou na página 4?", "opts": ["The wrong client name.", "The wrong launch date (May 10 vs. May 12).", "A missing logo.", "The wrong price."], "ans": "The wrong launch date (May 10 vs. May 12).", "tip": "Renata corrigiu 'May 10' para 'May 12'."}, {"type": "mcq", "q": "Leitura: Renata confirmou o horário da call de amanhã?", "opts": ["No, she canceled it.", "Yes, 2 PM works for her.", "She moved it to Friday.", "She didn't mention the time."], "ans": "Yes, 2 PM works for her.", "tip": "'Tomorrow at 2 PM works for me!' = horário confirmado."}, {"type": "mcq", "q": "Qual frase significa 'Anexei o PDF' em um e-mail natural?", "opts": ["In annex is the PDF.", "I've attached the PDF.", "Follow the PDF behind.", "The PDF goes annexed."], "ans": "I've attached the PDF.", "tip": "Sempre use o verbo 'attach' / adjetivo 'attached'."}, {"type": "mcq", "q": "Complete corretamente: 'Looking forward to _____ from you.'", "opts": ["hear", "heard", "hearing", "hears"], "ans": "hearing", "tip": "Depois de 'look forward to', o verbo vai sempre com -ing."}, {"type": "fill", "q": "Complete: 'Just a friendly _____ about tomorrow's deadline.' (lembrete)", "acc": ["reminder"], "display": "reminder", "tip": "'Friendly reminder' suaviza cobranças educadamente."}, {"type": "fill", "q": "Complete: 'Could you _____ -check this number for me?' (conferir de novo)", "acc": ["double"], "display": "double", "tip": "'Double-check' = revisar com atenção."}, {"type": "fill", "q": "Complete: 'Sorry for the _____ reply!' (resposta atrasada)", "acc": ["late"], "display": "late", "tip": "'Sorry for the late reply / delay' é clássico e educado."}], "mission": {"title": "Simulação: Ler pedido e responder em 45 segundos", "scenario": "Primeiro responda oralmente resumindo o e-mail de David. Depois redija (ou dite no chat da sala) uma resposta curta de 4 linhas a um cliente que pediu um arquivo.", "roleA": "Use 1 abertura ('Sorry for the late reply' ou 'Thanks for reaching out'), 1 verbo 'attached', 1 pergunta ('Let me know if...') e fechamento ('Best,').", "roleB": "Professor(a) faz um segundo pedido de e-mail (ex.: 'Can we change the invoice date?') e dá feedback imediato de tom (formal demais vs. natural).", "prompts": ["Just a quick update on...", "I've attached the updated...", "Let me know if that works for you.", "Looking forward to hearing from you."]}, "homework": "Escreva um e-mail real (4–5 linhas) em inglês para um colega, professor ou hotel com: assunto claro, 'I'm reaching out to...', 'Let me know if...' e 'Best,'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Pergunte sobre o perfil de escrita do aluno (formal/direto) e maiores dúvidas."], ["5–15 min", "Key Language", "Treine US/UK das frases; contraste 'Best,' (amigável) vs 'Kind/Best regards,' (formal)."], ["15–25 min", "Reading & Alertas", "Trabalhe o e-mail de David/Renata; elimine 'in annex' e 'wait your return'."], ["25–35 min", "Interactive Check", "Revise especialmente 'looking forward to + -ing' e 'double-check'."], ["35–50 min", "Prática Guiada", "Ditado colaborativo: aluno cria 2 e-mails curtos (1 confirmação + 1 reminder educado)."], ["50–55 min", "Wrap-up", "Combine o e-mail de 4–5 linhas para o homework."]], "extras": ["Apresente 'FYI' (for your information) e 'cc' (carbon copy / 'I'll cc Anna').", "Mostre como 'No worries!' ou 'Sounds good!' funcionam em threads já abertas."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Anatomia de um E-mail Curto (Sem Enrolação)\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Anatomia de um E-mail Curto (Sem Enrolação)</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Saudação</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">Hi Anna, / Hello Team,</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Objetivo</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">Just a quick note about...</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Ação</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">Could you send / confirm...?</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Fechamento</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">Best, / Thanks in advance!</text>\n    </svg>"}, {"id": "CHAT-04", "num": 4, "title": "Recommendations, Series & Posts", "subtitle": "Recomendar séries, filmes, podcasts ou livros e comentar opiniões em posts", "duration": "55 min", "tag": "Cultura & Opinião", "cefr": "A2", "icon": "🎬", "svgTitle": "Pegadinha Clássica: -ED vs. -ING", "svgSteps": [["boring (causa)", "The movie is boring."], ["bored (emoção)", "I feel bored."], ["exciting (causa)", "It's an exciting story!"], ["excited (emoção)", "I'm excited to watch it."]], "warmup": [{"q": "What are you watching, reading, or listening to right now?", "starter": "Right now I'm watching/reading..."}, {"q": "Do you watch series with English subtitles or Portuguese subtitles?", "starter": "I usually use..."}, {"q": "What makes a show 'binge-worthy' for you?", "starter": "For me, it needs..."}], "vocab": [{"en": "I'm hooked on this show!", "ipa": "/aim RUKT on dis shou/", "pt": "Estou viciado(a) / preso(a) nessa série!", "ex": "I watched four episodes in a row — I'm hooked!"}, {"en": "You should definitely check it out.", "ipa": "/DE-fi-nât-li tchek it aut/", "pt": "Você definitivamente deveria conferir.", "ex": "Love crime dramas? You should check it out."}, {"en": "It's about...", "ipa": "/its a-BAUT/", "pt": "É sobre / Conta a história de...", "ex": "It's about a chef who opens a small restaurant."}, {"en": "I binge-watched the whole season.", "ipa": "/BINDJ-uotcht dâ roul SI-zân/", "pt": "Maratonei a temporada inteira.", "ex": "I binge-watched it in one weekend."}, {"en": "No spoilers, please!", "ipa": "/nou SPOI-lârz pliz/", "pt": "Sem spoilers, por favor!", "ex": "Stop! I'm on episode 3 — no spoilers!"}, {"en": "The first episode starts slow.", "ipa": "/starts slou/", "pt": "O primeiro episódio começa devagar.", "ex": "Give it a chance — it starts slow, then gets amazing."}, {"en": "I couldn't get into it.", "ipa": "/ai KU-dânt guet IN-tu it/", "pt": "Não consegui engatar / curtir.", "ex": "I tried watching it twice, but I couldn't get into it."}, {"en": "It's a must-watch / must-read.", "ipa": "/a mâst uotch / mâst rid/", "pt": "É imperdível (filme/série ou livro).", "ex": "Honestly, that documentary is a must-watch."}, {"en": "Great acting / great soundtrack.", "ipa": "/ÉK-tin / SAUND-trek/", "pt": "Ótima atuação / ótima trilha sonora.", "ex": "The plot is simple, but the acting is incredible."}, {"en": "I'll add it to my list.", "ipa": "/ail éd it tu mai list/", "pt": "Vou adicionar na minha lista.", "ex": "Thanks for the tip — I'll add it to my list!"}], "alerts": [{"bad": "I'm so boring during this class / movie.", "good": "I'm bored (emoção) / This movie is boring (causa).", "why": "Dizer 'I'm boring' significa 'Eu sou uma pessoa chata'! Para emoções pessoais, use sempre -ED."}, {"bad": "I assisted a great series yesterday.", "good": "I watched a great series yesterday.", "why": "Falso amigo clássico: 'assist' = ajudar/dar suporte. Ver TV/série é 'watch'."}, {"bad": "It's very funny! (quando quer dizer 'divertido' geral)", "good": "Funny = engraçado (risos) · Fun = divertido (experiência).", "why": "Um show ou viagem é 'fun'; uma piada ou comédia é 'funny'."}], "readingKind": "Social Post", "dialogueTitle": "Reading: Post & Comentários (Weekend Picks)", "dialogue": [{"speaker": "@rafa.picks • Post", "en": "Weekend recommendation: 'Night Shift Kitchen'. It's about a young cook running a late-night café in London. Only 6 episodes — totally binge-worthy!", "pt": "Dica do fim de semana: 'Night Shift Kitchen'. É sobre um jovem cozinheiro gerenciando um café noturno em Londres. Só 6 episódios — super maratonável!"}, {"speaker": "@rafa.picks • Nota", "en": "Fair warning: the first episode starts slow, so don't quit early. The acting and soundtrack are amazing, and the ending is surprising!", "pt": "Aviso justo: o 1º episódio começa devagar, então não desista cedo. A atuação e trilha são incríveis, e o final é surpreendente!"}, {"speaker": "@camila.b • Comentário", "en": "YES! I binge-watched the whole season last month and I'm still hooked. Definitely a must-watch!", "pt": "SIM! Maratonei a temporada inteira mês passado e ainda estou vidrada. Com certeza imperdível!"}, {"speaker": "@tom.uk • Comentário", "en": "Really? I tried two episodes, but I couldn't get into it — felt a bit boring for me. Maybe I'll try again!", "pt": "Sério? Tentei dois episódios, mas não consegui engatar — achei um pouco parado. Talvez eu tente de novo!"}, {"speaker": "@camila.b • Resposta", "en": "Try episode 3, Tom — that's where it gets really exciting! (No spoilers, I promise!)", "pt": "Tenta o episódio 3, Tom — é aí que fica empolgante mesmo! (Sem spoilers, prometo!)"}, {"speaker": "@rafa.picks • Resposta", "en": "Haha, fair enough! Anyone else have a good podcast or book? I'll add it to my list.", "pt": "Haha, justo! Mais alguém tem um bom podcast ou livro? Vou colocar na minha lista."}], "quiz": [{"type": "mcq", "q": "Leitura: Que aviso Rafa dá antes de alguém começar a série?", "opts": ["It has 50 long episodes.", "The ending is terrible.", "The first episode starts slow.", "You need to read the book first."], "ans": "The first episode starts slow.", "tip": "Ele avisa: 'the first episode starts slow, so don't quit early'."}, {"type": "mcq", "q": "Leitura: O que Tom achou quando tentou assistir?", "opts": ["He binge-watched it in one day.", "He couldn't get into it.", "He loved the soundtrack.", "He spoiled the ending."], "ans": "He couldn't get into it.", "tip": "'Couldn't get into it' = não conseguiu se envolver/curtir."}, {"type": "mcq", "q": "Qual frase diz corretamente 'Eu estou entediado'?", "opts": ["I am boring.", "I am bored.", "I have bore.", "I'm feeling boring."], "ans": "I am bored.", "tip": "Pessoa sentindo a emoção → -ED ('bored', 'excited', 'interested')."}, {"type": "mcq", "q": "Qual verbo usamos para 'assistir a uma série'?", "opts": ["assist", "attend", "watch", "look in"], "ans": "watch", "tip": "'Assist' = ajudar; 'watch' = assistir TV/série/filme."}, {"type": "fill", "q": "Complete: 'I _____ -watched the whole season!' (maratonei)", "acc": ["binge"], "display": "binge", "tip": "Expressão moderna: 'binge-watch'."}, {"type": "fill", "q": "Complete: 'You should definitely _____ it out!' (conferir)", "acc": ["check"], "display": "check", "tip": "'Check it out' = dê uma olhada / confira."}, {"type": "fill", "q": "Complete: 'I'll add it to my _____!' (minha lista)", "acc": ["list"], "display": "list", "tip": "Ótima frase para encerrar uma recomendação."}], "mission": {"title": "Simulação: Pitch de 60 segundos (Série, Filme ou Podcast)", "scenario": "Convença o professor (ou colega) a assistir/ler uma obra que você realmente gosta — ou conte honestamente por que você abandonou alguma!", "roleA": "Diga o nome → 'It's about...' → use 1 adjetivo em -ING (exciting, surprising, interesting) + 1 em -ED (hooked, bored) → dê seu veredito ('must-watch' ou 'couldn't get into it').", "roleB": "Professor(a) faz papel de amigo cético ('Sounds slow — why should I check it out? No spoilers!').", "prompts": ["It's about...", "I got hooked after episode...", "You should check it out!", "I couldn't get into it."]}, "homework": "Escreva um post curto (4 frases, estilo rede social) recomendando uma série, filme, livro ou podcast real — use 'It's about...', um adjetivo -ING/-ED e termine com 'No spoilers!'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Deixe o aluno falar espontaneamente do que anda assistindo/ouvindo."], ["5–15 min", "Key Language", "Pratique 'hooked', 'binge-watched' e a diferença 'fun' vs 'funny'."], ["15–25 min", "Reading & Alertas", "Trabalhe o post/comentários; garanta fixação de 'bored' × 'boring' e 'watch' × 'assist'."], ["25–35 min", "Interactive Check", "Revise as 7 questões; se errar -ed/-ing, dê 2 exemplos extras na hora."], ["35–50 min", "Guided Speaking", "Pitch de 60 s de 1 recomendação + 1 série que o aluno desistiu (opinião contrastada!)."], ["50–55 min", "Wrap-up", "Envie o homework estilo post."]], "extras": ["Apresente 'plot twist' (reviravolta) e 'based on a true story'.", "Mostre como usar 'To be honest...' para discordar educadamente."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Pegadinha Clássica: -ED vs. -ING\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Pegadinha Clássica: -ED vs. -ING</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">boring (causa)</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">The movie is boring.</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">bored (emoção)</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">I feel bored.</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\">exciting (causa)</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">It's an exciting story!</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\">excited (emoção)</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">I'm excited to watch it.</text>\n    </svg>"}, {"id": "CHAT-05", "num": 5, "title": "Making Plans & Changing Them", "subtitle": "Fazer convites, sugerir alternativas e remarcar compromissos com leveza", "duration": "55 min", "tag": "Planos & Agenda", "cefr": "A2", "icon": "📅", "svgTitle": "Fluxo de Reagendamento sem Climão", "svgSteps": [["1. Aviso", "I'm afraid I can't make it."], ["2. Motivo", "Something came up at work."], ["3. Nova opção", "How about Friday instead?"], ["4. Acordo", "Works for me! See you then."]], "warmup": [{"q": "Do you like planning weeks ahead or deciding last minute?", "starter": "I prefer..."}, {"q": "When you cancel plans, do you usually send a text or call?", "starter": "I usually..."}, {"q": "What is a fun weekend plan you want to make soon?", "starter": "I'd love to..."}], "vocab": [{"en": "Are you up for coffee this week?", "ipa": "/ar yu âp for KO-fi/", "pt": "Topa um café esta semana?", "ex": "Hey! Are you up for lunch on Thursday?"}, {"en": "How about Friday instead?", "ipa": "/hau a-BAUT FRAI-dei in-STED/", "pt": "Que tal na sexta em vez disso?", "ex": "I'm busy Thursday. How about Friday instead?"}, {"en": "Why don't we meet at 7?", "ipa": "/uai dount ui mit et SE-vân/", "pt": "Por que não nos encontramos às 7h?", "ex": "Why don't we try that new taco place?"}, {"en": "I'm afraid I can't make it.", "ipa": "/aim a-FREID ai ként meik it/", "pt": "Infelizmente não vou conseguir ir.", "ex": "I'm afraid I can't make it tonight — so sorry!"}, {"en": "Something came up.", "ipa": "/SÂM-thin keim âp/", "pt": "Surgiu um imprevisto.", "ex": "Something came up at work. Can we reschedule?"}, {"en": "Let's push it back to next week.", "ipa": "/lets push it bek tu nekst uik/", "pt": "Vamos adiar para a semana que vem.", "ex": "Can we push the meeting back by one hour?"}, {"en": "Can I take a rain check?", "ipa": "/ken ai teik a rein tchek/", "pt": "Podemos deixar para a próxima?", "ex": "I'm exhausted today — can I take a rain check?"}, {"en": "That works for me!", "ipa": "/det uerks for mi/", "pt": "Funciona para mim! / Fechado!", "ex": "Saturday at 10? That works for me!"}, {"en": "Count me in!", "ipa": "/kaunt mi in/", "pt": "Pode contar comigo! / Tô dentro!", "ex": "Beach trip on Sunday? Count me in!"}, {"en": "Let's play it by ear.", "ipa": "/lets plei it bai ir/", "pt": "Vamos vendo na hora / conforme o andamento.", "ex": "It might rain, so let's play it by ear."}], "alerts": [{"bad": "Let's mark a coffee tomorrow!", "good": "Let's meet for coffee / Let's schedule a coffee.", "why": "'Marcar' um encontro nunca é 'mark' em inglês — use 'meet', 'plan', 'set up' ou 'schedule'."}, {"bad": "I'm going to confirm if I can go tomorrow? (tom de 'give up')", "good": "I'll let you know tomorrow / I can't make it.", "why": "'Can't make it' é natural e educado; evita parecer seco."}, {"bad": "How about to go to the park?", "good": "How about going to the park? / How about Friday?", "why": "Depois de 'How about', use substantivo ou verbo com -ing (nunca 'to go')."}], "readingKind": "Chat & Reschedule", "dialogueTitle": "Reading: Convite, Imprevisto e Nova Data", "dialogue": [{"speaker": "Nora", "en": "Hey everyone! Are you up for dinner this Thursday around 7:30 PM?", "pt": "Ei pessoal! Topam jantar nesta quinta por volta das 19h30?"}, {"speaker": "Alex", "en": "Count me in! Why don't we try that Italian place downtown?", "pt": "Tô dentro! Por que não tentamos aquele italiano no centro?"}, {"speaker": "Nora", "en": "Great idea! What about you, Pedro?", "pt": "Ótima ideia! E você, Pedro?"}, {"speaker": "Pedro", "en": "Oh, I'm afraid I can't make it on Thursday — something came up at work. Could we push it to Friday instead?", "pt": "Ah, infelizmente não consigo quinta — surgiu um imprevisto no trabalho. Podemos passar para sexta?"}, {"speaker": "Alex", "en": "Friday works for me! Same time?", "pt": "Sexta funciona para mim! Mesmo horário?"}, {"speaker": "Nora", "en": "Booked! Friday at 7:30. If the traffic is bad, let's play it by ear and text here.", "pt": "Fechado! Sexta às 19h30. Se o trânsito estiver ruim, vamos combinando por aqui."}], "quiz": [{"type": "mcq", "q": "Leitura: Por que Pedro não pode ir na quinta?", "opts": ["He is sick.", "Something came up at work.", "He hates Italian food.", "He is traveling."], "ans": "Something came up at work.", "tip": "'Something came up' = surgiu um imprevisto."}, {"type": "mcq", "q": "Leitura: Qual dia ficou combinado no final?", "opts": ["Wednesday at 7 PM.", "Thursday at 7:30 PM.", "Friday at 7:30 PM.", "Saturday morning."], "ans": "Friday at 7:30 PM.", "tip": "Todos concordaram em mudar para sexta no mesmo horário."}, {"type": "mcq", "q": "Qual frase significa 'Vamos marcar um café'?", "opts": ["Let's mark a coffee.", "Let's meet for coffee.", "Let's note a coffee.", "Let's point a coffee."], "ans": "Let's meet for coffee.", "tip": "Não traduza 'marcar' como 'mark'."}, {"type": "mcq", "q": "Qual opção está gramaticalmente correta?", "opts": ["How about to watch a movie?", "How about watching a movie?", "How about watch a movie?", "Why don't we watching a movie?"], "ans": "How about watching a movie?", "tip": "'How about + -ing' / 'Why don't we + forma base'."}, {"type": "fill", "q": "Complete: 'Beach on Sunday? _____ me in!' (Tô dentro!)", "acc": ["count"], "display": "Count", "tip": "'Count me in!' = pode me incluir / tô dentro!"}, {"type": "fill", "q": "Complete: 'I'm afraid I can't _____ it tonight.' (não vou conseguir ir)", "acc": ["make"], "display": "make", "tip": "'I can't make it' é uma das frases mais úteis do inglês cotidiano."}, {"type": "fill", "q": "Complete: 'How about Friday _____?' (em vez disso)", "acc": ["instead"], "display": "instead", "tip": "'Instead' no final = 'em vez disso / ao invés'"}], "mission": {"title": "Simulação: Reagendar 1 aula + combinar 1 rolê", "scenario": "Parte 1: convide alguém para um café/cinema. Parte 2: receba um imprevisto e negocie nova data/hora sem perder o bom humor.", "roleA": "Use 'Are you up for...?', 'How about... instead?', 'Can't make it / Something came up' e feche com 'Works for me!' ou 'Count me in!'.", "roleB": "Professor(a) cria um conflito de agenda ('I'm busy on...') e testa 'take a rain check' / 'play it by ear'.", "prompts": ["Are you up for...?", "Something came up...", "How about ... instead?", "That works for me!"]}, "homework": "Escreva 2 mensagens curtas reais: (1) convidando um amigo para algo usando 'Are you up for...?' e (2) remarcando um compromisso usando 'I can't make it / something came up / instead'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Fale sobre estilo organizado vs. espontâneo para fazer planos."], ["5–15 min", "Key Language", "Trabalhe entonação empolgada ('Count me in!') e suave ('I'm afraid I can't make it')."], ["15–25 min", "Reading & Alertas", "Encene o grupo de 3 pessoas; corte definitivamente 'let's mark' e revise 'How about + -ing'."], ["25–35 min", "Interactive Check", "Revise as 7 questões com atenção à estrutura de sugestão."], ["35–50 min", "Guided Speaking", "Simule 2 situações: pessoal (jantar/café) e profissional (mover call para outro horário)."], ["50–55 min", "Wrap-up", "Passe as 2 mensagens de homework (conectando com a agenda real da plataforma)."]], "extras": ["Diferencie 'push it back' (adiar) vs 'move it up' (antecipar).", "Explique a origem curiosa de 'rain check' (vale-ingresso se chovesse no jogo)."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Fluxo de Reagendamento sem Climão\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Fluxo de Reagendamento sem Climão</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">1. Aviso</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">I'm afraid I can't make it.</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">2. Motivo</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">Something came up at work.</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">3. Nova opção</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">How about Friday instead?</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">4. Acordo</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">Works for me! See you then.</text>\n    </svg>"}, {"id": "CHAT-06", "num": 6, "title": "Food Habits, Health & Lifestyle", "subtitle": "Ler dicas rápidas de bem-estar e falar sobre sono, alimentação e equilíbrio", "duration": "55 min", "tag": "Saúde & Hábitos", "cefr": "A2", "icon": "🥗", "svgTitle": "Quantificadores no Dia a Dia", "svgSteps": [["Contáveis", "many • a few (minutes/cups)"], ["Incontáveis", "much • a little (water/sleep)"], ["Ambos!", "a lot of / plenty of"], ["Excesso", "too much sugar / too many hours"]], "warmup": [{"q": "How many hours of sleep do you usually get?", "starter": "I usually get about..."}, {"q": "What is one healthy habit you're proud of?", "starter": "I'm proud that I..."}, {"q": "What habit would you like to cut down on (coffee, screens, sugar)?", "starter": "I want to cut down on..."}], "vocab": [{"en": "I'm trying to cut down on...", "ipa": "/kât daun on/", "pt": "Estou tentando reduzir o consumo de...", "ex": "I'm trying to cut down on sugar and late-night snacks."}, {"en": "Get enough sleep.", "ipa": "/guet i-NÂF slip/", "pt": "Dormir o suficiente.", "ex": "Everything feels harder when I don't get enough sleep."}, {"en": "Stay hydrated.", "ipa": "/stei RAI-drei-ted/", "pt": "Manter-se hidratado(a).", "ex": "I keep a water bottle on my desk to stay hydrated."}, {"en": "I barely have time to...", "ipa": "/BER-li rev taim tu/", "pt": "Mal tenho tempo para...", "ex": "During the week, I barely have time to cook."}, {"en": "Go for a quick walk.", "ipa": "/gou for a kuik uok/", "pt": "Dar uma caminhada rápida.", "ex": "After lunch, I go for a 15-minute walk."}, {"en": "Too much screen time.", "ipa": "/tu mâtch skrin taim/", "pt": "Tempo excessivo de tela.", "ex": "Too much screen time hurts my eyes before bed."}, {"en": "Keep up a habit.", "ipa": "/kip âp a RÉ-bit/", "pt": "Manter um hábito firme.", "ex": "Small steps make it easier to keep up a habit."}, {"en": "It makes a huge difference.", "ipa": "/meiks a riudj DI-frâns/", "pt": "Faz uma diferença enorme.", "ex": "Stretching for 10 minutes makes a huge difference."}, {"en": "I feel much more energetic.", "ipa": "/fil mâtch mor e-nâr-DJE-tik/", "pt": "Me sinto muito mais disposto(a).", "ex": "Since I started walking, I feel more energetic."}, {"en": "In moderation.", "ipa": "/in mo-dâr-EI-shân/", "pt": "Com moderação.", "ex": "Coffee is fine in moderation!"}], "alerts": [{"bad": "I drink too many water / many sleep.", "good": "I drink too much water / need more sleep (a lot of water).", "why": "'Water, sleep, sugar, time, coffee' são incontáveis — usam MUCH / A LITTLE, não 'many/a few'."}, {"bad": "I have 20 years making exercise.", "good": "I've been exercising for... / I started exercising...", "why": "Para prática física, use 'work out' ou 'exercise' (nunca 'make exercise')."}, {"bad": "You should to sleep earlier.", "good": "You should sleep earlier.", "why": "Modal 'should' nunca aceita 'to' antes do verbo principal."}], "readingKind": "Mini-Blog Post", "dialogueTitle": "Reading: 3 Small Habits That Actually Work", "dialogue": [{"speaker": "Blog • Tip 1: Hydration", "en": "Don't wait until you feel tired. Keep a glass of water nearby and drink a little throughout the day — it makes a huge difference.", "pt": "Não espere se sentir cansado. Mantenha um copo de água perto e beba um pouco ao longo do dia — faz uma diferença enorme."}, {"speaker": "Blog • Tip 2: Screens", "en": "We spend too many hours staring at phones. Try cutting down on screen time 30 minutes before bed so you get enough sleep.", "pt": "Passamos horas demais olhando para telas. Tente reduzir o tempo de tela 30 min antes de dormir para descansar o suficiente."}, {"speaker": "Blog • Tip 3: Movement", "en": "No time for the gym? Go for a few 10-minute walks during the week. You don't need hours — consistency matters more than perfection!", "pt": "Sem tempo para academia? Faça algumas caminhadas de 10 min durante a semana. Não precisa de horas — constância importa mais que perfeição!"}, {"speaker": "Reader • Hugo", "en": "Great post! I barely have time to cook, so I started prepping lunch on Sundays. Saved my week!", "pt": "Ótimo post! Mal tenho tempo de cozinhar, então comecei a preparar o almoço aos domingos. Salvou minha semana!"}, {"speaker": "Reader • Julia", "en": "I should definitely cut down on coffee after 4 PM. I always scroll on my phone when I can't sleep!", "pt": "Eu definitivamente devia diminuir o café depois das 16h. Sempre fico rolando o celular quando não consigo dormir!"}, {"speaker": "Author • Reply", "en": "Everything in moderation, Julia! Start with just one small habit this week and keep it up.", "pt": "Tudo com moderação, Julia! Comece com apenas um pequeno hábito esta semana e mantenha."}], "quiz": [{"type": "mcq", "q": "Leitura: O que o autor diz ser mais importante que perfeição ao se exercitar?", "opts": ["Buying expensive shoes.", "Training two hours a day.", "Consistency (small steps).", "Going to the gym every morning."], "ans": "Consistency (small steps).", "tip": "'Consistency matters more than perfection!'"}, {"type": "mcq", "q": "Leitura: Que mudança ajudou Hugo durante a semana?", "opts": ["Sleeping 10 hours a day.", "Preparing lunch on Sundays.", "Drinking more coffee after 4 PM.", "Stopping all screen time."], "ans": "Preparing lunch on Sundays.", "tip": "Hugo resolveu a falta de tempo fazendo 'meal prep' aos domingos."}, {"type": "mcq", "q": "Qual frase está correta com quantificadores?", "opts": ["I drink too many coffee.", "I have too much emails.", "I spend too much screen time.", "I get a few sleep every night."], "ans": "I spend too much screen time.", "tip": "'Time' é incontável → 'too much screen time'."}, {"type": "mcq", "q": "Qual opção usa corretamente o modal 'should'?", "opts": ["You should to drink water.", "You should drink more water.", "You shoulds drink water.", "You should drinking water."], "ans": "You should drink more water.", "tip": "'Should' sempre vai direto com o verbo na forma base."}, {"type": "fill", "q": "Complete: 'I'm trying to cut _____ on sugar.' (reduzir)", "acc": ["down"], "display": "down", "tip": "Phrasal verb essencial: 'cut down on + coisa'."}, {"type": "fill", "q": "Complete: 'It makes a _____ difference!' (diferença enorme)", "acc": ["huge", "big"], "display": "huge", "tip": "'Make a huge difference' soa super natural."}, {"type": "fill", "q": "Complete: 'I _____ have time to cook on weekdays.' (mal tenho tempo)", "acc": ["barely", "hardly"], "display": "barely", "tip": "'Barely' / 'hardly' = quase não / mal."}], "mission": {"title": "Simulação: Consultoria rápida de hábitos (2 min)", "scenario": "Troque dicas práticas de rotina com um colega cansado que dorme pouco e toma 5 cafés por dia.", "roleA": "Dê 3 conselhos usando 'You should / shouldn't', 'cut down on', 'get enough sleep' e 1 quantificador ('a lot of / too much / a few').", "roleB": "Professor(a) faz o papel da pessoa sem tempo ('I barely have time to...'), rebata 1 dica e chegue a um plano realista.", "prompts": ["You should try to cut down on...", "Too much ... isn't great.", "Even a 10-minute walk makes a huge difference.", "Everything in moderation!"]}, "homework": "Escolha 1 hábito para manter e 1 para reduzir em 2027. Escreva 4 frases em inglês usando: 'cut down on', 'enough', 'should' e 'makes a huge difference'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Fale sobre sono/energia/café com leveza (ótimo tema adulto!)."], ["5–15 min", "Key Language", "Treine 'cut down on', 'hydrated', 'barely' e 'energetic'."], ["15–25 min", "Reading & Alertas", "Trabalhe o mini-blog; revise 'much/many/a few/a little' com exemplos da mesa do aluno."], ["25–35 min", "Interactive Check", "Revise as 7 respostas; corrija qualquer 'should to' imediatamente."], ["35–50 min", "Guided Speaking", "Troque papéis: aluno vira coach de rotina e depois explica a própria rotina real."], ["50–55 min", "Wrap-up", "Conecte o homework com metas simples de início de ano!"]], "extras": ["Apresente 'meal prep' (marmitas/preparo antecipado) e 'burnout'.", "Mostre 'enough' antes de substantivo ('enough sleep') e depois de adjetivo ('old enough')."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Quantificadores no Dia a Dia\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Quantificadores no Dia a Dia</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Contáveis</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">many • a few (minutes/cups)</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Incontáveis</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">much • a little (water/sleep)</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Ambos!</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">a lot of / plenty of</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Excesso</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.3\" font-weight=\"600\">too much sugar / too many hours</text>\n    </svg>"}, {"id": "CHAT-07", "num": 7, "title": "Work Updates & Small Negotiations", "subtitle": "Ler threads no Slack/Teams, dar status rápido e pedir mais prazo com educação", "duration": "55 min", "tag": "Trabalho & Chat", "cefr": "A2", "icon": "💼", "svgTitle": "Como Pedir Prazo Extra com Profissionalismo", "svgSteps": [["1. Alerta", "Quick heads-up:"], ["2. Status", "I'm still working on..."], ["3. Pedido", "Could we move it to Friday?"], ["4. Compromisso", "I'll send it by 3 PM."]], "warmup": [{"q": "Which app do you use most for work or study (WhatsApp, Teams, Slack, email)?", "starter": "I mostly use..."}, {"q": "How do you feel when you need to ask for more time on a task?", "starter": "Usually I feel..."}, {"q": "Do you prefer voice notes or quick bullet points?", "starter": "I prefer..."}], "vocab": [{"en": "Quick heads-up!", "ipa": "/kuik REDZ-âp/", "pt": "Só um aviso rápido!", "ex": "Quick heads-up: the file needs one more review."}, {"en": "I'm currently working on...", "ipa": "/KÂ-rânt-li UER-kin on/", "pt": "Atualmente estou trabalhando em...", "ex": "I'm currently working on the monthly report."}, {"en": "Almost done / Wrapping it up.", "ipa": "/RÉ-pin it âp/", "pt": "Quase pronto / Finalizando agora.", "ex": "I'm wrapping up the presentation right now."}, {"en": "Could we move the deadline?", "ipa": "/muv dâ DED-lain/", "pt": "Podemos alterar o prazo?", "ex": "Could we move the deadline to Wednesday?"}, {"en": "Would it be okay if I sent it tomorrow?", "ipa": "/ud it bi ou-KEI if/", "pt": "Tudo bem se eu enviasse amanhã?", "ex": "Would it be okay if I updated it tomorrow morning?"}, {"en": "I'm a bit behind schedule.", "ipa": "/bi-RAIND SKÉ-djul/", "pt": "Estou um pouco atrasado no cronograma.", "ex": "Sorry, I'm a bit behind schedule this week."}, {"en": "I'll keep you posted.", "ipa": "/ail kip yu POUS-ted/", "pt": "Vou mantendo você atualizado(a).", "ex": "Waiting on the client — I'll keep you posted!"}, {"en": "Send it over by 5 PM.", "ipa": "/send it OU-vâr bai faiv/", "pt": "Mande até às 17h.", "ex": "Can you send it over by end of day?"}, {"en": "Let's prioritize this one.", "ipa": "/prai-O-ri-taiz/", "pt": "Vamos priorizar este item.", "ex": "We're short on time, so let's prioritize task A."}, {"en": "Appreciate the flexibility!", "ipa": "/a-PRI-shi-eit/", "pt": "Agradeço a flexibilidade!", "ex": "Thanks — really appreciate the flexibility!"}], "alerts": [{"bad": "I'll send the file until Friday.", "good": "I'll send the file by Friday.", "why": "Para prazo limite ('no máximo até'), use BY — 'until' significa 'continuar fazendo até'."}, {"bad": "I pretend to finish today.", "good": "I plan to / I intend to finish today.", "why": "Falso amigo clássico: 'pretend' = fingir! 'Pretender' = 'plan to / intend to'."}, {"bad": "Give me more time, please.", "good": "Could I have a bit more time? / Could we push it to...?", "why": "Pedidos profissionais soam muito mais colaborativos com 'Could we / Would it be okay if'?"}], "readingKind": "Slack / Teams Thread", "dialogueTitle": "Reading: Canal #projects (Status & Prazo)", "dialogue": [{"speaker": "Elena (Lead) • 10:15", "en": "Hi @Luis, any update on the Q1 budget sheet? We talked about sending it by 2 PM today.", "pt": "Oi @Luis, alguma novidade na planilha de orçamento do Q1? Combinamos de enviar até as 14h de hoje."}, {"speaker": "Luis • 10:18", "en": "Quick heads-up: I'm currently working on it, almost done — just waiting for two numbers from Finance.", "pt": "Aviso rápido: estou trabalhando nela agora, quase pronto — só esperando dois números do Financeiro."}, {"speaker": "Luis • 10:19", "en": "I'm a bit behind schedule on the charts. Would it be okay if I sent the final version by 10 AM tomorrow?", "pt": "Estou um pouco atrasado nos gráficos. Tudo bem se eu enviasse a versão final até amanhã às 10h?"}, {"speaker": "Elena • 10:22", "en": "Totally fine! Please prioritize the summary page first and share a draft today if possible.", "pt": "Sem problemas! Priorize a página de resumo primeiro e compartilhe um rascunho hoje se possível."}, {"speaker": "Luis • 10:23", "en": "Deal! I'll wrap up the summary by 4 PM and keep you posted.", "pt": "Fechado! Finalizo o resumo até as 16h e te mantenho atualizada."}, {"speaker": "Elena • 10:24", "en": "Thanks, Luis! Appreciate the heads-up early.", "pt": "Obrigada, Luis! Agradeço o aviso antecipado."}], "quiz": [{"type": "mcq", "q": "Leitura: Por que Luis ainda não concluiu a planilha?", "opts": ["His laptop broke.", "He forgot the deadline.", "He is waiting for two numbers from Finance.", "He didn't understand the task."], "ans": "He is waiting for two numbers from Finance.", "tip": "Luis explica claramente que depende de 'two numbers from Finance'."}, {"type": "mcq", "q": "Leitura: O que Elena pediu para ele entregar hoje primeiro?", "opts": ["The full Q1 presentation.", "The summary page (draft).", "The client invoice.", "Nothing until Friday."], "ans": "The summary page (draft).", "tip": "'Prioritize the summary page first and share a draft today'."}, {"type": "mcq", "q": "Qual preposição marca prazo máximo ('até sexta')?", "opts": ["until Friday", "by Friday", "in Friday", "since Friday"], "ans": "by Friday", "tip": "Prazo final = BY (ex.: 'by 5 PM', 'by Friday')."}, {"type": "mcq", "q": "O que significa 'I pretend to finish early'?", "opts": ["Eu pretendo terminar cedo", "Eu finjo terminar cedo", "Eu vou terminar tarde", "Eu preciso terminar"], "ans": "Eu finjo terminar cedo", "tip": "'Pretend' = fingir! Para 'pretender', diga 'plan to' ou 'intend to'."}, {"type": "fill", "q": "Complete: 'Quick _____-up: we moved the call!' (aviso rápido)", "acc": ["heads"], "display": "heads", "tip": "Expressão coringa em chat corporativo: 'heads-up'."}, {"type": "fill", "q": "Complete: 'I'll keep you _____!' (vou te manter atualizado)", "acc": ["posted", "updated"], "display": "posted", "tip": "'Keep someone posted' = manter informado."}, {"type": "fill", "q": "Complete: 'I'm wrapping it _____ right now.' (finalizando)", "acc": ["up"], "display": "up", "tip": "'Wrap up' = encerrar/finalizar."}], "mission": {"title": "Simulação: Negociar prazo em 2 minutos", "scenario": "Você tem duas tarefas urgentes ao mesmo tempo e precisa avisar sua liderança que uma delas atrasará até amanhã.", "roleA": "Use 'Quick heads-up', explique o motivo real (sem 'pretend'!), proponha novo prazo com BY e finalize com 'I'll keep you posted'.", "roleB": "Professor(a) negocia prioridade ('What can you finish today?') e testa se o aluno usa BY vs UNTIL corretamente.", "prompts": ["Quick heads-up: I'm a bit behind...", "Would it be okay if I sent it by...?", "Let's prioritize...", "I'll keep you posted!"]}, "homework": "Escreva uma thread de 3 mensagens curtas (estilo Slack/WhatsApp) avisando que um trabalho atrasou 1 dia — usando 'heads-up', 'wrapping up', 'by' + prazo e 'keep you posted'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Mapeie quais ferramentas o aluno usa no dia a dia."], ["5–15 min", "Key Language", "Treine pronúncia de 'schedule' (/SKÉ-djul/ US · /SHÉ-djul/ UK), 'prioritize' e 'wrap up'."], ["15–25 min", "Reading & Alertas", "Destaque a eficácia do aviso antecipado; fixe 'BY ≠ UNTIL' e 'pretend = fingir'."], ["25–35 min", "Interactive Check", "Revise as 7 questões; reforce 'by' com 2 exemplos rápidos de prazo."], ["35–50 min", "Guided Speaking", "Simule renegociação real de prazo no setor do próprio aluno."], ["50–55 min", "Wrap-up", "Envie o homework estilo Slack/WhatsApp."]], "extras": ["Apresente 'EOD' (end of day) e 'COB' (close of business).", "Mostre como dizer 'I'm blocked on...' (estou travado esperando algo de alguém)."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Como Pedir Prazo Extra com Profissionalismo\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Como Pedir Prazo Extra com Profissionalismo</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">1. Alerta</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">Quick heads-up:</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">2. Status</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">I'm still working on...</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">3. Pedido</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.8\" font-weight=\"600\">Could we move it to Friday?</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">4. Compromisso</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">I'll send it by 3 PM.</text>\n    </svg>"}, {"id": "CHAT-08", "num": 8, "title": "Experiences, Milestones & Wrap-up", "subtitle": "Falar sobre experiências de vida e fazer a ponte natural do A2 para o B1", "duration": "55 min", "tag": "Ponte A2 → B1", "cefr": "A2", "icon": "🌍", "svgTitle": "Ponte A2 → B1: Present Perfect × Past Simple", "svgSteps": [["Experiência", "Have you ever been to...?"], ["Resposta", "Yes, I have. / No, never."], ["Detalhe (quando!)", "When did you go?"], ["Passado fechado", "I went there in 2023!"]], "warmup": [{"q": "What is one place you've always wanted to visit?", "starter": "I've always wanted to visit..."}, {"q": "Have you ever worked or studied in English before LK?", "starter": "Yes, I... / No, this is..."}, {"q": "What is your biggest English win in the last few months?", "starter": "My biggest win is..."}], "vocab": [{"en": "Have you ever been to...?", "ipa": "/rev yu E-vâr bin tu/", "pt": "Você já esteve em...?", "ex": "Have you ever been to Argentina or Chile?"}, {"en": "I've never tried that!", "ipa": "/aiv NE-vâr traid det/", "pt": "Nunca experimentei isso!", "ex": "Sushi burrito? I've never tried that before!"}, {"en": "I've always wanted to...", "ipa": "/aiv OL-ueiz UON-ted tu/", "pt": "Sempre quis...", "ex": "I've always wanted to learn Italian."}, {"en": "One of the best trips I've ever had.", "ipa": "/uân ov dâ best trips/", "pt": "Uma das melhores viagens que já fiz.", "ex": "Bariloche was one of the best trips I've ever had!"}, {"en": "When did you go there?", "ipa": "/uen did yu gou der/", "pt": "Quando você foi para lá?", "ex": "Oh cool! When did you go there?"}, {"en": "I went there two years ago.", "ipa": "/ai uent der tu yirz a-GOU/", "pt": "Fui para lá dois anos atrás.", "ex": "I went there in 2024 with my family."}, {"en": "I've learned a lot lately.", "ipa": "/aiv lernd a lot LEIT-li/", "pt": "Tenho aprendido muito ultimamente.", "ex": "I've learned a lot since I started speaking daily."}, {"en": "It pushed me out of my comfort zone.", "ipa": "/KÂM-fârt zoun/", "pt": "Me tirou da zona de conforto.", "ex": "My first presentation pushed me out of my comfort zone."}, {"en": "I'm proud of my progress.", "ipa": "/praud ov mai PROU-gres/", "pt": "Tenho orgulho do meu progresso.", "ex": "I feel shy sometimes, but I'm proud of my progress."}, {"en": "Ready for the next chapter!", "ipa": "/RE-di for dâ nekst TCHÉP-târ/", "pt": "Pronto(a) para o próximo capítulo!", "ex": "Finished A2 — ready for LK Flow (B1)!"}], "alerts": [{"bad": "I've been to Paris in 2022.", "good": "I went to Paris in 2022. / I've been to Paris (sem data!).", "why": "Com data fechada ('in 2022', 'yesterday', 'last year'), troque para o Past Simple."}, {"bad": "I already went / I never have gone to Canada.", "good": "I've never been to Canada.", "why": "Para 'já esteve e voltou', nativos usam 'been to' (não 'gone to' — 'gone' sugere que a pessoa ainda está lá)."}, {"bad": "Have you ever went to London?", "good": "Have you ever been to London?", "why": "Com 'Have / Has', use sempre o particípio ('been', 'seen', 'done', 'tried')."}], "readingKind": "Profile Story", "dialogueTitle": "Reading: Mini-Perfil — My Year in English", "dialogue": [{"speaker": "Story • Mariana (BR)", "en": "A year ago, I barely spoke English on calls. I've never lived abroad, and I've always wanted to feel confident talking to international clients.", "pt": "Um ano atrás, eu mal falava inglês em calls. Nunca morei fora e sempre quis me sentir confiante falando com clientes internacionais."}, {"speaker": "Story • Marco", "en": "Last July, something big happened: I traveled to Lisbon for a conference. It pushed me out of my comfort zone, and honestly, it was one of the best trips I've ever had!", "pt": "Em julho passado, algo grande aconteceu: viajei para Lisboa para uma conferência. Me tirou da zona de conforto e, sinceramente, foi uma das melhores viagens que já fiz!"}, {"speaker": "Story • Hoje", "en": "Since then, I've joined three calls in English and I've watched two whole seasons without Portuguese subtitles. I'm really proud of my progress!", "pt": "Desde então, participei de três calls em inglês e assisti a duas temporadas inteiras sem legendas em português. Tenho muito orgulho do meu progresso!"}, {"speaker": "Comment • Leo", "en": "That's awesome, Mariana! Have you ever presented in English at the conference?", "pt": "Isso é demais, Mariana! Você já chegou a apresentar em inglês na conferência?"}, {"speaker": "Mariana • Reply", "en": "Not yet — only Q&A! Maybe next year. I'm definitely ready for the next chapter!", "pt": "Ainda não — só perguntas e respostas! Talvez ano que vem. Com certeza estou pronta para o próximo capítulo!"}, {"speaker": "Note • Bridge", "en": "Next series: LK Flow (B1) — longer storytelling, opinions, interviews, and spontaneous conversation!", "pt": "Próxima série: LK Flow (B1) — histórias mais longas, opiniões, entrevistas e conversação espontânea!"}], "quiz": [{"type": "mcq", "q": "Leitura: Quando Mariana viajou para Lisboa?", "opts": ["Two weeks ago.", "Last July.", "In 2020.", "She hasn't gone yet."], "ans": "Last July.", "tip": "O texto usa Past Simple com data fechada: 'Last July, I traveled to Lisbon'."}, {"type": "mcq", "q": "Leitura: Ela já fez uma apresentação completa em inglês na conferência?", "opts": ["Yes, twice.", "Not yet — only Q&A.", "No, she canceled it.", "Yes, in Lisbon."], "ans": "Not yet — only Q&A.", "tip": "Ela respondeu: 'Not yet — only Q&A!'"}, {"type": "mcq", "q": "Qual frase mistura ERRADO data fechada com Present Perfect?", "opts": ["I went to Rome in 2021.", "I've been to Rome before.", "I've been to Rome in 2021.", "Have you ever been to Rome?"], "ans": "I've been to Rome in 2021.", "tip": "Data fechada ('in 2021') pede Past Simple: 'I went to Rome in 2021'."}, {"type": "mcq", "q": "Qual opção pergunta corretamente 'Você já experimentou comida tailandesa?'", "opts": ["Have you ever tried Thai food?", "Did you ever tried Thai food?", "Have you ever try Thai food?", "Do you ever tried Thai food?"], "ans": "Have you ever tried Thai food?", "tip": "Experiência de vida sem data = 'Have you ever + particípio'."}, {"type": "fill", "q": "Complete: 'Have you ever _____ to Japan?' (esteve e voltou)", "acc": ["been"], "display": "been", "tip": "Experiência de visita usa 'been to', não 'gone to'."}, {"type": "fill", "q": "Complete: 'When _____ you go there?' (pergunta com data no passado)", "acc": ["did"], "display": "did", "tip": "'When...?' sempre puxa Past Simple ('did + verbo base')."}, {"type": "fill", "q": "Complete: 'It pushed me out of my _____ zone.' (zona de conforto)", "acc": ["comfort"], "display": "comfort", "tip": "Expressão muito natural em B1: 'comfort zone'."}], "mission": {"title": "Desafio Final LK Chat: 'Have you ever...?' + Story (3 min)", "scenario": "Faça uma entrevista rápida com o professor: 3 perguntas de experiência ('Have you ever...?') e, quando a resposta for 'Yes', aprofunde com 'When did you...?'!", "roleA": "Responda usando Present Perfect para experiência geral + Past Simple para detalhes de quando/onde aconteceu. Feche dizendo sua maior conquista no inglês.", "roleB": "Professor(a) faz a transição natural Present Perfect → Past Simple e celebra o fechamento do ciclo LK Chat (A2) rumo ao LK Flow (B1).", "prompts": ["Have you ever...?", "Yes, I have! I went there in...", "I've never tried that!", "I'm proud of my progress."]}, "homework": "Escreva seu próprio mini-perfil 'My Year in English' (5 linhas): 1 frase com 'I've never...', 1 com 'I've always wanted to...', 1 experiência no passado com data fechada e sua meta para o LK Flow (B1).", "teacher": {"timing": [["0–5 min", "Warm-up", "Ative sonhos de viagem e reconheça avanços concretos do aluno desde o A1."], ["5–15 min", "Key Language", "Contraste a pronúncia de 'I've' (/aiv/) e 'never been' vs 'went'."], ["15–25 min", "Reading & Ponte Gramatical", "Leia o mini-perfil; desenhe a seta: Experiência (sem data) → 'When?' → Passado (com data)."], ["25–35 min", "Interactive Check", "Revise os 7 itens garantindo que o aluno enxergue 'in 2021' como gatilho de Past Simple."], ["35–50 min", "Entrevista A2 → B1", "Pingue-pongue rápido: 'Have you ever...?' + 'When / How was it?' em 4 temas (viagem, comida, trabalho, erro engraçado)."], ["50–55 min", "Fechamento", "Celebre o encerramento do ciclo LK Chat (A2) e apresente o próximo passo: LK Flow (B1)!"]], "extras": ["Sugira cruzar com as Units 7–14 do English Grammar in Use (index.html) para fixar Present Perfect × Past.", "Anote no Diário de Classe quais 2 pontos ainda oscilam antes de avançar para B1."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Ponte A2 → B1: Present Perfect × Past Simple\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#f3faf6\" stroke=\"#b4decb\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Ponte A2 → B1: Present Perfect × Past Simple</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1b9973\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1b9973\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1b9973\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Experiência</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">Have you ever been to...?</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#11664a\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#11664a\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#11664a\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Resposta</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">Yes, I have. / No, never.</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"10.8\" font-weight=\"700\">Detalhe (quando!)</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">When did you go?</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"700\">Passado fechado</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.6\" font-weight=\"600\">I went there in 2023!</text>\n    </svg>"}];
+      const STORAGE_KEY = "lk_chat_progress_v1";
+      const $ = (id) => document.getElementById(id);
+
+      let teacherMode = false;
+      let slowMode = false;
+      let hidePtVocab = false;
+      let hidePtDial = false;
+      let activeLessonIdx = -1;
+      let dialogueCancelFlag = false;
+      let progress = loadProgress();
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return (parsed && typeof parsed === "object") ? parsed : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch {}
+      }
+
+      function getLessonState(id) {
+        if (!progress[id]) progress[id] = { done: false, bestScore: null, total: 7 };
+        return progress[id];
+      }
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normAns(s) {
+        return String(s ?? "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[.,!?;:"'’`]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
+
+      function stopAllSpeech() {
+        dialogueCancelFlag = true;
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        $("btnStopAudio")?.classList.add("hidden");
+      }
+
+      function speakText(text, lang = "en-US") {
+        if (!("speechSynthesis" in window)) {
+          showToast("Seu navegador não oferece síntese de voz.");
+          return;
+        }
+        stopAllSpeech();
+        dialogueCancelFlag = false;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          u.rate = slowMode ? 0.72 : 0.96;
+          window.speechSynthesis.speak(u);
+        } catch {
+          showToast("Não foi possível reproduzir o áudio agora.");
+        }
+      }
+
+      function playDialogueLines(lines) {
+        if (!("speechSynthesis" in window)) {
+          showToast("Seu navegador não oferece síntese de voz.");
+          return;
+        }
+        stopAllSpeech();
+        dialogueCancelFlag = false;
+        $("btnStopAudio").classList.remove("hidden");
+        let idx = 0;
+        const next = () => {
+          if (dialogueCancelFlag || idx >= lines.length) {
+            $("btnStopAudio").classList.add("hidden");
+            return;
+          }
+          const line = lines[idx];
+          const u = new SpeechSynthesisUtterance(line.en);
+          u.lang = idx % 2 === 0 ? "en-GB" : "en-US";
+          u.rate = slowMode ? 0.74 : 0.95;
+          u.onend = () => {
+            idx++;
+            setTimeout(next, 240);
+          };
+          u.onerror = () => {
+            $("btnStopAudio").classList.add("hidden");
+          };
+          window.speechSynthesis.speak(u);
+        };
+        next();
+      }
+
+      function setRoleMode(isTeacher) {
+        teacherMode = Boolean(isTeacher);
+        $("roleStudentBtn").classList.toggle("active", !teacherMode);
+        $("roleTeacherBtn").classList.toggle("active", false);
+        $("roleTeacherBtn").classList.toggle("teacher-active", teacherMode);
+        $("catalogTeacherHint").classList.toggle("hidden", !teacherMode);
+        try {
+          const u = new URL(window.location.href);
+          if (teacherMode) u.searchParams.set("painel", "professor");
+          else u.searchParams.delete("painel");
+          window.history.replaceState({}, "", u.toString());
+        } catch {}
+        if (activeLessonIdx >= 0) renderTeacherGuide(LESSONS[activeLessonIdx]);
+      }
+
+      function countDone() {
+        return LESSONS.filter((l) => getLessonState(l.id).done).length;
+      }
+
+      function renderSidebarAndProgress() {
+        const doneCount = countDone();
+        const pct = Math.round((doneCount / LESSONS.length) * 100);
+        $("navProgressChip").textContent = `${doneCount}/${LESSONS.length}`;
+        $("overallProgressTxt").textContent = `${doneCount} de ${LESSONS.length} aulas concluídas (${pct}%)`;
+        $("overallProgressFill").style.width = `${pct}%`;
+
+        const nextIdx = LESSONS.findIndex((l) => !getLessonState(l.id).done);
+        const btnNext = $("btnContinueNext");
+        if (nextIdx === -1) {
+          btnNext.textContent = "↺ Rever CHAT-01";
+          btnNext.dataset.targetIdx = "0";
+        } else {
+          btnNext.textContent = `${doneCount === 0 ? "Começar" : "Continuar"} ${LESSONS[nextIdx].id} →`;
+          btnNext.dataset.targetIdx = String(nextIdx);
+        }
+
+        $("navHomeBtn").classList.toggle("active", activeLessonIdx === -1);
+        $("navLessonsList").innerHTML = LESSONS.map((l, idx) => {
+          const st = getLessonState(l.id);
+          return `<button type="button" class="nav-btn ${idx === activeLessonIdx ? "active" : ""}" data-open-idx="${idx}">
+            <span class="nav-btn-left">${esc(l.icon)} <span><strong>${String(l.num).padStart(2, "0")}</strong>. ${esc(l.title)}</span></span>
+            ${st.done ? `<span class="nav-done-dot" title="Concluída"></span>` : ""}
+          </button>`;
+        }).join("");
+
+        const curLbl = $("mobileMenuCurrent");
+        if (curLbl) {
+          curLbl.textContent = activeLessonIdx === -1
+            ? `Visão geral (${doneCount}/${LESSONS.length})`
+            : `${LESSONS[activeLessonIdx].id} • ${LESSONS[activeLessonIdx].title}`;
+        }
+      }
+
+      function renderCatalog() {
+        $("catalogGrid").innerHTML = LESSONS.map((l, idx) => {
+          const st = getLessonState(l.id);
+          const statusBadge = st.done
+            ? `<span class="badge badge-ok">✓ Concluída</span>`
+            : (st.bestScore !== null ? `<span class="badge badge-warn">Em andamento</span>` : `<span class="badge badge-neutral">Nova</span>`);
+          const scoreBadge = st.bestScore !== null
+            ? `<span class="badge badge-info">Check: ${st.bestScore}/${l.quiz.length}</span>`
+            : `<span style="font-size:0.75rem; color:var(--muted);">${esc(l.duration)}</span>`;
+          return `<button type="button" class="lesson-card ${st.done ? "is-done" : ""}" data-open-idx="${idx}">
+            <div class="lc-top">
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="badge badge-chat">${esc(l.id)}</span>
+                <span class="badge badge-cefr">${esc(l.cefr)}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="lc-title">${esc(l.icon)} ${esc(l.title)}</div>
+            <div class="lc-sub">${esc(l.subtitle)}</div>
+            <div class="lc-foot">
+              <span class="badge badge-neutral">${esc(l.readingKind || l.tag)}</span>
+              ${scoreBadge}
+            </div>
+          </button>`;
+        }).join("");
+      }
+
+      function renderTeacherGuide(l) {
+        const box = $("teacherGuideBox");
+        if (!teacherMode) {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+          return;
+        }
+        const rows = l.teacher.timing.map(([t, stage, note]) =>
+          `<tr><td style="white-space:nowrap;"><strong>${esc(t)}</strong></td><td style="white-space:nowrap;">${esc(stage)}</td><td>${esc(note)}</td></tr>`
+        ).join("");
+        const extras = l.teacher.extras.map((x) => `<li>${esc(x)}</li>`).join("");
+        const keys = l.quiz.map((q, i) => {
+          const val = q.type === "mcq" ? q.ans : q.acc.join(" / ");
+          return `<div><strong>${i + 1}.</strong> ${esc(val)}</div>`;
+        }).join("");
+
+        box.innerHTML = `
+          <h3>👩‍🏫 Guia do Professor — ${esc(l.id)} <span class="badge badge-warn">Roteiro 55 min</span></h3>
+          <table class="tg-table">
+            <thead><tr><th>Tempo</th><th>Etapa</th><th>Condução sugerida</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="font-size:0.84rem; font-weight:700; color:#78350f; margin-bottom:4px;">Perguntas extras / extensão:</div>
+          <ul class="tg-extras">${extras}</ul>
+          <div class="tg-keys">
+            <div style="font-weight:800; color:#78350f; margin-bottom:5px;">🔑 Gabarito oficial (Interactive Check):</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:4px 12px;">${keys}</div>
+          </div>`;
+        box.classList.remove("hidden");
+      }
+
+      function syncMarkDoneBtn(l) {
+        const done = getLessonState(l.id).done;
+        const btn = $("btnMarkDone");
+        if (done) {
+          btn.textContent = "✓ Concluída";
+          btn.style.background = "#e7f6ec";
+          btn.style.borderColor = "#b4e2c6";
+          btn.style.color = "#136c38";
+        } else {
+          btn.textContent = "✓ Marcar concluída";
+          btn.style.background = "#f4c531";
+          btn.style.borderColor = "#f4c531";
+          btn.style.color = "#2b2000";
+        }
+      }
+
+      function openLesson(idx) {
+        stopAllSpeech();
+        activeLessonIdx = Math.max(0, Math.min(LESSONS.length - 1, idx));
+        const l = LESSONS[activeLessonIdx];
+        const st = getLessonState(l.id);
+
+        $("catalogView").classList.add("hidden");
+        $("lessonView").classList.remove("hidden");
+        $("sidebar").classList.remove("is-open");
+        $("mobileMenuToggle").setAttribute("aria-expanded", "false");
+
+        $("lsCodeBadge").textContent = l.id;
+        $("lsCefrBadge").textContent = `CEFR ${l.cefr}`;
+        $("lsTagBadge").textContent = l.tag;
+        $("lsDurBadge").textContent = l.duration;
+        $("lsTitle").textContent = `${l.icon} ${l.title}`;
+        $("lsSubtitle").textContent = l.subtitle;
+        syncMarkDoneBtn(l);
+        renderTeacherGuide(l);
+
+        // 1. Warm-up
+        $("lsWarmup").innerHTML = l.warmup.map((w, i) => `
+          <div class="warmup-item">
+            <div class="wq">${i + 1}. ${esc(w.q)}</div>
+            <div class="ws">Comece com: “${esc(w.starter)}”</div>
+          </div>`).join("");
+
+        // 2. Key Language
+        $("lsVocab").classList.toggle("hide-pt", hidePtVocab);
+        $("lsVocab").innerHTML = l.vocab.map((v, vi) => `
+          <div class="vocab-card">
+            <div class="vocab-top">
+              <div>
+                <div class="vocab-en">${esc(v.en)}</div>
+                <div class="vocab-ipa">${esc(v.ipa)}</div>
+              </div>
+              <div class="tts-pair no-print">
+                <button class="tts-btn" type="button" data-tts-idx="${vi}" data-tts-lang="en-US" title="Ouvir sotaque americano">US</button>
+                <button class="tts-btn uk" type="button" data-tts-idx="${vi}" data-tts-lang="en-GB" title="Ouvir sotaque britânico">UK</button>
+              </div>
+            </div>
+            <div class="vocab-pt" title="Clique para revelar/ocultar">${esc(v.pt)}</div>
+            <div class="vocab-ex">“${esc(v.ex)}”</div>
+          </div>`).join("");
+
+        // 3. Alerts BR + SVG
+        $("lsAlerts").innerHTML = l.alerts.map((a) => `
+          <div class="br-alert-card">
+            <div class="br-bad">✗ ${esc(a.bad)}</div>
+            <div class="br-good">✓ ${esc(a.good)}</div>
+            <div class="br-why">${esc(a.why)}</div>
+          </div>`).join("");
+        $("lsSvgWrap").innerHTML = l.svg;
+
+        // 4. Short Reading / Dialogue
+        $("lsDialogueHeading").innerHTML = `4. ${esc(l.dialogueTitle)} <span class="reading-kind-pill">${esc(l.readingKind || "Reading")}</span> <span class="sec-time">10 min</span>`;
+        $("lsDialogue").classList.toggle("hide-pt", hidePtDial);
+        $("lsDialogue").innerHTML = l.dialogue.map((d, di) => `
+          <div class="msg-row ${di % 2 === 1 ? "alt" : ""}">
+            <div class="msg-speaker">${esc(d.speaker)}</div>
+            <div class="msg-bubble">
+              <div>
+                <div class="msg-en">${esc(d.en)}</div>
+                <div class="msg-pt">${esc(d.pt)}</div>
+              </div>
+              <button class="tts-btn no-print" type="button" data-dial-idx="${di}" data-tts-lang="${di % 2 === 0 ? "en-GB" : "en-US"}" title="Ouvir trecho">🔊</button>
+            </div>
+          </div>`).join("");
+
+        // 5. Quiz
+        $("lsBestScoreBadge").textContent = st.bestScore !== null ? `Melhor nota: ${st.bestScore}/${l.quiz.length}` : "Ainda não corrigido";
+        $("lsBestScoreBadge").className = st.bestScore !== null
+          ? (st.bestScore >= 5 ? "badge badge-ok" : "badge badge-warn")
+          : "badge badge-neutral";
+        $("lsQuizResult").classList.add("hidden");
+        $("lsQuiz").innerHTML = l.quiz.map((q, qi) => {
+          if (q.type === "mcq") {
+            const optsHtml = q.opts.map((opt) =>
+              `<label class="q-opt"><input type="radio" name="cq_${qi}" value="${esc(opt)}" /><span>${esc(opt)}</span></label>`
+            ).join("");
+            return `<div class="q-card" data-qi="${qi}">
+              <div class="q-prompt">${qi + 1}. ${esc(q.q)}</div>
+              <div class="q-opts">${optsHtml}</div>
+              <div class="q-feedback hidden" id="qf_${qi}"></div>
+            </div>`;
+          }
+          return `<div class="q-card" data-qi="${qi}">
+            <div class="q-prompt">${qi + 1}. ${esc(q.q)}</div>
+            <input type="text" class="q-fill-inp" id="fi_${qi}" placeholder="Digite a palavra..." autocomplete="off" />
+            <div class="q-feedback hidden" id="qf_${qi}"></div>
+          </div>`;
+        }).join("");
+
+        // 6. Speaking Mission
+        $("lsMissionTitle").innerHTML = `6. ${esc(l.mission.title)} <span class="sec-time">15 min</span>`;
+        $("lsMissionScenario").textContent = l.mission.scenario;
+        $("lsRoleA").textContent = l.mission.roleA;
+        $("lsRoleB").textContent = l.mission.roleB;
+        $("lsPrompts").innerHTML = l.mission.prompts.map((p) => `<span class="prompt-chip">“${esc(p)}”</span>`).join("");
+
+        // 7. Homework
+        $("lsHomework").textContent = l.homework;
+
+        // Pager
+        $("btnPrevLesson").disabled = activeLessonIdx === 0;
+        $("btnNextLesson").disabled = activeLessonIdx === LESSONS.length - 1;
+        $("btnNextLesson").textContent = activeLessonIdx === LESSONS.length - 1
+          ? "Ciclo concluído ✓"
+          : `${LESSONS[activeLessonIdx + 1].id} →`;
+
+        renderSidebarAndProgress();
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("aula", String(l.num));
+          window.history.replaceState({}, "", u.toString());
+        } catch {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openCatalog() {
+        stopAllSpeech();
+        activeLessonIdx = -1;
+        $("lessonView").classList.add("hidden");
+        $("catalogView").classList.remove("hidden");
+        $("sidebar").classList.remove("is-open");
+        $("mobileMenuToggle").setAttribute("aria-expanded", "false");
+        renderCatalog();
+        renderSidebarAndProgress();
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.delete("aula");
+          window.history.replaceState({}, "", u.toString());
+        } catch {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function gradeQuiz() {
+        if (activeLessonIdx < 0) return;
+        const l = LESSONS[activeLessonIdx];
+        let right = 0;
+
+        l.quiz.forEach((q, qi) => {
+          const card = $("lsQuiz").querySelector(`.q-card[data-qi="${qi}"]`);
+          const fb = $(`qf_${qi}`);
+          let isOk = false;
+          let expectedTxt = "";
+
+          if (q.type === "mcq") {
+            const picked = $("lsQuiz").querySelector(`input[name="cq_${qi}"]:checked`);
+            const val = picked ? picked.value : "";
+            isOk = val === q.ans;
+            expectedTxt = q.ans;
+          } else {
+            const inp = $(`fi_${qi}`);
+            const val = normAns(inp ? inp.value : "");
+            isOk = Boolean(val && q.acc.some((a) => normAns(a) === val));
+            expectedTxt = q.display || q.acc[0];
+          }
+
+          if (isOk) right++;
+          card.classList.toggle("is-right", isOk);
+          card.classList.toggle("is-wrong", !isOk);
+          fb.className = `q-feedback ${isOk ? "qf-ok" : "qf-bad"}`;
+          fb.textContent = isOk
+            ? `✓ Correto! ${q.tip}`
+            : `✗ Resposta esperada: "${expectedTxt}". ${q.tip}`;
+          fb.classList.remove("hidden");
+        });
+
+        const total = l.quiz.length;
+        const pct = Math.round((right / total) * 100);
+        const st = getLessonState(l.id);
+        if (st.bestScore === null || right > st.bestScore) st.bestScore = right;
+        if (pct >= 70) st.done = true;
+        saveProgress();
+
+        const resBox = $("lsQuizResult");
+        resBox.style.background = pct >= 70 ? "var(--ok-bg)" : "var(--warn-bg)";
+        resBox.style.color = pct >= 70 ? "var(--ok-text)" : "var(--warn-text)";
+        resBox.style.border = `1px solid ${pct >= 70 ? "var(--ok-border)" : "var(--warn-border)"}`;
+        resBox.textContent = pct >= 70
+          ? `🎉 Resultado: ${right}/${total} (${pct}%) — Excelente! Aula marcada como concluída.`
+          : `Resultado: ${right}/${total} (${pct}%) — Revise os itens destacados e tente novamente (meta ≥ 70%).`;
+        resBox.classList.remove("hidden");
+
+        $("lsBestScoreBadge").textContent = `Melhor nota: ${st.bestScore}/${total}`;
+        $("lsBestScoreBadge").className = st.bestScore >= 5 ? "badge badge-ok" : "badge badge-warn";
+        syncMarkDoneBtn(l);
+        renderSidebarAndProgress();
+      }
+
+      // ===== EVENTS =====
+      $("roleStudentBtn").addEventListener("click", () => setRoleMode(false));
+      $("roleTeacherBtn").addEventListener("click", () => setRoleMode(true));
+
+      $("navHomeBtn").addEventListener("click", openCatalog);
+      $("btnBackCatalog").addEventListener("click", openCatalog);
+
+      $("btnContinueNext").addEventListener("click", () => {
+        openLesson(Number($("btnContinueNext").dataset.targetIdx || 0));
+      });
+      $("btnResetProgress").addEventListener("click", () => {
+        if (!confirm("Deseja zerar o progresso salvo neste navegador (todas as 8 aulas LK Chat)?")) return;
+        progress = {};
+        saveProgress();
+        renderCatalog();
+        renderSidebarAndProgress();
+        showToast("Progresso zerado.");
+      });
+
+      $("navLessonsList").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-open-idx]");
+        if (b) openLesson(Number(b.dataset.openIdx));
+      });
+      $("catalogGrid").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-open-idx]");
+        if (b) openLesson(Number(b.dataset.openIdx));
+      });
+
+      $("mobileMenuToggle").addEventListener("click", () => {
+        const open = !$("sidebar").classList.contains("is-open");
+        $("sidebar").classList.toggle("is-open", open);
+        $("mobileMenuToggle").setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      $("btnMarkDone").addEventListener("click", () => {
+        if (activeLessonIdx < 0) return;
+        const l = LESSONS[activeLessonIdx];
+        const st = getLessonState(l.id);
+        st.done = !st.done;
+        saveProgress();
+        syncMarkDoneBtn(l);
+        renderSidebarAndProgress();
+        showToast(st.done ? `${l.id} marcada como concluída!` : `${l.id} desmarcada.`);
+      });
+
+      $("btnPrintLesson").addEventListener("click", () => {
+        window.print();
+      });
+
+      $("btnSlowToggle").addEventListener("click", () => {
+        slowMode = !slowMode;
+        $("btnSlowToggle").textContent = slowMode ? "🐢 Velocidade: 0,72× (devagar)" : "🐢 Velocidade: 1×";
+        $("btnSlowToggle").classList.toggle("btn-warn", slowMode);
+        showToast(slowMode ? "Áudio devagar ativado (0,72×)." : "Áudio em velocidade normal.");
+      });
+
+      $("btnTogglePt").addEventListener("click", () => {
+        hidePtVocab = !hidePtVocab;
+        $("lsVocab").classList.toggle("hide-pt", hidePtVocab);
+        $("btnTogglePt").textContent = hidePtVocab ? "👁 Mostrar tradução" : "🙈 Ocultar tradução";
+      });
+
+      $("lsVocab").addEventListener("click", (e) => {
+        const ttsBtn = e.target.closest("[data-tts-idx]");
+        if (ttsBtn && activeLessonIdx >= 0) {
+          const item = LESSONS[activeLessonIdx].vocab[Number(ttsBtn.dataset.ttsIdx)];
+          if (item) speakText(item.en, ttsBtn.dataset.ttsLang || "en-US");
+          return;
+        }
+        const ptEl = e.target.closest(".vocab-pt");
+        if (ptEl && hidePtVocab) ptEl.classList.toggle("revealed");
+      });
+
+      $("lsDialogue").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-dial-idx]");
+        if (b && activeLessonIdx >= 0) {
+          const line = LESSONS[activeLessonIdx].dialogue[Number(b.dataset.dialIdx)];
+          if (line) speakText(line.en, b.dataset.ttsLang || "en-US");
+        }
+      });
+
+      $("btnPlayDialogue").addEventListener("click", () => {
+        if (activeLessonIdx >= 0) playDialogueLines(LESSONS[activeLessonIdx].dialogue);
+      });
+      $("btnStopAudio").addEventListener("click", stopAllSpeech);
+
+      $("btnToggleDialPt").addEventListener("click", () => {
+        hidePtDial = !hidePtDial;
+        $("lsDialogue").classList.toggle("hide-pt", hidePtDial);
+        $("btnToggleDialPt").textContent = hidePtDial ? "Mostrar PT-BR" : "Ocultar PT-BR";
+      });
+
+      $("btnGradeQuiz").addEventListener("click", gradeQuiz);
+      $("btnResetQuiz").addEventListener("click", () => {
+        if (activeLessonIdx < 0) return;
+        $("lsQuiz").querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+        $("lsQuiz").querySelectorAll('input[type="text"]').forEach((t) => { t.value = ""; });
+        $("lsQuiz").querySelectorAll(".q-card").forEach((c) => c.classList.remove("is-right", "is-wrong"));
+        $("lsQuiz").querySelectorAll(".q-feedback").forEach((f) => f.classList.add("hidden"));
+        $("lsQuizResult").classList.add("hidden");
+      });
+
+      $("btnCopyHw").addEventListener("click", async () => {
+        if (activeLessonIdx < 0) return;
+        const l = LESSONS[activeLessonIdx];
+        const txt = `LK Chat • ${l.id} (${l.title})\nHomework: ${l.homework}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("Resumo & Homework copiados!");
+        } catch {
+          prompt("Copie o texto abaixo:", txt);
+        }
+      });
+
+      $("btnPrevLesson").addEventListener("click", () => {
+        if (activeLessonIdx > 0) openLesson(activeLessonIdx - 1);
+      });
+      $("btnNextLesson").addEventListener("click", () => {
+        if (activeLessonIdx >= 0 && activeLessonIdx < LESSONS.length - 1) openLesson(activeLessonIdx + 1);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          $("sidebar").classList.remove("is-open");
+          $("mobileMenuToggle").setAttribute("aria-expanded", "false");
+          stopAllSpeech();
+        }
+      });
+
+      // ===== INIT =====
+      const params = new URLSearchParams(window.location.search);
+      const painel = (params.get("painel") || params.get("mode") || "").toLowerCase();
+      if (painel === "professor" || painel === "teacher") setRoleMode(true);
+
+      renderCatalog();
+      renderSidebarAndProgress();
+
+      const aulaParam = parseInt(params.get("aula") || "", 10);
+      if (aulaParam >= 1 && aulaParam <= LESSONS.length) {
+        openLesson(aulaParam - 1);
+      }
+    })();
+  </script>
+</body>
+</html>
