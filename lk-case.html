@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LK English Classes — LK Case (B1–B2)</title>
+  <link rel="icon" type="image/jpeg" href="./logo-lk.jpg" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --border: #dfe4ee;
+      --text: #182230;
+      --muted: #5d6a7e;
+      --primary: #142c5c;
+      --primary-hover: #1c3d7d;
+      --accent: #f4c531;
+      --case: #9c4a00;
+      --case-dark: #7a3900;
+      --case-mid: #b34d00;
+      --case-bg: #fff0e2;
+      --case-soft: #fff8f1;
+      --case-border: #f4cc9e;
+      --ok-bg: #e7f6ec;
+      --ok-text: #136c38;
+      --ok-border: #b4e2c6;
+      --warn-bg: #fff6dc;
+      --warn-text: #8a5a00;
+      --warn-border: #f0d788;
+      --bad-bg: #fdecec;
+      --bad-text: #a12020;
+      --bad-border: #f2bdbd;
+      --info-bg: #e8eefb;
+      --info-text: #142c5c;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(20, 44, 92, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .hidden { display: none !important; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: rgba(156,74,0,0.12); color: #6e3300; padding: 1px 5px; border-radius: 5px; }
+    button, input, textarea { font-family: inherit; }
+
+    /* ===== TOPBAR ===== */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--primary);
+      display: block;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block; }
+    .brand-sub { display: block; font-size: 0.74rem; font-weight: 700; color: var(--case); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .role-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .role-btn.active { background: var(--primary); color: #fff; }
+    .role-btn.teacher-active { background: var(--case-dark); color: #fff; }
+
+    /* ===== BUTTONS & PILLS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.06s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-case { background: var(--case); border-color: var(--case); color: #fff; }
+    .btn-case:hover { background: var(--case-dark); }
+    .btn-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .btn-xs { padding: 4px 9px; font-size: 0.74rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-case { background: var(--case-bg); color: var(--case); border: 1px solid var(--case-border); }
+    .badge-cefr { background: var(--case-mid); color: #fff; font-weight: 800; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+
+    /* ===== LAYOUT SHELL ===== */
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      display: grid;
+      grid-template-columns: 274px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shell > section, .sidebar, .card { min-width: 0; }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 86px;
+    }
+    .sidebar-section-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 6px 10px 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 11px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active { background: var(--case-bg); color: var(--case); font-weight: 800; }
+    .nav-done-dot { width: 8px; height: 8px; border-radius: 50%; background: #18a558; flex-shrink: 0; }
+    .nav-divider { height: 1px; background: var(--border); margin: 9px 6px; }
+    .mobile-menu-toggle { display: none; }
+    .sidebar-nav { display: block; }
+
+    /* ===== CARDS & HERO ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #142c5c 0%, #9c4a00 100%);
+      color: #fff;
+      border: none;
+      padding: 26px 26px 22px;
+    }
+    .hero-kicker { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    }
+    .hero-chip.gold { background: var(--accent); color: #401d00; border-color: var(--accent); font-weight: 800; }
+    .hero-banner h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 6px; }
+    .hero-banner p { font-size: 0.94rem; color: rgba(255,255,255,0.92); max-width: 68ch; }
+    .progress-bar-wrap {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      height: 11px;
+      overflow: hidden;
+      max-width: 440px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+
+    /* ===== CATALOG GRID ===== */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.08s;
+      cursor: pointer;
+      text-align: left;
+    }
+    .lesson-card:hover { border-color: var(--case-mid); transform: translateY(-2px); }
+    .lesson-card.is-done { border-color: #98dbb5; background: #fafefc; }
+    .lc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .lc-title { font-size: 1.01rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .lc-sub { font-size: 0.83rem; color: var(--muted); flex: 1; }
+    .lc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding-top: 4px; }
+
+    /* ===== CASE BRIEF CARD (NEW FOR B1-B2) ===== */
+    .case-brief-card {
+      background: linear-gradient(135deg, #fff8f1 0%, #ffffff 100%);
+      border: 1.5px solid var(--case-border);
+      border-left: 5px solid var(--case);
+      border-radius: var(--radius);
+      padding: 17px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .case-brief-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--case);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .brief-item {
+      background: #fff;
+      border: 1px solid #f2dac0;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+    .brief-item strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--case);
+      margin-bottom: 2px;
+    }
+
+    /* ===== LESSON VIEW ===== */
+    .lesson-head-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .timeline-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tpill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-time {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--case);
+      background: var(--case-bg);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .skill-kind-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--info-bg);
+      border: 1px solid #c5d4f0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Teacher Guide Box */
+    .teacher-guide {
+      background: #fffbeb;
+      border: 1.5px solid #f0d788;
+      border-left: 5px solid #b45309;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .teacher-guide h3 { color: #92400e; font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tg-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 12px; background: #fff; border-radius: 10px; overflow: hidden; }
+    .tg-table th, .tg-table td { border: 1px solid #f0dfb0; padding: 7px 10px; text-align: left; vertical-align: top; }
+    .tg-table th { background: #fef3c7; color: #78350f; font-weight: 700; }
+    .tg-extras { font-size: 0.86rem; color: #5c3c00; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .tg-keys { background: #fff; border: 1px dashed #e2c05c; border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; color: #473300; }
+
+    /* Warmup */
+    .warmup-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .warmup-item {
+      background: var(--case-soft);
+      border: 1px solid var(--case-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .warmup-item .wq { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .warmup-item .ws { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+
+    /* Key Language Grid */
+    .audio-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 11px;
+    }
+    .vocab-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vocab-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .vocab-en { font-size: 0.97rem; font-weight: 800; color: var(--primary); line-height: 1.3; }
+    .vocab-ipa { font-size: 0.76rem; color: var(--case); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .vocab-pt { font-size: 0.85rem; color: var(--text); font-weight: 600; transition: filter 0.2s; }
+    .vocab-grid.hide-pt .vocab-pt {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+    .vocab-grid.hide-pt .vocab-pt.revealed { filter: none; }
+    .vocab-ex { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+    .tts-pair { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .tts-btn {
+      border: 1px solid #c5d4f0;
+      background: #edf2fb;
+      color: var(--primary);
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tts-btn:hover { background: var(--primary); color: #fff; }
+    .tts-btn.uk { background: var(--case-bg); border-color: var(--case-border); color: var(--case); }
+    .tts-btn.uk:hover { background: var(--case); color: #fff; }
+
+    /* Alerts BR */
+    .alerts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .br-alert-card {
+      background: #fffdf5;
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .br-bad { color: var(--bad-text); font-weight: 700; text-decoration: line-through; }
+    .br-good { color: var(--ok-text); font-weight: 800; }
+    .br-why { color: var(--muted); font-size: 0.81rem; }
+
+    /* SVG visual */
+    .lesson-svg-wrap { margin-top: 14px; width: 100%; overflow-x: auto; }
+    .lesson-svg { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
+
+    /* Dialogue / Input */
+    .dialogue-box { display: flex; flex-direction: column; gap: 9px; }
+    .msg-row { display: flex; flex-direction: column; max-width: 92%; }
+    .msg-row.alt { align-self: flex-end; align-items: flex-end; }
+    .msg-speaker { font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; padding: 0 4px; }
+    .msg-bubble {
+      border: 1px solid var(--border);
+      background: #f5f7fb;
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .msg-row.alt .msg-bubble { background: var(--case-bg); border-color: var(--case-border); }
+    .msg-en { font-size: 0.92rem; color: var(--text); font-weight: 600; }
+    .msg-pt { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .dialogue-box.hide-pt .msg-pt { display: none; }
+
+    /* Quiz */
+    .q-card {
+      border: 1px solid var(--border);
+      background: #fcfdff;
+      border-radius: 13px;
+      padding: 14px 16px;
+      margin-bottom: 11px;
+    }
+    .q-card.is-right { border-color: var(--ok-border); background: #f2fbf5; }
+    .q-card.is-wrong { border-color: var(--bad-border); background: #fff6f6; }
+    .q-prompt { font-size: 0.93rem; font-weight: 700; color: var(--primary); margin-bottom: 9px; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; }
+    .q-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .q-opt:has(input:checked) { border-color: var(--primary); background: var(--info-bg); font-weight: 600; }
+    .q-opt input { accent-color: var(--primary); flex-shrink: 0; }
+    .q-fill-inp {
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.91rem;
+      background: #fff;
+    }
+    .q-fill-inp:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(20,44,92,0.12); }
+    .q-feedback { margin-top: 8px; font-size: 0.83rem; padding: 7px 11px; border-radius: 9px; font-weight: 600; }
+    .qf-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .qf-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .quiz-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .quiz-result {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Case Timer, Mission & Self-Check Rubric */
+    .timer-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--case-soft);
+      border: 1px solid var(--case-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--case);
+      min-width: 44px;
+      text-align: center;
+    }
+    .timer-display.is-done { color: var(--bad-text); }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .mission-box {
+      background: #f6f9ff;
+      border: 1px solid #cfdcf4;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.87rem;
+    }
+    .mission-box strong { color: var(--primary); display: block; margin-bottom: 4px; }
+    .prompts-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .prompt-chip {
+      background: var(--case-bg);
+      color: var(--case);
+      border: 1px solid var(--case-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+    .rubric-box {
+      margin-top: 13px;
+      background: #fafbfd;
+      border: 1px dashed #c8d2e6;
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .rubric-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 7px;
+    }
+    .rubric-list { display: flex; flex-direction: column; gap: 6px; }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .rubric-item input { margin-top: 3px; accent-color: var(--case); flex-shrink: 0; }
+
+    /* Structured Writing Lab + Homework */
+    .draft-box {
+      background: var(--case-soft);
+      border: 1px solid var(--case-border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+    }
+    .draft-box label { display: block; font-size: 0.86rem; font-weight: 800; color: var(--case); margin-bottom: 4px; }
+    .draft-prompt { font-size: 0.84rem; color: var(--text); margin-bottom: 8px; }
+    .draft-textarea {
+      width: 100%;
+      min-height: 112px;
+      border: 1px solid #e6be94;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      background: #fff;
+      color: var(--text);
+      resize: vertical;
+    }
+    .draft-textarea:focus { outline: none; border-color: var(--case); box-shadow: 0 0 0 3px rgba(156,74,0,0.14); }
+    .draft-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .wc-ok { color: var(--ok-text); font-weight: 700; }
+    .hw-box {
+      background: linear-gradient(135deg, #f5f8ff 0%, #ffffff 100%);
+      border: 1.5px solid #c9d6ef;
+      border-radius: 14px;
+      padding: 15px 17px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hw-text { flex: 1; min-width: 220px; font-size: 0.9rem; color: var(--text); }
+    .pager-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      z-index: 95;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 880px) {
+      .shell { grid-template-columns: 1fr; gap: 14px; padding: 14px 12px 54px; }
+      .sidebar { position: static; padding: 10px; }
+      .mobile-menu-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--primary);
+        border-radius: 12px;
+        padding: 10px 13px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .mobile-menu-current { font-size: 0.8rem; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+      .sidebar-nav { display: none; }
+      .sidebar.is-open .sidebar-nav { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      .mission-grid, .brief-grid { grid-template-columns: 1fr; }
+      .msg-row { max-width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 8px 12px; }
+      .brand-sub { display: none; }
+      .hero-banner { padding: 20px 18px; }
+      .hero-banner h1 { font-size: 1.28rem; }
+      .card { padding: 16px; }
+      .vocab-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== PRINT / SALVAR PDF ===== */
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .topbar, .sidebar, .no-print, .toast, .tts-pair, .audio-toolbar, .quiz-foot, .pager-row, .timer-bar, #catalogView { display: none !important; }
+      .shell { display: block !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .card, .case-brief-card, .teacher-guide { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px !important; }
+      .hero-banner { background: #142c5c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .vocab-grid.hide-pt .vocab-pt { filter: none !important; }
+      .dialogue-box.hide-pt .msg-pt { display: block !important; }
+      .lesson-svg-wrap { overflow: visible !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="./portal.html">
+      <span class="brand-badge">
+        <img src="./logo-lk.jpg" alt="LK English Classes" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2080%2080%22%3E%3Ccircle%20cx=%2240%22%20cy=%2240%22%20r=%2240%22%20fill=%22%23142c5c%22/%3E%3Ctext%20x=%2240%22%20y=%2249%22%20text-anchor=%22middle%22%20fill=%22%23ffffff%22%20font-family=%22Arial,sans-serif%22%20font-size=%2228%22%20font-weight=%22800%22%3ELK%3C/text%3E%3C/svg%3E';" />
+      </span>
+      <span>
+        LK English Classes
+        <span class="brand-sub">LK Case • B1–B2 Applied Cases &amp; Executive Skills</span>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <div class="role-switch" role="group" aria-label="Alternar modo Aluno ou Professor">
+        <button id="roleStudentBtn" class="role-btn active" type="button">Aluno</button>
+        <button id="roleTeacherBtn" class="role-btn" type="button">Professor</button>
+      </div>
+      <a class="btn btn-sm" href="./materiais.html?aba=conversacao">Biblioteca</a>
+      <a class="btn btn-sm" href="./portal.html">Portal</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside id="sidebar" class="sidebar">
+      <button id="mobileMenuToggle" class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="caseNav">
+        <span>☰ Aulas LK Case</span>
+        <span id="mobileMenuCurrent" class="mobile-menu-current">Visão geral (8 casos)</span>
+      </button>
+      <div id="caseNav" class="sidebar-nav">
+        <button id="navHomeBtn" class="nav-btn active" type="button">
+          <span class="nav-btn-left">📂 Todos os casos (8)</span>
+          <span id="navProgressChip" class="badge badge-case">0/8</span>
+        </button>
+        <div class="nav-divider"></div>
+        <div class="sidebar-section-lbl">Ciclo B1–B2 • Casos Reais</div>
+        <div id="navLessonsList"></div>
+        <div class="nav-divider"></div>
+        <div class="sidebar-section-lbl">Plataforma LK</div>
+        <a class="nav-btn" href="./lk-map.html"><span class="nav-btn-left">🗺️ LK Map (A1)</span></a>
+        <a class="nav-btn" href="./lk-chat.html"><span class="nav-btn-left">💬 LK Chat (A2)</span></a>
+        <a class="nav-btn" href="./lk-flow.html"><span class="nav-btn-left">⚡ LK Flow (B1)</span></a>
+        <a class="nav-btn" href="./sala.html"><span class="nav-btn-left">🎥 Sala de Aula</span></a>
+        <a class="nav-btn" href="./licoes-vk.html"><span class="nav-btn-left">🧩 Lições VK (A1–B2+)</span></a>
+        <a class="nav-btn" href="./vocab.html"><span class="nav-btn-left">🖼️ Vocabulário Visual</span></a>
+        <a class="nav-btn" href="./materiais.html?aba=conversacao"><span class="nav-btn-left">📚 Biblioteca</span></a>
+      </div>
+    </aside>
+
+    <section>
+      <!-- ===== CATALOG VIEW ===== -->
+      <div id="catalogView">
+        <div class="card hero-banner">
+          <div class="hero-kicker">
+            <span class="hero-chip gold">Série Oficial Renovada</span>
+            <span class="hero-chip">CEFR B1–B2</span>
+            <span class="hero-chip">8 casos • 55 min cada</span>
+            <span class="hero-chip">Case Brief + Pitch + Escrita • Offline</span>
+          </div>
+          <h1>LK Case — Casos Reais, Negociação &amp; Comunicação Executiva</h1>
+          <p>Do B1 ao B2 com problemas práticos de alta relevância: segurar escopo, crise e post-mortem sem culpa, negociação contratual, comparação de fornecedores com ROI, reuniões globais, governança de IA, pitch com Q&amp;A difícil e retrospectivas estratégicas.</p>
+          <div class="progress-bar-wrap" aria-label="Progresso no LK Case">
+            <div id="overallProgressFill" class="progress-bar-fill"></div>
+          </div>
+          <div class="hero-actions">
+            <span id="overallProgressTxt" style="font-size:0.86rem; font-weight:700; color:#ffe88f;">0 de 8 casos concluídos</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnContinueNext" class="btn btn-sm" style="background:#f4c531; border-color:#f4c531; color:#401d00; font-weight:800;" type="button">Começar CASE-01 →</button>
+              <button id="btnResetProgress" class="btn btn-sm" style="background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.3); color:#fff;" type="button">Zerar progresso</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalogTeacherHint" class="teacher-guide hidden">
+          <h3>👩‍🏫 Modo Professor ativo (<code>?painel=professor</code>)</h3>
+          <p style="font-size:0.88rem; color:#5c3c00;">Ao abrir qualquer caso, você verá o <strong>Guia do Professor</strong> completo: roteiro minuto a minuto (55 min), objeções de <em>devil's advocate</em> para pressionar o aluno com naturalidade, gabarito oficial do Check Interativo e prompt estruturado de escrita pronto para copiar no Diário de Classe.</p>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </div>
+
+      <!-- ===== LESSON VIEW ===== -->
+      <div id="lessonView" class="hidden">
+        <div class="card hero-banner" id="lessonHeroCard">
+          <div class="lesson-head-top">
+            <button id="btnBackCatalog" class="btn btn-sm no-print" style="background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.3); color:#fff;" type="button">← Todos os casos</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+              <button id="btnMarkDone" class="btn btn-sm" style="background:#f4c531; border-color:#f4c531; color:#401d00; font-weight:800;" type="button">✓ Marcar concluído</button>
+              <button id="btnPrintLesson" class="btn btn-sm" style="background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.3); color:#fff;" type="button">🖨️ Imprimir / PDF</button>
+            </div>
+          </div>
+          <div class="hero-kicker">
+            <span id="lsCodeBadge" class="hero-chip gold">CASE-01</span>
+            <span id="lsCefrBadge" class="hero-chip">CEFR B1–B2</span>
+            <span id="lsTagBadge" class="hero-chip">Projetos &amp; Limites</span>
+            <span id="lsDurBadge" class="hero-chip">55 min</span>
+          </div>
+          <h1 id="lsTitle">—</h1>
+          <p id="lsSubtitle">—</p>
+          <div class="timeline-pills">
+            <span class="tpill">Brief + Warm-up 5m</span>
+            <span class="tpill">Key Language 10m</span>
+            <span class="tpill">Case Input 10m</span>
+            <span class="tpill">Check 10m</span>
+            <span class="tpill">Case Pitch 15m</span>
+            <span class="tpill">Writing 5m</span>
+          </div>
+        </div>
+
+        <!-- Case Brief Card -->
+        <div id="lsBriefCard" class="case-brief-card"></div>
+
+        <!-- Teacher Mode Guide -->
+        <div id="teacherGuideBox" class="teacher-guide hidden"></div>
+
+        <!-- 1. Warm-up -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">1. Warm-up <span class="sec-time">5 min</span></h2>
+          </div>
+          <div id="lsWarmup" class="warmup-list"></div>
+        </div>
+
+        <!-- 2. Key Language -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">2. Key Language &amp; Collocations <span class="sec-time">10 min</span></h2>
+            <div class="audio-toolbar no-print">
+              <button id="btnSlowToggle" class="btn btn-xs" type="button" title="Alternar velocidade da voz">🐢 Velocidade: 1×</button>
+              <button id="btnTogglePt" class="btn btn-xs" type="button">🙈 Ocultar tradução</button>
+            </div>
+          </div>
+          <p style="font-size:0.83rem; color:var(--muted); margin-bottom:11px;">Clique em <strong>US</strong> ou <strong>UK</strong> para ouvir a pronúncia. Com a tradução oculta, clique na faixa borrada para revelar.</p>
+          <div id="lsVocab" class="vocab-grid"></div>
+        </div>
+
+        <!-- 3. Alertas BR + Visual SVG -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">3. Alertas BR <span class="sec-time">Precisão B1–B2</span></h2>
+          </div>
+          <div id="lsAlerts" class="alerts-grid"></div>
+          <div id="lsSvgWrap" class="lesson-svg-wrap"></div>
+        </div>
+
+        <!-- 4. Case Input (Listening + Reading) -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 id="lsDialogueHeading" class="sec-title">4. Case Dialogue <span class="sec-time">10 min</span></h2>
+            <div class="audio-toolbar no-print">
+              <button id="btnPlayDialogue" class="btn btn-xs btn-case" type="button">🔊 Ouvir cena</button>
+              <button id="btnStopAudio" class="btn btn-xs hidden" type="button">⏹ Parar</button>
+              <button id="btnToggleDialPt" class="btn btn-xs" type="button">Ocultar PT-BR</button>
+            </div>
+          </div>
+          <div id="lsDialogue" class="dialogue-box"></div>
+        </div>
+
+        <!-- 5. Interactive Case Check -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">5. Case Check <span class="sec-time">10 min • 7 itens</span></h2>
+            <span id="lsBestScoreBadge" class="badge badge-neutral">Ainda não corrigido</span>
+          </div>
+          <div id="lsQuiz"></div>
+          <div class="quiz-foot">
+            <span style="font-size:0.82rem; color:var(--muted);">Meta sugerida: <strong>≥ 5/7 (70%)</strong>. Aceita minúsculas/espaços extras.</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btnResetQuiz" class="btn btn-sm" type="button">↺ Limpar</button>
+              <button id="btnGradeQuiz" class="btn btn-primary btn-sm" type="button">✓ Corrigir</button>
+            </div>
+          </div>
+          <div id="lsQuizResult" class="quiz-result hidden"></div>
+        </div>
+
+        <!-- 6. Case Pitch & Simulation (Timer 2m/3m/5m + Rubric!) -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 id="lsMissionTitle" class="sec-title">6. Case Pitch <span class="sec-time">15 min</span></h2>
+            <div class="timer-bar no-print" aria-label="Cronômetro de fala">
+              <span id="timerDisplay" class="timer-display">03:00</span>
+              <button id="btnTimerToggle" class="btn btn-xs btn-case" type="button">▶ 3m</button>
+              <button id="btnTimer2m" class="btn btn-xs" type="button">2m</button>
+              <button id="btnTimer5m" class="btn btn-xs" type="button">5m</button>
+              <button id="btnTimerReset" class="btn btn-xs" type="button">↺</button>
+            </div>
+          </div>
+          <p id="lsMissionScenario" style="font-size:0.9rem; color:var(--text);"></p>
+          <div class="mission-grid">
+            <div class="mission-box">
+              <strong>Seu papel (Aluno A)</strong>
+              <span id="lsRoleA"></span>
+            </div>
+            <div class="mission-box" style="background:var(--case-soft); border-color:var(--case-border);">
+              <strong style="color:var(--case);">Stakeholder / Diretoria (B)</strong>
+              <span id="lsRoleB"></span>
+            </div>
+          </div>
+          <div id="lsPrompts" class="prompts-row"></div>
+          <div class="rubric-box">
+            <div class="rubric-title">Autoavaliação da rodada (salva neste navegador)</div>
+            <div id="lsRubricList" class="rubric-list"></div>
+          </div>
+        </div>
+
+        <!-- 7. Structured Writing Lab & Homework -->
+        <div class="card">
+          <div class="sec-head">
+            <h2 class="sec-title">7. Structured Writing Lab &amp; Homework <span class="sec-time">Meta: 80–130 palavras</span></h2>
+          </div>
+          <div class="draft-box">
+            <label for="lsDraftInput">✍️ Seu memo / e-mail executivo (salvo automaticamente neste navegador)</label>
+            <p id="lsWritingPrompt" class="draft-prompt"></p>
+            <textarea id="lsDraftInput" class="draft-textarea" maxlength="2000" placeholder="Redija seu texto estruturado em inglês aqui (80–130 palavras)..."></textarea>
+            <div class="draft-meta">
+              <span id="lsDraftWordCount">0 palavras (meta: 80–130)</span>
+              <span id="lsDraftSavedFlag">Salvo localmente</span>
+            </div>
+          </div>
+          <div class="hw-box">
+            <div class="hw-text" id="lsHomework"></div>
+            <button id="btnCopyHw" class="btn btn-primary btn-sm no-print" type="button">📋 Copiar Case + Rascunho + HW</button>
+          </div>
+        </div>
+
+        <!-- Pager -->
+        <div class="pager-row">
+          <button id="btnPrevLesson" class="btn" type="button">← Caso anterior</button>
+          <button id="btnNextLesson" class="btn btn-case" type="button">Próximo caso →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const LESSONS = [{"id": "CASE-01", "num": 1, "title": "Scope Creep & Pushing Back Politely", "subtitle": "Negociar entregas extras em projetos, impor limites sem atrito e dominar despite × although", "duration": "55 min", "tag": "Projetos & Limites", "caseKind": "Project Case", "cefr": "B1–B2", "icon": "📐", "brief": {"context": "Você gerencia a entrega de um portal para um cliente estratégico. A data de lançamento é daqui a 10 dias.", "stakes": "O cliente acabou de pedir 3 telas extras de relatórios — fora do escopo aprovado — sem aumentar prazo nem orçamento.", "data": "Equipe: 100% alocada • Impacto estimado: +18 horas • Opção B: lançar no prazo e colocar extras na Fase 2.", "goal": "Dizer 'não' ao prazo impossível preservando o relacionamento e fechando uma alternativa realista."}, "svgTitle": "Como Dizer Não Sem Queimar Pontes", "svgSteps": [["1. Valide o valor", "Great idea — makes total sense"], ["2. Mostre o limite", "That falls outside Phase 1 scope"], ["3. Dê opções A/B", "Phase 2, OR swap an item out"], ["4. Alinhe o aval", "Which trade-off works best?"]], "warmup": [{"q": "When a client or manager asks for 'just one quick extra', how do you usually react?", "starter": "Honestly, I tend to..."}, {"q": "What's harder in English: saying 'no' directly or explaining the trade-off calmly?", "starter": "For me, the trickier part is..."}, {"q": "Have you ever said 'yes' to extra work and regretted it later?", "starter": "Yes — one time I agreed to..."}], "vocab": [{"en": "Out of scope / Scope creep.", "ipa": "/aut ov skoup / skoup krip/", "pt": "Fora do escopo / Aumento sorrateiro de escopo.", "ex": "Adding custom billing now is out of scope for Phase 1."}, {"en": "Push back on...", "ipa": "/push bék on/", "pt": "Contrapor / questionar com argumento.", "ex": "I had to push back on the new deadline because QA needs three days."}, {"en": "It comes at the expense of...", "ipa": "/et di ik-SPENS ov/", "pt": "Isso acontece às custas de (prejudicando)...", "ex": "Shipping Friday comes at the expense of thorough testing."}, {"en": "Keep things on track.", "ipa": "/kip thinz on trék/", "pt": "Manter o projeto nos trilhos / no prazo.", "ex": "To keep things on track, let's lock the copy tonight."}, {"en": "Phase it into the next sprint.", "ipa": "/feiz it IN-tu/", "pt": "Mover para a próxima fase / ciclo.", "ex": "We can definitely phase those dashboards into Sprint 2."}, {"en": "Deprioritize / Swap out.", "ipa": "/di-prai-O-ri-taiz / suop aut/", "pt": "Despriorizar / Trocar por outro item.", "ex": "If you need X now, what should we swap out to stay on budget?"}, {"en": "Despite the tight timeline...", "ipa": "/di-SPAIT dâ tait TAIM-lain/", "pt": "Apesar do prazo apertado...", "ex": "Despite the tight timeline, quality stayed high."}, {"en": "Flag a risk early.", "ipa": "/flég a risk ER-li/", "pt": "Sinalizar um risco cedo.", "ex": "I want to flag this risk early so there are no surprises."}, {"en": "Without compromising quality.", "ipa": "/KOM-prâ-mai-zin KUO-li-ti/", "pt": "Sem comprometer a qualidade.", "ex": "We can't add three screens without compromising quality."}, {"en": "Get sign-off on...", "ipa": "/guet SAIN-of on/", "pt": "Obter aprovação formal sobre...", "ex": "Please send an email so we have sign-off on the revised scope."}], "alerts": [{"bad": "Despite of the deadline, we finished.", "good": "Despite the deadline, we finished. (ou: In spite of the deadline)", "why": "NUNCA use 'of' depois de 'despite'! Já 'in spite' sempre leva 'of'. E se vier sujeito + verbo, use 'although'."}, {"bad": "I suggest you to move it to Phase 2.", "good": "I suggest moving it to Phase 2. / I suggest (that) we move it...", "why": "'Suggest' nunca aceita 'someone to do'. Use verbo com -ING ou '(that) + sujeito + verbo base'."}, {"bad": "We have a compromise with the launch date.", "good": "We have a commitment to the launch date.", "why": "Falso amigo crítico: 'commitment' = compromisso/dever; 'compromise' = concessão mútua / ceder de ambos os lados."}], "dialogueTitle": "Case Dialogue: Scope Review Call (PM ↔ Client)", "dialogue": [{"speaker": "Claire (Client)", "en": "Hey Marcos, the team loves the new portal! Could we just squeeze in three custom analytics screens before launch next week?", "pt": "Oi Marcos, o time adorou o portal! Dá para encaixar só três telas extras de relatórios antes do lançamento semana que vem?"}, {"speaker": "Marcos (PM)", "en": "I'm glad the portal is resonating! Those analytics ideas make total sense, though I want to flag a risk early: they fall outside our Phase 1 scope.", "pt": "Que bom que estão gostando! Essas ideias fazem todo sentido, mas quero sinalizar um risco cedo: elas ficam fora do escopo da Fase 1."}, {"speaker": "Claire (Client)", "en": "Are you saying it's impossible? Leadership really wanted to show revenue charts on day one.", "pt": "Você quer dizer que é impossível? A diretoria queria muito mostrar gráficos de receita no primeiro dia."}, {"speaker": "Marcos (PM)", "en": "Not impossible — it just comes at the expense of our testing window. Despite the tight timeline, I suggest moving the three screens to Phase 2 so we launch cleanly without compromising quality.", "pt": "Não impossível — só acontece às custas da nossa janela de testes. Apesar do prazo apertado, sugiro mover as três telas para a Fase 2 para lançarmos sem comprometer a qualidade."}, {"speaker": "Marcos (Opções)", "en": "Option A: keep the launch date and deliver analytics two weeks later. Option B: swap out the PDF export feature we built for Phase 1. Which trade-off works better for your team?", "pt": "Opção A: manter a data e entregar os gráficos duas semanas depois. Opção B: trocar pela exportação em PDF prevista na Fase 1. Qual troca funciona melhor?"}, {"speaker": "Claire (Client)", "en": "Okay, seeing it laid out like that helps a lot. Let's keep the launch date and phase analytics into Sprint 2. I'll email you sign-off today.", "pt": "Certo, ver assim ajuda muito. Vamos manter o lançamento e jogar os gráficos para a Sprint 2. Mando a aprovação por e-mail hoje."}], "quiz": [{"type": "mcq", "q": "Case Check: Qual risco Marcos sinalizou se adicionassem as 3 telas agora?", "opts": ["The budget would drop by 50%.", "It would come at the expense of the testing window/quality.", "The PDF tool would crash permanently.", "Claire would lose her login."], "ans": "It would come at the expense of the testing window/quality.", "tip": "Ele enquadrou o limite pelo impacto real na qualidade, não como recusa pessoal."}, {"type": "mcq", "q": "Case Check: Que duas alternativas Marcos ofereceu (Opções A/B)?", "opts": ["Cancel the project or hire 5 interns.", "Phase analytics into Phase 2, or swap out the PDF export.", "Delay launch by 6 months, or skip testing.", "Pay double now, or remove login security."], "ans": "Phase analytics into Phase 2, or swap out the PDF export.", "tip": "Dar duas escolhas concretas devolve poder de decisão ao cliente sem quebrar o prazo."}, {"type": "mcq", "q": "Qual frase está gramaticalmente correta?", "opts": ["Despite of the rush, we delivered.", "Despite the rush, we delivered.", "Although the rush, we delivered.", "In spite the rush, we delivered."], "ans": "Despite the rush, we delivered.", "tip": "'Despite' sem 'of' + substantivo; 'In spite of' + substantivo; 'Although' + sujeito + verbo."}, {"type": "mcq", "q": "Qual opção usa corretamente o verbo 'suggest'?", "opts": ["I suggest you to pause the rollout.", "I suggest pausing the rollout.", "I suggest him pausing it.", "I suggested to pause him."], "ans": "I suggest pausing the rollout.", "tip": "Estrutura correta: 'suggest + -ING' ou 'suggest (that) + sujeito + forma base'."}, {"type": "fill", "q": "Complete: '_____ the tight timeline, quality stayed high.' (apesar de — 1 palavra)", "acc": ["despite"], "display": "Despite", "tip": "Lembre: 'Despite' nunca aceita 'of' logo em seguida!"}, {"type": "fill", "q": "Complete: 'Adding extra screens is out of _____ for Phase 1.' (escopo)", "acc": ["scope"], "display": "scope", "tip": "Termo-chave em projetos: 'out of scope' / 'scope creep'."}, {"type": "fill", "q": "Complete: 'Please email me so we have formal _____-off.' (aprovação)", "acc": ["sign"], "display": "sign", "tip": "'Sign-off' = validação/aprovação formal para seguir adiante."}], "mission": {"title": "Case Pitch: Segure o Escopo em 2–3 minutos", "scenario": "Um diretor exige um recurso extra de última hora 5 dias antes da entrega. Valide a ideia, exponha o trade-off e conduza uma escolha entre Opção A ou B.", "roleA": "Use: 'flag a risk early', 'out of scope', 'at the expense of', 'despite' (sem 'of'!) e 'suggest + -ing'. Feche pedindo 'sign-off'.", "roleB": "Professor(a) pressiona por 60 s ('Can't the team just work Saturday?') e só cede quando o aluno oferecer opções claras com impacto objetivo.", "prompts": ["That falls outside Phase 1 scope.", "It comes at the expense of...", "I suggest phasing it into...", "Which trade-off works better?"]}, "rubric": ["Usei ≥ 3 expressões do Key Language sem ler palavra por palavra", "Evitei 'despite of', 'suggest you to' e 'compromise' como 'compromisso'", "Ofereci 2 opções concretas e fechei pedindo alinhamento/sign-off"], "writingPrompt": "Escreva um e-mail de recusa diplomática (80–120 palavras) respondendo ao pedido de 3 relatórios extras. Inclua: reconhecimento da ideia, 'out of scope' ou 'at the expense of', Opção A / Opção B, 'suggest + -ing' e pedido de 'sign-off'.", "homework": "Revise seu e-mail do Writing Lab para ficar abaixo de 120 palavras e direto ao ponto. Opcional: grave um áudio de 60 s simulando a abertura da call ('I want to flag a risk early...').", "teacher": {"timing": [["0–5 min", "Warm-up", "Explore situações reais em que o aluno teve de dizer 'não' no trabalho."], ["5–15 min", "Key Language", "Treine 'scope creep', 'at the expense of' e 'compromising quality'."], ["15–25 min", "Brief, Dialogue & Alertas", "Leia o Case Brief primeiro! Fixe 'despite' (sem 'of'), 'suggest + -ing' e 'commitment ≠ compromise'."], ["25–35 min", "Interactive Check", "Revise as 7 questões; se o aluno errar 'despite/although', crie 2 frases relâmpago na hora."], ["35–50 min", "Case Pitch (2–3 min)", "Pressione de forma realista como cliente urgente; avalie o checklist da rubrica."], ["50–55 min", "Writing & Wrap-up", "Estruture o e-mail de opções A/B e salve o rascunho."]], "extras": ["Devil's advocate: 'If you say no, won't the client think we're inflexible?' — treine a virada para parceria.", "Sugira cruzar com Units 113 ('although / though / despite / in spite of') em index.html."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Como Dizer Não Sem Queimar Pontes\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Como Dizer Não Sem Queimar Pontes</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"10.3\" font-weight=\"700\">1. Valide o valor</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Great idea — makes total sense</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"10.3\" font-weight=\"700\">2. Mostre o limite</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">That falls outside Phase 1 scope</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">3. Dê opções A/B</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Phase 2, OR swap an item out</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">4. Alinhe o aval</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">Which trade-off works best?</text>\n    </svg>"}, {"id": "CASE-02", "num": 2, "title": "Crisis Communication & Post-Mortem", "subtitle": "Relatar incidentes sem caça às bruxas usando voz passiva, causa-raiz e planos de prevenção", "duration": "55 min", "tag": "Crise & Voz Passiva", "caseKind": "Incident Case", "cefr": "B1–B2", "icon": "🚨", "brief": {"context": "Um sistema de agendamento/checkout ficou fora do ar por 42 minutos na terça-feira de manhã.", "stakes": "38 clientes receberam erro de pagamento e 2 parceiros grandes já mandaram mensagem pedindo explicação.", "data": "Causa-raiz: atualização automática sem teste em staging • Correção aplicada às 09:42 • 0 perda de dados.", "goal": "Comunicar o ocorrido com transparência, sem apontar dedos para um funcionário, e apresentar prevenção concreta."}, "svgTitle": "Post-Mortem Sem Caça às Bruxas (Voz Passiva)", "svgSteps": [["Foco no fato", "Checkout was disrupted for 42m"], ["Causa-raiz", "An unverified update was deployed"], ["Ação imediata", "The patch has been rolled back"], ["Prevenção", "Checks will be automated"]], "warmup": [{"q": "When something breaks at work, do teams focus on fixing the process or blaming a person?", "starter": "In my experience, teams tend to..."}, {"q": "What makes a company apology feel honest instead of defensive?", "starter": "An apology feels genuine when..."}, {"q": "Have you ever written or read an incident report in English?", "starter": "Yes, once we had to... / Not yet, but..."}], "vocab": [{"en": "A blameless post-mortem.", "ipa": "/a BLEIM-lâs poust MOR-tâm/", "pt": "Análise pós-incidente sem buscar culpados.", "ex": "We held a blameless post-mortem to fix the release checklist."}, {"en": "Pinpoint the root cause.", "ipa": "/PIN-point dâ rut koz/", "pt": "Identificar exatamente a causa-raiz.", "ex": "Engineers pinpointed the root cause within twenty minutes."}, {"en": "Service was disrupted.", "ipa": "/SER-vâs uâz dis-RÂP-ted/", "pt": "O serviço sofreu interrupção.", "ex": "Booking was disrupted between 9:00 and 9:42 AM."}, {"en": "Roll back / Roll out.", "ipa": "/roul bék / roul aut/", "pt": "Reverter versão / Lançar gradualmente.", "ex": "The buggy update was rolled back immediately."}, {"en": "Mitigate the impact.", "ipa": "/MI-ti-gueit di IM-pékt/", "pt": "Reduzir / mitigar o impacto.", "ex": "Support sent manual confirmations to mitigate the impact."}, {"en": "Hold off on...", "ipa": "/rould of on/", "pt": "Segurar / adiar temporariamente...", "ex": "Let's hold off on the email blast until billing confirms."}, {"en": "Safeguards are in place.", "ipa": "/SEIF-gardz ar in pleis/", "pt": "Medidas de proteção já estão ativas.", "ex": "Two new safeguards are now in place to stop repeats."}, {"en": "Take accountability for...", "ipa": "/a-kaun-ta-BI-li-ti/", "pt": "Assumir responsabilidade por...", "ex": "Leadership took full accountability for the gap in testing."}, {"en": "No data was compromised.", "ipa": "/nou DEI-ta uâz KOM-prâ-maizd/", "pt": "Nenhum dado foi comprometido.", "ex": "Thankfully, no customer data was compromised."}, {"en": "Own up to a mistake.", "ipa": "/oun âp tu a mis-TEIK/", "pt": "Reconhecer abertamente um erro.", "ex": "Clients respect teams that own up to mistakes quickly."}], "alerts": [{"bad": "The update was roll back yesterday.", "good": "The update was rolled back yesterday.", "why": "Na voz passiva (`be + particípio passado`), o verbo principal sempre vai no particípio (`rolled`, `sent`, `caught`, `tested`)."}, {"bad": "Let's take a sensible approach — she is too sensible about critics.", "good": "sensible = sensato/prudente · sensitive = sensível.", "why": "Falso amigo famoso! 'A sensible plan' = um plano sensato. 'Sensitive data / sensitive person' = sensível."}, {"bad": "We made a meeting to do an investigation.", "good": "We held a meeting to run/conduct an investigation.", "why": "Colocações formais B2: 'hold a meeting', 'conduct/run an investigation', 'make an apology/mistake'."}], "dialogueTitle": "Case Briefing: Internal Post-Mortem Sync", "dialogue": [{"speaker": "Elena (Ops Director)", "en": "Thanks for joining quickly. First, let's keep this a blameless post-mortem. Can you summarize what happened at 9 AM?", "pt": "Obrigada por entrarem rápido. Primeiro, vamos manter isso sem caça às bruxas. Pode resumir o que houve às 9h?"}, {"speaker": "Tiago (Lead)", "en": "Sure. Checkout was disrupted for 42 minutes after an unverified config update was deployed directly to production. Thankfully, no customer data was compromised.", "pt": "Claro. O checkout ficou fora por 42 minutos após uma atualização não verificada ser publicada direto em produção. Ainda bem que nenhum dado foi comprometido."}, {"speaker": "Elena (Ops Director)", "en": "Good. How fast was the issue mitigated, and are the 38 affected clients being updated?", "pt": "Ótimo. Em quanto tempo mitigaram o problema e os 38 clientes afetados estão sendo avisados?"}, {"speaker": "Tiago (Lead)", "en": "The update was rolled back at 9:42. We held off on the wide email blast until duplicates were verified, and right now personalized apologies are being sent.", "pt": "A atualização foi revertida às 9h42. Seguramos o e-mail em massa até conferir cobranças duplicadas, e agora desculpas personalizadas estão sendo enviadas."}, {"speaker": "Elena (Ops Director)", "en": "Very sensible move. What's the long-term fix so this isn't repeated?", "pt": "Decisão muito sensata. Qual é a correção definitiva para não se repetir?"}, {"speaker": "Tiago (Lead)", "en": "Two safeguards are already in place: automated staging checks will be required before any rollout, and a full incident summary will be shared by Friday.", "pt": "Duas proteções já estão ativas: checagens automáticas em staging serão obrigatórias antes de qualquer lançamento, e um resumo completo será compartilhado até sexta."}], "quiz": [{"type": "mcq", "q": "Case Check: Por que a equipe segurou ('held off on') o e-mail em massa?", "opts": ["To hide the outage from clients.", "Until duplicate charges were verified.", "Because Gmail was down too.", "Because only 2 clients were affected."], "ans": "Until duplicate charges were verified.", "tip": "Comunicar cedo é bom, mas validar fatos primeiro evita retrabalho e pânico."}, {"type": "mcq", "q": "Case Check: Que medida preventiva já foi definida para futuros lançamentos?", "opts": ["Manual Excel spreadsheets.", "Mandatory automated staging checks before rollout.", "Only deploying on Sundays at midnight.", "Removing customer notifications."], "ans": "Mandatory automated staging checks before rollout.", "tip": "Prevenção de processo > culpar um indivíduo."}, {"type": "mcq", "q": "Qual frase usa corretamente a voz passiva?", "opts": ["The bug has been fix this morning.", "The bug was fixed this morning.", "The bug is fixing by QA yesterday.", "The bug been fixed at 9 AM."], "ans": "The bug was fixed this morning.", "tip": "Passiva = verbo `be` no tempo correto + particípio (`fixed / rolled back / tested`)."}, {"type": "mcq", "q": "O que significa dizer 'That's a sensible decision'?", "opts": ["Uma decisão sensível/emocional.", "Uma decisão sensata/prudente.", "Uma decisão apressada.", "Uma decisão secreta."], "ans": "Uma decisão sensata/prudente.", "tip": "'Sensible' = sensato/racional; 'sensitive' = sensível."}, {"type": "fill", "q": "Complete: 'No customer data was _____ during the outage.' (comprometido)", "acc": ["compromised"], "display": "compromised", "tip": "Frase tranquilizadora padrão em comunicados de crise: 'no data was compromised'."}, {"type": "fill", "q": "Complete: 'Engineers pinpointed the _____ cause in 20 minutes.' (causa-raiz)", "acc": ["root"], "display": "root", "tip": "'Root cause' = origem estrutural do problema."}, {"type": "fill", "q": "Complete: 'We decided to hold _____ on announcing the feature.' (segurar/adiar)", "acc": ["off"], "display": "off", "tip": "'Hold off on + -ing / noun' = aguardar antes de agir."}], "mission": {"title": "Case Pitch: Nota Executiva de 2 min ao Diretor / Cliente", "scenario": "Explique a queda de 42 minutos para um parceiro preocupado sem culpar ninguém do time, garantindo que ele continue confiando no serviço.", "roleA": "Use pelo menos 3 frases na voz passiva ('was disrupted', 'has been rolled back', 'will be required'), cite 'root cause', 'mitigate' e 1 'safeguard'.", "roleB": "Professor(a) faz papel de parceiro exigente ('Whose fault was this? Should we look for another vendor?') para testar serenidade e voz passiva.", "prompts": ["To be transparent, service was disrupted...", "The root cause has been pinpointed.", "No data was compromised.", "New safeguards are now in place."]}, "rubric": ["Usei ≥ 3 estruturas passivas corretamente (be + particípio)", "Não culpei pessoas — mantive foco no processo e na prevenção", "Diferenciei 'sensible' (sensato) de 'sensitive' (sensível)"], "writingPrompt": "Redija um e-mail curto de esclarecimento para os 38 clientes afetados (85–125 palavras). Estrutura: (1) reconhecer falha + duração, (2) tranquilizar ('no data was compromised'), (3) causa em alto nível (voz passiva), (4) prevenção + desculpa objetiva.", "homework": "Transforme 3 frases ativas do seu dia a dia em relatórios impessoais na voz passiva (ex.: 'Someone deleted the file' → 'The file was accidentally removed and has been restored').", "teacher": {"timing": [["0–5 min", "Warm-up", "Fale sobre cultura blameless e como o inglês suaviza crises com passiva."], ["5–15 min", "Key Language", "Treine 'post-mortem', 'roll back/out', 'mitigate' e 'accountability'."], ["15–25 min", "Brief, Dialogue & Alertas", "Destaque todas as passivas no diálogo; fixe 'sensible ≠ sensitive' e 'hold a meeting'."], ["25–35 min", "Interactive Check", "Revise as 7 questões; foque no particípio passado em passivas."], ["35–50 min", "Crisis Role-play", "Simule o cliente perguntando 'Whose fault was this?' — ótimo teste de firmeza diplomática!"], ["50–55 min", "Writing & Wrap-up", "Revise o e-mail aos 38 clientes e salve o rascunho."]], "extras": ["Devil's advocate: 'Clients prefer hearing someone got fired.' Como responder com maturidade corporativa?", "Sugira cruzar com Units 42–43 (Passive 1 & 2) em index.html."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Post-Mortem Sem Caça às Bruxas (Voz Passiva)\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Post-Mortem Sem Caça às Bruxas (Voz Passiva)</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Foco no fato</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Checkout was disrupted for 42m</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Causa-raiz</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">An unverified update was deployed</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Ação imediata</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">The patch has been rolled back</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Prevenção</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">Checks will be automated</text>\n    </svg>"}, {"id": "CASE-03", "num": 3, "title": "Salary, Rate & Contract Negotiation", "subtitle": "Negociar honorários, salário ou renovação contratual com âncoras claras e condicionais diplomáticas", "duration": "55 min", "tag": "Negociação", "caseKind": "Negotiation Case", "cefr": "B1–B2", "icon": "💼", "brief": {"context": "Você recebeu uma proposta de renovação/trabalho internacional com valor 15% abaixo do seu objetivo.", "stakes": "O projeto tem alto potencial de longo prazo, então você quer negociar sem parecer arrogante nem fechar a porta.", "data": "Oferta inicial: $4,250/mês • Seu alvo: $5,000/mês • Alternativas: bônus por meta, 4 dias remotos ou revisão em 90 dias.", "goal": "Fazer uma contraproposta ancorada em dados/escopo e construir uma saída 'win-win'."}, "svgTitle": "Anatomia de uma Contraproposta Win-Win", "svgSteps": [["1. Entusiasmo", "Really excited about the role"], ["2. Âncora/dado", "Market rate / expanded scope"], ["3. Condicional", "Provided that / If we include..."], ["4. Alternativa", "Meet halfway / 90-day review"]], "warmup": [{"q": "What makes negotiating money or rates feel uncomfortable for most people?", "starter": "I think most people worry that..."}, {"q": "If a company can't match your salary number, what non-salary perks matter most?", "starter": "Besides base pay, I really value..."}, {"q": "Do you tend to anchor high first or ask for the budget range?", "starter": "Usually, I prefer to..."}], "vocab": [{"en": "A ballpark figure.", "ipa": "/a BOL-park FI-guiâr/", "pt": "Um valor aproximado / ordem de grandeza.", "ex": "Could you share a ballpark figure for the annual budget?"}, {"en": "Meet halfway.", "ipa": "/mit RÉF-uei/", "pt": "Encontrar um meio-termo.", "ex": "Since our numbers are close, could we meet halfway at $4,600?"}, {"en": "Non-negotiable / Deal-breaker.", "ipa": "/non ni-GOU-sha-bâl/", "pt": "Inegociável / ponto que inviabiliza o acordo.", "ex": "Async flexibility on Fridays is non-negotiable for me."}, {"en": "Provided that / Assuming...", "ipa": "/prâ-VAI-ded det / a-SU-min/", "pt": "Desde que / partindo do princípio de que...", "ex": "I can accept that rate provided that we review it after 90 days."}, {"en": "Have room to maneuver.", "ipa": "/rum tu mâ-NU-vâr/", "pt": "Ter margem para negociar / ajustar.", "ex": "Do you have any room to maneuver on the onboarding bonus?"}, {"en": "Put together a counteroffer.", "ipa": "/KAUN-târ-o-fâr/", "pt": "Montar uma contraproposta.", "ex": "Thank you for the offer — I'd love to put together a brief counteroffer."}, {"en": "Reflect the added scope.", "ipa": "/ri-FLEKT di É-ded skoup/", "pt": "Refletir o escopo ampliado.", "ex": "I'd hope the rate reflects the added scope in leading QA."}, {"en": "I'm confident we can find common ground.", "ipa": "/KO-mân graund/", "pt": "Tenho confiança de que acharemos um consenso.", "ex": "We both want this to work — let's find common ground."}, {"en": "Sleep on it / Circle back.", "ipa": "/slip on it/", "pt": "Dormir sobre o assunto / pensar com calma e retornar.", "ex": "Let me sleep on it and get back to you by Thursday noon."}, {"en": "Lock in the terms.", "ipa": "/lok in dâ termz/", "pt": "Fechar / oficializar as condições.", "ex": "Once legal approves, we can lock in the terms next week."}], "alerts": [{"bad": "Pretend I earn $5,000... / I'm willing accept $4,600.", "good": "Suppose I accepted... / I'm willing TO accept $4,600.", "why": "'Pretend' = fingir; 'be willing TO + verbo base' = estar disposto(a) a fazer algo."}, {"bad": "I can sign provided that you will raise it later.", "good": "I can sign provided that you raise it after 90 days.", "why": "Assim como 'if', 'provided that / as long as / assuming' usam Present Simple — nunca 'will' na própria oração condicional!"}, {"bad": "Give me your best price (soa agressivo em B2).", "good": "Is there any flexibility on the base rate?", "why": "Em negociações internacionais, perguntas abertas ('Is there room to...?', 'How flexible is...?') rendem muito mais."}], "dialogueTitle": "Case Negotiation: Renewing an Annual Contract", "dialogue": [{"speaker": "Daniel (Client)", "en": "We'd love to extend your contract for 2027! Based on current budgets, we're looking at $4,250 a month.", "pt": "Queremos muito renovar seu contrato para 2027! Pelo orçamento atual, estamos pensando em $4.250 por mês."}, {"speaker": "Sofia (Consultant)", "en": "I'm genuinely excited to keep working together. Given the expanded scope — now including team training — I was hoping for something closer to $5,000.", "pt": "Estou muito animada em seguirmos juntos. Dado o escopo ampliado — agora com treinamento do time — eu esperava algo mais perto de $5.000."}, {"speaker": "Daniel (Client)", "en": "I hear you, Sofia. Unfortunately, our base cap is firm right now, so we don't have much room to maneuver on monthly cash.", "pt": "Entendo você, Sofia. Infelizmente, nosso teto fixo está fechado agora, então temos pouca margem no valor mensal."}, {"speaker": "Sofia (Consultant)", "en": "That's totally fair. Would you be willing to meet halfway on total value? For instance, $4,500 base plus a performance bonus — provided that we review the rate after 90 days?", "pt": "Super justo. Estariam dispostos a chegar num meio-termo no pacote total? Por exemplo, $4.500 fixos mais bônus por performance — desde que revisemos em 90 dias?"}, {"speaker": "Daniel (Client)", "en": "Assuming we tie the bonus to the Q1 onboarding KPI, I think leadership can approve that. Let me double-check and get back to you.", "pt": "Partindo do princípio de que atrelemos o bônus à meta de onboarding do Q1, acho que a diretoria aprova. Deixa eu checar e te retorno."}, {"speaker": "Sofia (Consultant)", "en": "Sounds like a win-win! I'll summarize both options in a quick note so it's easy to lock in the terms.", "pt": "Parece ótimo para os dois lados! Resumo as duas opções numa nota rápida para facilitar fechar os termos."}], "quiz": [{"type": "mcq", "q": "Case Check: Em que Sofia baseou seu pedido de $5,000?", "opts": ["Personal rent costs.", "The expanded scope (including team training).", "A rumor from another freelancer.", "Working fewer hours."], "ans": "The expanded scope (including team training).", "tip": "Ancore negociações em valor entregue/escopo, não em necessidade pessoal."}, {"type": "mcq", "q": "Case Check: Que solução criativa ela propôs diante do teto mensal?", "opts": ["Quitting immediately.", "Lower base + performance bonus + 90-day review.", "Cutting the contract to 1 week.", "Removing communication entirely."], "ans": "Lower base + performance bonus + 90-day review.", "tip": "Negociar o 'pacote inteiro' (bônus, prazo, revisão) destrava acordos."}, {"type": "mcq", "q": "Qual frase usa corretamente 'provided that'?", "opts": ["I'll sign provided that you will adjust the clause.", "I'll sign provided that you adjust the clause.", "I'll sign provided you adjusting it.", "I sign provided that you would adjust."], "ans": "I'll sign provided that you adjust the clause.", "tip": "'Provided that' / 'as long as' funcionam como 'if': Present Simple, sem 'will'."}, {"type": "mcq", "q": "O que significa 'Could you give me a ballpark figure'?", "opts": ["Um desconto de 50%.", "Um número aproximado / faixa de valor.", "Um ingresso de estádio.", "Uma multa contratual."], "ans": "Um número aproximado / faixa de valor.", "tip": "Expressão muito usada antes de elaborar propostas formais."}, {"type": "fill", "q": "Complete: 'Would you be willing to _____ halfway?' (meio-termo)", "acc": ["meet"], "display": "meet", "tip": "'Meet halfway' = ceder igualmente para fechar acordo."}, {"type": "fill", "q": "Complete: 'Let me _____ on it and reply tomorrow.' (pensar com calma)", "acc": ["sleep"], "display": "sleep", "tip": "'Sleep on it' = dar uma noite para refletir antes de decidir."}, {"type": "fill", "q": "Complete: 'I'm confident we can find common _____.' (consenso)", "acc": ["ground"], "display": "ground", "tip": "'Find common ground' = encontrar pontos em comum."}], "mission": {"title": "Case Negotiation: Chegue ao Acordo em 3 minutos!", "scenario": "Negocie ao vivo a oferta de $4,250 vs. sua meta de $5,000. Use benefícios alternativos (bônus, 90-day review, dias extras de folga) para sair com um 'win-win'.", "roleA": "Use: entusiasmo inicial → âncora de valor → 'Is there any room to maneuver?' → 'provided that' (sem 'will'!) → 'meet halfway'.", "roleB": "Professor(a) defende o teto de $4,250 por 90 s e exige justificativa clara antes de abrir espaço para bônus ou revisão.", "prompts": ["Given the expanded scope...", "Is there room to maneuver on...?", "Provided that we review after 90 days...", "Let's find common ground."]}, "rubric": ["Ancorei o pedido em escopo/valor, não apenas em preferência pessoal", "Usei 'provided that / assuming' corretamente (sem 'will')", "Propus pelo menos 1 moeda de troca além do valor fixo"], "writingPrompt": "Escreva uma contraproposta curta por e-mail (85–125 palavras). Inclua: gratidão pela oferta, justificativa de escopo/mercado, 'willing to' + alternativa criativa (bônus/revisão) usando 'provided that' ou 'assuming'.", "homework": "Ajuste sua contraproposta escrita para soar confiante e cordial — depois grave 60 s no WhatsApp praticando a entonação firme e calma em 'I'd love to find common ground'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Mapeie o perfil negociador do aluno (mais tímido, direto ou conciliador)."], ["5–15 min", "Key Language", "Treine pronúncia de 'maneuver' (/mâ-NU-vâr/), 'negotiable' e 'ballpark'."], ["15–25 min", "Brief, Dialogue & Alertas", "Destaque a estrutura de condicionais alternativas (`provided that / assuming`) + `be willing to`."], ["25–35 min", "Interactive Check", "Revise as 7 questões; foque na regra 'sem will após provided that'."], ["35–50 min", "Live Negotiation (3 min)", "Simule uma oferta travada e faça o aluno destravar usando valor + revisão em 90 dias."], ["50–55 min", "Writing & Wrap-up", "Refine o texto da contraproposta no Rascunho."]], "extras": ["Devil's advocate: 'Another candidate accepted $4,200 yesterday.' Como sustentar seu valor sem defensividade?", "Sugira cruzar com Unit 115 ('unless / as long as / provided / providing') em index.html."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Anatomia de uma Contraproposta Win-Win\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Anatomia de uma Contraproposta Win-Win</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">1. Entusiasmo</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Really excited about the role</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">2. Âncora/dado</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Market rate / expanded scope</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">3. Condicional</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Provided that / If we include...</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">4. Alternativa</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Meet halfway / 90-day review</text>\n    </svg>"}, {"id": "CASE-04", "num": 4, "title": "Vendor Selection & Data-Backed Proposals", "subtitle": "Comparar fornecedores com precisão numérica (fewer × less, due to × because) e recomendar uma escolha", "duration": "55 min", "tag": "Dados & Decisão", "caseKind": "Vendor Case", "cefr": "B1–B2", "icon": "📊", "brief": {"context": "Sua empresa precisa escolher uma plataforma de suporte ao cliente entre 2 finalistas.", "stakes": "A opção barata exige setup manual; a mais cara traz automação, mas pesa no orçamento inicial.", "data": "Vendor A: $800/mês, sem taxa de setup, 15 h/sem de trabalho manual • Vendor B: $1,250/mês, $2,000 setup, economiza 12 h/sem, ROI em 6 meses.", "goal": "Apresentar os dados com clareza comparativa e recomendar um vencedor justificando o ROI."}, "svgTitle": "Estrutura de Recomendação com Dados", "svgSteps": [["1. Headline", "I recommend Vendor B overall"], ["2. Custo inicial", "Higher upfront cost ($2k setup)"], ["3. Ganho real", "Far fewer manual hours weekly"], ["4. Retorno", "Breaks even in ~6 months"]], "warmup": [{"q": "Do you usually choose the cheapest option upfront or pay more to save time later?", "starter": "When comparing options, I usually..."}, {"q": "What's one software or tool that ended up saving your team tons of hours?", "starter": "Switching to ... saved us..."}, {"q": "What red flag makes you reject a vendor immediately?", "starter": "A major red flag for me is..."}], "vocab": [{"en": "Upfront cost.", "ipa": "/ÂP-frânt kost/", "pt": "Custo inicial / desembolso imediato.", "ex": "Vendor B has a higher upfront cost, yet lower long-term effort."}, {"en": "Break even / Pay for itself.", "ipa": "/breik I-vân/", "pt": "Empatar o investimento / se pagar sozinho.", "ex": "The automation pays for itself within six months."}, {"en": "Far fewer / Slightly less.", "ipa": "/far FIU-âr / SLAIT-li les/", "pt": "Bem menos (contável) / um pouco menos (incontável).", "ex": "We had far fewer tickets and slightly less downtime."}, {"en": "Operational bottleneck.", "ipa": "/BO-tâl-nek/", "pt": "Gargalo operacional.", "ex": "Manual tagging is our biggest bottleneck right now."}, {"en": "Hidden fees / Ongoing costs.", "ipa": "/RI-dân fiz / ON-gou-in/", "pt": "Taxas ocultas / custos recorrentes.", "ex": "Always check for hidden fees before signing an annual plan."}, {"en": "By a wide margin.", "ipa": "/bai a uaid MAR-djin/", "pt": "Por uma larga margem.", "ex": "Option B outperformed Option A on reliability by a wide margin."}, {"en": "Due to + noun.", "ipa": "/diu tu/", "pt": "Devido a + substantivo.", "ex": "Costs spiked due to high manual support volume."}, {"en": "Steep ramp-up / Seamless migration.", "ipa": "/SIM-lâs mai-GREI-shân/", "pt": "Adaptação íngreme / migração tranquila sem atritos.", "ex": "Vendor B guarantees a seamless migration in two weeks."}, {"en": "The bottom line is...", "ipa": "/dâ BO-tâm lain iz/", "pt": "Em resumo / o essencial é...", "ex": "The bottom line is that time saved outweighs the extra fee."}, {"en": "Outweigh the risks.", "ipa": "/aut-UEI dâ risks/", "pt": "Superar / compensar os riscos.", "ex": "The long-term gains clearly outweigh the setup cost."}], "alerts": [{"bad": "Vendor B generates less errors and less hours.", "good": "Vendor B generates fewer errors and fewer hours.", "why": "Regra B2 clássica: `fewer` para contáveis no plural (errors, hours, tickets); `less` para incontáveis (time, money, effort)."}, {"bad": "Due to the system is slow, we are switching.", "good": "Due to the slow system / Because the system is slow...", "why": "`Due to` e `because of` exigem SUBSTANTIVO depois; se tiver sujeito + verbo (`the system is slow`), use `because / since`."}, {"bad": "Is more expensive, but more fast.", "good": "It's more expensive, but much faster.", "why": "Sujeito obrigatório (`It's`) + comparativo curto (`faster`, não `*more fast`)."}], "dialogueTitle": "Case Briefing: Presenting Vendor A vs. Vendor B", "dialogue": [{"speaker": "Andre (Analyst)", "en": "Morning! Here's the short comparison between Vendor A and Vendor B. The bottom line is that I recommend Vendor B despite its higher upfront cost.", "pt": "Bom dia! Aqui está o comparativo entre A e B. Em resumo, recomendo o B apesar do custo inicial mais alto."}, {"speaker": "Rachel (CFO)", "en": "Wait — it's $450 more per month plus a $2,000 setup fee. Why not go with A?", "pt": "Espera — é $450 a mais por mês mais $2.000 de setup. Por que não ir com o A?"}, {"speaker": "Andre (Analyst)", "en": "Good question. Vendor A looks cheaper on paper, but due to missing automation, our team still spends 15 manual hours weekly — our biggest bottleneck.", "pt": "Ótima pergunta. O A parece mais barato no papel, mas devido à falta de automação, o time ainda gasta 15 h manuais por semana — nosso maior gargalo."}, {"speaker": "Andre (ROI)", "en": "Vendor B cuts that to just 3 hours — far fewer manual tasks — and offers a seamless migration. When you price those 12 saved hours, it breaks even in roughly six months.", "pt": "O B corta isso para só 3 horas — bem menos tarefas manuais — e oferece migração tranquila. Precificando essas 12 horas economizadas, empata em cerca de seis meses."}, {"speaker": "Rachel (CFO)", "en": "Got it. What about hidden fees or exit penalties if it doesn't perform?", "pt": "Entendi. E quanto a taxas ocultas ou multa de saída se não entregar?"}, {"speaker": "Andre (Analyst)", "en": "No hidden fees — and I confirmed a 60-day pilot clause so we can walk away with far less risk.", "pt": "Sem taxas ocultas — e confirmei uma cláusula piloto de 60 dias para podermos sair com bem menos risco."}], "quiz": [{"type": "mcq", "q": "Case Check: Em aproximadamente quanto tempo o Vendor B empata o investimento?", "opts": ["6 weeks.", "6 months.", "2 years.", "It never breaks even."], "ans": "6 months.", "tip": "Segundo os dados, as 12 horas semanais economizadas pagam o setup e a diferença em ~6 meses."}, {"type": "mcq", "q": "Case Check: Como Andre reduziu o risco financeiro para convencer a CFO?", "opts": ["He lowered salaries.", "He secured a 60-day pilot clause with no hidden fees.", "He bought Vendor A too.", "He skipped testing."], "ans": "He secured a 60-day pilot clause with no hidden fees.", "tip": "Incluir piloto/cláusula de saída derruba objeções de CFO!"}, {"type": "mcq", "q": "Qual frase usa corretamente FEWER × LESS?", "opts": ["Less tickets and fewer time.", "Fewer tickets and less time.", "Fewer effort and less mistakes.", "Less hours and fewer budget."], "ans": "Fewer tickets and less time.", "tip": "Tickets = contável (fewer); time = incontável (less)."}, {"type": "mcq", "q": "Qual opção usa corretamente DUE TO?", "opts": ["Due to it rained, we canceled.", "Due to the heavy rain, we canceled.", "Due to the team was late, we waited.", "Due to of the delay, we stopped."], "ans": "Due to the heavy rain, we canceled.", "tip": "'Due to' + substantivo (`the heavy rain`); com verbo, use `because`."}, {"type": "fill", "q": "Complete: 'Vendor B has a higher _____-front cost, but pays off fast.' (custo inicial)", "acc": ["up"], "display": "up", "tip": "Adjetivo muito frequente em negócios: 'upfront' (escrito junto ou com hífen)."}, {"type": "fill", "q": "Complete: 'Manual reporting is our biggest _____.' (gargalo)", "acc": ["bottleneck"], "display": "bottleneck", "tip": "'Bottleneck' = literalmente gargalo de garrafa, ponto que trava o fluxo."}, {"type": "fill", "q": "Complete: 'The long-term benefits clearly _____ the risks.' (superam)", "acc": ["outweigh"], "display": "outweigh", "tip": "Ótimo verbo B2 para concluir comparações: 'outweigh'."}], "mission": {"title": "Case Pitch: Defenda o Vencedor para a CFO (3 min)", "scenario": "Você tem 3 minutos para apresentar Vendor A vs. Vendor B a uma diretoria focada em cortar custos. Comece pela recomendação ('Bottom line first!').", "roleA": "Use números do brief + 'far fewer / much less' + 'due to' (+ substantivo) + 'upfront cost' + 'break even' + 'outweigh'.", "roleB": "Professor(a) faz perguntas afiadas ('What if migration delays? Hidden fees? Why spend $2k upfront?').", "prompts": ["The bottom line is...", "Despite the higher upfront cost...", "Far fewer manual hours...", "It breaks even in about six months."]}, "rubric": ["Comecei com a recomendação (Bottom line first) em vez de deixar para o final", "Usei 'fewer' com contáveis e 'less' com incontáveis corretamente", "Usei 'due to' + substantivo (e 'because' quando havia verbo)"], "writingPrompt": "Escreva um mini-memo executivo (90–130 palavras) recomendando Vendor A ou Vendor B. Use 3 bullets ou 2 parágrafos curtos com: recomendação inicial, 2 comparações com números reais do brief e 1 mitigação de risco (ex.: piloto de 60 dias).", "homework": "Escolha 2 serviços reais que você compara (bancos, apps, cursos, fornecedores) e grave 60–90 s comparando ambos com 'fewer', 'less', 'upfront cost' e 'outweigh'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Pergunte como o aluno toma decisões de compra/tecnologia com orçamento limitado."], ["5–15 min", "Key Language", "Treine 'upfront', 'bottleneck', 'seamless' e 'outweigh'."], ["15–25 min", "Brief, Dialogue & Alertas", "Destaque a técnica 'Bottom Line Up Front' (BLUF) e fixe `fewer/less` + `due to/because`."], ["25–35 min", "Interactive Check", "Revise as 7 questões; cheque a escrita de 'bottleneck' e 'outweigh'."], ["35–50 min", "CFO Pitch (3 min)", "Simule uma CFO cética pedindo justificativa do ROI em 6 meses."], ["50–55 min", "Writing & Wrap-up", "Revise o memo no Rascunho e destaque conectores claros."]], "extras": ["Peça para argumentar a favor do Vendor A (ex.: se o caixa da empresa só tivesse $900 disponíveis hoje).", "Sugira cruzar com Units 87 (less/fewer/much/many) e 105 (much/far + comparative) em index.html."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Estrutura de Recomendação com Dados\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Estrutura de Recomendação com Dados</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">1. Headline</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">I recommend Vendor B overall</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">2. Custo inicial</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Higher upfront cost ($2k setup)</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">3. Ganho real</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Far fewer manual hours weekly</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">4. Retorno</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">Breaks even in ~6 months</text>\n    </svg>"}, {"id": "CASE-05", "num": 5, "title": "Cross-Cultural Meetings & Interrupting Politely", "subtitle": "Liderar reuniões globais, discordar ou interromper com tato e dominar preposições corporativas", "duration": "55 min", "tag": "Reuniões Globais", "caseKind": "Global Team Case", "cefr": "B1–B2", "icon": "🌐", "brief": {"context": "Você modera uma reunião semanal com colegas do Brasil, Reino Unido e Alemanha.", "stakes": "Um colega está falando há 7 minutos fora do tema, enquanto outro (mais reservado) ainda não deu sua opinião — e faltam 12 minutos para acabar.", "data": "3 pautas restantes • Ação esperada: fechar 2 donos ('owners') e prazos claros antes das 11:00.", "goal": "Interromper com gentileza, puxar a voz quieta, alinhar o grupo e sair com próximos passos."}, "svgTitle": "Kit de Moderação em Reuniões Globais", "svgSteps": [["Interromper", "Sorry to jump in briefly..."], ["Estacionar", "Let's park that topic for now"], ["Incluir", "Maya, what's your take on this?"], ["Fechar ação", "Let's recap action items & owners"]], "warmup": [{"q": "In global meetings, do people interrupt differently compared to Brazil?", "starter": "I've noticed that..."}, {"q": "What frustrates you most in poorly run online meetings?", "starter": "The most frustrating thing is when..."}, {"q": "Are you more likely to jump in quickly or wait until asked?", "starter": "Normally, I..."}], "vocab": [{"en": "Sorry to jump in / cut in.", "ipa": "/SO-ri tu djâmp in/", "pt": "Desculpa entrar / interromper rapidamente.", "ex": "Sorry to jump in — mindful of time, let's check step 2."}, {"en": "Mindful of everyone's time...", "ipa": "/MAIND-fâl ov E-vri-uânz taim/", "pt": "Respeitando o tempo de todos...", "ex": "Mindful of everyone's time, let's aim to wrap up in ten minutes."}, {"en": "Let's park that for now.", "ipa": "/lets park det for nau/", "pt": "Vamos estacionar / deixar esse ponto para depois.", "ex": "Great idea — let's park that for Friday's deep-dive."}, {"en": "Piggyback on / Build on that...", "ipa": "/PI-gui-bék on/", "pt": "Pegando gancho / acrescentando nisso...", "ex": "To build on Maya's point, we could test it in Brazil first."}, {"en": "Play devil's advocate.", "ipa": "/plei DE-vâlz ÉD-vâ-kât/", "pt": "Fazer o papel de advogado do diabo (testar falhas).", "ex": "Just playing devil's advocate — what if adoption is slow?"}, {"en": "What's your take on this?", "ipa": "/uats yor teik on dis/", "pt": "Qual é a sua visão/opinião sobre isso?", "ex": "Kenji, you've worked on this market — what's your take?"}, {"en": "Are we aligned on...?", "ipa": "/ar ui a-LAIND on/", "pt": "Estamos alinhados sobre...?", "ex": "Just to check — are we all aligned on the launch date?"}, {"en": "Key takeaways & action items.", "ipa": "/ki TEI-ka-ueiz/", "pt": "Principais conclusões e tarefas práticas.", "ex": "I'll send the key takeaways and action items right after."}, {"en": "Take a topic offline.", "ipa": "/teik a TO-pik OF-lain/", "pt": "Tratar um assunto em separado (após a call).", "ex": "Let's take the pricing detail offline so the rest can finish."}, {"en": "Eventually (≠ eventualmente!).", "ipa": "/i-VEN-tchu-a-li/", "pt": "Por fim / com o tempo / eventualmente = NO FINAL.", "ex": "Eventually, we agreed on a phased rollout."}], "alerts": [{"bad": "We discussed about the budget and agreed with the date.", "good": "We discussed the budget and agreed ON the date.", "why": "'Discuss' NÃO leva 'about'. E com 'agree': agree WITH (pessoa), agree ON (decisão/data), agree TO (proposta/plano)."}, {"bad": "Eventually I travel on Fridays (querendo dizer 'às vezes').", "good": "Occasionally I travel on Fridays. / Eventually = no final, acabou que...", "why": "Falso amigo perigoso! 'Eventually' significa 'por fim / depois de um tempo', NUNCA 'às vezes / ocasionalmente'."}, {"bad": "Wait a second, let me talk!", "good": "Could I jump in for a quick second? / Mind if I add something?", "why": "Interrupções secas soam ríspidas para times do Reino Unido, EUA ou Ásia."}], "dialogueTitle": "Case Meeting: Bringing a Drifting Call Back on Track", "dialogue": [{"speaker": "Markus (DE)", "en": "...and that's why last year's server migration reminded me of how we handled email templates in 2022, which actually brings up another...", "pt": "...e é por isso que a migração do ano passado lembrou os templates de 2022, o que aliás levanta outro..."}, {"speaker": "Lívia (Host · BR)", "en": "Sorry to jump in, Markus — that's helpful context, and mindful of everyone's time, let's park the 2022 templates and take that detail offline after the call.", "pt": "Desculpa interromper, Markus — é um contexto útil, mas respeitando o tempo de todos, vamos estacionar os templates de 2022 e ver isso em separado depois da call."}, {"speaker": "Lívia (Host · BR)", "en": "We have twelve minutes left to discuss Q2 priorities. Priya, we haven't heard from you yet — what's your take on starting with mobile first?", "pt": "Temos doze minutos para discutir as prioridades do Q2. Priya, ainda não te ouvimos — qual sua visão sobre começar pelo mobile?"}, {"speaker": "Priya (UK)", "en": "Thanks for pulling me in! To build on what was said earlier, mobile drives 65% of traffic. Just playing devil's advocate though, our desktop buyers still spend more per order.", "pt": "Obrigada por me chamar! Pegando gancho no que foi dito antes, o mobile traz 65% do tráfego. Mas fazendo advogado do diabo, quem compra no desktop ainda gasta mais por pedido."}, {"speaker": "Lívia (Host · BR)", "en": "Great catch! Are we aligned on running a quick mobile test in April while keeping desktop unchanged? Eventually, we can compare both numbers.", "pt": "Ótima observação! Estamos alinhados em rodar um teste rápido no mobile em abril mantendo o desktop igual? Por fim, comparamos os dois números."}, {"speaker": "Markus & Priya", "en": "Works for me! / Agreed — let's lock in action items and owners in the recap email.", "pt": "Funciona para mim! / De acordo — vamos registrar as ações e responsáveis no resumo por e-mail."}], "quiz": [{"type": "mcq", "q": "Case Check: Que duas ações Lívia tomou para retomar o controle sem ser rude?", "opts": ["Muted Markus silently and ended the call.", "Parked his side topic/took it offline and pulled Priya into the chat.", "Told Markus to stop talking forever.", "Ignored the clock and talked for 30 extra minutes."], "ans": "Parked his side topic/took it offline and pulled Priya into the chat.", "tip": "Validar + estacionar + incluir quem está quieto é o combo de liderança global."}, {"type": "mcq", "q": "Case Check: Que alerta 'devil's advocate' Priya trouxe?", "opts": ["Mobile has zero users.", "Desktop buyers still spend more per order.", "Nobody uses email anymore.", "Priya wanted to cancel Q2."], "ans": "Desktop buyers still spend more per order.", "tip": "Testar hipóteses evita decisões olhando apenas um indicador."}, {"type": "mcq", "q": "Qual frase usa corretamente 'discuss' e 'agree'?", "opts": ["We discussed about the plan and agreed with the date.", "We discussed the plan and agreed on the date.", "We discussed over the plan and agreed in the date.", "We discussed about the plan and agreed on Priya."], "ans": "We discussed the plan and agreed on the date.", "tip": "Sem 'about' com 'discuss' + `agree ON` (decisão/data) / `agree WITH` (pessoa)."}, {"type": "mcq", "q": "O que significa 'Eventually, we signed the deal'?", "opts": ["Às vezes assinamos o acordo.", "Por fim / depois de um tempo, assinamos o acordo.", "Raramente assinamos acordos.", "Eventualmente cancelamos o acordo."], "ans": "Por fim / depois de um tempo, assinamos o acordo.", "tip": "'Eventually' = 'in the end'. Para 'às vezes', use `occasionally` ou `sometimes`."}, {"type": "fill", "q": "Complete: 'Let's _____ that topic offline after the call.' (tratar em separado)", "acc": ["take"], "display": "take", "tip": "'Take it offline' = discutir fora da reunião principal."}, {"type": "fill", "q": "Complete: 'Are we all aligned _____ the launch window?' (alinhados sobre)", "acc": ["on"], "display": "on", "tip": "'Aligned ON' + tema/data."}, {"type": "fill", "q": "Complete: 'Sorry to _____ in briefly — we have 5 minutes left.' (interromper)", "acc": ["jump", "cut"], "display": "jump", "tip": "'Jump in / cut in' suavizam uma interrupção necessária."}], "mission": {"title": "Case Simulation: Modere uma Call que Saiu dos Trilhos (3 min)", "scenario": "O professor fará dois papéis: primeiro um colega que fala demais sobre um assunto paralelo, depois um colega calado esperando espaço.", "roleA": "Interrompa com tato ('Sorry to jump in'), estacione o assunto ('park that / offline'), traga o colega quieto ('what's your take?'), confirme alinhamento ('aligned on') e feche 2 action items.", "roleB": "Professor(a) se empolga num desvio proposital por 45 s até o aluno intervir com firmeza elegante, depois dá 1 contra-argumento.", "prompts": ["Sorry to jump in, mindful of time...", "Let's take that offline.", "What's your take on this?", "Just to recap action items..."]}, "rubric": ["Interrompi o desvio com gentileza e firmeza (sem ficar esperando acabar)", "Evitei 'discuss about', 'agree with a date' e 'eventually' como 'às vezes'", "Recapitulei 1 decisão + responsável/prazo no final"], "writingPrompt": "Escreva um recap pós-reunião enxuto (80–120 palavras) com: objetivo cumprido ('discussed' sem 'about'), 1 ponto estacionado ('parked / offline'), 2 action items (dono + prazo) e confirmação ('aligned on').", "homework": "Observe sua próxima reunião real (em PT ou EN) e anote 1 momento em que 'Let's park that' ou 'Mindful of time' teria economizado 10 minutos — conte em 60 s no áudio ou texto.", "teacher": {"timing": [["0–5 min", "Warm-up", "Explore choques culturais (ex.: silêncio no UK/Japão vs. sobreposição no Brasil)."], ["5–15 min", "Key Language", "Pratique o tom suave de 'Sorry to jump in' e 'Just playing devil's advocate'."], ["15–25 min", "Brief, Dialogue & Alertas", "Destaque `discuss` (sem about), `agree with/on/to` e o falso amigo `eventually`."], ["25–35 min", "Interactive Check", "Corrija os 7 itens com foco em preposições."], ["35–50 min", "Moderation Sim (3 min)", "Faça um monólogo proposital de 45 s — só pare quando o aluno cortar educadamente!"], ["50–55 min", "Writing & Wrap-up", "Refine o e-mail de recap com donos e datas claras."]], "extras": ["Devil's advocate: E se a pessoa mais sênior for justamente quem saiu do tema? Como adaptar o tom?", "Sugira cruzar com Units 129–136 (Verbs + Prepositions) em index.html."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Kit de Moderação em Reuniões Globais\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Kit de Moderação em Reuniões Globais</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Interromper</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">Sorry to jump in briefly...</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Estacionar</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Let's park that topic for now</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Incluir</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Maya, what's your take on this?</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Fechar ação</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Let's recap action items &amp; owners</text>\n    </svg>"}, {"id": "CASE-06", "num": 6, "title": "Ethics, Privacy & AI Governance", "subtitle": "Analisar dilemas de dados, fazer hipóteses sobre o passado (must/might/should have) e propor regras claras", "duration": "55 min", "tag": "Ética & Modais", "caseKind": "Policy Case", "cefr": "B2", "icon": "🛡️", "brief": {"context": "O time de vendas colou planilhas com dados de clientes em uma ferramenta gratuita de IA para acelerar resumos — sem checar a política de privacidade.", "stakes": "O departamento jurídico descobriu o uso. Um concorrente acabou de sofrer multa por vazamento parecido.", "data": "0 vazamento confirmado até agora • Equipe alegou não saber da regra • 12 contratos enterprise exigem cláusula estrita de confidencialidade.", "goal": "Avaliar o que pode ter acontecido usando modais no passado e recomendar uma política prática sem travar a produtividade."}, "svgTitle": "Modais no Passado (Dedução vs. Crítica)", "svgSteps": [["Certeza lógica", "They must have missed the memo"], ["Possibilidade", "Data might have been stored"], ["Crítica / erro", "We should have briefed them"], ["Prevenção", "Rules need to be crystal clear"]], "warmup": [{"q": "Should companies ban public AI tools completely, or teach employees how to use safe ones?", "starter": "Personally, I think banning them..."}, {"q": "Why do smart employees sometimes break a policy without bad intentions?", "starter": "Usually it happens because..."}, {"q": "What's one privacy rule you take very seriously with client data?", "starter": "I never..."}], "vocab": [{"en": "A huge blind spot.", "ipa": "/a riudj BLAIND spot/", "pt": "Um grande ponto cego / falha despercebida.", "ex": "Shadow AI usage turned out to be a huge blind spot."}, {"en": "Comply with regulations.", "ipa": "/kâm-PLAI uith/", "pt": "Cumprir / estar em conformidade com as regras.", "ex": "Every vendor must comply with strict privacy clauses."}, {"en": "A slippery slope.", "ipa": "/a SLI-pâ-ri sloup/", "pt": "Um caminho perigoso / efeito bola de neve.", "ex": "Ignoring small exceptions quickly becomes a slippery slope."}, {"en": "They must have overlooked...", "ipa": "/de mâst rev ou-vâr-LUKT/", "pt": "Eles certamente deixaram passar...", "ex": "They must have overlooked the 'training data' checkbox."}, {"en": "It might have been leaked.", "ipa": "/mait rev bin likt/", "pt": "Pode ter vazado (possibilidade).", "ex": "Without logging off, screenshots might have been exposed."}, {"en": "We should have flagged it sooner.", "ipa": "/shud rev flégd/", "pt": "Deveríamos ter sinalizado isso antes.", "ex": "Honestly, we should have offered a safe tool months ago."}, {"en": "Find a pragmatic middle ground.", "ipa": "/prég-MÉ-tik MI-dâl graund/", "pt": "Encontrar um meio-termo pragmático.", "ex": "A pragmatic middle ground keeps teams fast AND compliant."}, {"en": "Opt out of data training.", "ipa": "/opt aut ov/", "pt": "Desativar / optar por não ceder dados para treino.", "ex": "Enterprise plans let admins opt out of model training."}, {"en": "Draw a clear line.", "ipa": "/dro a klir lain/", "pt": "Traçar um limite claro.", "ex": "We need to draw a clear line on confidential contracts."}, {"en": "Audit trail / Transparency.", "ipa": "/O-dit treil/", "pt": "Rastro de auditoria / transparência.", "ex": "An audit trail protects both the client and the team."}], "alerts": [{"bad": "They musted forget / should of checked the terms.", "good": "They must have forgotten / should have checked the terms.", "why": "NUNCA escreva `should of` (é erro de som do `should've`!). E modais no passado seguem sempre: `must / might / could / should + have + particípio`."}, {"bad": "We didn't comply the privacy rules.", "good": "We didn't comply WITH the privacy rules.", "why": "O verbo `comply` sempre exige a preposição `WITH` (`comply with the law/policy`)."}, {"bad": "I'm realizing a mistake (querendo dizer 'realizando').", "good": "realize = perceber / dar-se conta · carry out = realizar/executar.", "why": "Falso amigo clássico: 'We realized the risk' = percebemos o risco."}], "dialogueTitle": "Case Policy Review: Legal ↔ Operations", "dialogue": [{"speaker": "Nora (Legal)", "en": "We just realized sales pasted client spreadsheets into a free AI tool. They must have missed last quarter's privacy memo completely.", "pt": "Acabamos de perceber que vendas colou planilhas de clientes numa IA gratuita. Eles com certeza deixaram passar o memorando de privacidade."}, {"speaker": "Omar (Ops Lead)", "en": "That's a huge blind spot — and to be fair, we should have offered them an approved tool months ago instead of just banning things.", "pt": "É um ponto cego enorme — e sendo justo, devíamos ter oferecido uma ferramenta aprovada meses atrás em vez de só proibir."}, {"speaker": "Nora (Legal)", "en": "Agreed, though ignoring it is a slippery slope. Twelve enterprise contracts require us to comply with strict confidentiality clauses — raw client data might have been stored.", "pt": "Concordo, mas ignorar isso é um caminho perigoso. Doze contratos enterprise exigem conformidade estrita — dados brutos podem ter sido armazenados."}, {"speaker": "Omar (Ops Lead)", "en": "Let's check logs today to see what was uploaded, opt out of data training everywhere, and roll out an enterprise license where we have a proper audit trail.", "pt": "Vamos checar os logs hoje, desativar treino de dados em tudo e liberar uma licença enterprise com auditoria adequada."}, {"speaker": "Nora (Legal)", "en": "That sounds like a pragmatic middle ground. We'll draw a clear line: public tools for brainstorming only, never customer PII.", "pt": "Parece um meio-termo pragmático. Traçamos uma linha clara: ferramentas públicas só para ideias, nunca dados pessoais de clientes."}, {"speaker": "Omar (Ops Lead)", "en": "And let's run a 20-minute hands-on session next Tuesday so nobody breaks rules out of guesswork.", "pt": "E faremos uma sessão prática de 20 min terça que vem para ninguém quebrar regras por tentativa e erro."}], "quiz": [{"type": "mcq", "q": "Case Check: Que solução pragmática Omar e Nora fecharam?", "opts": ["Firing the whole sales team.", "Public tools for brainstorming only + enterprise AI with audit trail for real data.", "Banning computers during sales calls.", "Hiding the incident from legal forever."], "ans": "Public tools for brainstorming only + enterprise AI with audit trail for real data.", "tip": "Governança boa protege o negócio sem punir a produtividade."}, {"type": "mcq", "q": "Case Check: Qual erro interno Omar admitiu?", "opts": ["They should have provided an approved safe tool earlier.", "He pasted his own password online.", "He deleted the 12 contracts.", "He forgot to bill the client."], "ans": "They should have provided an approved safe tool earlier.", "tip": "Uso autêntico de `should have + particípio` para crítica construtiva."}, {"type": "mcq", "q": "Qual frase está gramaticalmente correta?", "opts": ["They should of read the policy.", "They must have missed the memo.", "They might forgot to log out.", "We didn't comply the law."], "ans": "They must have missed the memo.", "tip": "Modal + `have` + particípio (`missed`); e sempre `comply WITH`."}, {"type": "mcq", "q": "O que significa 'We realized the risk immediately'?", "opts": ["Executamos o risco.", "Percebemos / nos demos conta do risco.", "Vendemos o risco.", "Adiamos o risco."], "ans": "Percebemos / nos demos conta do risco.", "tip": "'Realize' = perceber. Para 'realizar tarefa', use `carry out / complete / run`."}, {"type": "fill", "q": "Complete: 'All teams must comply _____ the new privacy rules.' (preposição)", "acc": ["with"], "display": "with", "tip": "Preposição obrigatória: 'comply WITH'."}, {"type": "fill", "q": "Complete: 'We should _____ tested the tool first.' (sem 'of'!)", "acc": ["have"], "display": "have", "tip": "Nunca escreva 'should of' — o correto é sempre 'should have' (ou 'should've')."}, {"type": "fill", "q": "Complete: 'Shadow AI was a major _____ spot for us.' (ponto cego)", "acc": ["blind"], "display": "blind", "tip": "'Blind spot' = risco ou área que ninguém estava monitorando."}], "mission": {"title": "Case Debate: Política de IA & Dados em 3 min", "scenario": "Apresente ao board uma recomendação equilibrada sobre o incidente: o que provavelmente aconteceu, o que deveria ter sido feito antes e as 3 regras daqui para frente.", "roleA": "Use 1 dedução ('must have' / 'might have'), 1 crítica construtiva ('should have'), 'comply with' e 'pragmatic middle ground'.", "roleB": "Professor(a) faz papel de diretor rígido ('Just block every AI website tomorrow!') — defenda sua solução com equilíbrio.", "prompts": ["They must have overlooked...", "We should have offered...", "To comply with client clauses...", "A pragmatic middle ground is..."]}, "rubric": ["Usei modais no passado corretamente (must/might/should + have + particípio)", "Usei 'comply WITH' e evitei 'should of' / 'realize = executar'", "Apresentei uma política equilibrada (segurança + produtividade)"], "writingPrompt": "Escreva uma mini-política de 1 parágrafo ou 4 regras claras (90–130 palavras) para a equipe sobre uso seguro de IA com dados de clientes. Inclua: 1 frase com 'should have', 1 com 'comply with' e a linha clara ('draw a clear line').", "homework": "Responda em 60–90 s (áudio): pense em 1 erro recente ou susto no trabalho/vida pessoal e analise com 'It must have happened because...' e 'I should have...'.", "teacher": {"timing": [["0–5 min", "Warm-up", "Tema super atual — deixe o aluno comparar a postura real da empresa dele."], ["5–15 min", "Key Language", "Treine 'blind spot', 'slippery slope', 'audit trail' e 'pragmatic'."], ["15–25 min", "Brief, Dialogue & Alertas", "Contraste dedução (`must/might have`) vs. arrependimento/crítica (`should have`). Elimine `should of`!"], ["25–35 min", "Interactive Check", "Revise os 7 itens; cheque `comply with` e `realize`."], ["35–50 min", "Board Debate (3 min)", "Empurre a posição extrema ('Ban everything!') para forçar argumentação B2."], ["50–55 min", "Writing & Wrap-up", "Revise as 4 regras da mini-política."]], "extras": ["Devil's advocate: 'If sales still leaks a contract using the public tool, what happens?'", "Sugira cruzar com Units 27–28 (must/might/can't have) e 27 (should have) em index.html."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Modais no Passado (Dedução vs. Crítica)\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Modais no Passado (Dedução vs. Crítica)</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Certeza lógica</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">They must have missed the memo</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Possibilidade</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">Data might have been stored</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Crítica / erro</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">We should have briefed them</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Prevenção</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Rules need to be crystal clear</text>\n    </svg>"}, {"id": "CASE-07", "num": 7, "title": "Executive Presentations & Tough Q&A", "subtitle": "Sinalizar transições de fala, responder perguntas hostis ao vivo e dominar perguntas indiretas", "duration": "55 min", "tag": "Pitch & Q&A", "caseKind": "Pitch Case", "cefr": "B2", "icon": "🎤", "brief": {"context": "Você apresenta os resultados de um trimestre misto: receita subiu, mas a retenção de clientes caiu ligeiramente.", "stakes": "Você tem só 3 minutos de síntese antes de um Q&A imprevisível com diretores que olham direto para o ponto fraco.", "data": "Receita: +14% • Retenção: caiu de 92% para 88% • Causa: novo processo de onboarding ainda em ajuste • Meta Q2: voltar a 93%.", "goal": "Conduzir a apresentação com signposting firme e responder perguntas difíceis sem defensividade nem gaguejar."}, "svgTitle": "Método A-B-C para Perguntas Difíceis no Q&A", "svgSteps": [["A • Acknowledge", "That's a really valid question"], ["B • Bridge", "What it really boils down to is..."], ["C • Commit", "Here's what we're fixing in Q2"], ["Se não souber", "Not sure? I'll verify & follow up"]], "warmup": [{"q": "Which part of presenting in English feels harder: the slides or the unexpected Q&A?", "starter": "For me, the toughest part is..."}, {"q": "How do you react when someone asks a question you genuinely don't know the number for?", "starter": "When I don't have the number..."}, {"q": "What makes a speaker sound confident even when reporting mixed results?", "starter": "A speaker sounds confident when..."}], "vocab": [{"en": "Let me walk you through the highlights.", "ipa": "/uok yu thru dâ RAI-laits/", "pt": "Vou guiá-los pelos destaques.", "ex": "To save time, let me walk you through the three highlights."}, {"en": "This brings me to my next point...", "ipa": "/brinz mi tu mai nekst point/", "pt": "Isso me leva ao meu próximo ponto...", "ex": "This brings me to retention — where we saw a small dip."}, {"en": "What it boils down to is...", "ipa": "/boilz daun tu iz/", "pt": "O ponto central / essência é...", "ex": "What it boils down to is onboarding speed in week one."}, {"en": "Off the top of my head...", "ipa": "/of dâ top ov mai red/", "pt": "De cabeça (sem conferir os dados)...", "ex": "Off the top of my head, churn was mostly among small plans."}, {"en": "I don't want to guess — I'll follow up.", "ipa": "/dount uont tu gues/", "pt": "Prefiro não chutar — confirmo e envio depois.", "ex": "I don't want to guess on exact figures; I'll follow up by 4 PM."}, {"en": "Reframe / Frame the issue.", "ipa": "/ri-FREIM di I-shu/", "pt": "Reenquadrar / dar contexto correto ao problema.", "ex": "Let's frame the dip alongside the 14% growth we saw."}, {"en": "A slight dip / Upward trend.", "ipa": "/a slait dip / ÂP-uârd trend/", "pt": "Uma leve queda / tendência de alta.", "ex": "We had a slight dip in March before recovering."}, {"en": "I'm happy to take questions.", "ipa": "/RÉ-pi tu teik KUES-tchânz/", "pt": "Estou à disposição para perguntas.", "ex": "That wraps up the deck — I'm happy to take questions."}, {"en": "Could you tell me where the risk lies?", "ipa": "/uer dâ risk laiz/", "pt": "Poderia me dizer onde está o risco? (indireta)", "ex": "Could you tell me when the fix goes live?"}, {"en": "Zoom out / Big picture.", "ipa": "/zum aut / big PIK-tchâr/", "pt": "Olhar de longe / visão geral.", "ex": "If we zoom out, Q1 was still our strongest quarter yet."}], "alerts": [{"bad": "Could you tell me where is the bottleneck?", "good": "Could you tell me where the bottleneck IS?", "why": "Em perguntas indiretas (`Could you tell me / Do you know / I wonder...`), a ordem volta para AFIRMATIVA: sujeito antes do verbo (`where the bottleneck is`, sem `do/does`)."}, {"bad": "Let me make a quick resume of the slides.", "good": "Let me give a quick summary / recap of the slides.", "why": "Falso amigo! `summary / recap` = resumo; `résumé` (CV) = currículo nos EUA; `resume` (verbo) = retomar."}, {"bad": "We didn't lose nothing — I don't know if we can.", "good": "We didn't lose anything. / We lost nothing.", "why": "Evite dupla negação em inglês! Use apenas UM elemento negativo por frase."}], "dialogueTitle": "Case Pitch & Q&A: Mixed Q1 Results", "dialogue": [{"speaker": "Beatriz (Lead)", "en": "Thanks everyone! Let me walk you through the highlights in two minutes. Revenue grew 14% — a clear upward trend. This brings me to retention, where we saw a slight dip from 92% to 88%.", "pt": "Obrigada, pessoal! Vou passar pelos destaques em 2 min. Receita cresceu 14% — tendência clara de alta. Isso me leva à retenção, onde houve leve queda de 92% para 88%."}, {"speaker": "Beatriz (Ação)", "en": "Before we zoom out, what it boils down to is our new onboarding flow. Two fixes are already running, keeping our Q2 goal of 93% within reach. I'm happy to take questions!", "pt": "Antes de olharmos o quadro geral, o essencial é nosso novo fluxo de onboarding. Dois ajustes já rodam, mantendo a meta de 93% no Q2 alcançável. Abro para perguntas!"}, {"speaker": "VP (Tough Q)", "en": "Beatriz, could you tell me why the onboarding dip wasn't caught earlier — and what exact revenue that 4% cost us?", "pt": "Beatriz, pode me dizer por que a queda no onboarding não foi pega antes — e quanto exatamente esses 4% custaram?"}, {"speaker": "Beatriz (A-B-C)", "en": "That's a really valid question. The short answer is that the new flow launched late in the quarter, so early numbers looked noisy. Off the top of my head, it affected mostly smaller plans — though I don't want to guess on exact dollars, so I'll follow up by end of day.", "pt": "Pergunta muito válida. O resumo é que o fluxo novo subiu no fim do trimestre, então os dados iniciais oscilaram. De cabeça, afetou mais planos menores — mas não quero chutar valores exatos, envio até o fim do dia."}, {"speaker": "VP (Follow-up)", "en": "Fair enough. Do you know when we'll see the recovery reflected in the dashboard?", "pt": "Justo. Sabe quando veremos a recuperação refletida no painel?"}, {"speaker": "Beatriz (Commit)", "en": "We expect weekly cohorts to rebound within four weeks. I'll include that milestone right next to the exact dollar figure in today's summary email.", "pt": "Esperamos que as safras semanais voltem a subir em 4 semanas. Incluirei esse marco junto ao valor exato no resumo por e-mail de hoje."}], "quiz": [{"type": "mcq", "q": "Case Check: Como Beatriz respondeu quando perguntada pelo custo exato em dólares?", "opts": ["She invented an approximate dollar amount.", "She gave a rough context and promised to follow up with exact figures.", "She blamed the finance team publicly.", "She changed the subject silently."], "ans": "She gave a rough context and promised to follow up with exact figures.", "tip": "Admitir que vai confirmar + dar prazo de retorno gera mais confiança do que chutar."}, {"type": "mcq", "q": "Case Check: Qual foi o 'resumo' da queda de retenção segundo Beatriz?", "opts": ["The product stopped working.", "The new onboarding flow launched late in Q1.", "Competitors cut prices by 90%.", "Nobody visited the website."], "ans": "The new onboarding flow launched late in Q1.", "tip": "Ela usou `What it boils down to is...` para manter foco na causa central."}, {"type": "mcq", "q": "Qual pergunta indireta está na ordem CORRETA?", "opts": ["Could you tell me where is the report?", "Could you tell me where the report is?", "Do you know when does it launch?", "I wonder what did he decide."], "ans": "Could you tell me where the report is?", "tip": "Em perguntas indiretas, ordem afirmativa: `where the report IS` (sem inverter!)."}, {"type": "mcq", "q": "Qual palavra significa 'resumo' de uma reunião ou apresentação?", "opts": ["resume", "summary", "curriculum", "shortcut"], "ans": "summary", "tip": "`Summary` / `recap` = resumo; `résumé` = currículo (US)."}, {"type": "fill", "q": "Complete: '_____ the top of my head, I'd say around 15%.' (de cabeça)", "acc": ["off"], "display": "Off", "tip": "Expressão coringa de Q&A: 'Off the top of my head...'"}, {"type": "fill", "q": "Complete: 'What it _____ down to is speed in week one.' (se resume a)", "acc": ["boils"], "display": "boils", "tip": "'It boils down to...' sintetiza qualquer debate complexo."}, {"type": "fill", "q": "Complete: 'Could you tell me when the fix _____ live?' (entra no ar)", "acc": ["goes"], "display": "goes", "tip": "Pergunta indireta sem `does`: sujeito (`the fix`) + verbo no presente (`goes`)."}], "mission": {"title": "Case Pitch + Hot Seat Q&A (3–5 min)", "scenario": "Faça um mini-briefing de 90 s (dados de receita +14% e retenção 92%→88%) e responda a 3 perguntas difíceis do professor usando A-B-C.", "roleA": "Use signposting ('walk you through', 'this brings me to'), 'boils down to', 1 frase 'off the top of my head' e evite 'resume' ou perguntas indiretas invertidas.", "roleB": "Professor(a) dispara 3 perguntas rápidas de diretoria ('Why didn't you notice earlier?', 'Could you tell me where the risk is?', 'What's the worst-case scenario?').", "prompts": ["Let me walk you through...", "What it boils down to is...", "Off the top of my head...", "I don't want to guess — I'll follow up."]}, "rubric": ["Fiz transições claras (signposting) e mantive calma ao responder Q&A", "Evitei 'resume' (como resumo) e usei ordem direta em perguntas indiretas", "Soube dizer 'não vou chutar' com plano de retorno claro"], "writingPrompt": "Escreva o resumo executivo + resposta de Q&A pós-apresentação (90–130 palavras). Inclua: dados (+14% e 92%→88%), 1 pergunta indireta recebida ('Directors asked whether/where...') e a promessa de retorno com prazo.", "homework": "Use o cronômetro de 2 min para gravar seu pitch executivo do trabalho (real ou fictício) e anote 2 frases de transição (`This brings me to...`, `If we zoom out...`) que mais gostou.", "teacher": {"timing": [["0–5 min", "Warm-up", "Fale sobre nervosismo em Q&A e como 'off the top of my head' reduz pressão."], ["5–15 min", "Key Language", "Treine ritmo e pausas executivas (silêncio curto = autoridade!)."], ["15–25 min", "Brief, Dialogue & Alertas", "Destaque a ordem afirmativa em perguntas indiretas (`where the risk lies`) e `summary ≠ resume`."], ["25–35 min", "Interactive Check", "Revise as 7 questões; pratique transformar 2 perguntas diretas em indiretas."], ["35–50 min", "Hot Seat Q&A (3–5 min)", "Use o botão 5m do cronômetro se quiser rodar apresentação + 3 perguntas + feedback."], ["50–55 min", "Writing & Wrap-up", "Salve o resumo executivo no Rascunho."]], "extras": ["Devil's advocate: 'Your competitors grew 25% — why should we be happy with 14%?'", "Sugira cruzar com Units 49–50 (Questions 2 — Do you know where...?) em index.html."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Método A-B-C para Perguntas Difíceis no Q&amp;A\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Método A-B-C para Perguntas Difíceis no Q&amp;A</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">A • Acknowledge</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">That's a really valid question</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">B • Bridge</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">What it really boils down to is...</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">C • Commit</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Here's what we're fixing in Q2</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Se não souber</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">Not sure? I'll verify &amp; follow up</text>\n    </svg>"}, {"id": "CASE-08", "num": 8, "title": "Retrospective & Bridge to C1 (LK Edge)", "subtitle": "Avaliar lições aprendidas com Third & Mixed Conditionals e preparar a entrada no nível avançado", "duration": "55 min", "tag": "Ponte B2 → C1", "caseKind": "Strategy Case", "cefr": "B1–B2", "icon": "🎯", "brief": {"context": "Você lidera a retrospectiva anual de um lançamento de produto internacional que deu certo no médio prazo, mas teve um início difícil.", "stakes": "A diretoria quer saber exatamente o que mudar no plano de 2027 sem ficar presa em arrependimentos vagos.", "data": "Atraso inicial: 3 semanas (sem teste com usuários locais) • Resultado em 6 meses: +40% de adoção após ajustes • Próximo passo: expansão para 2 novos países.", "goal": "Conectar passado e presente usando Third & Mixed Conditionals e encerrar o ciclo LK Case pronto para o LK Edge (C1)."}, "svgTitle": "Third vs. Mixed Conditional (Retrospectivas)", "svgSteps": [["Passado → Passado", "If we had tested earlier,"], ["(would have + V3)", "we would have saved 3 weeks."], ["Passado → Hoje!", "If we hadn't adjusted in Q2,"], ["(would + base)", "we wouldn't be scaling now."]], "warmup": [{"q": "Looking back at a tough project, what single decision changed everything?", "starter": "In hindsight, if we hadn't..."}, {"q": "Do you treat setbacks as proof of failure or useful data?", "starter": "I usually try to view them as..."}, {"q": "From CASE-01 to CASE-07, which skill feels most natural for you now?", "starter": "I've grown most confident at..."}], "vocab": [{"en": "In hindsight...", "ipa": "/in RAIND-sait/", "pt": "Olhando em retrospectiva / depois que passou...", "ex": "In hindsight, skipping user testing was a costly shortcut."}, {"en": "Silver lining.", "ipa": "/SIL-vâr LAI-nin/", "pt": "O lado bom dentro de uma situação ruim.", "ex": "The silver lining was discovering a stronger feature request."}, {"en": "Move the needle.", "ipa": "/muv dâ NI-dâl/", "pt": "Gerar impacto real / fazer diferença visível.", "ex": "Focus on the two habits that actually move the needle."}, {"en": "A blessing in disguise.", "ipa": "/a BLE-sin in dis-GAIZ/", "pt": "Um mal que veio para bem.", "ex": "The delay turned out to be a blessing in disguise."}, {"en": "Learn the hard way.", "ipa": "/lern dâ rard uei/", "pt": "Aprender na marra / com a própria experiência.", "ex": "We learned the hard way that clarity beats assumptions."}, {"en": "Back to the drawing board.", "ipa": "/tu dâ DRO-in bord/", "pt": "Voltar à prancheta / repensar do zero.", "ex": "After feedback, we went back to the drawing board."}, {"en": "Double down on...", "ipa": "/DÂ-bâl daun on/", "pt": "Redobrar a aposta / investir mais em...", "ex": "In 2027, let's double down on local beta groups."}, {"en": "Had we known earlier...", "ipa": "/red ui noun ER-li-âr/", "pt": "Se tivéssemos sabido antes... (estilo C1!)", "ex": "Had we known earlier, we would have adapted sooner."}, {"en": "Take it with a grain of salt.", "ipa": "/a grein ov solt/", "pt": "Encarar com cautela / pé atrás.", "ex": "Take early buzz with a grain of salt until retention holds."}, {"en": "See the forest for the trees.", "ipa": "/dâ FO-râst for dâ triz/", "pt": "Enxergar o todo além dos detalhes.", "ex": "Retrospectives help us see the forest for the trees."}], "alerts": [{"bad": "If we would have tested earlier, we would save time.", "good": "If we had tested earlier, we would have saved time.", "why": "Third Conditional exige `had + particípio` na oração com `if`, e `would have + particípio` no resultado (para passado → passado)."}, {"bad": "If I studied English more last year, I would have been fluent today.", "good": "If I had studied more last year, I would be more fluent today.", "why": "Mixed Conditional (causa passada → resultado HOJE): `if + had + V3`, resultado com `would + base` (sem `have`!)."}, {"bad": "I made a big progress and learned many lessons.", "good": "I made great progress (sem 'a'!).", "why": "`Progress` é incontável em inglês — nunca use `a progress` ou `progresses`."}], "dialogueTitle": "Case Strategy Review: Annual Launch Retrospective", "dialogue": [{"speaker": "Diego (Sponsor)", "en": "Looking at the 40% adoption jump, the launch succeeded — though Q1 was bumpy. What's the honest takeaway in hindsight?", "pt": "Olhando o salto de 40% na adoção, o lançamento deu certo — mas o Q1 foi turbulento. Qual a lição honesta em retrospecto?"}, {"speaker": "Camila (Lead)", "en": "We learned the hard way that assumptions don't travel well. If we had run local beta tests before launch, we would have avoided that three-week delay.", "pt": "Aprendemos na marra que suposições não atravessam fronteiras bem. Se tivéssemos rodado testes beta locais, teríamos evitado o atraso de 3 semanas."}, {"speaker": "Diego (Sponsor)", "en": "Fair point. Was there any silver lining to going back to the drawing board?", "pt": "Ponto justo. Houve algum lado bom em voltar à prancheta?"}, {"speaker": "Camila (Lead)", "en": "Definitely — it was a blessing in disguise! If we hadn't redesigned the onboarding in Q2, we wouldn't be expanding into two new countries right now.", "pt": "Com certeza — foi um mal que veio para bem! Se não tivéssemos redesenhado o onboarding no Q2, não estaríamos expandindo para dois novos países agora."}, {"speaker": "Diego (Sponsor)", "en": "Love that insight. What should we double down on in 2027 so we really move the needle?", "pt": "Adorei esse insight. Em que devemos dobrar a aposta em 2027 para gerar impacto real?"}, {"speaker": "Camila (Bridge → C1)", "en": "Had we known earlier how valuable local champions are, we'd have started there. Next series: LK Edge (C1–C2) — executive nuance, inversions, rhetoric, and spontaneous debate!", "pt": "Se soubéssemos antes do valor de embaixadores locais, teríamos começado por ali. Próxima série: LK Edge (C1–C2) — nuances executivas, inversões, retórica e debate espontâneo!"}], "quiz": [{"type": "mcq", "q": "Case Check: O que teria evitado o atraso inicial de três semanas?", "opts": ["Removing all marketing.", "Running local beta tests before launch.", "Doubling the price in Q1.", "Canceling customer support."], "ans": "Running local beta tests before launch.", "tip": "`If we had run local beta tests..., we would have avoided...`"}, {"type": "mcq", "q": "Case Check: Por que Camila diz que o redesenho no Q2 foi um 'blessing in disguise'?", "opts": ["It saved zero hours.", "Without it, they wouldn't be expanding into two new countries now.", "It forced the team to resign.", "It hid client feedback."], "ans": "Without it, they wouldn't be expanding into two new countries now.", "tip": "Exemplo perfeito de Mixed Conditional (ação no Q2 → impacto HOJE)."}, {"type": "mcq", "q": "Qual frase é um Third Conditional correto?", "opts": ["If I would have known, I called you.", "If I had known, I would have called you.", "If I knew yesterday, I would have called.", "If I had known, I would call yesterday."], "ans": "If I had known, I would have called you.", "tip": "`If + had + V3` → `would have + V3` (tudo no passado imaginado)."}, {"type": "mcq", "q": "Qual frase expressa corretamente uma consequência NO PRESENTE (Mixed)?", "opts": ["If we had signed earlier, we would be live now.", "If we signed earlier, we'd have been live now.", "If we would have signed, we are live now.", "If we had signed earlier, we will be live now."], "ans": "If we had signed earlier, we would be live now.", "tip": "Passado (`had signed`) → Presente (`would be live now`)."}, {"type": "fill", "q": "Complete: 'In _____, skipping tests was a mistake.' (em retrospectiva)", "acc": ["hindsight"], "display": "hindsight", "tip": "'In hindsight' é elegante e natural em avaliações B2–C1."}, {"type": "fill", "q": "Complete: 'Let's _____ down on what actually drives adoption.' (dobrar a aposta)", "acc": ["double"], "display": "double", "tip": "'Double down on...' = reforçar investimento no que funciona."}, {"type": "fill", "q": "Complete: 'I made great _____ during this course!' (sem 'a' — progresso)", "acc": ["progress"], "display": "progress", "tip": "Nunca diga `*a progress` — 'progress' é incontável!"}], "mission": {"title": "Desafio Final LK Case: Retrospectiva Estratégica (3–5 min)", "scenario": "Faça a retrospectiva de um projeto real (ou do próprio estudo de inglês): 1 ponto que teria feito diferente, 1 'blessing in disguise' que trouxe ganho hoje e 2 apostas para 2027.", "roleA": "Combine 1 Third Conditional ('If I had..., I would have...') + 1 Mixed Conditional ('If I hadn't..., I wouldn't be...') + 'in hindsight' + 'double down on'. Bônus C1: tente 'Had I known...'.", "roleB": "Professor(a) conduz a conversa como mentor executivo, celebra o fechamento do ciclo B1–B2 e avalia prontidão para o **LK Edge (C1–C2)**!", "prompts": ["In hindsight, if we had...", "If we hadn't..., we wouldn't be...", "It turned out to be a blessing in disguise.", "For 2027, I want to double down on..."]}, "rubric": ["Usei 1 Third Conditional (passado→passado) e 1 Mixed (passado→hoje) corretos", "Conectei 'silver lining / hindsight / double down on' com naturalidade", "Evitei 'if I would have' e 'a progress'"], "writingPrompt": "Escreva seu 'Strategic Memo 2027' (90–130 palavras) resumindo: 1 lição aprendida ('If we had...'), 1 resultado atual ('wouldn't be... now') e 2 prioridades para 'double down on' no próximo ciclo (ou rumo ao LK Edge C1).", "homework": "Parabéns por concluir o LK Case (B1–B2)! Releia suas anotações mais fortes de CASE-01 a CASE-08, salve seu Strategic Memo e envie um áudio de 90 s usando 'Had I known...' + 'move the needle'!", "teacher": {"timing": [["0–5 min", "Warm-up", "Celebre a chegada à aula 08 e relembre a evolução desde LK Map/Chat/Flow."], ["5–15 min", "Key Language", "Treine 'in hindsight', 'silver lining', 'move the needle' e a inversão opcional 'Had we known...'."], ["15–25 min", "Brief, Dialogue & Alertas", "Contraste visualmente Third Conditional vs. Mixed Conditional (seta Passado → Hoje)."], ["25–35 min", "Interactive Check", "Revise as 7 questões; garanta domínio de 'had + V3' sem 'would have' na cláusula 'if'."], ["35–50 min", "Final Strategy Brief", "Use o timer 3m ou 5m; empurre 1 tentativa da inversão C1 (`Had we known...`)."], ["50–55 min", "Fechamento", "Registre no Diário de Classe os pontos fortes e indique se o aluno já pode testar **LK Edge (C1–C2)**!"]], "extras": ["Sugira cruzar com Unit 40 ('If I had known / I wish I had known') em index.html.", "Peça para comparar 2 frases: 'If I had known...' vs. 'Had I known...' (ganho de registro C1!)."]}, "svg": "<svg class=\"lesson-svg\" viewBox=\"0 0 746 132\" role=\"img\" aria-label=\"Third vs. Mixed Conditional (Retrospectivas)\" xmlns=\"http://www.w3.org/2000/svg\">\n      <rect x=\"0\" y=\"0\" width=\"746\" height=\"132\" rx=\"14\" fill=\"#fff8f1\" stroke=\"#f4cc9e\" stroke-width=\"1\" />\n      <text x=\"18\" y=\"26\" fill=\"#142c5c\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"800\">Third vs. Mixed Conditional (Retrospectivas)</text>\n      \n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#b34d00\" stroke-width=\"2\" />\n          <rect x=\"14\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#b34d00\" />\n          <rect x=\"14\" y=\"58\" width=\"166\" height=\"10\" fill=\"#b34d00\" />\n          <text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"10.3\" font-weight=\"700\">Passado → Passado</text>\n          <text x=\"97\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">If we had tested earlier,</text><path d=\"M182 80 L196 80 M192 75 L197 80 L192 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#9c4a00\" stroke-width=\"2\" />\n          <rect x=\"198\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#9c4a00\" />\n          <rect x=\"198\" y=\"58\" width=\"166\" height=\"10\" fill=\"#9c4a00\" />\n          <text x=\"281\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"10.3\" font-weight=\"700\">(would have + V3)</text>\n          <text x=\"281\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">we would have saved 3 weeks.</text><path d=\"M366 80 L380 80 M376 75 L381 80 L376 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#1c3d7d\" stroke-width=\"2\" />\n          <rect x=\"382\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#1c3d7d\" />\n          <rect x=\"382\" y=\"58\" width=\"166\" height=\"10\" fill=\"#1c3d7d\" />\n          <text x=\"465\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">Passado → Hoje!</text>\n          <text x=\"465\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"9.4\" font-weight=\"600\">If we hadn't adjusted in Q2,</text><path d=\"M550 80 L564 80 M560 75 L565 80 L560 85\" stroke=\"#5d6a7e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"72\" rx=\"12\" fill=\"#ffffff\" stroke=\"#142c5c\" stroke-width=\"2\" />\n          <rect x=\"566\" y=\"44\" width=\"166\" height=\"24\" rx=\"11\" fill=\"#142c5c\" />\n          <rect x=\"566\" y=\"58\" width=\"166\" height=\"10\" fill=\"#142c5c\" />\n          <text x=\"649\" y=\"60\" text-anchor=\"middle\" fill=\"#ffffff\" font-family=\"Arial,sans-serif\" font-size=\"11.4\" font-weight=\"700\">(would + base)</text>\n          <text x=\"649\" y=\"94\" text-anchor=\"middle\" fill=\"#182230\" font-family=\"Arial,sans-serif\" font-size=\"10.4\" font-weight=\"600\">we wouldn't be scaling now.</text>\n    </svg>"}];
+      const STORAGE_KEY = "lk_case_progress_v1";
+      const $ = (id) => document.getElementById(id);
+
+      let teacherMode = false;
+      let slowMode = false;
+      let hidePtVocab = false;
+      let hidePtDial = false;
+      let activeLessonIdx = -1;
+      let dialogueCancelFlag = false;
+      let timerId = null;
+      let timerRemaining = 180;
+      let timerDefault = 180;
+      let progress = loadProgress();
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return (parsed && typeof parsed === "object") ? parsed : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch {}
+      }
+
+      function getLessonState(id) {
+        if (!progress[id]) progress[id] = { done: false, bestScore: null, total: 7, draft: "", rubric: [false, false, false] };
+        if (typeof progress[id].draft !== "string") progress[id].draft = "";
+        if (!Array.isArray(progress[id].rubric) || progress[id].rubric.length !== 3) progress[id].rubric = [false, false, false];
+        return progress[id];
+      }
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normAns(s) {
+        return String(s ?? "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[.,!?;:"'’`]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function countWords(s) {
+        const clean = String(s || "").trim();
+        return clean ? clean.split(/\s+/).length : 0;
+      }
+
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
+
+      function stopAllSpeech() {
+        dialogueCancelFlag = true;
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        $("btnStopAudio")?.classList.add("hidden");
+      }
+
+      function speakText(text, lang = "en-US") {
+        if (!("speechSynthesis" in window)) {
+          showToast("Seu navegador não oferece síntese de voz.");
+          return;
+        }
+        stopAllSpeech();
+        dialogueCancelFlag = false;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          u.rate = slowMode ? 0.72 : 0.96;
+          window.speechSynthesis.speak(u);
+        } catch {
+          showToast("Não foi possível reproduzir o áudio agora.");
+        }
+      }
+
+      function playDialogueLines(lines) {
+        if (!("speechSynthesis" in window)) {
+          showToast("Seu navegador não oferece síntese de voz.");
+          return;
+        }
+        stopAllSpeech();
+        dialogueCancelFlag = false;
+        $("btnStopAudio").classList.remove("hidden");
+        let idx = 0;
+        const next = () => {
+          if (dialogueCancelFlag || idx >= lines.length) {
+            $("btnStopAudio").classList.add("hidden");
+            return;
+          }
+          const line = lines[idx];
+          const u = new SpeechSynthesisUtterance(line.en);
+          u.lang = idx % 2 === 0 ? "en-GB" : "en-US";
+          u.rate = slowMode ? 0.74 : 0.96;
+          u.onend = () => {
+            idx++;
+            setTimeout(next, 240);
+          };
+          u.onerror = () => {
+            $("btnStopAudio").classList.add("hidden");
+          };
+          window.speechSynthesis.speak(u);
+        };
+        next();
+      }
+
+      // ===== CASE PITCH TIMER =====
+      function renderTimer() {
+        const m = Math.floor(Math.max(0, timerRemaining) / 60);
+        const s = Math.max(0, timerRemaining) % 60;
+        const disp = $("timerDisplay");
+        disp.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        disp.classList.toggle("is-done", timerRemaining <= 0);
+        $("btnTimerToggle").textContent = timerId
+          ? "⏸ Pausar"
+          : (timerRemaining === timerDefault ? `▶ ${Math.round(timerDefault / 60)}m` : "▶ Retomar");
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        renderTimer();
+      }
+
+      function resetTimer(seconds = timerDefault) {
+        stopTimer();
+        timerDefault = seconds;
+        timerRemaining = seconds;
+        renderTimer();
+      }
+
+      function toggleTimer() {
+        if (timerId) {
+          stopTimer();
+          return;
+        }
+        if (timerRemaining <= 0) timerRemaining = timerDefault;
+        timerId = setInterval(() => {
+          timerRemaining--;
+          renderTimer();
+          if (timerRemaining <= 0) {
+            stopTimer();
+            showToast("⏰ Tempo esgotado! Hora do feedback objetivo.");
+          }
+        }, 1000);
+        renderTimer();
+      }
+
+      function setRoleMode(isTeacher) {
+        teacherMode = Boolean(isTeacher);
+        $("roleStudentBtn").classList.toggle("active", !teacherMode);
+        $("roleTeacherBtn").classList.toggle("active", false);
+        $("roleTeacherBtn").classList.toggle("teacher-active", teacherMode);
+        $("catalogTeacherHint").classList.toggle("hidden", !teacherMode);
+        try {
+          const u = new URL(window.location.href);
+          if (teacherMode) u.searchParams.set("painel", "professor");
+          else u.searchParams.delete("painel");
+          window.history.replaceState({}, "", u.toString());
+        } catch {}
+        if (activeLessonIdx >= 0) renderTeacherGuide(LESSONS[activeLessonIdx]);
+      }
+
+      function countDone() {
+        return LESSONS.filter((l) => getLessonState(l.id).done).length;
+      }
+
+      function renderSidebarAndProgress() {
+        const doneCount = countDone();
+        const pct = Math.round((doneCount / LESSONS.length) * 100);
+        $("navProgressChip").textContent = `${doneCount}/${LESSONS.length}`;
+        $("overallProgressTxt").textContent = `${doneCount} de ${LESSONS.length} casos concluídos (${pct}%)`;
+        $("overallProgressFill").style.width = `${pct}%`;
+
+        const nextIdx = LESSONS.findIndex((l) => !getLessonState(l.id).done);
+        const btnNext = $("btnContinueNext");
+        if (nextIdx === -1) {
+          btnNext.textContent = "↺ Rever CASE-01";
+          btnNext.dataset.targetIdx = "0";
+        } else {
+          btnNext.textContent = `${doneCount === 0 ? "Começar" : "Continuar"} ${LESSONS[nextIdx].id} →`;
+          btnNext.dataset.targetIdx = String(nextIdx);
+        }
+
+        $("navHomeBtn").classList.toggle("active", activeLessonIdx === -1);
+        $("navLessonsList").innerHTML = LESSONS.map((l, idx) => {
+          const st = getLessonState(l.id);
+          return `<button type="button" class="nav-btn ${idx === activeLessonIdx ? "active" : ""}" data-open-idx="${idx}">
+            <span class="nav-btn-left">${esc(l.icon)} <span><strong>${String(l.num).padStart(2, "0")}</strong>. ${esc(l.title)}</span></span>
+            ${st.done ? `<span class="nav-done-dot" title="Concluído"></span>` : ""}
+          </button>`;
+        }).join("");
+
+        const curLbl = $("mobileMenuCurrent");
+        if (curLbl) {
+          curLbl.textContent = activeLessonIdx === -1
+            ? `Visão geral (${doneCount}/${LESSONS.length})`
+            : `${LESSONS[activeLessonIdx].id} • ${LESSONS[activeLessonIdx].title}`;
+        }
+      }
+
+      function renderCatalog() {
+        $("catalogGrid").innerHTML = LESSONS.map((l, idx) => {
+          const st = getLessonState(l.id);
+          const statusBadge = st.done
+            ? `<span class="badge badge-ok">✓ Concluído</span>`
+            : (st.bestScore !== null || st.draft.trim() || st.rubric.some(Boolean) ? `<span class="badge badge-warn">Em andamento</span>` : `<span class="badge badge-neutral">Novo</span>`);
+          const scoreBadge = st.bestScore !== null
+            ? `<span class="badge badge-info">Check: ${st.bestScore}/${l.quiz.length}</span>`
+            : `<span style="font-size:0.75rem; color:var(--muted);">${esc(l.duration)}</span>`;
+          return `<button type="button" class="lesson-card ${st.done ? "is-done" : ""}" data-open-idx="${idx}">
+            <div class="lc-top">
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="badge badge-case">${esc(l.id)}</span>
+                <span class="badge badge-cefr">${esc(l.cefr)}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="lc-title">${esc(l.icon)} ${esc(l.title)}</div>
+            <div class="lc-sub">${esc(l.subtitle)}</div>
+            <div class="lc-foot">
+              <span class="badge badge-neutral">${esc(l.caseKind || l.tag)}</span>
+              ${scoreBadge}
+            </div>
+          </button>`;
+        }).join("");
+      }
+
+      function renderTeacherGuide(l) {
+        const box = $("teacherGuideBox");
+        if (!teacherMode) {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+          return;
+        }
+        const rows = l.teacher.timing.map(([t, stage, note]) =>
+          `<tr><td style="white-space:nowrap;"><strong>${esc(t)}</strong></td><td style="white-space:nowrap;">${esc(stage)}</td><td>${esc(note)}</td></tr>`
+        ).join("");
+        const extras = l.teacher.extras.map((x) => `<li>${esc(x)}</li>`).join("");
+        const keys = l.quiz.map((q, i) => {
+          const val = q.type === "mcq" ? q.ans : q.acc.join(" / ");
+          return `<div><strong>${i + 1}.</strong> ${esc(val)}</div>`;
+        }).join("");
+
+        box.innerHTML = `
+          <h3>👩‍🏫 Guia do Professor — ${esc(l.id)} <span class="badge badge-warn">Roteiro 55 min</span></h3>
+          <table class="tg-table">
+            <thead><tr><th>Tempo</th><th>Etapa</th><th>Condução sugerida</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="font-size:0.84rem; font-weight:700; color:#78350f; margin-bottom:4px;">Desafios extras / devil's advocate:</div>
+          <ul class="tg-extras">${extras}</ul>
+          <div class="tg-keys">
+            <div style="font-weight:800; color:#78350f; margin-bottom:5px;">🔑 Gabarito oficial (Case Check):</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:4px 12px;">${keys}</div>
+          </div>`;
+        box.classList.remove("hidden");
+      }
+
+      function syncMarkDoneBtn(l) {
+        const done = getLessonState(l.id).done;
+        const btn = $("btnMarkDone");
+        if (done) {
+          btn.textContent = "✓ Concluído";
+          btn.style.background = "#e7f6ec";
+          btn.style.borderColor = "#b4e2c6";
+          btn.style.color = "#136c38";
+        } else {
+          btn.textContent = "✓ Marcar concluído";
+          btn.style.background = "#f4c531";
+          btn.style.borderColor = "#f4c531";
+          btn.style.color = "#401d00";
+        }
+      }
+
+      function syncDraftMeta(txt) {
+        const wc = countWords(txt);
+        const el = $("lsDraftWordCount");
+        if (wc >= 80 && wc <= 130) {
+          el.textContent = `${wc} palavras ✓ (dentro da meta 80–130)`;
+          el.className = "wc-ok";
+        } else {
+          el.textContent = `${wc} ${wc === 1 ? "palavra" : "palavras"} (meta: 80–130)`;
+          el.className = "";
+        }
+      }
+
+      function openLesson(idx) {
+        stopAllSpeech();
+        resetTimer(180);
+        activeLessonIdx = Math.max(0, Math.min(LESSONS.length - 1, idx));
+        const l = LESSONS[activeLessonIdx];
+        const st = getLessonState(l.id);
+
+        $("catalogView").classList.add("hidden");
+        $("lessonView").classList.remove("hidden");
+        $("sidebar").classList.remove("is-open");
+        $("mobileMenuToggle").setAttribute("aria-expanded", "false");
+
+        $("lsCodeBadge").textContent = l.id;
+        $("lsCefrBadge").textContent = `CEFR ${l.cefr}`;
+        $("lsTagBadge").textContent = l.tag;
+        $("lsDurBadge").textContent = l.duration;
+        $("lsTitle").textContent = `${l.icon} ${l.title}`;
+        $("lsSubtitle").textContent = l.subtitle;
+        syncMarkDoneBtn(l);
+
+        // Case Brief Card
+        $("lsBriefCard").innerHTML = `
+          <div class="case-brief-title">📂 Case Brief — ${esc(l.id)} <span class="badge badge-case">${esc(l.caseKind)}</span></div>
+          <div class="brief-grid">
+            <div class="brief-item"><strong>Contexto</strong>${esc(l.brief.context)}</div>
+            <div class="brief-item"><strong>Tensão / Risco</strong>${esc(l.brief.stakes)}</div>
+            <div class="brief-item"><strong>Dados do Caso</strong>${esc(l.brief.data)}</div>
+            <div class="brief-item"><strong>Seu Objetivo</strong>${esc(l.brief.goal)}</div>
+          </div>`;
+
+        renderTeacherGuide(l);
+
+        // 1. Warm-up
+        $("lsWarmup").innerHTML = l.warmup.map((w, i) => `
+          <div class="warmup-item">
+            <div class="wq">${i + 1}. ${esc(w.q)}</div>
+            <div class="ws">Comece com: “${esc(w.starter)}”</div>
+          </div>`).join("");
+
+        // 2. Key Language
+        $("lsVocab").classList.toggle("hide-pt", hidePtVocab);
+        $("lsVocab").innerHTML = l.vocab.map((v, vi) => `
+          <div class="vocab-card">
+            <div class="vocab-top">
+              <div>
+                <div class="vocab-en">${esc(v.en)}</div>
+                <div class="vocab-ipa">${esc(v.ipa)}</div>
+              </div>
+              <div class="tts-pair no-print">
+                <button class="tts-btn" type="button" data-tts-idx="${vi}" data-tts-lang="en-US" title="Ouvir sotaque americano">US</button>
+                <button class="tts-btn uk" type="button" data-tts-idx="${vi}" data-tts-lang="en-GB" title="Ouvir sotaque britânico">UK</button>
+              </div>
+            </div>
+            <div class="vocab-pt" title="Clique para revelar/ocultar">${esc(v.pt)}</div>
+            <div class="vocab-ex">“${esc(v.ex)}”</div>
+          </div>`).join("");
+
+        // 3. Alerts BR + SVG
+        $("lsAlerts").innerHTML = l.alerts.map((a) => `
+          <div class="br-alert-card">
+            <div class="br-bad">✗ ${esc(a.bad)}</div>
+            <div class="br-good">✓ ${esc(a.good)}</div>
+            <div class="br-why">${esc(a.why)}</div>
+          </div>`).join("");
+        $("lsSvgWrap").innerHTML = l.svg;
+
+        // 4. Case Input (Listening + Reading)
+        $("lsDialogueHeading").innerHTML = `4. ${esc(l.dialogueTitle)} <span class="skill-kind-pill">${esc(l.caseKind || "Case")}</span> <span class="sec-time">10 min</span>`;
+        $("lsDialogue").classList.toggle("hide-pt", hidePtDial);
+        $("lsDialogue").innerHTML = l.dialogue.map((d, di) => `
+          <div class="msg-row ${di % 2 === 1 ? "alt" : ""}">
+            <div class="msg-speaker">${esc(d.speaker)}</div>
+            <div class="msg-bubble">
+              <div>
+                <div class="msg-en">${esc(d.en)}</div>
+                <div class="msg-pt">${esc(d.pt)}</div>
+              </div>
+              <button class="tts-btn no-print" type="button" data-dial-idx="${di}" data-tts-lang="${di % 2 === 0 ? "en-GB" : "en-US"}" title="Ouvir trecho">🔊</button>
+            </div>
+          </div>`).join("");
+
+        // 5. Quiz
+        $("lsBestScoreBadge").textContent = st.bestScore !== null ? `Melhor nota: ${st.bestScore}/${l.quiz.length}` : "Ainda não corrigido";
+        $("lsBestScoreBadge").className = st.bestScore !== null
+          ? (st.bestScore >= 5 ? "badge badge-ok" : "badge badge-warn")
+          : "badge badge-neutral";
+        $("lsQuizResult").classList.add("hidden");
+        $("lsQuiz").innerHTML = l.quiz.map((q, qi) => {
+          if (q.type === "mcq") {
+            const optsHtml = q.opts.map((opt) =>
+              `<label class="q-opt"><input type="radio" name="cq_${qi}" value="${esc(opt)}" /><span>${esc(opt)}</span></label>`
+            ).join("");
+            return `<div class="q-card" data-qi="${qi}">
+              <div class="q-prompt">${qi + 1}. ${esc(q.q)}</div>
+              <div class="q-opts">${optsHtml}</div>
+              <div class="q-feedback hidden" id="qf_${qi}"></div>
+            </div>`;
+          }
+          return `<div class="q-card" data-qi="${qi}">
+            <div class="q-prompt">${qi + 1}. ${esc(q.q)}</div>
+            <input type="text" class="q-fill-inp" id="fi_${qi}" placeholder="Digite a palavra..." autocomplete="off" />
+            <div class="q-feedback hidden" id="qf_${qi}"></div>
+          </div>`;
+        }).join("");
+
+        // 6. Case Pitch & Rubric
+        $("lsMissionTitle").innerHTML = `6. ${esc(l.mission.title)} <span class="sec-time">15 min</span>`;
+        $("lsMissionScenario").textContent = l.mission.scenario;
+        $("lsRoleA").textContent = l.mission.roleA;
+        $("lsRoleB").textContent = l.mission.roleB;
+        $("lsPrompts").innerHTML = l.mission.prompts.map((p) => `<span class="prompt-chip">“${esc(p)}”</span>`).join("");
+        $("lsRubricList").innerHTML = l.rubric.map((txt, ri) => `
+          <label class="rubric-item">
+            <input type="checkbox" data-rubric-idx="${ri}" ${st.rubric[ri] ? "checked" : ""} />
+            <span>${esc(txt)}</span>
+          </label>`).join("");
+
+        // 7. Writing Lab & Homework
+        $("lsWritingPrompt").textContent = l.writingPrompt;
+        $("lsDraftInput").value = st.draft || "";
+        syncDraftMeta(st.draft || "");
+        $("lsDraftSavedFlag").textContent = st.draft ? "Rascunho recuperado ✓" : "Salvo localmente";
+        $("lsHomework").textContent = l.homework;
+
+        // Pager
+        $("btnPrevLesson").disabled = activeLessonIdx === 0;
+        $("btnNextLesson").disabled = activeLessonIdx === LESSONS.length - 1;
+        $("btnNextLesson").textContent = activeLessonIdx === LESSONS.length - 1
+          ? "Ciclo concluído ✓"
+          : `${LESSONS[activeLessonIdx + 1].id} →`;
+
+        renderSidebarAndProgress();
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("aula", String(l.num));
+          window.history.replaceState({}, "", u.toString());
+        } catch {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openCatalog() {
+        stopAllSpeech();
+        stopTimer();
+        activeLessonIdx = -1;
+        $("lessonView").classList.add("hidden");
+        $("catalogView").classList.remove("hidden");
+        $("sidebar").classList.remove("is-open");
+        $("mobileMenuToggle").setAttribute("aria-expanded", "false");
+        renderCatalog();
+        renderSidebarAndProgress();
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.delete("aula");
+          window.history.replaceState({}, "", u.toString());
+        } catch {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function gradeQuiz() {
+        if (activeLessonIdx < 0) return;
+        const l = LESSONS[activeLessonIdx];
+        let right = 0;
+
+        l.quiz.forEach((q, qi) => {
+          const card = $("lsQuiz").querySelector(`.q-card[data-qi="${qi}"]`);
+          const fb = $(`qf_${qi}`);
+          let isOk = false;
+          let expectedTxt = "";
+
+          if (q.type === "mcq") {
+            const picked = $("lsQuiz").querySelector(`input[name="cq_${qi}"]:checked`);
+            const val = picked ? picked.value : "";
+            isOk = val === q.ans;
+            expectedTxt = q.ans;
+          } else {
+            const inp = $(`fi_${qi}`);
+            const val = normAns(inp ? inp.value : "");
+            isOk = Boolean(val && q.acc.some((a) => normAns(a) === val));
+            expectedTxt = q.display || q.acc[0];
+          }
+
+          if (isOk) right++;
+          card.classList.toggle("is-right", isOk);
+          card.classList.toggle("is-wrong", !isOk);
+          fb.className = `q-feedback ${isOk ? "qf-ok" : "qf-bad"}`;
+          fb.textContent = isOk
+            ? `✓ Correto! ${q.tip}`
+            : `✗ Resposta esperada: "${expectedTxt}". ${q.tip}`;
+          fb.classList.remove("hidden");
+        });
+
+        const total = l.quiz.length;
+        const pct = Math.round((right / total) * 100);
+        const st = getLessonState(l.id);
+        if (st.bestScore === null || right > st.bestScore) st.bestScore = right;
+        if (pct >= 70) st.done = true;
+        saveProgress();
+
+        const resBox = $("lsQuizResult");
+        resBox.style.background = pct >= 70 ? "var(--ok-bg)" : "var(--warn-bg)";
+        resBox.style.color = pct >= 70 ? "var(--ok-text)" : "var(--warn-text)";
+        resBox.style.border = `1px solid ${pct >= 70 ? "var(--ok-border)" : "var(--warn-border)"}`;
+        resBox.textContent = pct >= 70
+          ? `🎉 Resultado: ${right}/${total} (${pct}%) — Excelente precisão! Caso marcado como concluído.`
+          : `Resultado: ${right}/${total} (${pct}%) — Revise os itens destacados e tente novamente (meta ≥ 70%).`;
+        resBox.classList.remove("hidden");
+
+        $("lsBestScoreBadge").textContent = `Melhor nota: ${st.bestScore}/${total}`;
+        $("lsBestScoreBadge").className = st.bestScore >= 5 ? "badge badge-ok" : "badge badge-warn";
+        syncMarkDoneBtn(l);
+        renderSidebarAndProgress();
+      }
+
+      // ===== EVENTS =====
+      $("roleStudentBtn").addEventListener("click", () => setRoleMode(false));
+      $("roleTeacherBtn").addEventListener("click", () => setRoleMode(true));
+
+      $("navHomeBtn").addEventListener("click", openCatalog);
+      $("btnBackCatalog").addEventListener("click", openCatalog);
+
+      $("btnContinueNext").addEventListener("click", () => {
+        openLesson(Number($("btnContinueNext").dataset.targetIdx || 0));
+      });
+      $("btnResetProgress").addEventListener("click", () => {
+        if (!confirm("Deseja zerar o progresso, rubricas e rascunhos salvos neste navegador (8 casos LK Case)?")) return;
+        progress = {};
+        saveProgress();
+        renderCatalog();
+        renderSidebarAndProgress();
+        showToast("Progresso e rascunhos zerados.");
+      });
+
+      $("navLessonsList").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-open-idx]");
+        if (b) openLesson(Number(b.dataset.openIdx));
+      });
+      $("catalogGrid").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-open-idx]");
+        if (b) openLesson(Number(b.dataset.openIdx));
+      });
+
+      $("mobileMenuToggle").addEventListener("click", () => {
+        const open = !$("sidebar").classList.contains("is-open");
+        $("sidebar").classList.toggle("is-open", open);
+        $("mobileMenuToggle").setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      $("btnMarkDone").addEventListener("click", () => {
+        if (activeLessonIdx < 0) return;
+        const l = LESSONS[activeLessonIdx];
+        const st = getLessonState(l.id);
+        st.done = !st.done;
+        saveProgress();
+        syncMarkDoneBtn(l);
+        renderSidebarAndProgress();
+        showToast(st.done ? `${l.id} marcado como concluído!` : `${l.id} desmarcado.`);
+      });
+
+      $("btnPrintLesson").addEventListener("click", () => {
+        window.print();
+      });
+
+      $("btnSlowToggle").addEventListener("click", () => {
+        slowMode = !slowMode;
+        $("btnSlowToggle").textContent = slowMode ? "🐢 Velocidade: 0,72× (devagar)" : "🐢 Velocidade: 1×";
+        $("btnSlowToggle").classList.toggle("btn-warn", slowMode);
+        showToast(slowMode ? "Áudio devagar ativado (0,72×)." : "Áudio em velocidade normal.");
+      });
+
+      $("btnTogglePt").addEventListener("click", () => {
+        hidePtVocab = !hidePtVocab;
+        $("lsVocab").classList.toggle("hide-pt", hidePtVocab);
+        $("btnTogglePt").textContent = hidePtVocab ? "👁 Mostrar tradução" : "🙈 Ocultar tradução";
+      });
+
+      $("lsVocab").addEventListener("click", (e) => {
+        const ttsBtn = e.target.closest("[data-tts-idx]");
+        if (ttsBtn && activeLessonIdx >= 0) {
+          const item = LESSONS[activeLessonIdx].vocab[Number(ttsBtn.dataset.ttsIdx)];
+          if (item) speakText(item.en, ttsBtn.dataset.ttsLang || "en-US");
+          return;
+        }
+        const ptEl = e.target.closest(".vocab-pt");
+        if (ptEl && hidePtVocab) ptEl.classList.toggle("revealed");
+      });
+
+      $("lsDialogue").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-dial-idx]");
+        if (b && activeLessonIdx >= 0) {
+          const line = LESSONS[activeLessonIdx].dialogue[Number(b.dataset.dialIdx)];
+          if (line) speakText(line.en, b.dataset.ttsLang || "en-US");
+        }
+      });
+
+      $("btnPlayDialogue").addEventListener("click", () => {
+        if (activeLessonIdx >= 0) playDialogueLines(LESSONS[activeLessonIdx].dialogue);
+      });
+      $("btnStopAudio").addEventListener("click", stopAllSpeech);
+
+      $("btnToggleDialPt").addEventListener("click", () => {
+        hidePtDial = !hidePtDial;
+        $("lsDialogue").classList.toggle("hide-pt", hidePtDial);
+        $("btnToggleDialPt").textContent = hidePtDial ? "Mostrar PT-BR" : "Ocultar PT-BR";
+      });
+
+      $("btnGradeQuiz").addEventListener("click", gradeQuiz);
+      $("btnResetQuiz").addEventListener("click", () => {
+        if (activeLessonIdx < 0) return;
+        $("lsQuiz").querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+        $("lsQuiz").querySelectorAll('input[type="text"]').forEach((t) => { t.value = ""; });
+        $("lsQuiz").querySelectorAll(".q-card").forEach((c) => c.classList.remove("is-right", "is-wrong"));
+        $("lsQuiz").querySelectorAll(".q-feedback").forEach((f) => f.classList.add("hidden"));
+        $("lsQuizResult").classList.add("hidden");
+      });
+
+      // Timer events
+      $("btnTimerToggle").addEventListener("click", toggleTimer);
+      $("btnTimer2m").addEventListener("click", () => resetTimer(120));
+      $("btnTimer5m").addEventListener("click", () => resetTimer(300));
+      $("btnTimerReset").addEventListener("click", () => resetTimer(180));
+
+      // Self-check rubric autosave
+      $("lsRubricList").addEventListener("change", (e) => {
+        const cb = e.target.closest("[data-rubric-idx]");
+        if (!cb || activeLessonIdx < 0) return;
+        const st = getLessonState(LESSONS[activeLessonIdx].id);
+        st.rubric[Number(cb.dataset.rubricIdx)] = Boolean(cb.checked);
+        saveProgress();
+      });
+
+      // Draft autosave
+      $("lsDraftInput").addEventListener("input", () => {
+        if (activeLessonIdx < 0) return;
+        const l = LESSONS[activeLessonIdx];
+        const st = getLessonState(l.id);
+        st.draft = $("lsDraftInput").value;
+        syncDraftMeta(st.draft);
+        $("lsDraftSavedFlag").textContent = "Salvando...";
+        clearTimeout($("lsDraftInput")._t);
+        $("lsDraftInput")._t = setTimeout(() => {
+          saveProgress();
+          $("lsDraftSavedFlag").textContent = "Salvo localmente ✓";
+        }, 300);
+      });
+
+      $("btnCopyHw").addEventListener("click", async () => {
+        if (activeLessonIdx < 0) return;
+        const l = LESSONS[activeLessonIdx];
+        const draft = ($("lsDraftInput").value || "").trim();
+        const parts = [`LK Case • ${l.id} (${l.title})`, `Objetivo: ${l.brief.goal}`];
+        if (draft) parts.push(`\nRascunho (${countWords(draft)} palavras):\n${draft}`);
+        parts.push(`\nHomework: ${l.homework}`);
+        const txt = parts.join("\n");
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast(draft ? "Case, rascunho e HW copiados!" : "Case e HW copiados!");
+        } catch {
+          prompt("Copie o texto abaixo:", txt);
+        }
+      });
+
+      $("btnPrevLesson").addEventListener("click", () => {
+        if (activeLessonIdx > 0) openLesson(activeLessonIdx - 1);
+      });
+      $("btnNextLesson").addEventListener("click", () => {
+        if (activeLessonIdx >= 0 && activeLessonIdx < LESSONS.length - 1) openLesson(activeLessonIdx + 1);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          $("sidebar").classList.remove("is-open");
+          $("mobileMenuToggle").setAttribute("aria-expanded", "false");
+          stopAllSpeech();
+        }
+      });
+
+      // ===== INIT =====
+      const params = new URLSearchParams(window.location.search);
+      const painel = (params.get("painel") || params.get("mode") || "").toLowerCase();
+      if (painel === "professor" || painel === "teacher") setRoleMode(true);
+
+      renderCatalog();
+      renderSidebarAndProgress();
+
+      const aulaParam = parseInt(params.get("aula") || "", 10);
+      if (aulaParam >= 1 && aulaParam <= LESSONS.length) {
+        openLesson(aulaParam - 1);
+      }
+    })();
+  </script>
+</body>
+</html>
